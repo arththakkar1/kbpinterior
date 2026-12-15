@@ -1,0 +1,228 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { DESIGN_SCOPES } from "@/lib/site-data";
+import { RollText } from "@/components/ui/RollText";
+
+export interface ConfirmationPayload {
+  firstName: string;
+  via: "email" | "whatsapp";
+  destinationLabel: string;
+}
+
+interface DesignFormProps {
+  active: boolean;
+  initialScope: string;
+  about: string;
+  onSubmitted: (payload: ConfirmationPayload) => void;
+}
+
+interface FieldErrors {
+  name?: string;
+  phone?: string;
+  email?: string;
+}
+
+export function DesignForm({
+  active,
+  initialScope,
+  about,
+  onSubmitted,
+}: DesignFormProps) {
+  const [scopes, setScopes] = useState<string[]>([initialScope || "Architecture"]);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
+
+  useEffect(() => {
+    if (initialScope) {
+      const matched = DESIGN_SCOPES.find((s) =>
+        s.value.toLowerCase().startsWith(initialScope.toLowerCase())
+      );
+      if (matched) setScopes([matched.value]);
+    }
+  }, [initialScope]);
+
+  const toggleScope = (value: string) => {
+    setScopes((prev) =>
+      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+    );
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const nextErr: FieldErrors = {};
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedEmail = email.trim();
+
+    if (trimmedName.length < 2) nextErr.name = "Your name, please.";
+    if (trimmedPhone.replace(/\D/g, "").length < 8) {
+      nextErr.phone = "A number we can call or WhatsApp.";
+    }
+    if (trimmedEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmedEmail)) {
+      nextErr.email = "This email looks incomplete.";
+    }
+
+    if (Object.keys(nextErr).length > 0) {
+      setErrors(nextErr);
+      return;
+    }
+
+    const lines = [
+      "Hello KBP Interior,",
+      `I am thinking about: ${scopes.length ? scopes.join(", ") : "a project"}`,
+    ];
+    if (city.trim()) lines.push(`City: ${city.trim()}`);
+    if (about) lines.push(`About: ${about}`);
+    lines.push("", `Name: ${trimmedName}`, `Phone: ${trimmedPhone}`);
+    if (trimmedEmail) lines.push(`Email: ${trimmedEmail}`);
+    if (message.trim()) lines.push("", message.trim());
+    lines.push("", "Sent from the KBP Interior website");
+
+    const subject = about
+      ? `A project with KBP Interior (${about})`
+      : "A project with KBP Interior";
+    const mailto = `mailto:sales@kbpinterior.com?cc=admin@kbpinterior.com&subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(lines.join("\n"))}`;
+
+    window.open(mailto, "_blank", "noopener");
+    onSubmitted({
+      firstName: trimmedName.split(" ")[0],
+      via: "email",
+      destinationLabel: "us",
+    });
+  };
+
+  return (
+    <form
+      className="form"
+      id="form-design"
+      role="tabpanel"
+      aria-labelledby="tab-design"
+      hidden={!active}
+      noValidate
+      onSubmit={handleSubmit}
+    >
+      <fieldset className="chips">
+        <legend className="sr">I am thinking about</legend>
+        {DESIGN_SCOPES.map((scope) => (
+          <label key={scope.value}>
+            <input
+              type="checkbox"
+              name="scope"
+              value={scope.value}
+              checked={scopes.includes(scope.value)}
+              onChange={() => toggleScope(scope.value)}
+            />
+            <span>{scope.label}</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <div className="fields">
+        <label className={`field ${errors.name ? "is-bad" : ""}`}>
+          <span className="label">Name</span>
+          <input
+            name="name"
+            type="text"
+            autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
+            required
+            value={name}
+            aria-invalid={Boolean(errors.name)}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
+            }}
+          />
+          {errors.name ? <span className="err">{errors.name}</span> : null}
+        </label>
+
+        <label className={`field ${errors.phone ? "is-bad" : ""}`}>
+          <span className="label">Phone or WhatsApp</span>
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            enterKeyHint="next"
+            required
+            value={phone}
+            aria-invalid={Boolean(errors.phone)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
+            }}
+          />
+          {errors.phone ? <span className="err">{errors.phone}</span> : null}
+        </label>
+
+        <label className="field">
+          <span className="label">
+            City <i className="opt">optional</i>
+          </span>
+          <input
+            name="city"
+            type="text"
+            autoComplete="address-level2"
+            autoCapitalize="words"
+            enterKeyHint="next"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+          />
+        </label>
+
+        <label className={`field ${errors.email ? "is-bad" : ""}`}>
+          <span className="label">
+            Email <i className="opt">optional</i>
+          </span>
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            value={email}
+            aria-invalid={Boolean(errors.email)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+            }}
+          />
+          {errors.email ? <span className="err">{errors.email}</span> : null}
+        </label>
+
+        <label className="field field-wide">
+          <span className="label">
+            A few words <i className="opt">optional</i>
+          </span>
+          <textarea
+            name="message"
+            rows={2}
+            autoCapitalize="sentences"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+          />
+        </label>
+      </div>
+
+      <div className="form-send">
+        <button
+          className="btn btn-fill"
+          type="submit"
+          aria-label="Send to the studio"
+        >
+          <RollText text="Send to the studio" />
+        </button>
+      </div>
+    </form>
+  );
+}

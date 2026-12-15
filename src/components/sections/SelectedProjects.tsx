@@ -1,0 +1,482 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SELECTED_PROJECTS } from "@/lib/site-data";
+import { RollText } from "@/components/ui/RollText";
+import { soundEngine } from "@/lib/sound-engine";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+const FRAG = [
+  "precision highp float;",
+  "uniform sampler2D uAtlas;",
+  "uniform vec2 uRes;",
+  "uniform float uScroll,uN,uCols,uRows,uTanX,uPitch,uCard,uCellH,uCellY,uHover,uReady;",
+  "uniform vec3 uBg;",
+  "void main(){",
+  " vec2 q=gl_FragCoord.xy/uRes;",
+  " float nx=q.x*2.-1., ny=(1.-q.y)*2.-1.;",
+  " float phi=atan(nx*uTanX);",
+  " float s=phi/uPitch+uScroll;",
+  " float Y=ny*(uTanX*uRes.y/uRes.x)*cos(phi);",
+  " float v=(Y-uCellY)/uCellH+.5;",
+  " vec3 col=uBg;",
+  " float i=floor(s);",
+  " float u=(s-i-(1.-uCard)*.5)/uCard;",
+  " if(uReady>.5&&i>=0.&&i<uN&&u>=0.&&u<=1.&&v>=0.&&v<=1.){",
+  "  float cx=mod(i,uCols), cy=floor(i/uCols+.001);",
+  "  col=texture2D(uAtlas,vec2((cx+u)/uCols,(cy+v)/uRows)).rgb;",
+  "  if(abs(i-uHover)<.5) col=col*1.06+.015;",
+  " }",
+  " col*=mix(1.,.5,smoothstep(.5,1.08,abs(nx)));",
+  " gl_FragColor=vec4(col,1.);",
+  "}",
+].join("\n");
+
+export function SelectedProjects() {
+  const pinRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [counter, setCounter] = useState("01");
+  const [pillText, setPillText] = useState("");
+  const [isFlat, setIsFlat] = useState(false);
+
+  const stRef = useRef<ScrollTrigger | null>(null);
+
+  useEffect(() => {
+    const root = pinRef.current;
+    const canvas = canvasRef.current;
+    if (!root || !canvas) return;
+
+    const N = SELECTED_PROJECTS.length;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fallbackFlat = () => {
+      setIsFlat(true);
+      root.classList.add("curve-flat");
+    };
+
+    if (reduce || !N) {
+      fallbackFlat();
+      return;
+    }
+
+    let gl: WebGLRenderingContext | null = null;
+    try {
+      gl = canvas.getContext("webgl", {
+        antialias: false,
+        alpha: false,
+        premultipliedAlpha: false,
+      });
+    } catch {
+      gl = null;
+    }
+
+    if (!gl) {
+      fallbackFlat();
+      return;
+    }
+
+    const ctx = gl;
+    const BG: [number, number, number] = [30 / 255, 30 / 255, 32 / 255];
+    const COLS = 3;
+    const ROWS = Math.ceil(N / COLS);
+    const U: Record<string, WebGLUniformLocation | null> = {};
+    let tex: WebGLTexture | null = null;
+
+    const sh = (type: number, src: string) => {
+      const x = ctx.createShader(type);
+      if (!x) throw new Error("Shader alloc error");
+      ctx.shaderSource(x, src);
+      ctx.compileShader(x);
+      if (!ctx.getShaderParameter(x, ctx.COMPILE_STATUS)) {
+        throw new Error(ctx.getShaderInfoLog(x) || "Shader compile error");
+      }
+      return x;
+    };
+
+    const setup = () => {
+      const prog = ctx.createProgram();
+      if (!prog) throw new Error("Program alloc error");
+      ctx.attachShader(prog, sh(ctx.VERTEX_SHADER, VERT));
+      ctx.attachShader(prog, sh(ctx.FRAGMENT_SHADER, FRAG));
+      ctx.linkProgram(prog);
+      if (!ctx.getProgramParameter(prog, ctx.LINK_STATUS)) {
+        throw new Error(ctx.getProgramInfoLog(prog) || "Program link error");
+      }
+      ctx.useProgram(prog);
+      const buf = ctx.createBuffer();
+      ctx.bindBuffer(ctx.ARRAY_BUFFER, buf);
+      ctx.bufferData(
+        ctx.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+        ctx.STATIC_DRAW
+      );
+      const aLoc = ctx.getAttribLocation(prog, "a");
+      ctx.enableVertexAttribArray(aLoc);
+      ctx.vertexAttribPointer(aLoc, 2, ctx.FLOAT, false, 0, 0);
+
+      [
+        "uAtlas",
+        "uRes",
+        "uScroll",
+        "uN",
+        "uCols",
+        "uRows",
+        "uTanX",
+        "uPitch",
+        "uCard",
+        "uCellH",
+        "uCellY",
+        "uHover",
+        "uReady",
+        "uBg",
+      ].forEach((n) => {
+        U[n] = ctx.getUniformLocation(prog, n);
+      });
+
+      ctx.uniform1i(U.uAtlas, 0);
+      ctx.uniform3fv(U.uBg, BG);
+      ctx.uniform1f(U.uN, N);
+      ctx.uniform1f(U.uCols, COLS);
+      ctx.uniform1f(U.uRows, ROWS);
+
+      tex = ctx.createTexture();
+      ctx.activeTexture(ctx.TEXTURE0);
+      ctx.bindTexture(ctx.TEXTURE_2D, tex);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_S, ctx.CLAMP_TO_EDGE);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MIN_FILTER, ctx.LINEAR);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MAG_FILTER, ctx.LINEAR);
+      ctx.texImage2D(
+        ctx.TEXTURE_2D,
+        0,
+        ctx.RGB,
+        1,
+        1,
+        0,
+        ctx.RGB,
+        ctx.UNSIGNED_BYTE,
+        new Uint8Array([30, 30, 32])
+      );
+    };
+
+    try {
+      setup();
+    } catch {
+      fallbackFlat();
+      return;
+    }
+
+    const small = Math.min(window.innerWidth, window.innerHeight) < 700;
+    const CW = small ? 560 : 760;
+    const IH = Math.round(CW / 0.86);
+    const LH = Math.round(CW * 0.13);
+    const PAD = Math.round(CW * 0.018);
+    const CH = IH + LH;
+    const IMG_AR = (CW - 2 * PAD) / (IH - 2 * PAD);
+    const state = { ready: 0, scroll: 0.5, hover: -1 };
+    let lastCount = "01";
+    let disposed = false;
+
+    const geo = { tanX: 1.19, pitch: 0.88, card: 0.92, cellH: 1, cellY: 0.06 };
+
+    const draw = () => {
+      if (disposed) return;
+      ctx.uniform2f(U.uRes, canvas.width, canvas.height);
+      ctx.uniform1f(U.uScroll, state.scroll);
+      ctx.uniform1f(U.uTanX, geo.tanX);
+      ctx.uniform1f(U.uPitch, geo.pitch);
+      ctx.uniform1f(U.uCard, geo.card);
+      ctx.uniform1f(U.uCellH, geo.cellH);
+      ctx.uniform1f(U.uCellY, geo.cellY);
+      ctx.uniform1f(U.uHover, state.hover);
+      ctx.uniform1f(U.uReady, state.ready);
+      ctx.drawArrays(ctx.TRIANGLE_STRIP, 0, 4);
+
+      const k = Math.max(1, Math.min(N, Math.round(state.scroll + 0.5)));
+      const t = (k < 10 ? "0" : "") + k;
+      if (lastCount !== t) {
+        lastCount = t;
+        setCounter(t);
+        soundEngine.play("paper", { vol: 0.3, gap: 180 });
+      }
+    };
+
+    const layout = () => {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(2, Math.round(r.width * dpr));
+      const ch = Math.max(2, Math.round(r.height * dpr));
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+      ctx.viewport(0, 0, canvas.width, canvas.height);
+      const aspect = r.width / Math.max(1, r.height);
+      const portrait = aspect < 1;
+      geo.tanX = portrait ? 0.82 : 1.19;
+      const half = Math.atan((portrait ? 0.84 : 0.35) * geo.tanX);
+      const cardW = 2 * half;
+      const imgH = cardW / IMG_AR;
+      geo.card = 0.9;
+      geo.pitch = (cardW / geo.card) * (CW / (CW - 2 * PAD));
+      geo.cellH = imgH * (CH / (IH - 2 * PAD));
+      geo.cellY = geo.cellH * ((CH - IH) / CH) * 0.5;
+      draw();
+    };
+
+    const roundedRect = (
+      x: CanvasRenderingContext2D,
+      c: number,
+      y: number,
+      w: number,
+      h: number,
+      r: number
+    ) => {
+      x.beginPath();
+      x.moveTo(c + r, y);
+      x.arcTo(c + w, y, c + w, y + h, r);
+      x.arcTo(c + w, y + h, c, y + h, r);
+      x.arcTo(c, y + h, c, y, r);
+      x.arcTo(c, y, c + w, y, r);
+      x.closePath();
+    };
+
+    const loadImg = (src: string) =>
+      new Promise<HTMLImageElement | null>((resolve) => {
+        const im = new Image();
+        im.decoding = "async";
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+
+    let built = false;
+    const buildAtlas = () => {
+      if (built) return;
+      built = true;
+      const fontsP = document.fonts?.load
+        ? document.fonts.load('400 24px "PP Fragment Sans"').catch(() => {})
+        : Promise.resolve();
+      Promise.all([
+        fontsP,
+        ...SELECTED_PROJECTS.map((p) => loadImg(p.image)),
+      ]).then((res) => {
+        if (disposed) return;
+        const ims = res.slice(1) as (HTMLImageElement | null)[];
+        const c = document.createElement("canvas");
+        c.width = COLS * CW;
+        c.height = ROWS * CH;
+        const x = c.getContext("2d");
+        if (!x || !tex) return;
+        x.fillStyle = "rgb(30,30,32)";
+        x.fillRect(0, 0, c.width, c.height);
+        ims.forEach((im, i) => {
+          const proj = SELECTED_PROJECTS[i];
+          const ox = (i % COLS) * CW;
+          const oy = Math.floor(i / COLS) * CH;
+          const w = CW - 2 * PAD;
+          const h = IH - 2 * PAD;
+          if (im) {
+            const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+            const sw = w / s;
+            const shh = h / s;
+            const sx = Math.max(
+              0,
+              Math.min(im.naturalWidth - sw, im.naturalWidth * proj.fx - sw / 2)
+            );
+            const sy = (im.naturalHeight - shh) / 2;
+            x.save();
+            roundedRect(x, ox + PAD, oy + PAD, w, h, Math.round(CW * 0.028));
+            x.clip();
+            x.drawImage(im, sx, sy, sw, shh, ox + PAD, oy + PAD, w, h);
+            x.restore();
+          }
+          x.fillStyle = "rgba(244,249,253,.92)";
+          x.font = `400 ${Math.round(CW * 0.034)}px "PP Fragment Sans", sans-serif`;
+          x.textBaseline = "alphabetic";
+          const base = oy + IH + Math.round(LH * 0.52);
+          x.textAlign = "left";
+          x.fillText(proj.name.toUpperCase(), ox + PAD + 4, base);
+          x.textAlign = "right";
+          x.fillText(proj.code, ox + CW - PAD - 4, base);
+        });
+        ctx.activeTexture(ctx.TEXTURE0);
+        ctx.bindTexture(ctx.TEXTURE_2D, tex);
+        ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGB, ctx.RGB, ctx.UNSIGNED_BYTE, c);
+        c.width = 0;
+        c.height = 0;
+        state.ready = 1;
+        root.classList.add("is-gl");
+        draw();
+      });
+    };
+
+    const pick = (cx: number, cy: number) => {
+      const r = canvas.getBoundingClientRect();
+      const nx = ((cx - r.left) / r.width) * 2 - 1;
+      const ny = ((cy - r.top) / r.height) * 2 - 1;
+      const phi = Math.atan(nx * geo.tanX);
+      const s = phi / geo.pitch + state.scroll;
+      const Y = ny * ((geo.tanX * r.height) / r.width) * Math.cos(phi);
+      const v = (Y - geo.cellY) / geo.cellH + 0.5;
+      const i = Math.floor(s);
+      const u = (s - i - (1 - geo.card) / 2) / geo.card;
+      return i >= 0 && i < N && u >= 0 && u <= 1 && v >= 0 && v <= 1 - (CH - IH) / CH
+        ? i
+        : -1;
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const i = pick(e.clientX, e.clientY);
+      if (i !== state.hover) {
+        state.hover = i;
+        canvas.style.cursor = i >= 0 ? "pointer" : "";
+        draw();
+      }
+    };
+    const onLeave = () => {
+      if (state.hover !== -1) {
+        state.hover = -1;
+        draw();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      const i = pick(e.clientX, e.clientY);
+      if (i >= 0) {
+        window.open(SELECTED_PROJECTS[i].href, "_blank", "noopener");
+      }
+    };
+
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerleave", onLeave);
+    canvas.addEventListener("click", onClick);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          buildAtlas();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200% 0px 200% 0px" }
+    );
+    io.observe(root);
+
+    layout();
+    window.addEventListener("resize", layout);
+
+    const o = { s: 0.5 };
+    const tw = gsap.to(o, {
+      s: N - 0.5,
+      ease: "none",
+      onUpdate: () => {
+        state.scroll = o.s;
+        draw();
+      },
+      scrollTrigger: {
+        trigger: root,
+        start: "top top",
+        end: () => `+=${Math.round(window.innerHeight * 0.62 * (N - 1))}`,
+        pin: true,
+        scrub: 0.7,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onToggle: (self) => root.classList.toggle("is-live", self.isActive),
+      },
+    });
+    stRef.current = tw.scrollTrigger ?? null;
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+
+    return () => {
+      disposed = true;
+      io.disconnect();
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("click", onClick);
+      window.removeEventListener("resize", layout);
+      tw.scrollTrigger?.kill();
+      tw.kill();
+    };
+  }, []);
+
+  return (
+    <section
+      className="curve"
+      id="work"
+      data-theme="purple"
+      data-studio="design"
+      data-chapter="work"
+      data-bed="play"
+    >
+      <div
+        ref={pinRef}
+        className={`curve-pin ${pillText ? "is-focus" : ""} ${isFlat ? "curve-flat" : ""}`}
+        data-curve=""
+      >
+        <p className="label curve-label rv">Selected work</p>
+        <canvas ref={canvasRef} className="curve-gl" aria-hidden="true" />
+        <ol className="curve-list" data-curve-list="">
+          {SELECTED_PROJECTS.map((project, i) => (
+            <li key={project.slug}>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onFocus={() => {
+                  setPillText(`${project.name}  ${project.code}`);
+                  const st = stRef.current;
+                  if (!st) return;
+                  const y = Math.round(
+                    st.start +
+                      ((st.end - st.start) * i) /
+                        Math.max(1, SELECTED_PROJECTS.length - 1)
+                  );
+                  const lenis = (window as unknown as {
+                    __lenis?: { scrollTo: (y: number, o: object) => void };
+                  }).__lenis;
+                  if (lenis) lenis.scrollTo(y, { duration: 0.9 });
+                  else window.scrollTo({ top: y, behavior: "smooth" });
+                }}
+                onBlur={() => setPillText("")}
+              >
+                <img
+                  src={project.image}
+                  sizes="(min-width: 900px) 30vw, 72vw"
+                  width={project.width}
+                  height={project.height}
+                  alt={project.alt}
+                  decoding="async"
+                  loading="lazy"
+                />
+                <span className="curve-name">{project.name}</span>
+                <span className="curve-code">{project.code}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p className="curve-count label">
+          <span>{counter}</span> / 06
+        </p>
+        <p className="label curve-pill" aria-hidden="true">
+          {pillText}
+        </p>
+      </div>
+
+      <div className="curve-foot rv">
+        <a
+          className="btn btn-line"
+          href="https://hpad.co.in/projects.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Explore all projects"
+        >
+          <RollText text="Explore all projects" />
+        </a>
+      </div>
+    </section>
+  );
+}
