@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -63,6 +64,8 @@ export function useHpad(): HpadContextValue {
 }
 
 export function HpadProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
   const [gated, setGated] = useState(true);
   const [entered, setEntered] = useState(false);
   const [menuOpen, setMenuOpenState] = useState(false);
@@ -73,7 +76,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     open: false,
     tab: "design",
     place: "studio",
-    scope: "Architecture",
+    scope: "Space Planning & Design",
     about: "",
   });
   const [deptDrawer, setDeptDrawer] = useState<DeptDrawerState>({
@@ -158,13 +161,16 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     (
       tab: EnquiryTab = "design",
       place: VisitPlaceId = "studio",
-      scope = "Architecture",
+      scope?: string,
       about = ""
     ) => {
+      const resolvedScope =
+        scope ??
+        (tab === "turnkey" ? "Full Turnkey Package" : "Space Planning & Design");
       if (stateRef.current.menuOpen) setMenuOpen(false);
       if (stateRef.current.gated) enterOxygen();
       stateRef.current.enquiryOpen = true;
-      setEnquiry({ open: true, tab, place, scope, about });
+      setEnquiry({ open: true, tab, place, scope: resolvedScope, about });
       document.documentElement.classList.add("sheet-open");
       updateUrlParam("enquire", tab);
       updateUrlParam("about", about);
@@ -224,6 +230,13 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     (selectorOrEl: string | HTMLElement | null) => {
       if (stateRef.current.menuOpen) setMenuOpen(false);
       if (stateRef.current.gated) enterOxygen();
+      if (typeof selectorOrEl === "string" && selectorOrEl.startsWith("#")) {
+        const el = document.querySelector<HTMLElement>(selectorOrEl);
+        if (!el) {
+          router.push(selectorOrEl === "#top" ? "/" : `/${selectorOrEl}`);
+          return;
+        }
+      }
       const target =
         typeof selectorOrEl === "string"
           ? document.querySelector<HTMLElement>(selectorOrEl)
@@ -238,17 +251,32 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     },
-    [enterOxygen, setMenuOpen]
+    [enterOxygen, router, setMenuOpen]
   );
 
   const scrollToTop = useCallback(() => {
+    if (pathname !== "/") {
+      if (stateRef.current.menuOpen) setMenuOpen(false);
+      router.push("/");
+      return;
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { duration: 1.6 });
     } else {
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     }
-  }, []);
+  }, [pathname, router, setMenuOpen]);
+
+  useEffect(() => {
+    if (pathname !== "/" && stateRef.current.gated) {
+      enterOxygen();
+    }
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new Event("hrun:update"));
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [pathname, enterOxygen]);
 
   useEffect(() => {
     const H = document.documentElement;
@@ -262,6 +290,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     try {
       const hs = window.location.hash;
       if (
+        window.location.pathname !== "/" ||
         sessionStorage.getItem("hpad-entered") === "1" ||
         (hs && hs !== "#top") ||
         /[?&]enquire=/.test(window.location.search)
@@ -288,7 +317,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     const tabParam = q.get("enquire") as EnquiryTab | null;
     if (tabParam && ["design", "visit", "turnkey"].includes(tabParam)) {
       const placeParam = (q.get("place") as VisitPlaceId) || "studio";
-      const scopeParam = q.get("scope") || "Architecture";
+      const scopeParam = q.get("scope") || "Space Planning & Design";
       const aboutParam = q.get("about") || "";
       setTimeout(() => openEnquiry(tabParam, placeParam, scopeParam, aboutParam), 450);
     }
@@ -401,42 +430,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     });
     probe();
 
-    // Observe .rv elements and also reveal any entering/passed viewport on scroll
-    const rvEls = Array.from(document.querySelectorAll<HTMLElement>(".rv"));
-    const rvSet = new Set(rvEls);
-    const checkRv = () => {
-      const vh = window.innerHeight;
-      rvSet.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top < vh * 0.96 && r.bottom > -40) {
-          el.classList.add("is-rv");
-          rvSet.delete(el);
-        }
-      });
-    };
-
-    const rvIO = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const target = entry.target as HTMLElement;
-          target.classList.add("is-rv");
-          rvSet.delete(target);
-          rvIO.unobserve(target);
-        });
-      },
-      { rootMargin: "0px 0px -6% 0px" }
-    );
-    rvEls.forEach((el) => rvIO.observe(el));
-    requestAnimationFrame(checkRv);
-
-    const onScrollWithRv = () => {
-      onScroll();
-      checkRv();
-    };
-    window.removeEventListener("scroll", onScroll);
-    window.addEventListener("scroll", onScrollWithRv, { passive: true });
-
     // Escape handler
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -474,9 +467,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     return () => {
       unsubSound();
       ro?.disconnect();
-      rvIO.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("scroll", onScrollWithRv);
       window.removeEventListener("hrun:update", onHrunUpdate);
       document.removeEventListener("keydown", onKeyDown);
       ["pointerdown", "pointerup", "keydown", "touchend"].forEach((ev) =>

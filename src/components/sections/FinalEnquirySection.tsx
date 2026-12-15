@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { useRevealScope } from "@/lib/reveal";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import { MaskedLines } from "@/components/ui/MaskedLines";
@@ -7,9 +9,12 @@ import { ParallaxFrame } from "@/components/animations/ParallaxFrame";
 
 export function FinalEnquirySection() {
   const { openEnquiry } = useHpad();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useRevealScope(sectionRef);
 
   return (
     <section
+      ref={sectionRef}
       className="begin"
       id="enquire"
       data-theme="photo"

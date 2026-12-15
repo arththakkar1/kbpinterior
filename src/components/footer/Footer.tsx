@@ -1,10 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { FOOTER_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function Footer() {
+  const router = useRouter();
   const { scrollToTarget, scrollToTop, showToast } = useHpad();
 
   const handleShare = () => {
@@ -54,20 +56,26 @@ export function Footer() {
         <nav className="ft-links label" aria-label="Pages">
           {FOOTER_LINKS.map((item) => {
             const isHash = item.href.startsWith("#");
+            const isInternal = item.href.startsWith("/");
             return (
               <a
                 key={item.label}
                 href={item.href}
                 aria-label={item.label}
-                target={isHash ? undefined : "_blank"}
-                rel={isHash ? undefined : "noopener noreferrer"}
+                target={isHash || isInternal ? undefined : "_blank"}
+                rel={isHash || isInternal ? undefined : "noopener noreferrer"}
                 onClick={
                   isHash
                     ? (e) => {
                         e.preventDefault();
                         scrollToTarget(item.href);
                       }
-                    : undefined
+                    : isInternal
+                      ? (e) => {
+                          e.preventDefault();
+                          router.push(item.href);
+                        }
+                      : undefined
                 }
               >
                 <RollText text={item.label} />

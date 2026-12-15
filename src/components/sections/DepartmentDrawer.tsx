@@ -63,8 +63,8 @@ export function DepartmentDrawer() {
     if (heroImgRef.current) {
       gsap.fromTo(
         heroImgRef.current,
-        { scale: 1.08 },
-        { scale: 1, duration: 1.3, ease: "expo.out" }
+        { scale: 1.08, filter: "blur(12px)" },
+        { scale: 1, filter: "blur(0px)", duration: 1.3, ease: "expo.out" }
       );
     }
     const tw = gsap.to(clip, {
@@ -186,6 +186,19 @@ export function DepartmentDrawer() {
               </figure>
             ))}
           </div>
+
+          {dept.scopeItems?.length ? (
+            <div className="dv-scope wrap">
+              {dept.scopeTitle ? (
+                <h3 className="label dv-scope-title">{dept.scopeTitle}</h3>
+              ) : null}
+              <ul className="dv-scope-list">
+                {dept.scopeItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           <div className="dv-foot wrap">
             <button

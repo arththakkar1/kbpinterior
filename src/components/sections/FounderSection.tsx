@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRevealScope } from "@/lib/reveal";
 
 export function FounderSection() {
-  const [countVal, setCountVal] = useState("3,000");
+  const [countVal, setCountVal] = useState("1.4");
+  const sectionRef = useRef<HTMLElement | null>(null);
   const numRef = useRef<HTMLSpanElement | null>(null);
+
+  useRevealScope(sectionRef);
 
   useEffect(() => {
     const el = numRef.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setCountVal((3000).toLocaleString("en-IN"));
+      setCountVal("1.4");
       return;
     }
     let raf = 0;
@@ -20,11 +24,11 @@ export function FounderSection() {
         if (!entries[0]?.isIntersecting) return;
         io.disconnect();
         const start = performance.now();
-        const dur = 2200;
+        const dur = 2000;
         const step = () => {
           const k = Math.min(1, (performance.now() - start) / dur);
           const e = 1 - Math.pow(1 - k, 4);
-          setCountVal(Math.round(3000 * e).toLocaleString("en-IN"));
+          setCountVal((1.4 * e).toFixed(1));
           if (k < 1) raf = requestAnimationFrame(step);
         };
         raf = requestAnimationFrame(step);
@@ -40,6 +44,7 @@ export function FounderSection() {
 
   return (
     <section
+      ref={sectionRef}
       className="band"
       id="studio"
       data-theme="photo"
@@ -59,9 +64,11 @@ export function FounderSection() {
       </figure>
       <div className="band-words">
         <p className="band-num">
-          <span ref={numRef}>{countVal}</span>+
+          <span ref={numRef}>{countVal}</span>M+
         </p>
-        <p className="label rv">Projects since 1989</p>
+        <p className="label rv">
+          Sq. ft. turnkey interiors executed since 1971 · Ahmedabad &amp; Pan-India
+        </p>
       </div>
     </section>
   );

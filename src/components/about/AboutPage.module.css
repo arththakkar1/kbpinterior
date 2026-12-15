@@ -1,0 +1,692 @@
+.page {
+  --kbp-red: #c83232;
+  --obsidian: #121110;
+  --obsidian-soft: #1a1917;
+  --limestone: #ebe4da;
+  --limestone-deep: #e2d9cd;
+  --ink: #1b1917;
+  --ice: #f5f2ec;
+  --hair-dark: rgba(245, 242, 236, 0.14);
+  --hair-light: rgba(27, 25, 23, 0.14);
+  position: relative;
+  overflow-x: clip;
+  background: var(--obsidian);
+}
+
+/* Tactile fine architectural paper / film grain across the whole page */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ 1. FULL-BLEED ARCHITECTURAL HERO */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: var(--obsidian);
+  color: var(--ice);
+  padding: calc(var(--hd-h) + clamp(16px, 2.5vh, 28px)) var(--gut) clamp(28px, 4vh, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 4vh, 44px);
+  overflow: hidden;
+}
+
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heroBgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  filter: saturate(0.84) contrast(1.06) brightness(0.68);
+  will-change: transform;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 17, 16, 0.72) 0%,
+      rgba(18, 17, 16, 0.34) 42%,
+      rgba(18, 17, 16, 0.84) 100%
+    ),
+    radial-gradient(ellipse at 72% 45%, transparent 25%, rgba(18, 17, 16, 0.55) 100%);
+}
+
+/* Subtle architectural grid overlay inside hero */
+.heroGridLines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to right,
+    transparent calc(58% - 0.5px),
+    rgba(245, 242, 236, 0.08) 58%,
+    transparent calc(58% + 0.5px)
+  );
+}
+
+.heroMetaBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair-dark);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.76);
+}
+
+.heroMetaLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.heroMetaLinks a {
+  color: var(--ice);
+  transition: color 0.25s;
+}
+
+.heroMetaLinks a:hover {
+  color: #eb5757;
+}
+
+.heroCenter {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4.5vw, 64px);
+  align-items: end;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-block: clamp(16px, 3vh, 36px);
+}
+
+.heroOverline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.78);
+  margin-bottom: 16px;
+}
+
+.heroOverlineMark {
+  width: 18px;
+  height: 1px;
+  background: var(--kbp-red);
+}
+
+.heroDisplay {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3.2rem, 7.8vw, 7.9rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ice);
+}
+
+.maskLine {
+  display: block;
+  overflow: hidden;
+  padding: 0.02em 0.08em 0.08em 0;
+}
+
+.maskInner {
+  display: block;
+}
+
+.heroYearItalic {
+  font-family: var(--glare);
+  font-style: italic;
+  color: #eb5757;
+}
+
+.heroRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-left: clamp(0px, 2vw, 28px);
+}
+
+.heroSummary {
+  font-family: var(--text);
+  font-size: clamp(0.98rem, 1.1vw, 1.14rem);
+  line-height: 1.62;
+  color: rgba(245, 242, 236, 0.84);
+  margin: 0;
+}
+
+.heroActionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+}
+
+.linkUnderline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 7px 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: inherit;
+  cursor: pointer;
+}
+
+.linkUnderline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right center;
+  transition: transform 0.4s var(--ease);
+}
+
+.linkUnderline:hover::after {
+  transform: scaleX(0.35);
+}
+
+/* Above-the-fold Architectural Ledger */
+.ledgerStrip {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 40px);
+  padding-top: clamp(16px, 2.4vh, 24px);
+  border-top: 1px solid var(--hair-dark);
+}
+
+.ledgerItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ledgerNum {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ice);
+}
+
+.ledgerKey {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.62);
+}
+
+/* ------------------------------------------------------------------ 2. OUR LEGACY (100SVH FULL-HEIGHT 3-ACT EDITORIAL PIN) */
+.legacy {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--limestone);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.legacyMediaCol {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #23211e;
+}
+
+.legacyLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(1.04);
+  transition:
+    opacity 0.7s var(--ease),
+    filter 0.85s var(--ease),
+    transform 1.1s var(--ease);
+}
+
+.legacyLayer[data-active="true"] {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+.legacyContentCol {
+  position: relative;
+  height: 100%;
+  padding: calc(var(--hd-h) + clamp(24px, 4vh, 48px)) var(--gut) clamp(28px, 4.5vh, 52px) clamp(28px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--hair-light);
+}
+
+.legacyHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hair-light);
+}
+
+.chapterTag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kbp-red);
+}
+
+.legacyTabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.legacyTabBtn {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(27, 25, 23, 0.36);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.legacyTabBtn[data-active="true"] {
+  color: var(--ink);
+}
+
+.legacyTabBtn[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--kbp-red);
+}
+
+.legacyStageBody {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.legacyAct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 2.8vh, 28px);
+  opacity: 0;
+  filter: blur(10px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--ease),
+    filter 0.7s var(--ease);
+}
+
+.legacyAct[data-active="true"] {
+  opacity: 1;
+  filter: blur(0px);
+  pointer-events: auto;
+}
+
+.legacyActKicker {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(27, 25, 23, 0.54);
+}
+
+.legacyActTitle {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 4.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 13ch;
+}
+
+.legacyActCopy {
+  font-family: var(--text);
+  font-size: clamp(1rem, 1.18vw, 1.18rem);
+  line-height: 1.66;
+  color: rgba(27, 25, 23, 0.82);
+  margin: 0;
+  max-width: 46ch;
+}
+
+.legacyActFooter {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair-light);
+}
+
+.legacyStatGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.detailFigure {
+  font-family: var(--glare);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3vw, 2.9rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.detailCopy {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(27, 25, 23, 0.62);
+  max-width: 34ch;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.legacyCounter {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--kbp-red);
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ 4. PILLARS (DEEP STONE) */
+.pillars {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 85%, rgba(200, 50, 50, 0.05), transparent 50%),
+    var(--limestone-deep);
+  color: var(--ink);
+  padding: clamp(88px, 13vh, 160px) var(--gut);
+}
+
+.pillarsHeading {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0 0 clamp(40px, 6vh, 72px);
+  max-width: 18ch;
+}
+
+.pillarRule {
+  height: 1px;
+  background: var(--hair-light);
+  transform-origin: left center;
+}
+
+.pillarItem {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px 36px;
+  padding: clamp(28px, 4vw, 48px) 0;
+  align-items: baseline;
+}
+
+.pillarIndex {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--kbp-red);
+}
+
+.pillarTitle {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.pillarDetail {
+  font-family: var(--text);
+  font-size: clamp(1rem, 1.14vw, 1.16rem);
+  line-height: 1.65;
+  color: rgba(27, 25, 23, 0.78);
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ 5. FACTORIES SPREAD (DARK CHARCOAL + ARCHITECTURAL GRID) */
+.factories {
+  position: relative;
+  background:
+    linear-gradient(to bottom, var(--obsidian-soft), var(--obsidian)),
+    var(--obsidian);
+  color: var(--ice);
+  padding: clamp(88px, 13vh, 160px) var(--gut) clamp(64px, 10vh, 120px);
+}
+
+.factoriesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
+}
+
+.collageWrap {
+  position: relative;
+  padding-bottom: clamp(48px, 10vw, 120px);
+}
+
+.collageMain {
+  width: 82%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #23211e;
+}
+
+.collageMain img,
+.collageInset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collageInset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 6px solid var(--obsidian-soft);
+  background: #23211e;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+
+.factoriesTitle {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.1vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0 0 24px;
+}
+
+.factoriesCopy {
+  font-family: var(--text);
+  font-size: clamp(1rem, 1.15vw, 1.14rem);
+  line-height: 1.68;
+  color: rgba(245, 242, 236, 0.78);
+  margin: 0 0 20px;
+}
+
+.specLedger {
+  margin-top: 32px;
+  border-top: 1px solid var(--hair-dark);
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 12px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hair-dark);
+  align-items: baseline;
+}
+
+.specKey {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.56);
+}
+
+.specVal {
+  font-family: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--ice);
+}
+
+.closingBand {
+  margin-top: clamp(72px, 11vh, 130px);
+  padding-top: clamp(36px, 5vh, 64px);
+  border-top: 1px solid var(--hair-dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.closingTitle {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5.4vw, 5.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 13ch;
+}
+
+/* ------------------------------------------------------------------ RESPONSIVE */
+@media (max-width: 960px) {
+  .heroGridLines {
+    display: none;
+  }
+
+  .heroCenter,
+  .legacyGrid,
+  .factoriesGrid,
+  .pillarItem {
+    grid-template-columns: 1fr;
+  }
+
+  .heroRightCol {
+    padding-left: 0;
+  }
+
+  .ledgerStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .legacy {
+    height: auto;
+    min-height: 100svh;
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .legacyMediaCol {
+    height: 44vh;
+    min-height: 280px;
+  }
+
+  .legacyContentCol {
+    border-left: 0;
+    padding: 32px var(--gut) 48px;
+    gap: 28px;
+  }
+
+  .legacyStageBody {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ledgerStrip,
+  .legacyDetailRow,
+  .specRow {
+    grid-template-columns: 1fr;
+  }
+
+  .collageMain {
+    width: 100%;
+  }
+
+  .collageInset {
+    width: 58%;
+  }
+}

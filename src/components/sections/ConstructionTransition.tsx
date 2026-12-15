@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRevealScope } from "@/lib/reveal";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import { MaskedLines } from "@/components/ui/MaskedLines";
@@ -13,12 +14,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function ConstructionTransition() {
   const { openEnquiry } = useHpad();
+  const interludeRef = useRef<HTMLElement | null>(null);
   const runRef = useRef<HTMLElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const marksRef = useRef<HTMLDivElement | null>(null);
   const mFromRef = useRef<HTMLDivElement | null>(null);
   const mToRef = useRef<HTMLDivElement | null>(null);
+
+  useRevealScope(interludeRef);
 
   useEffect(() => {
     const run = runRef.current;
@@ -138,6 +142,7 @@ export function ConstructionTransition() {
   return (
     <>
       <section
+        ref={interludeRef}
         className="interlude"
         data-theme="photo"
         data-studio="realty"
@@ -210,7 +215,9 @@ export function ConstructionTransition() {
               <p className="hp-line">
                 KBP Interior and <span>Construction</span>
               </p>
-              <p className="hp-sub label">Design and build under one roof</p>
+              <p className="hp-sub label">
+                Turnkey interiors — from planning to final handover
+              </p>
               <a
                 className="hp-link label"
                 href="https://hpad.co.in/construction/"

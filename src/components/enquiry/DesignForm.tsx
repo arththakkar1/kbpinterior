@@ -29,7 +29,9 @@ export function DesignForm({
   about,
   onSubmitted,
 }: DesignFormProps) {
-  const [scopes, setScopes] = useState<string[]>([initialScope || "Architecture"]);
+  const [scopes, setScopes] = useState<string[]>([
+    initialScope || "Space Planning & Design",
+  ]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
@@ -100,7 +102,7 @@ export function DesignForm({
 
   return (
     <form
-      className="form"
+      className="form tf"
       id="form-design"
       role="tabpanel"
       aria-labelledby="tab-design"
@@ -108,21 +110,39 @@ export function DesignForm({
       noValidate
       onSubmit={handleSubmit}
     >
-      <fieldset className="chips">
-        <legend className="sr">I am thinking about</legend>
-        {DESIGN_SCOPES.map((scope) => (
-          <label key={scope.value}>
-            <input
-              type="checkbox"
-              name="scope"
-              value={scope.value}
-              checked={scopes.includes(scope.value)}
-              onChange={() => toggleScope(scope.value)}
-            />
-            <span>{scope.label}</span>
-          </label>
-        ))}
-      </fieldset>
+      <div className="tf-section">
+        <div className="tf-head-row">
+          <span className="label tf-label">01 / Disciplines</span>
+          <span className="label tf-count">
+            {String(scopes.length).padStart(2, "0")} selected
+          </span>
+        </div>
+        <fieldset className="tf-matrix">
+          <legend className="sr">I am thinking about</legend>
+          {DESIGN_SCOPES.map((scope, idx) => {
+            const checked = scopes.includes(scope.value);
+            return (
+              <label
+                key={scope.value}
+                className={`tf-cell ${checked ? "is-on" : ""}`}
+              >
+                <input
+                  type="checkbox"
+                  name="scope"
+                  value={scope.value}
+                  checked={checked}
+                  onChange={() => toggleScope(scope.value)}
+                />
+                <span className="tf-cell-num label">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="tf-cell-name">{scope.label}</span>
+                <span className="tf-cell-mark" aria-hidden="true" />
+              </label>
+            );
+          })}
+        </fieldset>
+      </div>
 
       <div className="fields">
         <label className={`field ${errors.name ? "is-bad" : ""}`}>
@@ -216,7 +236,7 @@ export function DesignForm({
 
       <div className="form-send">
         <button
-          className="btn btn-fill"
+          className="btn btn-fill tf-submit"
           type="submit"
           aria-label="Send to the studio"
         >

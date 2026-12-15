@@ -20,10 +20,15 @@ export function Header() {
   const [peek, setPeek] = useState<"realty" | "construction" | null>(null);
   const [symWave, setSymWave] = useState(false);
   const [nudge, setNudge] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   const logoRef = useRef<HTMLDivElement | null>(null);
   const shutTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const setDrop = (next: boolean) => {
     if (shutTimerRef.current) clearTimeout(shutTimerRef.current);
@@ -156,12 +161,13 @@ export function Header() {
           aria-pressed={soundOn}
           aria-label="Sound"
           data-label={soundOn ? "Sound on" : "Sound off"}
+          data-hydrated={hydrated ? "true" : undefined}
           onClick={toggleSound}
         >
-          <i />
-          <i />
-          <i />
-          <i />
+          <i suppressHydrationWarning />
+          <i suppressHydrationWarning />
+          <i suppressHydrationWarning />
+          <i suppressHydrationWarning />
         </button>
 
         <a

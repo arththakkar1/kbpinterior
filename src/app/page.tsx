@@ -10,6 +10,7 @@ import { RealtySection } from "@/components/sections/RealtySection";
 import { ConstructionTransition } from "@/components/sections/ConstructionTransition";
 import { ConstructionBeforeAfter } from "@/components/sections/ConstructionSection";
 import { TurnkeySection } from "@/components/sections/TurnkeySection";
+import { ClientsSection } from "@/components/sections/ClientsSection";
 import { FinalEnquirySection } from "@/components/sections/FinalEnquirySection";
 import { Footer } from "@/components/footer/Footer";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
@@ -31,6 +32,7 @@ export default function HomePage() {
         <ConstructionBeforeAfter>
           <TurnkeySection />
         </ConstructionBeforeAfter>
+        <ClientsSection />
         <FinalEnquirySection />
       </main>
 

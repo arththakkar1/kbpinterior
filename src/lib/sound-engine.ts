@@ -128,7 +128,9 @@ class SoundEngine {
 
   private meterLoop = (): void => {
     this.meterRaf = 0;
-    const bars = Array.from(document.querySelectorAll<HTMLElement>(".hd-sound i"));
+    const bars = Array.from(
+      document.querySelectorAll<HTMLElement>('.hd-sound[data-hydrated="true"] i')
+    );
     const H = document.documentElement;
     if (
       !this.meter ||

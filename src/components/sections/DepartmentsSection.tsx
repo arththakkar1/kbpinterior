@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DEPARTMENTS } from "@/lib/site-data";
+import { DISCIPLINE_ICONS } from "@/lib/discipline-icons";
 import { useHpad } from "@/components/providers/HpadProvider";
-import { HpadPictogram } from "@/components/svg/HpadSymbols";
 import { RollText } from "@/components/ui/RollText";
 import { HopText } from "@/components/ui/HopText";
 import { soundEngine } from "@/lib/sound-engine";
@@ -44,14 +44,12 @@ export function DepartmentsSection() {
     run.classList.add("is-h");
     const panels = Array.from(track.querySelectorAll<HTMLElement>(".hpanel"));
     const pics = panels.map((p) => p.querySelector<HTMLElement>(".world-img-in"));
-    const cols = DEPARTMENTS.map((d) =>
-      d.id === "visions" ? null : hexToRgb(d.paperColor)
-    );
+    const cols = DEPARTMENTS.map((d) => hexToRgb(d.paperColor));
 
     const n = panels.length;
-    const dw = 0.9;
-    const mv = 0.9;
-    const ed = 0.55;
+    const dw = n > 5 ? 0.55 : 0.9;
+    const mv = n > 5 ? 0.55 : 0.9;
+    const ed = n > 5 ? 0.4 : 0.55;
     const segs: { hold: boolean; len: number; x: number }[] = [];
     let total = 0;
     for (let si = 0; si < n; si++) {
@@ -98,9 +96,14 @@ export function DepartmentsSection() {
 
       panels.forEach((p, i) => {
         const d = (i * w + off) / w;
+        const absD = Math.abs(d);
+        const focus = Math.max(0, Math.min(1, (absD - 0.08) / 0.65));
         const pic = pics[i];
-        if (pic) pic.style.transform = tr((-d * 12).toFixed(2), "%");
-        p.classList.toggle("is-in", Math.abs(d) < 0.32);
+        if (pic) pic.style.transform = tr((-d * 10).toFixed(2), "%");
+        p.style.setProperty("--dept-blur", `${(focus * 14).toFixed(2)}px`);
+        p.style.setProperty("--dept-scale", (1 + focus * 0.065).toFixed(4));
+        p.style.setProperty("--dept-op", (1 - focus * 0.36).toFixed(3));
+        p.classList.toggle("is-in", absD < 0.44);
       });
 
       const xClamped = Math.max(0, Math.min(n - 1, o.x));
@@ -151,6 +154,22 @@ export function DepartmentsSection() {
       },
     });
 
+    const enterFocus = gsap.fromTo(
+      track,
+      { filter: "blur(14px)", opacity: 0.72 },
+      {
+        filter: "blur(0px)",
+        opacity: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: run,
+          start: "top 86%",
+          end: "top 14%",
+          scrub: true,
+        },
+      }
+    );
+
     const onFocusIn = (e: FocusEvent) => {
       const st = tw.scrollTrigger;
       const panel = (e.target as HTMLElement | null)?.closest(".hpanel");
@@ -179,6 +198,8 @@ export function DepartmentsSection() {
       run.removeEventListener("focusin", onFocusIn);
       tw.scrollTrigger?.kill();
       tw.kill();
+      enterFocus.scrollTrigger?.kill();
+      enterFocus.kill();
     };
   }, []);
 
@@ -195,65 +216,77 @@ export function DepartmentsSection() {
       <div ref={pinRef} className="hrun-pin">
         <p className="label dch-kicker">Departments</p>
         <div ref={trackRef} className="hrun-track">
-          {DEPARTMENTS.map((dept, index) => (
-            <article
-              key={dept.id}
-              className={`hpanel dch ${index === 0 ? "is-in" : ""}`}
-              data-theme={dept.theme}
-              data-studio="design"
-              data-dept={dept.id}
-              data-bed={dept.bed}
-              aria-label={dept.name}
-            >
-              <p className="dch-n label">
-                <span className="dch-art">
-                  <HpadPictogram
-                    id={`hpad-${dept.id}`}
-                    active={activeIndex >= index}
-                    delay={0.15}
-                  />
-                </span>
-                <span>{dept.number}</span>
-              </p>
-
-              <p className="dch-line">{dept.description}</p>
-
-              <button
-                className="dch-open btn btn-fill"
-                type="button"
-                aria-label={dept.ctaLabel}
-                onClick={(e) =>
-                  openDeptDrawer(dept.id, e.currentTarget.closest<HTMLElement>(".dch"))
-                }
+          {DEPARTMENTS.map((dept, index) => {
+            const Icon = DISCIPLINE_ICONS[dept.id];
+            return (
+              <article
+                key={dept.id}
+                className={`hpanel dch ${index === 0 ? "is-in" : ""}`}
+                data-theme={dept.theme}
+                data-studio="design"
+                data-dept={dept.id}
+                data-bed={dept.bed}
+                style={{ "--paper": dept.paperColor } as React.CSSProperties}
+                aria-label={dept.name}
               >
-                <RollText text={dept.ctaLabel} />
-              </button>
+                <div className="dch-copy">
+                  <p className="dch-n label">
+                    <span className="dch-art" aria-hidden="true">
+                      <Icon
+                        size={20}
+                        strokeWidth={1.35}
+                        className={activeIndex >= index ? "is-drawn" : ""}
+                      />
+                    </span>
+                    <span>{dept.number}</span>
+                  </p>
 
-              <button
-                className="dch-img tilt"
-                type="button"
-                aria-label={dept.ctaLabel}
-                onClick={(e) =>
-                  openDeptDrawer(dept.id, e.currentTarget.closest<HTMLElement>(".dch"))
-                }
-              >
-                <span className="world-img-in">
-                  <img
-                    src={dept.image}
-                    width={dept.imageWidth}
-                    height={dept.imageHeight}
-                    alt={dept.imageAlt}
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </span>
-              </button>
+                  <p className="dch-line">{dept.description}</p>
 
-              <h3 className="dch-name" aria-label={dept.name}>
-                <HopText text={dept.name} />
-              </h3>
-            </article>
-          ))}
+                  <button
+                    className="dch-open btn btn-fill"
+                    type="button"
+                    aria-label={dept.ctaLabel}
+                    onClick={(e) =>
+                      openDeptDrawer(
+                        dept.id,
+                        e.currentTarget.closest<HTMLElement>(".dch")
+                      )
+                    }
+                  >
+                    <RollText text={dept.ctaLabel} />
+                  </button>
+                </div>
+
+                <button
+                  className="dch-img tilt"
+                  type="button"
+                  aria-label={dept.ctaLabel}
+                  onClick={(e) =>
+                    openDeptDrawer(
+                      dept.id,
+                      e.currentTarget.closest<HTMLElement>(".dch")
+                    )
+                  }
+                >
+                  <span className="world-img-in">
+                    <img
+                      src={dept.image}
+                      width={dept.imageWidth}
+                      height={dept.imageHeight}
+                      alt={dept.imageAlt}
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </span>
+                </button>
+
+                <h3 className="dch-name" aria-label={dept.name}>
+                  <HopText text={dept.name} />
+                </h3>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

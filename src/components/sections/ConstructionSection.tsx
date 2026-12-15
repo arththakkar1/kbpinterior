@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BEFORE_AFTER_PAIRS } from "@/lib/site-data";
+import { observeReveals } from "@/lib/reveal";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { soundEngine } from "@/lib/sound-engine";
 
@@ -14,15 +15,23 @@ export function ConstructionBeforeAfter({
 }: {
   children?: React.ReactNode;
 }) {
+  const headRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const capsRef = useRef<HTMLParagraphElement | null>(null);
 
   useEffect(() => {
+    const cleanHeadReveal = observeReveals(headRef.current);
+    const cleanWrapReveal = observeReveals(wrapRef.current);
     const wrap = wrapRef.current;
     const pin = pinRef.current;
     const caps = capsRef.current;
-    if (!wrap || !pin || !caps) return;
+    if (!wrap || !pin || !caps) {
+      return () => {
+        cleanHeadReveal();
+        cleanWrapReveal();
+      };
+    }
 
     const pairs = Array.from(wrap.querySelectorAll<HTMLElement>(".ba-pair"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -105,6 +114,8 @@ export function ConstructionBeforeAfter({
     });
 
     return () => {
+      cleanHeadReveal();
+      cleanWrapReveal();
       mm.revert();
     };
   }, []);
@@ -117,7 +128,7 @@ export function ConstructionBeforeAfter({
       data-studio="construction"
       data-chapter="construction"
     >
-      <div className="wrap hpac-head">
+      <div ref={headRef} className="wrap hpac-head">
         <img
           className="hpac-mark"
           src="/assets/logos/kbp-original.png"
@@ -127,8 +138,8 @@ export function ConstructionBeforeAfter({
         />
         <MaskedLines text="One name on the drawing and on the door." />
         <p className="label rv">
-          <span className="nw">15+ turnkey homes handed over</span> &nbsp;/&nbsp;{" "}
-          <span className="nw">2 on site now</span>
+          <span className="nw">Eight integrated disciplines</span> &nbsp;/&nbsp;{" "}
+          <span className="nw">From space planning to final handover</span>
         </p>
       </div>
 

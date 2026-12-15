@@ -1,11 +1,17 @@
 "use client";
 
+import { useRef } from "react";
+import { useRevealScope } from "@/lib/reveal";
 import { HopText } from "@/components/ui/HopText";
 import { RollText } from "@/components/ui/RollText";
 
 export function LearningSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useRevealScope(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       className="learn"
       id="learning"
       data-theme="paper"

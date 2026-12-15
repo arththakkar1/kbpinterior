@@ -170,6 +170,7 @@ export function EnquiryModal() {
             />
             <TurnkeyForm
               active={activeTab === "turnkey"}
+              initialScope={enquiry.tab === "turnkey" ? enquiry.scope : ""}
               about={enquiry.about}
               onSubmitted={setConfirmation}
             />

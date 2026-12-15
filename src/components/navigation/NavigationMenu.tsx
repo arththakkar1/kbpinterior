@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { MENU_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { HopText } from "@/components/ui/HopText";
 
 export function NavigationMenu() {
+  const router = useRouter();
   const { menuOpen, setMenuOpen, openEnquiry, scrollToTarget, soundOn, toggleSound } =
     useHpad();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -125,6 +127,10 @@ export function NavigationMenu() {
                   e.preventDefault();
                   setMenuOpen(false);
                   scrollToTarget(item.href);
+                } else if (!isExternal && item.href.startsWith("/")) {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  router.push(item.href);
                 }
               }}
             >
