@@ -1,9 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { SELECTED_PROJECTS } from "@/lib/site-data";
 import { CurvedShowcase } from "@/components/sections/CurvedShowcase";
 
 export function SelectedProjects() {
+  const router = useRouter();
+
   return (
     <CurvedShowcase
       items={SELECTED_PROJECTS.map((p) => ({
@@ -22,7 +25,8 @@ export function SelectedProjects() {
       chapter="work"
       bed="play"
       ctaLabel="Explore all projects"
-      ctaHref="https://hpad.co.in/projects.html"
+      ctaHref="/projects"
+      onItemSelect={(item) => router.push(item.href || `/projects#${item.id}`)}
     />
   );
 }

@@ -13,7 +13,6 @@ import { createPortal } from "react-dom";
 import {
   CLIENTS_HEADER,
   CLIENT_SECTORS,
-  type ClientEntry,
   type ClientSector,
 } from "@/lib/site-data";
 import { MaskedLines } from "@/components/ui/MaskedLines";
@@ -48,8 +47,8 @@ function positionPopupElement(
   tiltDeg: number
 ) {
   const card = el.firstElementChild as HTMLElement | null;
-  const width = card?.offsetWidth || 272;
-  const height = card?.offsetHeight || 204;
+  const width = card?.offsetWidth || 300;
+  const height = card?.offsetHeight || 225;
   const margin = 16;
   const halfW = width / 2;
   const clampedX = Math.max(
@@ -169,13 +168,12 @@ export function ClientsSection() {
   }, [preview.open]);
 
   const openForCoords = (
-    client: ClientEntry,
     sector: ClientSector,
     x: number,
     y: number,
     mode: "mouse" | "focus" | "touch"
   ) => {
-    const key = `${sector.id}:${client.name}`;
+    const key = sector.id;
     const wasClosed = !preview.open;
     inputModeRef.current = mode;
     targetRef.current = { x, y };
@@ -195,7 +193,7 @@ export function ClientsSection() {
       open: true,
       item: {
         key,
-        image: client.image,
+        image: sector.image,
       },
     });
     syncRaf();
@@ -215,12 +213,11 @@ export function ClientsSection() {
   };
 
   const handleMouseEnter = (
-    client: ClientEntry,
     sector: ClientSector,
     e: MouseEvent<HTMLButtonElement>
   ) => {
     if (Date.now() - lastTouchTimeRef.current < 600) return;
-    openForCoords(client, sector, e.clientX, e.clientY, "mouse");
+    openForCoords(sector, e.clientX, e.clientY, "mouse");
   };
 
   const handleMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
@@ -236,13 +233,12 @@ export function ClientsSection() {
   };
 
   const handleFocus = (
-    client: ClientEntry,
     sector: ClientSector,
     e: FocusEvent<HTMLButtonElement>
   ) => {
     if (!e.currentTarget.matches(":focus-visible")) return;
     const { x, y } = getArrowCoords(e.currentTarget);
-    openForCoords(client, sector, x, y, "focus");
+    openForCoords(sector, x, y, "focus");
   };
 
   const handleTouchStart = () => {
@@ -250,19 +246,17 @@ export function ClientsSection() {
   };
 
   const handleClick = (
-    client: ClientEntry,
     sector: ClientSector,
     e: MouseEvent<HTMLButtonElement>
   ) => {
     const isCoarse = window.matchMedia("(hover: none)").matches;
     if (!isCoarse) return;
-    const key = `${sector.id}:${client.name}`;
-    if (preview.open && preview.item?.key === key) {
+    if (preview.open && preview.item?.key === sector.id) {
       closePreview();
       return;
     }
     const { x, y } = getArrowCoords(e.currentTarget);
-    openForCoords(client, sector, x, y, "touch");
+    openForCoords(sector, x, y, "touch");
   };
 
   const activeKey = preview.open ? preview.item?.key : null;
@@ -285,73 +279,58 @@ export function ClientsSection() {
           <p className={`${styles.lead} rv`}>{CLIENTS_HEADER.subtitle}</p>
         </div>
 
-        <div
-          className={styles.grid}
+        <ul
+          className={styles.ledger}
           onMouseLeave={() => {
             if (inputModeRef.current === "mouse") closePreview();
           }}
         >
-          {CLIENT_SECTORS.map((sector, index) => (
-            <article
-              key={sector.id}
-              className={`${styles.group} rv`}
-              style={{ "--rvd": `${(index % 2) * 0.08}s` } as CSSProperties}
-            >
-              <div className={styles.groupHead}>
-                <div className={styles.groupTitleWrap}>
-                  <span className={`${styles.num} label`}>{sector.number}</span>
-                  <h3 className={`${styles.sector} label`}>{sector.title}</h3>
-                </div>
-                <span className={`${styles.count} label`} aria-hidden="true">
-                  {String(sector.clients.length).padStart(2, "0")}
-                </span>
-              </div>
+          {CLIENT_SECTORS.map((sector, index) => {
+            const isActive = activeKey === sector.id;
 
-              <ul className={styles.list}>
-                {sector.clients.map((client) => {
-                  const key = `${sector.id}:${client.name}`;
-                  const isActive = activeKey === key;
+            return (
+              <li
+                key={sector.id}
+                className={`${styles.item} rv`}
+                style={{ "--rvd": `${index * 0.06}s` } as CSSProperties}
+              >
+                <button
+                  type="button"
+                  className={`${styles.row} ${isActive ? styles.rowActive : ""}`}
+                  onTouchStart={handleTouchStart}
+                  onMouseEnter={(e) => handleMouseEnter(sector, e)}
+                  onMouseMove={handleMouseMove}
+                  onMouseLeave={handleMouseLeave}
+                  onFocus={(e) => handleFocus(sector, e)}
+                  onBlur={closePreview}
+                  onClick={(e) => handleClick(sector, e)}
+                >
+                  <span className={styles.rowLeft}>
+                    <span className={styles.num}>{sector.number}</span>
+                    <span className={styles.sector}>{sector.title}</span>
+                  </span>
 
-                  return (
-                    <li key={client.name} className={styles.item}>
-                      <button
-                        type="button"
-                        className={`${styles.row} ${
-                          isActive ? styles.rowActive : ""
-                        }`}
-                        onTouchStart={handleTouchStart}
-                        onMouseEnter={(e) => handleMouseEnter(client, sector, e)}
-                        onMouseMove={handleMouseMove}
-                        onMouseLeave={handleMouseLeave}
-                        onFocus={(e) => handleFocus(client, sector, e)}
-                        onBlur={closePreview}
-                        onClick={(e) => handleClick(client, sector, e)}
-                      >
-                        <span className={styles.name}>{client.name}</span>
-                        <span className={styles.arrow} aria-hidden="true">
-                          <svg
-                            width="11"
-                            height="11"
-                            viewBox="0 0 12 12"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
-                              stroke="currentColor"
-                              strokeWidth="1.25"
-                              strokeLinecap="square"
-                            />
-                          </svg>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </article>
-          ))}
-        </div>
+                  <span className={styles.arrow} aria-hidden="true">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                        stroke="currentColor"
+                        strokeWidth="1.05"
+                        strokeLinecap="square"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       {isClient &&

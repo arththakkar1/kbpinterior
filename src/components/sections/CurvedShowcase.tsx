@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RollText } from "@/components/ui/RollText";
@@ -74,6 +75,8 @@ export function CurvedShowcase({
   onItemSelect,
 }: CurvedShowcaseProps) {
   const outward = curvature === "outward";
+  const router = useRouter();
+  const routerRef = useRef(router);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [counter, setCounter] = useState("01");
@@ -85,6 +88,10 @@ export function CurvedShowcase({
   itemsRef.current = items;
   const onSelectRef = useRef(onItemSelect);
   onSelectRef.current = onItemSelect;
+
+  useEffect(() => {
+    routerRef.current = router;
+  }, [router]);
 
   const totalLabel = String(items.length).padStart(2, "0");
 
@@ -400,7 +407,8 @@ export function CurvedShowcase({
       if (onSelectRef.current) {
         onSelectRef.current(item, i);
       } else if (item.href) {
-        window.open(item.href, "_blank", "noopener");
+        if (item.href.startsWith("/")) routerRef.current.push(item.href);
+        else window.open(item.href, "_blank", "noopener");
       }
     };
 
@@ -474,20 +482,28 @@ export function CurvedShowcase({
         <p className="label curve-label">{label}</p>
         <canvas ref={canvasRef} className="curve-gl" aria-hidden="true" />
         <ol className="curve-list" data-curve-list="">
-          {items.map((item, i) => (
-            <li key={item.id}>
-              <a
-                href={item.href || "#enquire"}
-                target={item.href ? "_blank" : undefined}
-                rel={item.href ? "noopener noreferrer" : undefined}
-                onClick={
-                  onItemSelect
-                    ? (e) => {
-                        e.preventDefault();
-                        onItemSelect(item, i);
-                      }
-                    : undefined
-                }
+          {items.map((item, i) => {
+            const href = item.href || "#enquire";
+            const isExternal = href.startsWith("http");
+            return (
+              <li key={item.id}>
+                <a
+                  href={href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  onClick={
+                    onItemSelect
+                      ? (e) => {
+                          e.preventDefault();
+                          onItemSelect(item, i);
+                        }
+                      : href.startsWith("/")
+                        ? (e) => {
+                            e.preventDefault();
+                            router.push(href);
+                          }
+                        : undefined
+                  }
                 onFocus={() => {
                   setPillText(`${item.name}  ${item.code}`);
                   const st = stRef.current;
@@ -515,9 +531,10 @@ export function CurvedShowcase({
                 />
                 <span className="curve-name">{item.name}</span>
                 <span className="curve-code">{item.code}</span>
-              </a>
-            </li>
-          ))}
+                </a>
+              </li>
+            );
+          })}
         </ol>
         <p className="curve-count label">
           <span>{counter}</span> / {totalLabel}
@@ -530,15 +547,28 @@ export function CurvedShowcase({
       {ctaLabel && (
         <div className="curve-foot">
           {ctaHref ? (
-            <a
-              className="btn btn-line"
-              href={ctaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={ctaLabel}
-            >
-              <RollText text={ctaLabel} />
-            </a>
+            (() => {
+              const isExternal = ctaHref.startsWith("http");
+              return (
+                <a
+                  className="btn btn-line"
+                  href={ctaHref}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  onClick={
+                    ctaHref.startsWith("/")
+                      ? (e) => {
+                          e.preventDefault();
+                          router.push(ctaHref);
+                        }
+                      : undefined
+                  }
+                  aria-label={ctaLabel}
+                >
+                  <RollText text={ctaLabel} />
+                </a>
+              );
+            })()
           ) : (
             <button
               type="button"

@@ -458,29 +458,110 @@
   flex-shrink: 0;
 }
 
-/* ------------------------------------------------------------------ 4. PILLARS (DEEP STONE) */
-.pillars {
+/* ------------------------------------------------------------------ 3. FOUNDER & LEADERSHIP (DARK EDITORIAL SPREAD) */
+.founderSection {
   position: relative;
-  background:
-    radial-gradient(circle at 15% 85%, rgba(200, 50, 50, 0.05), transparent 50%),
-    var(--limestone-deep);
-  color: var(--ink);
+  background: var(--obsidian);
+  color: var(--ice);
   padding: clamp(88px, 13vh, 160px) var(--gut);
 }
 
-.pillarsHeading {
+.founderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(36px, 5.5vw, 84px);
+  align-items: start;
+}
+
+.founderPortraitWrap {
+  position: sticky;
+  top: calc(var(--hd-h) + 32px);
+  display: grid;
+  gap: 14px;
+}
+
+.founderPortraitFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #1b1a18;
+}
+
+.founderPortraitFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.founderCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.54);
+}
+
+.founderContent {
+  display: grid;
+  gap: 24px;
+}
+
+.founderName {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(2.1rem, 4.4vw, 4rem);
-  line-height: 1.02;
+  font-size: clamp(2.4rem, 4.6vw, 4.5rem);
+  line-height: 0.96;
   letter-spacing: -0.025em;
-  margin: 0 0 clamp(40px, 6vh, 72px);
-  max-width: 18ch;
+  margin: 0;
+  color: var(--ice);
+}
+
+.founderRole {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.6);
+  margin: 6px 0 0;
+}
+
+.founderBio {
+  font-family: var(--text);
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  line-height: 1.66;
+  color: rgba(245, 242, 236, 0.8);
+  margin: 0;
+}
+
+.founderQuote {
+  margin: 12px 0;
+  padding: 20px 0 20px clamp(20px, 2.5vw, 32px);
+  border-left: 2px solid var(--kbp-red);
+}
+
+.founderQuote p {
+  font-family: var(--glare);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2.1vw, 1.95rem);
+  line-height: 1.32;
+  color: var(--ice);
+  margin: 0;
+}
+
+.pillarsBlock {
+  margin-top: clamp(48px, 8vh, 88px);
+  padding-top: clamp(32px, 5vh, 52px);
+  border-top: 1px solid var(--hair-dark);
 }
 
 .pillarRule {
   height: 1px;
-  background: var(--hair-light);
+  background: var(--hair-dark);
   transform-origin: left center;
 }
 
@@ -488,7 +569,7 @@
   display: grid;
   grid-template-columns: 72px minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 16px 36px;
-  padding: clamp(28px, 4vw, 48px) 0;
+  padding: clamp(24px, 3.6vw, 42px) 0;
   align-items: baseline;
 }
 
@@ -502,16 +583,184 @@
 .pillarTitle {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
   line-height: 1.1;
   margin: 0;
+  color: var(--ice);
 }
 
 .pillarDetail {
   font-family: var(--text);
-  font-size: clamp(1rem, 1.14vw, 1.16rem);
-  line-height: 1.65;
+  font-size: clamp(0.98rem, 1.1vw, 1.12rem);
+  line-height: 1.62;
+  color: rgba(245, 242, 236, 0.74);
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ 4. HAFELE X KBP SHOWROOM (LIMESTONE) */
+.hafele {
+  position: relative;
+  background: var(--limestone);
+  color: var(--ink);
+  padding: clamp(88px, 13vh, 160px) var(--gut);
+}
+
+.hafeleGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 5.5vw, 84px);
+  align-items: center;
+}
+
+.hafeleWordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair-light);
+}
+
+.hafeleBrandRed {
+  color: var(--kbp-red);
+  font-weight: 600;
+}
+
+.hafeleTitle {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.1vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 22px 0;
+}
+
+.hafeleCopy {
+  font-family: var(--text);
+  font-size: clamp(1rem, 1.12vw, 1.12rem);
+  line-height: 1.64;
+  color: rgba(27, 25, 23, 0.8);
+  margin: 0 0 16px;
+}
+
+.kitchenMatrix {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--hair-light);
+  border-left: 1px solid var(--hair-light);
+}
+
+.kitchenMatrix li {
+  padding: 13px 16px;
+  border-right: 1px solid var(--hair-light);
+  border-bottom: 1px solid var(--hair-light);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hafeleAddress {
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.55;
+  color: rgba(27, 25, 23, 0.66);
+}
+
+.hafeleMedia {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #ded7cd;
+}
+
+.hafeleMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ------------------------------------------------------------------ 5. SIX-STAGE TURNKEY DELIVERY METHODOLOGY (DEEP STONE) */
+.methodology {
+  position: relative;
+  background: var(--limestone-deep);
+  color: var(--ink);
+  padding: clamp(88px, 13vh, 160px) var(--gut);
+}
+
+.methodologyHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: clamp(40px, 6vh, 68px);
+}
+
+.pillarsHeading {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0;
+  max-width: 18ch;
+}
+
+.methodologyIntro {
+  font-family: var(--text);
+  font-size: clamp(1rem, 1.1vw, 1.12rem);
+  line-height: 1.62;
   color: rgba(27, 25, 23, 0.78);
+  margin: 0;
+}
+
+.stagesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hair-light);
+  border-left: 1px solid var(--hair-light);
+}
+
+.stageCell {
+  padding: clamp(26px, 3.2vw, 40px);
+  border-right: 1px solid var(--hair-light);
+  border-bottom: 1px solid var(--hair-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stageNum {
+  font-family: var(--glare);
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--kbp-red);
+}
+
+.stageTitle {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.stageCopy {
+  font-family: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: rgba(27, 25, 23, 0.76);
   margin: 0;
 }
 
@@ -610,6 +859,47 @@
   color: var(--ice);
 }
 
+.locationsGrid {
+  margin-top: clamp(56px, 8vh, 96px);
+  padding-top: clamp(32px, 5vh, 56px);
+  border-top: 1px solid var(--hair-dark);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(20px, 3vw, 44px);
+}
+
+.locationCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.locationTitle {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #eb5757;
+  margin: 0;
+}
+
+.locationCopy {
+  font-family: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: rgba(245, 242, 236, 0.76);
+  margin: 0;
+}
+
+.locationLink {
+  color: var(--ice);
+  transition: color 0.25s ease;
+}
+
+.locationLink:hover {
+  color: #eb5757;
+}
+
 .closingBand {
   margin-top: clamp(72px, 11vh, 130px);
   padding-top: clamp(36px, 5vh, 64px);
@@ -638,10 +928,24 @@
   }
 
   .heroCenter,
-  .legacyGrid,
+  .founderGrid,
+  .hafeleGrid,
+  .methodologyHead,
   .factoriesGrid,
   .pillarItem {
     grid-template-columns: 1fr;
+  }
+
+  .founderPortraitWrap {
+    position: static;
+  }
+
+  .stagesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .locationsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .heroRightCol {
@@ -678,7 +982,10 @@
 @media (max-width: 560px) {
   .ledgerStrip,
   .legacyDetailRow,
-  .specRow {
+  .specRow,
+  .kitchenMatrix,
+  .stagesGrid,
+  .locationsGrid {
     grid-template-columns: 1fr;
   }
 
