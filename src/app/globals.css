@@ -802,6 +802,7 @@ html.sound-on.sound-live .hd-sound i {
 
 /* fullscreen menu */
 .menu {
+  --menu-r: 0vmax;
   position: fixed;
   inset: 0;
   z-index: 55;
@@ -811,20 +812,9 @@ html.sound-on.sound-live .hd-sound i {
   flex-direction: column;
   justify-content: space-between;
   padding: calc(var(--hd-h) + 6vh) var(--gut) max(30px, env(safe-area-inset-bottom));
-  clip-path: circle(0 at calc(100% - 44px) 38px);
-  transition: clip-path .85s var(--ease-io);
-}
-
-.menu[hidden] {
-  display: flex;
   visibility: hidden;
   pointer-events: none;
-}
-
-html.menu-open .menu {
-  visibility: visible;
-  pointer-events: auto;
-  clip-path: circle(150vmax at calc(100% - 44px) 38px);
+  clip-path: circle(var(--menu-r) at calc(100% - 44px) 38px);
 }
 
 html.menu-open,

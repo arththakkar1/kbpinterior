@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   title: "KBP Interior | Architecture, Interior & Design Studio",
   description:
     "KBP Interior — Design, Create, Deliver. Architecture, interiors, landscape, styling and visions; land and realty; turnkey construction.",
-  icons: {
-    icon: [{ url: "/assets/logos/kbp-original.png", type: "image/png" }],
-  },
   openGraph: {
     type: "website",
     title: "KBP Interior | Architecture & Interior Design",
