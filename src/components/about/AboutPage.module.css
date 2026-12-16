@@ -1010,3 +1010,15 @@
     width: 58%;
   }
 }
+
+@media (max-width: 768px), (pointer: coarse) {
+  .grain {
+    display: none;
+  }
+
+  .legacyLayer {
+    filter: none;
+    transform: none;
+    transition: opacity 0.25s ease;
+  }
+}

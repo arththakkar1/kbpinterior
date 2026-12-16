@@ -33,14 +33,18 @@ export function CustomCursor() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
-    // Tap rings on every pointerdown (desktop + mobile)
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // Tap rings only on desktop fine-pointer devices; touch phones keep lightweight audio feedback
     const onPointerDown = (e: PointerEvent) => {
-      const s = document.createElement("span");
-      s.className = `tap-ring${isDarkAt(e.target) ? " on-dark" : ""}`;
-      s.style.left = `${e.clientX}px`;
-      s.style.top = `${e.clientY}px`;
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 750);
+      if (fine) {
+        const s = document.createElement("span");
+        s.className = `tap-ring${isDarkAt(e.target) ? " on-dark" : ""}`;
+        s.style.left = `${e.clientX}px`;
+        s.style.top = `${e.clientY}px`;
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 750);
+      }
 
       const target = e.target as HTMLElement | null;
       if (target?.closest('a, button, [role="tab"], label')) {
@@ -49,7 +53,6 @@ export function CustomCursor() {
     };
     document.addEventListener("pointerdown", onPointerDown, { passive: true });
 
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!fine) {
       return () => {
         document.removeEventListener("pointerdown", onPointerDown);

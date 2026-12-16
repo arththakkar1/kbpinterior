@@ -3710,6 +3710,31 @@ html[data-theme="hero"] body::after {
   .menu-nav a { padding-block: .14em; }
 }
 
+@media (max-width: 768px), (pointer: coarse) {
+  .hd,
+  .cur-ring,
+  .ba-cap,
+  .sheet-panel,
+  .dview-panel {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .rv,
+  .tk-row.rv,
+  .hrun.is-h .dch .dch-img img,
+  .hrun.is-h .dch-n,
+  .hrun.is-h .dch-name,
+  .hrun.is-h .dch-line,
+  .hrun.is-h .dch-open {
+    filter: none !important;
+  }
+
+  .dch-img img {
+    filter: none !important;
+  }
+}
+
 /* reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

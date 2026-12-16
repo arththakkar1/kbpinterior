@@ -94,13 +94,16 @@ export function DepartmentsSection() {
         setActiveIndex(idx);
       }
 
+      const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
       panels.forEach((p, i) => {
         const d = (i * w + off) / w;
         const absD = Math.abs(d);
         const focus = Math.max(0, Math.min(1, (absD - 0.08) / 0.65));
         const pic = pics[i];
         if (pic) pic.style.transform = tr((-d * 10).toFixed(2), "%");
-        p.style.setProperty("--dept-blur", `${(focus * 14).toFixed(2)}px`);
+        if (!isMobile) {
+          p.style.setProperty("--dept-blur", `${(focus * 14).toFixed(2)}px`);
+        }
         p.style.setProperty("--dept-scale", (1 + focus * 0.065).toFixed(4));
         p.style.setProperty("--dept-op", (1 - focus * 0.36).toFixed(3));
         p.classList.toggle("is-in", absD < 0.44);
@@ -154,21 +157,24 @@ export function DepartmentsSection() {
       },
     });
 
-    const enterFocus = gsap.fromTo(
-      track,
-      { filter: "blur(14px)", opacity: 0.72 },
-      {
-        filter: "blur(0px)",
-        opacity: 1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: run,
-          start: "top 86%",
-          end: "top 14%",
-          scrub: true,
-        },
-      }
-    );
+    const isMobileMotion = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+    const enterFocus = isMobileMotion
+      ? null
+      : gsap.fromTo(
+          track,
+          { filter: "blur(14px)", opacity: 0.72 },
+          {
+            filter: "blur(0px)",
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: run,
+              start: "top 86%",
+              end: "top 14%",
+              scrub: true,
+            },
+          }
+        );
 
     const onFocusIn = (e: FocusEvent) => {
       const st = tw.scrollTrigger;
@@ -198,8 +204,8 @@ export function DepartmentsSection() {
       run.removeEventListener("focusin", onFocusIn);
       tw.scrollTrigger?.kill();
       tw.kill();
-      enterFocus.scrollTrigger?.kill();
-      enterFocus.kill();
+      enterFocus?.scrollTrigger?.kill();
+      enterFocus?.kill();
     };
   }, []);
 

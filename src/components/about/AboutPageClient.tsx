@@ -223,7 +223,8 @@ export function AboutPageClient() {
     if (!root) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+    if (reduced || isMobile) return;
 
     const ctx = gsap.context(() => {
       // 1. Full-Bleed Architectural Hero Blur-to-Sharp Entrance

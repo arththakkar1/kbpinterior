@@ -103,12 +103,13 @@ export function CurvedShowcase({
     const currentItems = itemsRef.current;
     const N = currentItems.length;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
     const fallbackFlat = () => {
       setIsFlat(true);
       root.classList.add("curve-flat");
     };
 
-    if (reduce || !N) {
+    if (reduce || isMobile || !N) {
       fallbackFlat();
       return;
     }

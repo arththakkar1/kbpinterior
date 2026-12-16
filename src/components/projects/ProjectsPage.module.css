@@ -871,6 +871,31 @@
   }
 }
 
+@media (max-width: 768px), (pointer: coarse) {
+  .grain {
+    display: none;
+  }
+
+  .plateOverlay,
+  .wiperHandle,
+  .wiperTag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .layoutGridSurface {
+    animation: none;
+    filter: none;
+  }
+
+  .wiperSlide {
+    filter: none;
+    transform: none;
+    transition: opacity 0.22s ease;
+    will-change: opacity;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .layoutGridSurface,
   .popupCard,

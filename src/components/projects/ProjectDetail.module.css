@@ -650,6 +650,20 @@
   }
 }
 
+@media (max-width: 768px), (pointer: coarse) {
+  .backBtn,
+  .heroAside,
+  .bentoHoverScrim,
+  .lightbox {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .heroAside {
+    background: rgba(18, 17, 16, 0.84);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bentoImg,
   .bentoHoverScrim,

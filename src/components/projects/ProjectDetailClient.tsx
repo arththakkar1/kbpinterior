@@ -80,6 +80,7 @@ export function ProjectDetailClient({
           const baseDelay = wasBehindCurtain ? 0.04 : 0.06;
 
           let split: SplitText | null = null;
+          const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
           if (titleEl && isFirstIntroForSlug) {
             let splitAnimated = false;
             split = SplitText.create(titleEl, {
@@ -91,9 +92,9 @@ export function ProjectDetailClient({
                 splitAnimated = true;
                 return gsap.from(self.words, {
                   yPercent: 108,
-                  filter: "blur(10px)",
+                  ...(isMobile ? {} : { filter: "blur(10px)" }),
                   autoAlpha: 0,
-                  duration: 0.85,
+                  duration: isMobile ? 0.5 : 0.85,
                   delay: baseDelay,
                   stagger: 0.04,
                   ease: "power4.out",
@@ -106,9 +107,9 @@ export function ProjectDetailClient({
           if (isFirstIntroForSlug) {
             gsap.from("[data-detail-hero]", {
               y: 18,
-              filter: "blur(12px)",
+              ...(isMobile ? {} : { filter: "blur(12px)" }),
               autoAlpha: 0,
-              duration: 0.78,
+              duration: isMobile ? 0.45 : 0.78,
               delay: baseDelay + 0.06,
               stagger: 0.06,
               ease: "power3.out",
@@ -221,14 +222,17 @@ export function ProjectDetailClient({
       }
 
       if (lightboxImgRef.current) {
+        const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
         gsap.fromTo(
           lightboxImgRef.current,
-          { filter: "blur(18px)", scale: 1.045, opacity: 0.25 },
+          isMobile
+            ? { scale: 1.02, opacity: 0.45 }
+            : { filter: "blur(18px)", scale: 1.045, opacity: 0.25 },
           {
-            filter: "blur(0px)",
+            ...(isMobile ? {} : { filter: "blur(0px)" }),
             scale: 1,
             opacity: 1,
-            duration: 0.56,
+            duration: isMobile ? 0.26 : 0.56,
             ease: "expo.out",
             clearProps: "filter,transform,opacity",
           }
