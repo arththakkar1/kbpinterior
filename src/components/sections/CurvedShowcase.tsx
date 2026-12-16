@@ -39,7 +39,7 @@ const FRAG = [
   "precision highp float;",
   "uniform sampler2D uAtlas;",
   "uniform vec2 uRes;",
-  "uniform float uScroll,uN,uCols,uRows,uTanX,uPitch,uCard,uCellH,uCellY,uHover,uReady,uOutward,uBlur;",
+  "uniform float uScroll,uN,uCols,uRows,uTanX,uPitch,uCard,uCellH,uCellY,uHover,uReady,uOutward;",
   "uniform vec3 uBg;",
   "void main(){",
   " vec2 q=gl_FragCoord.xy/uRes;",
@@ -54,27 +54,7 @@ const FRAG = [
   " float u=(s-i-(1.-uCard)*.5)/uCard;",
   " if(uReady>.5&&i>=0.&&i<uN&&u>=0.&&u<=1.&&v>=0.&&v<=1.){",
   "  float cx=mod(i,uCols), cy=floor(i/uCols+.001);",
-  "  float uMin=(cx+0.008)/uCols, uMax=(cx+0.992)/uCols;",
-  "  float vMin=(cy+0.008)/uRows, vMax=(cy+0.992)/uRows;",
-  "  vec2 baseUv=vec2((cx+u)/uCols,(cy+v)/uRows);",
-  "  float edgeBlur=smoothstep(0.32,0.98,abs(nx))*0.42;",
-  "  float blurAmt=clamp(edgeBlur+uBlur,0.,1.35);",
-  "  if(blurAmt>0.015){",
-  "   vec2 rad=vec2(blurAmt*0.028/uCols,blurAmt*0.016/uRows);",
-  "   vec3 acc=vec3(0.);",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(-rad.x,-rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(0.,-rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(rad.x,-rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(-rad.x,0.),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv,vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.16;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(rad.x,0.),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(-rad.x,rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(0.,rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
-  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(rad.x,rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
-  "   col=acc;",
-  "  }else{",
-  "   col=texture2D(uAtlas,baseUv).rgb;",
-  "  }",
+  "  col=texture2D(uAtlas,vec2((cx+u)/uCols,(cy+v)/uRows)).rgb;",
   "  if(abs(i-uHover)<.5) col=col*1.06+.015;",
   " }",
   " col*=mix(1.,.5,smoothstep(.5,1.08,abs(nx)));",
@@ -203,7 +183,6 @@ export function CurvedShowcase({
         "uHover",
         "uReady",
         "uOutward",
-        "uBlur",
         "uBg",
       ].forEach((n) => {
         U[n] = ctx.getUniformLocation(prog, n);
@@ -215,7 +194,6 @@ export function CurvedShowcase({
       ctx.uniform1f(U.uCols, COLS);
       ctx.uniform1f(U.uRows, ROWS);
       ctx.uniform1f(U.uOutward, outward ? 1 : 0);
-      ctx.uniform1f(U.uBlur, 0);
 
       tex = ctx.createTexture();
       ctx.activeTexture(ctx.TEXTURE0);
@@ -247,11 +225,11 @@ export function CurvedShowcase({
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
     const CW = small ? 560 : 760;
     const IH = Math.round(CW / 0.86);
-    const LH = Math.round(CW * 0.13);
+    const LH = Math.round(CW * 0.04);
     const PAD = Math.round(CW * 0.018);
     const CH = IH + LH;
     const IMG_AR = (CW - 2 * PAD) / (IH - 2 * PAD);
-    const state = { ready: 0, scroll: 0.5, hover: -1, blur: 0 };
+    const state = { ready: 0, scroll: 0.5, hover: -1 };
     let lastCount = "01";
     let disposed = false;
 
@@ -268,7 +246,6 @@ export function CurvedShowcase({
       ctx.uniform1f(U.uCellY, geo.cellY);
       ctx.uniform1f(U.uHover, state.hover);
       ctx.uniform1f(U.uReady, state.ready);
-      ctx.uniform1f(U.uBlur, state.blur);
       ctx.drawArrays(ctx.TRIANGLE_STRIP, 0, 4);
 
       const k = Math.max(1, Math.min(N, Math.round(state.scroll + 0.5)));
@@ -346,6 +323,8 @@ export function CurvedShowcase({
         c.height = ROWS * CH;
         const x = c.getContext("2d");
         if (!x || !tex) return;
+        x.imageSmoothingEnabled = true;
+        x.imageSmoothingQuality = "high";
         x.fillStyle = "rgb(30,30,32)";
         x.fillRect(0, 0, c.width, c.height);
         ims.forEach((im, i) => {
@@ -354,6 +333,9 @@ export function CurvedShowcase({
           const oy = Math.floor(i / COLS) * CH;
           const w = CW - 2 * PAD;
           const h = IH - 2 * PAD;
+          x.save();
+          roundedRect(x, ox + PAD, oy + PAD, w, h, Math.round(CW * 0.028));
+          x.clip();
           if (im) {
             const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
             const sw = w / s;
@@ -363,20 +345,64 @@ export function CurvedShowcase({
               Math.min(im.naturalWidth - sw, im.naturalWidth * entry.fx - sw / 2)
             );
             const sy = (im.naturalHeight - shh) / 2;
-            x.save();
-            roundedRect(x, ox + PAD, oy + PAD, w, h, Math.round(CW * 0.028));
-            x.clip();
             x.drawImage(im, sx, sy, sw, shh, ox + PAD, oy + PAD, w, h);
-            x.restore();
           }
-          x.fillStyle = "rgba(244,249,253,.92)";
-          x.font = `400 ${Math.round(CW * 0.032)}px "PP Fragment Sans", sans-serif`;
-          x.textBaseline = "alphabetic";
-          const base = oy + IH + Math.round(LH * 0.52);
-          x.textAlign = "left";
-          x.fillText(entry.name.toUpperCase(), ox + PAD + 4, base);
-          x.textAlign = "right";
-          x.fillText(entry.code, ox + CW - PAD - 4, base);
+
+          // Semi-transparent dark scrim over image for legible centered title
+          const scrim = x.createLinearGradient(0, oy + PAD, 0, oy + PAD + h);
+          scrim.addColorStop(0, "rgba(16, 15, 14, 0.24)");
+          scrim.addColorStop(0.5, "rgba(16, 15, 14, 0.54)");
+          scrim.addColorStop(1, "rgba(16, 15, 14, 0.34)");
+          x.fillStyle = scrim;
+          x.fillRect(ox + PAD, oy + PAD, w, h);
+
+          const cxMid = ox + CW / 2;
+          const cyMid = oy + PAD + h / 2;
+          x.textAlign = "center";
+          x.textBaseline = "middle";
+          x.shadowColor = "rgba(0, 0, 0, 0.55)";
+          x.shadowBlur = Math.round(CW * 0.02);
+
+          const titleText = entry.name.toUpperCase();
+          const titleSize = Math.round(CW * 0.056);
+          x.font = `400 ${titleSize}px "PP Fragment Sans", sans-serif`;
+          const maxTextW = w - Math.round(CW * 0.08);
+          const codeOffset = Math.round(CW * 0.082);
+
+          if (x.measureText(titleText).width <= maxTextW) {
+            x.fillStyle = "rgba(245, 242, 236, 0.72)";
+            x.font = `500 ${Math.round(CW * 0.024)}px "PP Fragment Sans", sans-serif`;
+            x.fillText(entry.code, cxMid, cyMid - codeOffset, maxTextW);
+
+            x.fillStyle = "rgba(245, 242, 236, 0.96)";
+            x.font = `400 ${titleSize}px "PP Fragment Sans", sans-serif`;
+            x.fillText(titleText, cxMid, cyMid + Math.round(CW * 0.012), maxTextW);
+          } else {
+            const words = titleText.split(/\s+/);
+            let splitIdx = Math.ceil(words.length / 2);
+            let bestDiff = Infinity;
+            for (let wi = 1; wi < words.length; wi++) {
+              const w1 = x.measureText(words.slice(0, wi).join(" ")).width;
+              const w2 = x.measureText(words.slice(wi).join(" ")).width;
+              const diff = Math.abs(w1 - w2);
+              if (diff < bestDiff) {
+                bestDiff = diff;
+                splitIdx = wi;
+              }
+            }
+            const line1 = words.slice(0, splitIdx).join(" ");
+            const line2 = words.slice(splitIdx).join(" ");
+
+            x.fillStyle = "rgba(245, 242, 236, 0.72)";
+            x.font = `500 ${Math.round(CW * 0.024)}px "PP Fragment Sans", sans-serif`;
+            x.fillText(entry.code, cxMid, cyMid - Math.round(CW * 0.105), maxTextW);
+
+            x.fillStyle = "rgba(245, 242, 236, 0.96)";
+            x.font = `400 ${titleSize}px "PP Fragment Sans", sans-serif`;
+            x.fillText(line1, cxMid, cyMid - Math.round(CW * 0.018), maxTextW);
+            x.fillText(line2, cxMid, cyMid + Math.round(CW * 0.052), maxTextW);
+          }
+          x.restore();
         });
         ctx.activeTexture(ctx.TEXTURE0);
         ctx.bindTexture(ctx.TEXTURE_2D, tex);
@@ -454,37 +480,12 @@ export function CurvedShowcase({
     window.addEventListener("resize", layout);
 
     const o = { s: 0.5 };
-    let prevS = 0.5;
-    let blurRaf = 0;
-
-    const decayBlur = () => {
-      blurRaf = 0;
-      if (disposed) return;
-      state.blur *= 0.82;
-      if (state.blur > 0.008) {
-        draw();
-        blurRaf = requestAnimationFrame(decayBlur);
-      } else if (state.blur !== 0) {
-        state.blur = 0;
-        draw();
-      }
-    };
-
     const tw = gsap.to(o, {
       s: N - 0.5,
       ease: "none",
       onUpdate: () => {
-        const vel = Math.abs(o.s - prevS);
-        prevS = o.s;
         state.scroll = o.s;
-        const targetBlur = Math.min(1.15, vel * 14);
-        if (targetBlur > state.blur) {
-          state.blur = state.blur * 0.35 + targetBlur * 0.65;
-        }
         draw();
-        if (!blurRaf && state.blur > 0.008) {
-          blurRaf = requestAnimationFrame(decayBlur);
-        }
       },
       scrollTrigger: {
         trigger: root,
@@ -503,7 +504,6 @@ export function CurvedShowcase({
 
     return () => {
       disposed = true;
-      if (blurRaf) cancelAnimationFrame(blurRaf);
       io.disconnect();
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);

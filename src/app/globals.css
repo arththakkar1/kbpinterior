@@ -1750,8 +1750,10 @@ html.entered .enter {
 
 .curve-flat .curve-list a {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
   width: auto;
   min-height: 0;
   color: var(--ice);

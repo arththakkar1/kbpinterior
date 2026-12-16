@@ -74,15 +74,6 @@ const LEADERSHIP_PILLARS = [
   },
 ];
 
-const KITCHEN_SYSTEMS = [
-  "L-Shaped Kitchens",
-  "U-Shaped Kitchens",
-  "Parallel / Galley",
-  "Straight Line",
-  "Island Kitchens",
-  "Peninsula Layouts",
-];
-
 const DELIVERY_STAGES = [
   {
     num: "01",
@@ -310,17 +301,6 @@ export function AboutPageClient() {
         ease: "power3.out",
         clearProps: "filter",
         scrollTrigger: { trigger: "[data-pillars-block]", start: "top 84%", once: true },
-      });
-
-      // 4. HAFELE X KBP focus-blur reveal
-      gsap.from("[data-hafele-item]", {
-        filter: "blur(12px)",
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "filter",
-        scrollTrigger: { trigger: "[data-hafele-section]", start: "top 82%", once: true },
       });
 
       // 5. Six-stage turnkey workflow reveal
@@ -582,75 +562,6 @@ export function AboutPageClient() {
               <div className={styles.pillarRule} />
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* 4. HAFELE X KBP EXPERIENCE CENTER */}
-      <section
-        className={styles.hafele}
-        id="hafele-showroom"
-        data-theme="paper"
-        data-studio="design"
-        data-hafele-section=""
-      >
-        <div className={styles.hafeleGrid}>
-          <div data-hafele-item="">
-            <div className={styles.hafeleWordmark}>
-              <span className={styles.hafeleBrandRed}>HAFELE</span>
-              <span>×</span>
-              <span>KBP INTERIORS</span>
-            </div>
-
-            <h2 className={styles.hafeleTitle}>
-              Architectural Hardware &amp; Modular Kitchen Experience Center
-            </h2>
-
-            <p className={styles.hafeleCopy}>
-              Through <strong>HAFELE BY KBP INTERIORS</strong> at Swati Clover,
-              Shilaj Circle, we unite our in-house manufacturing precision with
-              world-renowned German and Japanese architectural hardware
-              ecosystems—including <strong>Häfele, Blum, and Sugatsune</strong>.
-            </p>
-
-            <p className={styles.hafeleCopy}>
-              Architects, interior designers, and homeowners can test full-scale
-              functional modular kitchens, wardrobe sliding systems, concealed
-              hinges, and architectural lighting mock-ups before production begins.
-            </p>
-
-            <ul className={styles.kitchenMatrix} aria-label="Custom modular kitchen systems">
-              {KITCHEN_SYSTEMS.map((layout) => (
-                <li key={layout}>{layout}</li>
-              ))}
-            </ul>
-
-            <p className={styles.hafeleAddress}>
-              Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
-              Thaltej, Ahmedabad — 380058
-            </p>
-            <button
-              type="button"
-              className={styles.linkUnderline}
-              onClick={() =>
-                openEnquiry(
-                  "visit",
-                  "studio",
-                  "Custom Carpentry & Millwork",
-                  "HAFELE X KBP Experience Center Visit"
-                )
-              }
-            >
-              Book a Showroom Visit ↗
-            </button>
-          </div>
-
-          <div className={styles.hafeleMedia} data-hafele-item="">
-            <img
-              src="/assets/img/dept3-styling-1080.webp"
-              alt="HAFELE X KBP Interiors architectural hardware and bespoke kitchen styling"
-              loading="lazy"
-            />
-          </div>
         </div>
       </section>
 

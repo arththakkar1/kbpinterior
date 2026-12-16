@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type FocusEvent,
-  type MouseEvent,
-} from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
@@ -28,16 +18,6 @@ import styles from "./ProjectsPage.module.css";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-}
-
-const emptySubscribe = () => () => {};
-
-function useIsClient() {
-  return useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
 }
 
 const SECTOR_TABS: { id: "all" | ProjectSectorId; label: string }[] = [
@@ -72,55 +52,15 @@ function getUnifiedSpanClass(total: number, idx: number): string {
   return isPairSecond ? "md:col-span-2" : "col-span-1";
 }
 
-function positionPopupElement(
-  el: HTMLDivElement,
-  x: number,
-  y: number,
-  tiltDeg: number
-) {
-  const card = el.firstElementChild as HTMLElement | null;
-  const width = card?.offsetWidth || 292;
-  const height = card?.offsetHeight || 219;
-  const margin = 16;
-  const halfW = width / 2;
-  const clampedX = Math.max(
-    margin + halfW,
-    Math.min(window.innerWidth - margin - halfW, x)
-  );
-  const placeBelow = y - height - 22 < 72;
-  const clampedY = Math.max(
-    margin,
-    Math.min(window.innerHeight - margin, y)
-  );
-
-  el.dataset.place = placeBelow ? "below" : "above";
-  el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(
-    1
-  )}px, 0)`;
-  el.style.setProperty("--tilt", `${tiltDeg.toFixed(2)}deg`);
-}
-
 export function ProjectsPageClient() {
-  const isClient = useIsClient();
   const router = useRouter();
   const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const popupRef = useRef<HTMLDivElement | null>(null);
-  const targetRef = useRef({ x: 0, y: 0 });
-  const currentRef = useRef({ x: 0, y: 0, rot: 0 });
-  const lastTouchTimeRef = useRef(0);
-  const rafRef = useRef<number>(0);
 
   const [sectorFilter, setSectorFilter] = useState<"all" | ProjectSectorId>("all");
-  const [viewMode, setViewMode] = useState<"plates" | "index">("plates");
   const [wiperIdx, setWiperIdx] = useState(0);
   const [wipePercent, setWipePercent] = useState(52);
-  const [popup, setPopup] = useState<{
-    open: boolean;
-    key: string;
-    image: string;
-  }>({ open: false, key: "", image: "" });
 
   const filteredProjects = useMemo(() => {
     if (sectorFilter === "all") return PROJECTS_CATALOG;
@@ -182,101 +122,12 @@ export function ProjectsPageClient() {
       window.dispatchEvent(new Event("hrun:update"));
     });
     return () => cancelAnimationFrame(rafId);
-  }, [sectorFilter, viewMode]);
-
-  // Floating hover popup animation loop for Index view
-  useEffect(() => {
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
-  const syncRaf = useCallback(() => {
-    if (rafRef.current) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const tick = () => {
-      const el = popupRef.current;
-      if (!el) {
-        rafRef.current = 0;
-        return;
-      }
-
-      if (reduced) {
-        currentRef.current = { ...targetRef.current, rot: 0 };
-        positionPopupElement(el, currentRef.current.x, currentRef.current.y, 0);
-        rafRef.current = 0;
-        return;
-      }
-
-      const dx = targetRef.current.x - currentRef.current.x;
-      const dy = targetRef.current.y - currentRef.current.y;
-      currentRef.current.x += dx * 0.22;
-      currentRef.current.y += dy * 0.22;
-      const targetRot = Math.max(-3.5, Math.min(3.5, dx * 0.09));
-      currentRef.current.rot += (targetRot - currentRef.current.rot) * 0.18;
-
-      positionPopupElement(
-        el,
-        currentRef.current.x,
-        currentRef.current.y,
-        currentRef.current.rot
-      );
-
-      if (
-        Math.abs(dx) > 0.25 ||
-        Math.abs(dy) > 0.25 ||
-        Math.abs(currentRef.current.rot) > 0.04
-      ) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        rafRef.current = 0;
-      }
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-  }, []);
-
-  const openIndexPopupAt = (
-    project: ProjectRecord,
-    x: number,
-    y: number
-  ) => {
-    const wasClosed = !popup.open;
-    targetRef.current = { x, y };
-    if (wasClosed) {
-      currentRef.current = { x, y, rot: 0 };
-      if (popupRef.current) {
-        positionPopupElement(popupRef.current, x, y, 0);
-      }
-    }
-    if (popup.key !== project.slug || wasClosed) {
-      soundEngine.play("hover", { vol: 0.18 });
-    }
-    setPopup({ open: true, key: project.slug, image: project.coverImage });
-    syncRaf();
-  };
-
-  const openIndexPopup = (project: ProjectRecord, e: MouseEvent<HTMLButtonElement>) => {
-    if (Date.now() - lastTouchTimeRef.current < 600) return;
-    openIndexPopupAt(project, e.clientX, e.clientY);
-  };
-
-  const handleIndexFocus = (
-    project: ProjectRecord,
-    e: FocusEvent<HTMLButtonElement>
-  ) => {
-    if (!e.currentTarget.matches(":focus-visible")) return;
-    const arrow = e.currentTarget.querySelector<HTMLElement>(`.${styles.indexArrow}`);
-    const rect = (arrow ?? e.currentTarget).getBoundingClientRect();
-    openIndexPopupAt(project, rect.left + rect.width / 2, rect.top);
-  };
+  }, [sectorFilter]);
 
   const openProjectPage = (
     project: ProjectRecord,
     sourceEl?: HTMLElement | null
   ) => {
-    setPopup((prev) => (prev.open ? { ...prev, open: false } : prev));
     navigateToProject(
       {
         slug: project.slug,
@@ -405,127 +256,51 @@ export function ProjectsPageClient() {
               );
             })}
           </div>
-
-          <div className={styles.viewSwitch} role="group" aria-label="Archive view mode">
-            <button
-              type="button"
-              className={styles.viewBtn}
-              aria-pressed={viewMode === "plates"}
-              onClick={() => setViewMode("plates")}
-            >
-              Plates
-            </button>
-            <button
-              type="button"
-              className={styles.viewBtn}
-              aria-pressed={viewMode === "index"}
-              onClick={() => setViewMode("index")}
-            >
-              Index
-            </button>
-          </div>
         </div>
 
-        {viewMode === "plates" ? (
-          <div className={styles.layoutGridWrap}>
-            <div key={sectorFilter} className={styles.layoutGridSurface}>
-              <LayoutGrid
-                className="p-0 max-w-none h-auto auto-rows-[clamp(245px,33svh,350px)]"
-                cards={filteredProjects.map((project, idx) => ({
-                  id: idx + 1,
-                  className: getUnifiedSpanClass(filteredProjects.length, idx),
-                  thumbnail: project.coverImage,
-                  overlay: (
-                    <div className={styles.plateOverlay}>
-                      <span className={styles.plateOverlayMeta}>
-                        {project.code} · {project.location}
-                      </span>
-                      <div className={styles.plateOverlayRow}>
-                        <span className={styles.plateOverlayTitle}>
-                          {project.title}
-                        </span>
-                        <span className={styles.plateOverlayArrow} aria-hidden="true">
-                          Explore ↗
-                        </span>
-                      </div>
-                    </div>
-                  ),
-                  content: (
-                    <div>
-                      <p className={styles.layoutGridKicker}>
-                        {project.code} · {project.sectorLabel} · {project.location}
-                      </p>
-                      <p className="font-bold md:text-4xl text-xl text-white">
+        <div className={styles.layoutGridWrap}>
+          <div key={sectorFilter} className={styles.layoutGridSurface}>
+            <LayoutGrid
+              className="p-0 max-w-none h-auto auto-rows-[clamp(245px,33svh,350px)]"
+              cards={filteredProjects.map((project, idx) => ({
+                id: idx + 1,
+                className: getUnifiedSpanClass(filteredProjects.length, idx),
+                thumbnail: project.coverImage,
+                overlay: (
+                  <div className={styles.plateOverlay}>
+                    <span className={styles.plateOverlayMeta}>
+                      {project.code} · {project.location}
+                    </span>
+                    <div className={styles.plateOverlayRow}>
+                      <span className={styles.plateOverlayTitle}>
                         {project.title}
-                      </p>
+                      </span>
+                      <span className={styles.plateOverlayArrow} aria-hidden="true">
+                        Explore ↗
+                      </span>
                     </div>
-                  ),
-                }))}
-                onCardClick={(card, el) => {
-                  const clickedProject = filteredProjects[card.id - 1];
-                  if (clickedProject) {
-                    openProjectPage(clickedProject, el);
-                  }
-                }}
-              />
-            </div>
+                  </div>
+                ),
+                content: (
+                  <div>
+                    <p className={styles.layoutGridKicker}>
+                      {project.code} · {project.sectorLabel} · {project.location}
+                    </p>
+                    <p className="font-bold md:text-4xl text-xl text-white">
+                      {project.title}
+                    </p>
+                  </div>
+                ),
+              }))}
+              onCardClick={(card, el) => {
+                const clickedProject = filteredProjects[card.id - 1];
+                if (clickedProject) {
+                  openProjectPage(clickedProject, el);
+                }
+              }}
+            />
           </div>
-        ) : (
-          <ul
-            className={styles.indexLedger}
-            onMouseLeave={() =>
-              setPopup((prev) => (prev.open ? { ...prev, open: false } : prev))
-            }
-          >
-            {filteredProjects.map((project) => (
-              <li key={project.slug}>
-                <button
-                  type="button"
-                  className={styles.indexRow}
-                  onTouchStart={() => {
-                    lastTouchTimeRef.current = Date.now();
-                  }}
-                  onMouseEnter={(e) => openIndexPopup(project, e)}
-                  onMouseMove={(e) => {
-                    if (Date.now() - lastTouchTimeRef.current < 600 || !popup.open) return;
-                    targetRef.current = { x: e.clientX, y: e.clientY };
-                    syncRaf();
-                  }}
-                  onMouseLeave={() =>
-                    setPopup((prev) => (prev.open ? { ...prev, open: false } : prev))
-                  }
-                  onFocus={(e) => handleIndexFocus(project, e)}
-                  onBlur={() =>
-                    setPopup((prev) => (prev.open ? { ...prev, open: false } : prev))
-                  }
-                  onClick={() => openProjectPage(project)}
-                >
-                  <span className={styles.indexCode}>{project.code}</span>
-                  <span className={styles.indexTitle}>{project.title}</span>
-                  <span className={styles.indexSector}>{project.sectorLabel}</span>
-                  <span className={styles.indexArea}>{project.area}</span>
-                  <span className={styles.indexCity}>{project.location}</span>
-                  <span className={styles.indexArrow} aria-hidden="true">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                        strokeLinecap="square"
-                      />
-                    </svg>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        </div>
       </section>
 
       {/* 3. INTERACTIVE ON-SITE TO HANDOVER CURTAIN */}
@@ -667,35 +442,6 @@ export function ProjectsPageClient() {
           </Link>
         </div>
       </section>
-
-      {/* Floating Arrow-Tracked Hover Photo for Index Mode */}
-      {isClient &&
-        createPortal(
-          <div
-            ref={popupRef}
-            className={`${styles.popup} ${popup.open ? styles.popupOpen : ""}`}
-            data-place="above"
-            aria-hidden="true"
-          >
-            {popup.image && (
-              <div className={styles.popupAnchor}>
-                <div className={styles.popupTilt}>
-                  <div className={styles.popupCard}>
-                    <img
-                      key={popup.key}
-                      src={popup.image}
-                      alt=""
-                      loading="eager"
-                      decoding="async"
-                      className={styles.popupImg}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>,
-          document.body
-        )}
     </div>
   );
 }
