@@ -147,7 +147,7 @@
   font-family: var(--serif);
   font-weight: 300;
   font-size: clamp(3.2rem, 7.8vw, 7.9rem);
-  line-height: 0.9;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   margin: 0;
   color: var(--ice);
@@ -155,8 +155,8 @@
 
 .maskLine {
   display: block;
-  overflow: hidden;
-  padding: 0.02em 0.08em 0.08em 0;
+  overflow: visible;
+  padding: 0.02em 0.08em 0.04em 0;
 }
 
 .maskInner {
