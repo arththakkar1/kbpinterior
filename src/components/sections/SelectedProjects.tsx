@@ -26,7 +26,7 @@ export function SelectedProjects() {
       bed="play"
       ctaLabel="Explore all projects"
       ctaHref="/projects"
-      onItemSelect={(item) => router.push(item.href || `/projects#${item.id}`)}
+      onItemSelect={(item) => router.push(item.href || "/projects")}
     />
   );
 }

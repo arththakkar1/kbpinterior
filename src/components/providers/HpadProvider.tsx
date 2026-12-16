@@ -15,6 +15,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { EnquiryTab, VisitPlaceId } from "@/lib/site-data";
 import { soundEngine } from "@/lib/sound-engine";
+import {
+  ProjectTransitionOverlay,
+  type ActiveProjectTransition,
+  type ProjectExpandOrigin,
+} from "@/components/navigation/ProjectTransitionOverlay";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +34,16 @@ export interface EnquiryContextState {
 export interface DeptDrawerState {
   id: string | null;
   originRect: { top: number; right: number; bottom: number; left: number } | null;
+}
+
+export interface ProjectTransitionMeta {
+  slug: string;
+  title: string;
+  code: string;
+  subtitle?: string;
+  coverImage: string;
+  href?: string;
+  direction?: "forward" | "back";
 }
 
 interface HpadContextValue {
@@ -53,6 +68,11 @@ interface HpadContextValue {
   showToast: (msg: string) => void;
   scrollToTarget: (selectorOrEl: string | HTMLElement | null) => void;
   scrollToTop: () => void;
+  navigateToProject: (
+    meta: ProjectTransitionMeta,
+    sourceEl?: HTMLElement | null
+  ) => void;
+  isProjectTransitioning: boolean;
 }
 
 const HpadContext = createContext<HpadContextValue | null>(null);
@@ -83,9 +103,16 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     id: null,
     originRect: null,
   });
+  const [projectTransition, setProjectTransition] =
+    useState<ActiveProjectTransition | null>(null);
 
   const lenisRef = useRef<Lenis | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const transitionIdRef = useRef(0);
+  const transitionNavStartedRef = useRef<number>(0);
+  const transitionExpandDoneRef = useRef<number>(0);
+  const originCacheRef = useRef<Record<string, ProjectExpandOrigin>>({});
+  const transitionFailSafeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stateRef = useRef({ gated: true, menuOpen: false, enquiryOpen: false, deptOpen: false });
   stateRef.current = {
     gated,
@@ -267,6 +294,132 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     }
   }, [pathname, router, setMenuOpen]);
+
+  const navigateToProject = useCallback(
+    (meta: ProjectTransitionMeta, sourceEl?: HTMLElement | null) => {
+      const targetHref = meta.href || `/projects/${meta.slug}`;
+      if (stateRef.current.menuOpen) setMenuOpen(false);
+      if (stateRef.current.enquiryOpen) closeEnquiry();
+      if (stateRef.current.deptOpen) closeDeptDrawer();
+      if (stateRef.current.gated) enterOxygen();
+
+      if (pathname === targetHref) {
+        scrollToTop();
+        return;
+      }
+
+      soundEngine.play("click", { vol: 0.42 });
+      router.prefetch(targetHref);
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        router.push(targetHref);
+        return;
+      }
+
+      let origin: ProjectExpandOrigin | null = null;
+      if (meta.direction !== "back" && sourceEl) {
+        const imgEl = sourceEl.querySelector<HTMLElement>("img") ?? sourceEl;
+        const rect = imgEl.getBoundingClientRect();
+        if (rect.width > 24 && rect.height > 24) {
+          origin = {
+            top: rect.top,
+            right: window.innerWidth - rect.right,
+            bottom: window.innerHeight - rect.bottom,
+            left: rect.left,
+          };
+          originCacheRef.current[meta.slug] = origin;
+        }
+      } else if (meta.direction === "back" && meta.slug) {
+        origin = originCacheRef.current[meta.slug] ?? null;
+      }
+
+      const id = ++transitionIdRef.current;
+      transitionNavStartedRef.current = 0;
+      transitionExpandDoneRef.current = 0;
+      if (transitionFailSafeRef.current) {
+        clearTimeout(transitionFailSafeRef.current);
+      }
+      transitionFailSafeRef.current = setTimeout(() => {
+        setProjectTransition((curr) => (curr && curr.id === id ? null : curr));
+      }, 2800);
+
+      lenisRef.current?.stop();
+      setProjectTransition({
+        id,
+        href: targetHref,
+        slug: meta.slug,
+        title: meta.title,
+        code: meta.code,
+        subtitle: meta.subtitle,
+        coverImage: meta.coverImage,
+        direction: meta.direction ?? "forward",
+        phase: "entering",
+        origin,
+      });
+    },
+    [closeDeptDrawer, closeEnquiry, enterOxygen, pathname, router, scrollToTop, setMenuOpen]
+  );
+
+  const handleTransitionStartNavigate = useCallback(
+    (href: string, id: number) => {
+      if (transitionIdRef.current !== id) return;
+      if (transitionNavStartedRef.current === id) return;
+      transitionNavStartedRef.current = id;
+      router.push(href);
+    },
+    [router]
+  );
+
+  const handleTransitionExpandReady = useCallback(
+    (id: number) => {
+      if (transitionIdRef.current !== id) return;
+      transitionExpandDoneRef.current = id;
+      setProjectTransition((curr) => {
+        if (!curr || curr.id !== id || curr.phase !== "entering") return curr;
+        if (window.location.pathname === curr.href) {
+          return { ...curr, phase: "exiting" };
+        }
+        return curr;
+      });
+    },
+    []
+  );
+
+  const handleTransitionFinish = useCallback((id: number) => {
+    if (transitionFailSafeRef.current) {
+      clearTimeout(transitionFailSafeRef.current);
+      transitionFailSafeRef.current = null;
+    }
+    setProjectTransition((curr) => (curr && curr.id === id ? null : curr));
+    const s = stateRef.current;
+    if (!s.menuOpen && !s.enquiryOpen && !s.deptOpen && !s.gated) {
+      lenisRef.current?.start();
+    }
+    ScrollTrigger.refresh();
+  }, []);
+
+  useEffect(() => {
+    if (!projectTransition || projectTransition.phase !== "entering") return;
+    if (pathname !== projectTransition.href) return;
+    if (transitionExpandDoneRef.current !== projectTransition.id) return;
+
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setProjectTransition((curr) =>
+          curr && curr.id === projectTransition.id && curr.phase === "entering"
+            ? { ...curr, phase: "exiting" }
+            : curr
+        );
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+    };
+  }, [pathname, projectTransition]);
 
   useEffect(() => {
     if (pathname !== "/" && stateRef.current.gated) {
@@ -465,6 +618,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     window.addEventListener("hrun:update", onHrunUpdate);
 
     return () => {
+      if (transitionFailSafeRef.current) {
+        clearTimeout(transitionFailSafeRef.current);
+        transitionFailSafeRef.current = null;
+      }
       unsubSound();
       ro?.disconnect();
       window.removeEventListener("scroll", onScroll);
@@ -498,9 +655,17 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         showToast,
         scrollToTarget,
         scrollToTop,
+        navigateToProject,
+        isProjectTransitioning: projectTransition?.phase === "entering",
       }}
     >
       {children}
+      <ProjectTransitionOverlay
+        transition={projectTransition}
+        onStartNavigate={handleTransitionStartNavigate}
+        onExpandReady={handleTransitionExpandReady}
+        onFinishTransition={handleTransitionFinish}
+      />
       <div
         className={`toast ${toastVisible ? "is-on" : ""}`}
         role="status"

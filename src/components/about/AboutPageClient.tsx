@@ -263,10 +263,12 @@ export function AboutPageClient() {
           "-=0.45"
         );
 
-      // 2. 100svh Full-Height Pinned 3-Act Legacy Stage
-      const legacyEl = root.querySelector<HTMLElement>("[data-legacy-section]");
-      if (legacyEl) {
-        legacyStRef.current = ScrollTrigger.create({
+      // 2. Desktop-only 100svh Full-Height Pinned 3-Act Legacy Stage
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 961px)", () => {
+        const legacyEl = root.querySelector<HTMLElement>("[data-legacy-section]");
+        if (!legacyEl) return;
+        const st = ScrollTrigger.create({
           trigger: legacyEl,
           start: "top top",
           end: () => `+=${Math.round(window.innerHeight * 2.0)}`,
@@ -282,16 +284,32 @@ export function AboutPageClient() {
             setActiveChapter(idx);
           },
         });
-      }
+        legacyStRef.current = st;
+        return () => {
+          legacyStRef.current = null;
+          st.kill();
+        };
+      });
 
-      // 3. Founder & Pillars focus-blur reveal
-      gsap.from("[data-founder-item], [data-pillar-item]", {
+      // 3. Founder profile reveal (with separate pillars reveal below)
+      gsap.from("[data-founder-item]", {
         filter: "blur(12px)",
         opacity: 0,
-        duration: 0.8,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "filter",
+        scrollTrigger: { trigger: "[data-founder-section]", start: "top 82%", once: true },
+      });
+
+      gsap.from("[data-pillar-item]", {
+        filter: "blur(12px)",
+        opacity: 0,
+        duration: 0.75,
         stagger: 0.1,
         ease: "power3.out",
-        scrollTrigger: { trigger: "[data-founder-section]", start: "top 75%", once: true },
+        clearProps: "filter",
+        scrollTrigger: { trigger: "[data-pillars-block]", start: "top 84%", once: true },
       });
 
       // 4. HAFELE X KBP focus-blur reveal
@@ -301,7 +319,8 @@ export function AboutPageClient() {
         duration: 0.85,
         stagger: 0.1,
         ease: "power3.out",
-        scrollTrigger: { trigger: "[data-hafele-section]", start: "top 75%", once: true },
+        clearProps: "filter",
+        scrollTrigger: { trigger: "[data-hafele-section]", start: "top 82%", once: true },
       });
 
       // 5. Six-stage turnkey workflow reveal
@@ -311,7 +330,8 @@ export function AboutPageClient() {
         duration: 0.75,
         stagger: 0.07,
         ease: "power3.out",
-        scrollTrigger: { trigger: "[data-methodology-section]", start: "top 76%", once: true },
+        clearProps: "filter",
+        scrollTrigger: { trigger: "[data-methodology-section]", start: "top 82%", once: true },
       });
 
       // 6. Factories focus-blur reveal
@@ -321,7 +341,8 @@ export function AboutPageClient() {
         duration: 0.9,
         stagger: 0.12,
         ease: "power3.out",
-        scrollTrigger: { trigger: "[data-factories-section]", start: "top 75%", once: true },
+        clearProps: "filter",
+        scrollTrigger: { trigger: "[data-factories-section]", start: "top 82%", once: true },
       });
     }, root);
 
@@ -548,7 +569,7 @@ export function AboutPageClient() {
           </div>
         </div>
 
-        <div className={styles.pillarsBlock}>
+        <div className={styles.pillarsBlock} data-pillars-block="">
           <span className={styles.chapterTag}>Leadership Pillars</span>
           <div className={styles.pillarRule} />
           {LEADERSHIP_PILLARS.map((pillar) => (
@@ -607,6 +628,20 @@ export function AboutPageClient() {
               Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
               Thaltej, Ahmedabad — 380058
             </p>
+            <button
+              type="button"
+              className={styles.linkUnderline}
+              onClick={() =>
+                openEnquiry(
+                  "visit",
+                  "studio",
+                  "Custom Carpentry & Millwork",
+                  "HAFELE X KBP Experience Center Visit"
+                )
+              }
+            >
+              Book a Showroom Visit ↗
+            </button>
           </div>
 
           <div className={styles.hafeleMedia} data-hafele-item="">
@@ -680,10 +715,10 @@ export function AboutPageClient() {
           <div className={styles.collageWrap}>
             <figure className={styles.collageMain} data-collage-main="">
               <img
-                src="/assets/img/sty-materials-1080.webp"
-                alt="KBP Shilaj 5,500 sq. ft. flagship woodworking factory"
+                src="/assets/img/ar-house-of-the-sun-1080.webp"
+                alt="KBP Shilaj 5,500 sq. ft. flagship architectural woodworking facility"
                 width={1080}
-                height={1350}
+                height={720}
                 loading="lazy"
               />
             </figure>

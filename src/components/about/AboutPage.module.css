@@ -247,6 +247,7 @@
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--ice);
+  font-variant-numeric: tabular-nums;
 }
 
 .ledgerKey {
@@ -254,7 +255,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(245, 242, 236, 0.62);
+  color: rgba(245, 242, 236, 0.72);
 }
 
 /* ------------------------------------------------------------------ 2. OUR LEGACY (100SVH FULL-HEIGHT 3-ACT EDITORIAL PIN) */
@@ -482,7 +483,7 @@
 
 .founderPortraitFrame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   background: #1b1a18;
 }
@@ -502,7 +503,7 @@
   font-size: 0.64rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(245, 242, 236, 0.54);
+  color: rgba(245, 242, 236, 0.68);
 }
 
 .founderContent {
@@ -668,17 +669,17 @@
 }
 
 .hafeleAddress {
-  margin-top: 22px;
+  margin: 22px 0 18px;
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 1.55;
-  color: rgba(27, 25, 23, 0.66);
+  color: rgba(27, 25, 23, 0.72);
 }
 
 .hafeleMedia {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #ded7cd;
 }
@@ -732,12 +733,18 @@
 }
 
 .stageCell {
+  position: relative;
   padding: clamp(26px, 3.2vw, 40px);
   border-right: 1px solid var(--hair-light);
   border-bottom: 1px solid var(--hair-light);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  transition: background-color 0.35s var(--ease);
+}
+
+.stageCell:hover {
+  background: rgba(27, 25, 23, 0.035);
 }
 
 .stageNum {
@@ -746,6 +753,7 @@
   font-size: 2rem;
   line-height: 1;
   color: var(--kbp-red);
+  font-variant-numeric: tabular-nums;
 }
 
 .stageTitle {
@@ -788,7 +796,7 @@
 
 .collageMain {
   width: 82%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #23211e;
 }
@@ -805,8 +813,8 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 52%;
-  aspect-ratio: 4 / 5;
+  width: 46%;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 6px solid var(--obsidian-soft);
   background: #23211e;
@@ -975,7 +983,12 @@
   }
 
   .legacyStageBody {
-    min-height: 320px;
+    min-height: 0;
+  }
+
+  .legacyAct[data-active="true"] {
+    position: relative;
+    inset: auto;
   }
 }
 

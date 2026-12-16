@@ -7,10 +7,12 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type FocusEvent,
   type MouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -20,10 +22,13 @@ import {
   type ProjectSectorId,
 } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
+import { LayoutGrid } from "@/components/ui/layout-grid";
 import { soundEngine } from "@/lib/sound-engine";
 import styles from "./ProjectsPage.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const emptySubscribe = () => () => {};
 
@@ -37,24 +42,35 @@ function useIsClient() {
 
 const SECTOR_TABS: { id: "all" | ProjectSectorId; label: string }[] = [
   { id: "all", label: "All Commissions" },
-  { id: "pharma-healthcare", label: "Pharma & Healthcare" },
-  { id: "corporate-industrial", label: "Corporate & Industrial" },
-  { id: "real-estate", label: "Real Estate" },
-  { id: "hospitality-education", label: "Hospitality & Education" },
+  { id: "residential", label: "Residential" },
+  { id: "commercial", label: "Commercial" },
+  { id: "hospitality", label: "Hospitality" },
+  { id: "retail", label: "Retail" },
 ];
 
 const WIPER_LABELS = [
-  "Hallway · Stone & Lighting",
+  "Hall · Marble & Plaster",
   "Salon · Timber & Drapery",
   "Suite · Bespoke Millwork",
 ];
 
 const HERO_METRICS = [
   { num: "1.4M+", label: "Sq. Ft. Executed" },
-  { num: "04", label: "Industry Sectors" },
+  { num: "04", label: "Core Categories" },
   { num: "08", label: "Turnkey Disciplines" },
   { num: "1971.", label: "Ahmedabad & Pan-India" },
 ];
+
+function getUnifiedSpanClass(total: number, idx: number): string {
+  const isLastOdd = total % 2 === 1 && idx === total - 1;
+  if (isLastOdd) return "md:col-span-3";
+  const pairIdx = Math.floor(idx / 2);
+  const isPairSecond = idx % 2 === 1;
+  if (pairIdx % 2 === 0) {
+    return isPairSecond ? "col-span-1" : "md:col-span-2";
+  }
+  return isPairSecond ? "md:col-span-2" : "col-span-1";
+}
 
 function positionPopupElement(
   el: HTMLDivElement,
@@ -86,17 +102,18 @@ function positionPopupElement(
 
 export function ProjectsPageClient() {
   const isClient = useIsClient();
-  const { openEnquiry, scrollToTarget } = useHpad();
+  const router = useRouter();
+  const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const popupRef = useRef<HTMLDivElement | null>(null);
   const targetRef = useRef({ x: 0, y: 0 });
   const currentRef = useRef({ x: 0, y: 0, rot: 0 });
+  const lastTouchTimeRef = useRef(0);
   const rafRef = useRef<number>(0);
 
   const [sectorFilter, setSectorFilter] = useState<"all" | ProjectSectorId>("all");
   const [viewMode, setViewMode] = useState<"plates" | "index">("plates");
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [wiperIdx, setWiperIdx] = useState(0);
   const [wipePercent, setWipePercent] = useState(52);
   const [popup, setPopup] = useState<{
@@ -110,23 +127,15 @@ export function ProjectsPageClient() {
     return PROJECTS_CATALOG.filter((p) => p.sectorId === sectorFilter);
   }, [sectorFilter]);
 
-  const activeProject = useMemo(
-    () => PROJECTS_CATALOG.find((p) => p.slug === activeSlug) ?? null,
-    [activeSlug]
-  );
-
-  // Hash-based direct project opening after mount (prevents SSR hydration mismatch)
+  // Redirect legacy hash deep-links cleanly to dedicated /projects/[slug] route
   useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash.replace(/^#/, "");
-      if (!hash) return;
-      const match = PROJECTS_CATALOG.find((p) => p.slug === hash);
-      if (match) setActiveSlug(match.slug);
-    };
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, []);
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const match = PROJECTS_CATALOG.find((p) => p.slug === hash);
+    if (match) {
+      router.replace(`/projects/${match.slug}`);
+    }
+  }, [router]);
 
   // GSAP Hero & ScrollTrigger reveals
   useEffect(() => {
@@ -167,64 +176,13 @@ export function ProjectsPageClient() {
     return () => ctx.revert();
   }, []);
 
-  // Animate visible plates cleanly when switching filter or returning to plates mode
   useEffect(() => {
-    if (viewMode !== "plates" || !rootRef.current) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-plate-card]",
-        { opacity: 0, filter: "blur(12px)", y: 22 },
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          y: 0,
-          duration: 0.75,
-          stagger: 0.06,
-          ease: "power3.out",
-          clearProps: "filter,transform",
-        }
-      );
-    }, rootRef);
-
-    return () => ctx.revert();
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      window.dispatchEvent(new Event("hrun:update"));
+    });
+    return () => cancelAnimationFrame(rafId);
   }, [sectorFilter, viewMode]);
-
-  // Lenis pause & Escape handler while dossier is open
-  useEffect(() => {
-    const lenis = (window as unknown as {
-      __lenis?: { stop: () => void; start: () => void };
-    }).__lenis;
-    const unlockIfClear = () => {
-      const H = document.documentElement;
-      if (!H.classList.contains("sheet-open") && !H.classList.contains("menu-open")) {
-        lenis?.start();
-      }
-    };
-
-    if (activeProject) {
-      document.documentElement.classList.add("dview-open");
-      lenis?.stop();
-    } else {
-      document.documentElement.classList.remove("dview-open");
-      unlockIfClear();
-    }
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && activeProject) {
-        setActiveSlug(null);
-        soundEngine.play("close", { vol: 0.35 });
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.documentElement.classList.remove("dview-open");
-      unlockIfClear();
-    };
-  }, [activeProject]);
 
   // Floating hover popup animation loop for Index view
   useEffect(() => {
@@ -279,13 +237,17 @@ export function ProjectsPageClient() {
     rafRef.current = requestAnimationFrame(tick);
   }, []);
 
-  const openIndexPopup = (project: ProjectRecord, e: MouseEvent<HTMLButtonElement>) => {
+  const openIndexPopupAt = (
+    project: ProjectRecord,
+    x: number,
+    y: number
+  ) => {
     const wasClosed = !popup.open;
-    targetRef.current = { x: e.clientX, y: e.clientY };
+    targetRef.current = { x, y };
     if (wasClosed) {
-      currentRef.current = { x: e.clientX, y: e.clientY, rot: 0 };
+      currentRef.current = { x, y, rot: 0 };
       if (popupRef.current) {
-        positionPopupElement(popupRef.current, e.clientX, e.clientY, 0);
+        positionPopupElement(popupRef.current, x, y, 0);
       }
     }
     if (popup.key !== project.slug || wasClosed) {
@@ -295,34 +257,38 @@ export function ProjectsPageClient() {
     syncRaf();
   };
 
-  const openProjectDossier = (slug: string) => {
-    soundEngine.play("open", { vol: 0.4 });
+  const openIndexPopup = (project: ProjectRecord, e: MouseEvent<HTMLButtonElement>) => {
+    if (Date.now() - lastTouchTimeRef.current < 600) return;
+    openIndexPopupAt(project, e.clientX, e.clientY);
+  };
+
+  const handleIndexFocus = (
+    project: ProjectRecord,
+    e: FocusEvent<HTMLButtonElement>
+  ) => {
+    if (!e.currentTarget.matches(":focus-visible")) return;
+    const arrow = e.currentTarget.querySelector<HTMLElement>(`.${styles.indexArrow}`);
+    const rect = (arrow ?? e.currentTarget).getBoundingClientRect();
+    openIndexPopupAt(project, rect.left + rect.width / 2, rect.top);
+  };
+
+  const openProjectPage = (
+    project: ProjectRecord,
+    sourceEl?: HTMLElement | null
+  ) => {
     setPopup((prev) => (prev.open ? { ...prev, open: false } : prev));
-    setActiveSlug(slug);
-    window.history.replaceState(null, "", `#${slug}`);
+    navigateToProject(
+      {
+        slug: project.slug,
+        title: project.title,
+        code: project.code,
+        subtitle: `${project.sectorLabel} · ${project.location}`,
+        coverImage: project.coverImage,
+        direction: "forward",
+      },
+      sourceEl
+    );
   };
-
-  const closeProjectDossier = () => {
-    soundEngine.play("close", { vol: 0.35 });
-    setActiveSlug(null);
-    window.history.replaceState(null, "", window.location.pathname);
-  };
-
-  const activeIdx = activeProject
-    ? PROJECTS_CATALOG.findIndex((p) => p.slug === activeProject.slug)
-    : -1;
-  const prevProject =
-    activeIdx >= 0
-      ? PROJECTS_CATALOG[
-          (activeIdx - 1 + PROJECTS_CATALOG.length) % PROJECTS_CATALOG.length
-        ]
-      : null;
-  const nextProject =
-    activeIdx >= 0
-      ? PROJECTS_CATALOG[(activeIdx + 1) % PROJECTS_CATALOG.length]
-      : null;
-
-  const activeWipePair = BEFORE_AFTER_PAIRS[wiperIdx] ?? BEFORE_AFTER_PAIRS[0];
 
   return (
     <div ref={rootRef} className={styles.page}>
@@ -343,7 +309,7 @@ export function ProjectsPageClient() {
 
         <div className={styles.heroMetaBar} data-hero-meta="">
           <span>KBP Interior · Built Monograph 1971—2026</span>
-          <span>Pharmaceuticals · Corporate · Real Estate · Hospitality</span>
+          <span>Residential · Commercial · Hospitality · Retail</span>
         </div>
 
         <div className={styles.heroCenter}>
@@ -368,8 +334,8 @@ export function ProjectsPageClient() {
 
           <div className={styles.heroRightCol} data-hero-copy="">
             <p className={styles.heroSummary}>
-              Turnkey interiors, corporate campuses, healthcare sanctuaries, and
-              hospitality pavilions executed from technical drawing through
+              Luxury residences, corporate workspaces, hospitality venues, and
+              flagship retail showrooms executed from technical drawing through
               workshop millwork and zero-snag handover.
             </p>
             <div className={styles.heroActions}>
@@ -461,61 +427,48 @@ export function ProjectsPageClient() {
         </div>
 
         {viewMode === "plates" ? (
-          <div className={styles.platesGrid}>
-            {filteredProjects.map((project, index) => {
-              const spanClass =
-                index % 2 === 0
-                  ? project.aspect === "wide"
-                    ? styles.plateWide
-                    : styles.plateTall
-                  : project.aspect === "tall"
-                    ? styles.plateTall
-                    : styles.plateWide;
-
-              return (
-                <article
-                  key={project.slug}
-                  className={`${styles.plateCard} ${spanClass}`}
-                  data-plate-card=""
-                >
-                  <button
-                    type="button"
-                    className={styles.plateTrigger}
-                    data-cursor="Inspect"
-                    onClick={() => openProjectDossier(project.slug)}
-                  >
-                    <div className={styles.plateTopBar}>
-                      <span>{project.code}</span>
-                      <span>
-                        {project.year} · {project.location}
+          <div className={styles.layoutGridWrap}>
+            <div key={sectorFilter} className={styles.layoutGridSurface}>
+              <LayoutGrid
+                className="p-0 max-w-none h-auto auto-rows-[clamp(245px,33svh,350px)]"
+                cards={filteredProjects.map((project, idx) => ({
+                  id: idx + 1,
+                  className: getUnifiedSpanClass(filteredProjects.length, idx),
+                  thumbnail: project.coverImage,
+                  overlay: (
+                    <div className={styles.plateOverlay}>
+                      <span className={styles.plateOverlayMeta}>
+                        {project.code} · {project.location}
                       </span>
-                    </div>
-
-                    <div className={styles.plateFrame}>
-                      <img
-                        src={project.coverImage}
-                        alt={project.coverAlt}
-                        className={styles.plateImg}
-                        loading={index < 2 ? "eager" : "lazy"}
-                        decoding="async"
-                      />
-                    </div>
-
-                    <div className={styles.plateBody}>
-                      <div className={styles.plateTitleRow}>
-                        <h2 className={styles.plateTitle}>{project.title}</h2>
-                        <span className={styles.plateArea}>{project.area}</span>
-                      </div>
-                      <p className={styles.plateSummary}>{project.summary}</p>
-                      <div className={styles.plateMetaFoot}>
-                        <span>{project.sectorLabel}</span>
-                        <span>Inspect Dossier ↗</span>
+                      <div className={styles.plateOverlayRow}>
+                        <span className={styles.plateOverlayTitle}>
+                          {project.title}
+                        </span>
+                        <span className={styles.plateOverlayArrow} aria-hidden="true">
+                          Explore ↗
+                        </span>
                       </div>
                     </div>
-                  </button>
-                </article>
-              );
-            })}
+                  ),
+                  content: (
+                    <div>
+                      <p className={styles.layoutGridKicker}>
+                        {project.code} · {project.sectorLabel} · {project.location}
+                      </p>
+                      <p className="font-bold md:text-4xl text-xl text-white">
+                        {project.title}
+                      </p>
+                    </div>
+                  ),
+                }))}
+                onCardClick={(card, el) => {
+                  const clickedProject = filteredProjects[card.id - 1];
+                  if (clickedProject) {
+                    openProjectPage(clickedProject, el);
+                  }
+                }}
+              />
+            </div>
           </div>
         ) : (
           <ul
@@ -529,16 +482,23 @@ export function ProjectsPageClient() {
                 <button
                   type="button"
                   className={styles.indexRow}
+                  onTouchStart={() => {
+                    lastTouchTimeRef.current = Date.now();
+                  }}
                   onMouseEnter={(e) => openIndexPopup(project, e)}
                   onMouseMove={(e) => {
-                    if (!popup.open) return;
+                    if (Date.now() - lastTouchTimeRef.current < 600 || !popup.open) return;
                     targetRef.current = { x: e.clientX, y: e.clientY };
                     syncRaf();
                   }}
                   onMouseLeave={() =>
                     setPopup((prev) => (prev.open ? { ...prev, open: false } : prev))
                   }
-                  onClick={() => openProjectDossier(project.slug)}
+                  onFocus={(e) => handleIndexFocus(project, e)}
+                  onBlur={() =>
+                    setPopup((prev) => (prev.open ? { ...prev, open: false } : prev))
+                  }
+                  onClick={() => openProjectPage(project)}
                 >
                   <span className={styles.indexCode}>{project.code}</span>
                   <span className={styles.indexTitle}>{project.title}</span>
@@ -584,22 +544,46 @@ export function ProjectsPageClient() {
             setWipePercent(Math.round(pct));
           }}
         >
-          <img
-            src={activeWipePair.beforeSrc}
-            alt={activeWipePair.beforeAlt}
-            className={styles.wiperImg}
-            loading="lazy"
-          />
+          {BEFORE_AFTER_PAIRS.map((pair, idx) => {
+            const isActive = wiperIdx === idx;
+            return (
+              <div
+                key={`before-${pair.id}`}
+                className={styles.wiperSlide}
+                data-active={isActive ? "true" : "false"}
+                aria-hidden={!isActive}
+              >
+                <img
+                  src={pair.beforeSrc}
+                  alt={isActive ? pair.beforeAlt : ""}
+                  className={styles.wiperImg}
+                  loading="eager"
+                />
+              </div>
+            );
+          })}
           <div
             className={styles.wiperAfterLayer}
             style={{ clipPath: `inset(0 0 0 ${wipePercent}%)` }}
           >
-            <img
-              src={activeWipePair.afterSrc}
-              alt={activeWipePair.afterAlt}
-              className={styles.wiperImg}
-              loading="lazy"
-            />
+            {BEFORE_AFTER_PAIRS.map((pair, idx) => {
+              const isActive = wiperIdx === idx;
+              return (
+                <div
+                  key={`after-${pair.id}`}
+                  className={styles.wiperSlide}
+                  data-active={isActive ? "true" : "false"}
+                  aria-hidden={!isActive}
+                >
+                  <img
+                    src={pair.afterSrc}
+                    alt={isActive ? pair.afterAlt : ""}
+                    className={styles.wiperImg}
+                    loading="eager"
+                  />
+                </div>
+              );
+            })}
           </div>
 
           <div
@@ -622,6 +606,7 @@ export function ProjectsPageClient() {
 
           <div className={styles.wiperTags}>
             <span className={styles.wiperTag}>On site · Civil &amp; MEP</span>
+            <span className={styles.wiperTag}>{wipePercent}%</span>
             <span className={styles.wiperTag}>Handed over · Turnkey</span>
           </div>
         </div>
@@ -706,140 +691,6 @@ export function ProjectsPageClient() {
                     />
                   </div>
                 </div>
-              </div>
-            )}
-          </div>,
-          document.body
-        )}
-
-      {/* Interactive Case Study Dossier Overlay */}
-      {isClient &&
-        activeProject &&
-        createPortal(
-          <div
-            className={styles.dossier}
-            data-theme="night"
-            data-studio="design"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="dossier-title"
-          >
-            <div className={styles.dossierTop}>
-              <span className={styles.dossierCrumb}>
-                {activeProject.code} · {activeProject.sectorLabel}
-              </span>
-              <button
-                type="button"
-                className={styles.dossierClose}
-                onClick={closeProjectDossier}
-                aria-label="Close project dossier"
-              >
-                Close ×
-              </button>
-            </div>
-
-            <div className={styles.dossierBody}>
-              <div className={styles.dossierLeft}>
-                <h2 id="dossier-title" className={styles.dossierTitle}>
-                  {activeProject.title}
-                </h2>
-
-                <div className={styles.dossierSpecs}>
-                  <div className={styles.dossierSpecCell}>
-                    <span className={styles.dossierSpecKey}>Location</span>
-                    <span className={styles.dossierSpecVal}>
-                      {activeProject.location}
-                    </span>
-                  </div>
-                  <div className={styles.dossierSpecCell}>
-                    <span className={styles.dossierSpecKey}>Executed Area</span>
-                    <span className={styles.dossierSpecVal}>
-                      {activeProject.area}
-                    </span>
-                  </div>
-                  <div className={styles.dossierSpecCell}>
-                    <span className={styles.dossierSpecKey}>Completion</span>
-                    <span className={styles.dossierSpecVal}>
-                      {activeProject.year}
-                    </span>
-                  </div>
-                  <div className={styles.dossierSpecCell}>
-                    <span className={styles.dossierSpecKey}>Contract Mode</span>
-                    <span className={styles.dossierSpecVal}>
-                      {activeProject.delivery}
-                    </span>
-                  </div>
-                </div>
-
-                <p className={styles.dossierBrief}>{activeProject.brief}</p>
-
-                <div>
-                  <span className={styles.dossierSpecKey}>
-                    Integrated Scope Executed
-                  </span>
-                  <ul
-                    className={styles.dossierDisciplines}
-                    style={{ marginTop: 12 }}
-                  >
-                    {activeProject.disciplines.map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <button
-                    type="button"
-                    className={styles.linkUnderline}
-                    onClick={() => {
-                      const title = activeProject.title;
-                      closeProjectDossier();
-                      openEnquiry(
-                        "turnkey",
-                        "studio",
-                        "Full Turnkey Package",
-                        title
-                      );
-                    }}
-                  >
-                    Enquire About a Similar Commission ↗
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.dossierRight}>
-                {activeProject.gallery.map((plate) => (
-                  <figure key={plate.caption} className={styles.dossierPlate}>
-                    <img
-                      src={plate.src}
-                      alt={plate.alt}
-                      className={styles.dossierPlateImg}
-                      loading="eager"
-                    />
-                    <figcaption className={styles.dossierPlateCap}>
-                      {plate.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-
-            {prevProject && nextProject && (
-              <div className={styles.dossierNav}>
-                <button
-                  type="button"
-                  className={styles.dossierNavBtn}
-                  onClick={() => openProjectDossier(prevProject.slug)}
-                >
-                  ← {prevProject.title}
-                </button>
-                <button
-                  type="button"
-                  className={styles.dossierNavBtn}
-                  onClick={() => openProjectDossier(nextProject.slug)}
-                >
-                  {nextProject.title} →
-                </button>
               </div>
             )}
           </div>,

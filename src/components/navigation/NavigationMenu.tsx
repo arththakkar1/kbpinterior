@@ -1,16 +1,25 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { MENU_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { HopText } from "@/components/ui/HopText";
+import styles from "./NavigationMenu.module.css";
 
 export function NavigationMenu() {
+  const pathname = usePathname();
   const router = useRouter();
-  const { menuOpen, setMenuOpen, openEnquiry, scrollToTarget, soundOn, toggleSound } =
-    useHpad();
+  const {
+    menuOpen,
+    setMenuOpen,
+    openEnquiry,
+    scrollToTarget,
+    scrollToTop,
+    soundOn,
+    toggleSound,
+  } = useHpad();
   const menuRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const footRef = useRef<HTMLDivElement>(null);
@@ -108,14 +117,21 @@ export function NavigationMenu() {
 
   return (
     <div ref={menuRef} className="menu" id="menu" aria-hidden={!menuOpen}>
-      <nav ref={navRef} className="menu-nav" aria-label="Menu">
-        {MENU_LINKS.map((item) => {
+      <nav ref={navRef} className={styles.nav} aria-label="Menu">
+        {MENU_LINKS.map((item, idx) => {
           const isExternal = item.href.startsWith("http");
+          const isCurrent =
+            item.href === "/"
+              ? pathname === "/"
+              : !isExternal && !item.enquiryTab && pathname === item.href;
+
           return (
             <a
               key={item.label}
               href={item.href}
+              className={styles.link}
               aria-label={item.label}
+              aria-current={isCurrent ? "page" : undefined}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
               onClick={(e) => {
@@ -123,6 +139,11 @@ export function NavigationMenu() {
                   e.preventDefault();
                   setMenuOpen(false);
                   openEnquiry(item.enquiryTab);
+                } else if (item.href === "/") {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  if (pathname === "/") scrollToTop();
+                  else router.push("/");
                 } else if (!isExternal && item.href.startsWith("#")) {
                   e.preventDefault();
                   setMenuOpen(false);
@@ -134,7 +155,30 @@ export function NavigationMenu() {
                 }
               }}
             >
-              <HopText text={item.label} />
+              <span className={styles.linkLeft}>
+                <span className={styles.num} aria-hidden="true">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className={styles.labelWrap}>
+                  <HopText text={item.label} />
+                </span>
+              </span>
+              <span className={styles.arrow} aria-hidden="true">
+                <svg
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                    stroke="currentColor"
+                    strokeWidth="0.9"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              </span>
             </a>
           );
         })}

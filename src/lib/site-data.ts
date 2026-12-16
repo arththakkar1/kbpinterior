@@ -65,15 +65,28 @@ export interface ClientSector {
 }
 
 export type ProjectSectorId =
-  | "pharma-healthcare"
-  | "corporate-industrial"
-  | "real-estate"
-  | "hospitality-education";
+  | "residential"
+  | "commercial"
+  | "hospitality"
+  | "retail";
+
+export type ProjectHighlightCode = "RES" | "COM" | "HSP" | "RTL";
+
+export interface ProjectCategoryMeta {
+  id: ProjectSectorId;
+  code: ProjectHighlightCode;
+  title: string;
+  description: string;
+}
+
+export type BentoSpan = "hero" | "tall" | "wide" | "square" | "panorama";
 
 export interface ProjectGalleryPlate {
   src: string;
   alt: string;
   caption: string;
+  tag: "Architecture" | "Interiors" | "Millwork & Craft" | "Styling & MEP";
+  span: BentoSpan;
 }
 
 export interface ProjectRecord {
@@ -81,6 +94,7 @@ export interface ProjectRecord {
   code: string;
   title: string;
   sectorId: ProjectSectorId;
+  sectorCode: ProjectHighlightCode;
   sectorLabel: string;
   location: string;
   area: string;
@@ -147,30 +161,17 @@ export interface TurnkeyDiscipline {
 }
 
 export const MENU_LINKS: NavItem[] = [
-  { label: "Home", href: "#top" },
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Departments", href: "#departments" },
   { label: "Projects", href: "/projects" },
-  { label: "Realty", href: "#realty" },
-  { label: "Construction", href: "#construction" },
-  { label: "Clients", href: "#clients" },
-  { label: "Visions", href: "https://hpad.co.in/visions/" },
-  { label: "Learning", href: "#learning" },
-  { label: "Oxygen", href: "#enquire" },
-  { label: "Enquire", href: "#enquire", enquiryTab: "design" },
+  { label: "Contact us", href: "#enquire", enquiryTab: "design" },
 ];
 
 export const FOOTER_LINKS: NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Departments", href: "#departments" },
   { label: "Projects", href: "/projects" },
-  { label: "Clients", href: "#clients" },
-  { label: "Oxygen", href: "#enquire" },
-  { label: "Art", href: "https://hpad.co.in/art.html" },
-  { label: "Visions", href: "https://hpad.co.in/visions/" },
-  { label: "Learning", href: "#learning" },
-  { label: "Career", href: "https://hpad.co.in/career.html" },
-  { label: "Contact", href: "#enquire" },
+  { label: "Contact us", href: "#enquire", enquiryTab: "design" },
 ];
 
 export const HERO_CONFIG = {
@@ -564,7 +565,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     slug: "ks-verandah",
     name: "K's Verandah",
     code: "KBP-131",
-    href: "/projects#ks-verandah",
+    href: "/projects",
     image: "/assets/img/wk-ks-verandah-1080.webp",
     alt: "Tables in a planted court beside a glass pavilion.",
     width: 1080,
@@ -575,7 +576,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     slug: "the-spring-fields",
     name: "The Spring Fields",
     code: "KBP-088",
-    href: "/projects#the-spring-fields",
+    href: "/projects",
     image: "/assets/img/wk-spring-fields-1080.webp",
     alt: "A timber house across the lawn at dusk, every room lit.",
     width: 1080,
@@ -583,10 +584,10 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     fx: 0.5,
   },
   {
-    slug: "green-palace",
-    name: "Green Palace",
+    slug: "eris-atrium",
+    name: "Eris Atrium",
     code: "KBP-108",
-    href: "/projects#eris-atrium",
+    href: "/projects",
     image: "/assets/img/wk-green-palace-stair-1080.webp",
     alt: "A black stair curving up through a white hall.",
     width: 1080,
@@ -597,7 +598,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     slug: "house-of-verandahs",
     name: "House of Verandahs",
     code: "KBP-074",
-    href: "/projects#house-of-verandahs",
+    href: "/projects",
     image: "/assets/img/work-house-of-verandahs-1080.webp",
     alt: "A lit house across the lawn at night, deep verandahs glowing.",
     width: 1080,
@@ -608,7 +609,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     slug: "green-hills",
     name: "Green Hills",
     code: "KBP-092",
-    href: "/projects#green-hills",
+    href: "/projects",
     image: "/assets/img/wk-green-hills-1080.webp",
     alt: "A long pool court lit at dusk, the house open on both sides.",
     width: 1080,
@@ -619,7 +620,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     slug: "the-garden-pavilion-house",
     name: "The Garden Pavilion House",
     code: "KBP-073",
-    href: "/projects#the-garden-pavilion-house",
+    href: "/projects",
     image: "/assets/img/wk-garden-pavilion-1080.webp",
     alt: "A pavilion across a still pool at dusk.",
     width: 1080,
@@ -924,13 +925,45 @@ export const TURNKEY_BUDGETS = [
   { value: "Above 5 crore", label: "5 cr +" },
 ] as const;
 
+export const PROJECT_CATEGORIES: ProjectCategoryMeta[] = [
+  {
+    id: "residential",
+    code: "RES",
+    title: "RESIDENTIAL",
+    description:
+      "Completed luxury villas, bungalows, apartments/penthouses, sample flats/experience centers, modular kitchens, and custom wardrobes.",
+  },
+  {
+    id: "commercial",
+    code: "COM",
+    title: "COMMERCIAL",
+    description:
+      "Completed corporate offices, executive cabins, boardrooms, IT/co-working spaces, clinics/institutional fit-outs, and commercial workspaces.",
+  },
+  {
+    id: "hospitality",
+    code: "HSP",
+    title: "HOSPITALITY",
+    description:
+      "Completed cafes, restaurants/lounges, bars, clubhouses, resorts, and permanent party plot / open-air venue infrastructure (like Aman Party Plot).",
+  },
+  {
+    id: "retail",
+    code: "RTL",
+    title: "RETAIL",
+    description:
+      "Completed showrooms, flagship stores, jewelry/garment/eyewear/auto display spaces, and retail fixtures.",
+  },
+];
+
 export const PROJECTS_CATALOG: ProjectRecord[] = [
   {
     slug: "ks-verandah",
     code: "KBP-131",
     title: "K's Verandah",
-    sectorId: "hospitality-education",
-    sectorLabel: "Hospitality, Lifestyle & Education",
+    sectorId: "hospitality",
+    sectorCode: "HSP",
+    sectorLabel: "Hospitality",
     location: "Ahmedabad",
     area: "14,500 sq. ft.",
     year: "2025",
@@ -939,7 +972,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     coverAlt: "Planted courtyard pavilion with glazed hospitality facade lit at dusk.",
     aspect: "wide",
     summary:
-      "Glass-walled courtyard dining pavilion uniting outdoor planted terraces with bespoke teak joinery and concealed environmental services.",
+      "Glass-walled courtyard cafe and dining lounge uniting planted terraces with bespoke teak joinery and concealed environmental services.",
     brief:
       "Executed end-to-end as a turnkey hospitality commission, uniting civil stone paving, acoustic ceiling planes, dimmable warm luminaires, custom dining tables, and landscaped court transitions under single-point site delivery.",
     disciplines: [
@@ -955,16 +988,50 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/assets/img/wk-ks-verandah-1080.webp",
         alt: "K's Verandah planted courtyard pavilion at dusk",
         caption: "Plate 01 · Glazed pavilion opening into the planted court",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/st-pond-dining-1080.webp",
         alt: "Bespoke dining tables and brass chandeliers overlooking garden pond",
         caption: "Plate 02 · Custom dining furniture and brass luminaire installation",
+        tag: "Styling & MEP",
+        span: "wide",
       },
       {
         src: "/assets/img/la-pavilion-court-1080.webp",
         alt: "Colonnaded hospitality perimeter and stone threshold",
         caption: "Plate 03 · Perimeter colonnade and outdoor paving alignment",
+        tag: "Architecture",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/ba2-after-1080.webp",
+        alt: "Full-height sheer drapery and tailored lounge upholstery",
+        caption: "Plate 04 · Linen drapery pockets and acoustic lounge seating",
+        tag: "Styling & MEP",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/in-tree-court-living-1080.webp",
+        alt: "Teak soffit joinery and custom wall paneling",
+        caption: "Plate 05 · Workshop-milled teak ceiling and perimeter paneling",
+        tag: "Millwork & Craft",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/sty-materials-1080.webp",
+        alt: "Material palette combining natural stone, timber veneers, and brass",
+        caption: "Plate 06 · Curated veneer, brass hardware, and stone schedule",
+        tag: "Millwork & Craft",
+        span: "square",
+      },
+      {
+        src: "/assets/img/la-tree-court-1080.webp",
+        alt: "Shaded outdoor dining court nestled beneath mature trees",
+        caption: "Plate 07 · Garden court hardscape and exterior hospitality glow",
+        tag: "Interiors",
+        span: "panorama",
       },
     ],
   },
@@ -972,8 +1039,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     slug: "eris-atrium",
     code: "KBP-108",
     title: "Eris Lifesciences Atrium",
-    sectorId: "pharma-healthcare",
-    sectorLabel: "Pharmaceuticals & Healthcare",
+    sectorId: "commercial",
+    sectorCode: "COM",
+    sectorLabel: "Commercial",
     location: "Ahmedabad",
     area: "42,000 sq. ft.",
     year: "2025",
@@ -982,7 +1050,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     coverAlt: "Double-height marble foyer and sculptural stair hall.",
     aspect: "tall",
     summary:
-      "Double-height pharmaceutical headquarters atrium engineered for acoustic calm, monolithic stone precision, and executive arrival.",
+      "Double-height corporate headquarters atrium, executive cabins, and acoustic boardrooms finished in monolithic stone.",
     brief:
       "Executed across multi-floor corporate offices and executive suites with book-matched stone flooring, concealed sprinkler and HVAC diffusers, custom veneered boardrooms, and architectural stair detailing.",
     disciplines: [
@@ -998,16 +1066,50 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/assets/img/in-sun-hall-1080.webp",
         alt: "Double-height marble headquarters foyer",
         caption: "Plate 01 · Main arrival hall with book-matched marble floor",
-      },
-      {
-        src: "/assets/img/wk-green-palace-stair-1080.webp",
-        alt: "Sculptural curved staircase inside bright hall",
-        caption: "Plate 02 · Fabricated helical stair and balustrade detailing",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/lens-photo-1080.webp",
         alt: "Glazed corporate volume illuminated at blue hour",
-        caption: "Plate 03 · Evening illumination and curtain-wall integration",
+        caption: "Plate 02 · Evening illumination and curtain-wall integration",
+        tag: "Architecture",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/dept3-interior-1080.webp",
+        alt: "Minimalist executive dining hall with acoustic ceiling plane",
+        caption: "Plate 03 · Executive dining gallery and recessed linear diffusers",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/wk-green-palace-stair-1080.webp",
+        alt: "Sculptural curved staircase inside bright hall",
+        caption: "Plate 04 · Fabricated helical stair and balustrade detailing",
+        tag: "Millwork & Craft",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/in-pavilion-vault-1080.webp",
+        alt: "Soft vaulted reception lounge in warm lime plaster",
+        caption: "Plate 05 · Acoustic ceiling vaulting and indirect grazing light",
+        tag: "Styling & MEP",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/vis-photo-3d-1080.webp",
+        alt: "Detailed spatial coordination model prior to fabrication",
+        caption: "Plate 06 · 3D shop-drawing coordination prior to site execution",
+        tag: "Styling & MEP",
+        span: "square",
+      },
+      {
+        src: "/assets/img/ar-longview-1080.webp",
+        alt: "Integrated corporate facade and landscape plaza",
+        caption: "Plate 07 · Executive forecourt stone work and architectural massing",
+        tag: "Interiors",
+        span: "panorama",
       },
     ],
   },
@@ -1015,8 +1117,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     slug: "house-of-verandahs",
     code: "KBP-074",
     title: "House of Verandahs",
-    sectorId: "real-estate",
-    sectorLabel: "Real Estate & Infrastructure",
+    sectorId: "residential",
+    sectorCode: "RES",
+    sectorLabel: "Residential",
     location: "Shilaj, Ahmedabad",
     area: "28,000 sq. ft.",
     year: "2024",
@@ -1025,7 +1128,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     coverAlt: "Illuminated residence across manicured lawn with deep cantilevered verandahs.",
     aspect: "wide",
     summary:
-      "Deep-shaded private residence uniting factory-milled Burmese teak ceilings with expansive natural stone verandahs and soft furnishings.",
+      "Luxury private villa uniting factory-milled Burmese teak ceilings, modular kitchens, custom wardrobes, and stone verandahs.",
     brief:
       "Translated technical architectural drawings directly into factory-fabricated millwork, synchronized indirect cove lighting, motorized drapery pockets, and custom residential furniture across every living suite.",
     disciplines: [
@@ -1041,16 +1144,50 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/assets/img/work-house-of-verandahs-1080.webp",
         alt: "House of Verandahs at dusk",
         caption: "Plate 01 · Illuminated deep verandahs opening onto the garden lawn",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/in-tree-court-living-1080.webp",
         alt: "Timber ceiling carpentry and custom living millwork",
         caption: "Plate 02 · Workshop-fabricated timber ceiling and living joinery",
+        tag: "Millwork & Craft",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/in-spring-bedroom-1080.webp",
+        alt: "Master suite joinery and warm oak paneling",
+        caption: "Plate 03 · Master suite wardrobe wall and concealed door frames",
+        tag: "Interiors",
+        span: "wide",
       },
       {
         src: "/assets/img/ba2-after-1080.webp",
         alt: "Tailored lounge upholstery and linen drapery",
-        caption: "Plate 03 · Final soft furnishings, rugs, and garden glazing",
+        caption: "Plate 04 · Final soft furnishings, rugs, and garden glazing",
+        tag: "Styling & MEP",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/st-green-hills-bed-1080.webp",
+        alt: "Four-poster solid teak bed and garden suite threshold",
+        caption: "Plate 05 · Garden suite furniture assembly and sheer textiles",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/ba1-after-1080.webp",
+        alt: "Bespoke entrance alcove with sculpted brass lighting",
+        caption: "Plate 06 · Artisan mineral paint finish and bronze fixtures",
+        tag: "Millwork & Craft",
+        span: "square",
+      },
+      {
+        src: "/assets/img/oxygen-garden-1080.webp",
+        alt: "Manicured garden facade viewed at twilight",
+        caption: "Plate 07 · Integrated exterior lighting across landscape lawns",
+        tag: "Architecture",
+        span: "panorama",
       },
     ],
   },
@@ -1058,8 +1195,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     slug: "torrent-campus",
     code: "KBP-119",
     title: "Torrent Corporate Wing",
-    sectorId: "pharma-healthcare",
-    sectorLabel: "Pharmaceuticals & Healthcare",
+    sectorId: "commercial",
+    sectorCode: "COM",
+    sectorLabel: "Commercial",
     location: "Gandhinagar",
     area: "65,000 sq. ft.",
     year: "2024",
@@ -1068,7 +1206,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     coverAlt: "Long-span corporate architectural facade and stone plazas.",
     aspect: "tall",
     summary:
-      "Enterprise-scale pharmaceutical office wing delivering precision modular workstations, data cabling, and clean mineral plaster walls.",
+      "Enterprise-scale corporate workspace delivering modular workstations, IT infrastructure, executive cabins, and mineral walls.",
     brief:
       "Managed phased vendor sequencing, bulk panel processing from our Gota Meldi Estate unit, structured server infrastructure, and zero-snag milestone handovers across operational wings.",
     disciplines: [
@@ -1084,36 +1222,71 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/assets/img/ar-longview-1080.webp",
         alt: "Corporate campus architecture and masonry volumes",
         caption: "Plate 01 · Integrated corporate shell and landscape approach",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/dept3-interior-1080.webp",
         alt: "Minimalist executive dining and acoustic ceiling plane",
         caption: "Plate 02 · Executive dining hall and concealed linear HVAC",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/learn-studio-1080.webp",
+        alt: "Collaborative executive worktables and timber storage",
+        caption: "Plate 03 · Bulk panel processing and modular workstation wing",
+        tag: "Millwork & Craft",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/ba3-after-1080.webp",
+        alt: "Precision wall panelling and recessed task luminaire detail",
+        caption: "Plate 04 · Acoustic wall cladding and concealed data risers",
+        tag: "Styling & MEP",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/mod-elevated-1080.webp",
+        alt: "Elevated timber deck overlooking campus landscape",
+        caption: "Plate 05 · Outdoor break-out pavilion and structural steel deck",
+        tag: "Architecture",
+        span: "wide",
       },
       {
         src: "/assets/img/sty-materials-1080.webp",
         alt: "Approved architectural veneer and stone palette",
-        caption: "Plate 03 · Signed-off material board across veneers and metals",
+        caption: "Plate 06 · Signed-off material board across veneers and metals",
+        tag: "Millwork & Craft",
+        span: "square",
+      },
+      {
+        src: "/assets/img/dept3-architecture-1080.webp",
+        alt: "Monolithic circulation gallery connecting corporate wings",
+        caption: "Plate 07 · Clean mineral corridors and architectural glazing",
+        tag: "Interiors",
+        span: "panorama",
       },
     ],
   },
   {
     slug: "green-hills",
     code: "KBP-092",
-    title: "Green Hills Industrial Pavilion",
-    sectorId: "corporate-industrial",
-    sectorLabel: "Corporate, Automotive & Industrial",
+    title: "Green Hills Auto & Display Showroom",
+    sectorId: "retail",
+    sectorCode: "RTL",
+    sectorLabel: "Retail",
     location: "Ahmedabad",
     area: "34,000 sq. ft.",
     year: "2024",
     delivery: "Full Turnkey (01–08)",
     coverImage: "/assets/img/wk-green-hills-1080.webp",
-    coverAlt: "Wide-span illuminated pavilion fronting reflective pool court.",
+    coverAlt: "Wide-span illuminated showroom pavilion fronting reflective pool court.",
     aspect: "wide",
     summary:
-      "Executive showroom and engineering experience centre built around long-span steel geometry, precision stone floors, and warm lighting.",
+      "Flagship automotive and lifestyle showroom built around long-span display bays, precision stone floors, and bespoke fixtures.",
     brief:
-      "Coordinated high-bay MEP distributions, acoustic glass conference cabins, custom reception monoliths, and outdoor courtyard lighting with strict schedule adherence.",
+      "Coordinated high-bay showroom lighting rigs, bespoke display fixtures, customer lounges, custom reception monoliths, and outdoor forecourt lighting with strict schedule adherence.",
     disciplines: [
       "Space Planning & Design",
       "Civil & Structural Modifications",
@@ -1125,38 +1298,73 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     gallery: [
       {
         src: "/assets/img/wk-green-hills-1080.webp",
-        alt: "Green Hills illuminated courtyard complex",
-        caption: "Plate 01 · Dual-wing experience pavilion across reflecting water",
+        alt: "Green Hills illuminated flagship showroom complex",
+        caption: "Plate 01 · Dual-wing showroom pavilion across reflecting water",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/ar-arched-aerial-1080.webp",
-        alt: "Aerial courtyard circulation and roof geometry",
+        alt: "Aerial showroom circulation and roof geometry",
         caption: "Plate 02 · Site master-plan execution and structural roofing",
+        tag: "Architecture",
+        span: "wide",
       },
       {
         src: "/assets/img/learn-studio-1080.webp",
-        alt: "Workshop-milled timber desks and studio cabinetry",
-        caption: "Plate 03 · Factory joinery assembly and worktable integration",
+        alt: "Workshop-milled consultation counters and cabinetry",
+        caption: "Plate 03 · Factory joinery assembly and display console tables",
+        tag: "Millwork & Craft",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/wk-green-palace-stair-1080.webp",
+        alt: "Double-height steel staircase connecting mezzanine galleries",
+        caption: "Plate 04 · Structural stair fabrication and matte powder coating",
+        tag: "Millwork & Craft",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/la-green-hills-pond-1080.webp",
+        alt: "Reflective courtyard water court framed by stone colonnade",
+        caption: "Plate 05 · Forecourt civil grading and reflection water court",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/lens-drawing-1080.webp",
+        alt: "Technical coordination drawing for long-span bay grid",
+        caption: "Plate 06 · As-built technical layout and display lighting plan",
+        tag: "Styling & MEP",
+        span: "square",
+      },
+      {
+        src: "/assets/img/dept3-landscape-1080.webp",
+        alt: "Planted perimeter and external path lighting",
+        caption: "Plate 07 · Turnkey landscape lighting and external stone aprons",
+        tag: "Styling & MEP",
+        span: "panorama",
       },
     ],
   },
   {
     slug: "nimaaya-sanctuary",
     code: "KBP-104",
-    title: "Nimaaya Women's Centre",
-    sectorId: "pharma-healthcare",
-    sectorLabel: "Pharmaceuticals & Healthcare",
+    title: "Nimaaya Clinical Care Centre",
+    sectorId: "commercial",
+    sectorCode: "COM",
+    sectorLabel: "Commercial",
     location: "Surat",
     area: "31,000 sq. ft.",
     year: "2024",
-    delivery: "Turnkey Clinical Interior",
+    delivery: "Turnkey Clinical Fit-Out",
     coverImage: "/assets/img/in-pavilion-vault-1080.webp",
     coverAlt: "Soft vaulted clinical waiting lounge in lime plaster and warm wood.",
     aspect: "wide",
     summary:
-      "Vaulted clinical care sanctuary pairing anti-microbial lime-plaster surfaces with restorative hospitality warmth and quiet acoustics.",
+      "Clinical & institutional fit-out pairing anti-microbial lime-plaster surfaces with restorative calm and quiet acoustics.",
     brief:
-      "Delivered sterile civil detailing, seamless medical-grade flooring, concealed nurse-call and HVAC routing, and soothing residential-grade suites.",
+      "Delivered sterile civil detailing, seamless medical-grade flooring, concealed nurse-call and HVAC routing, and soothing private care suites.",
     disciplines: [
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
@@ -1170,25 +1378,60 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/assets/img/in-pavilion-vault-1080.webp",
         alt: "Vaulted healthcare waiting hall",
         caption: "Plate 01 · Vaulted lounge with indirect grazing illumination",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/st-green-hills-bed-1080.webp",
         alt: "Daylit patient suite with custom timber bed and linen",
         caption: "Plate 02 · Recovery suite opening to planted court light",
+        tag: "Interiors",
+        span: "wide",
       },
       {
         src: "/assets/img/dept3-styling-1080.webp",
         alt: "Tactile brass fittings and textured mineral walls",
         caption: "Plate 03 · Warm pigment walls and architectural hardware",
+        tag: "Millwork & Craft",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/ba2-after-1080.webp",
+        alt: "Calm acoustic waiting suite with natural fabrics",
+        caption: "Plate 04 · Consultation salon with sound-absorbing textiles",
+        tag: "Styling & MEP",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/in-sun-hall-1080.webp",
+        alt: "Natural light-filled clinical atrium and reception",
+        caption: "Plate 05 · Seamless medical-grade marble floor and reception desk",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/sty-materials-1080.webp",
+        alt: "Anti-microbial finish swatches and warm veneer samples",
+        caption: "Plate 06 · Certified hygiene surfaces and tonal linen palette",
+        tag: "Millwork & Craft",
+        span: "square",
+      },
+      {
+        src: "/assets/img/la-pavilion-court-1080.webp",
+        alt: "Restorative interior-to-garden court promenade",
+        caption: "Plate 07 · Restorative courtyard walkway for patients and families",
+        tag: "Architecture",
+        span: "panorama",
       },
     ],
   },
   {
     slug: "the-spring-fields",
     code: "KBP-088",
-    title: "The Spring Fields Estate",
-    sectorId: "real-estate",
-    sectorLabel: "Real Estate & Infrastructure",
+    title: "The Spring Fields Residences",
+    sectorId: "residential",
+    sectorCode: "RES",
+    sectorLabel: "Residential",
     location: "Sindhu Bhavan",
     area: "19,200 sq. ft.",
     year: "2023",
@@ -1197,9 +1440,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     coverAlt: "Warm timber pavilion residence across evening garden.",
     aspect: "tall",
     summary:
-      "Turnkey sample estate and private clubhouse characterized by bespoke fluted timber paneling, artisanal wall textures, and garden suites.",
+      "Turnkey sample flat, modular kitchens, and custom bedroom wardrobes milled at our Shilaj workshop with fluted timber paneling.",
     brief:
-      "Pre-fabricated every wardrobe, kitchen island, and concealed flush door frame at our Shilaj workshop prior to rapid, dust-controlled on-site assembly.",
+      "Pre-fabricated every wardrobe, modular kitchen island, and concealed flush door frame at our Shilaj workshop prior to rapid, dust-controlled on-site assembly.",
     disciplines: [
       "Custom Carpentry & Millwork",
       "Surface Finishes",
@@ -1210,38 +1453,73 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     gallery: [
       {
         src: "/assets/img/wk-spring-fields-1080.webp",
-        alt: "Spring Fields timber pavilion at twilight",
+        alt: "Spring Fields timber residence at twilight",
         caption: "Plate 01 · Warm interior glow behind timber screens",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/in-spring-bedroom-1080.webp",
-        alt: "Master suite with timber ceiling and bespoke storage",
-        caption: "Plate 02 · Shilaj workshop millwork and fluted wall paneling",
+        alt: "Master suite with timber ceiling and custom wardrobes",
+        caption: "Plate 02 · Shilaj workshop wardrobes and fluted wall paneling",
+        tag: "Millwork & Craft",
+        span: "wide",
       },
       {
         src: "/assets/img/st-green-hills-bed-1080.webp",
         alt: "Layered bedroom textiles and garden threshold",
         caption: "Plate 03 · Final soft furnishings, rugs, and sheer drapery",
+        tag: "Styling & MEP",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/ba3-after-1080.webp",
+        alt: "Bespoke timber headboard alcove and recessed cove glow",
+        caption: "Plate 04 · Workshop-fitted headboard joinery and art niche",
+        tag: "Millwork & Craft",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/in-tree-court-living-1080.webp",
+        alt: "Main salon with exposed timber rafters and sliding glass",
+        caption: "Plate 05 · Living pavilion opening to landscaped garden lawns",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/dept3-styling-1080.webp",
+        alt: "Hand-selected decorative accessories and brass hardware",
+        caption: "Plate 06 · Final handover styling, tableware, and ironmongery",
+        tag: "Styling & MEP",
+        span: "square",
+      },
+      {
+        src: "/assets/img/mf-lake-house-1080.webp",
+        alt: "Estate garden glass house glowing over turf lawns",
+        caption: "Plate 07 · Auxiliary garden conservatory and external deck",
+        tag: "Architecture",
+        span: "panorama",
       },
     ],
   },
   {
     slug: "the-garden-pavilion-house",
     code: "KBP-073",
-    title: "Garden Pavilion & Clubhouse",
-    sectorId: "real-estate",
-    sectorLabel: "Real Estate & Infrastructure",
+    title: "Garden Pavilion Bungalow",
+    sectorId: "residential",
+    sectorCode: "RES",
+    sectorLabel: "Residential",
     location: "Sanand",
     area: "22,500 sq. ft.",
     year: "2023",
     delivery: "Full Turnkey (01–08)",
     coverImage: "/assets/img/wk-garden-pavilion-1080.webp",
-    coverAlt: "Cantilevered pavilion reflecting over calm evening pool.",
+    coverAlt: "Cantilevered private bungalow reflecting over calm evening pool.",
     aspect: "tall",
     summary:
-      "Lakefront clubhouse and sample residence uniting frameless glazing with monolithic stone plinths and curated art niches.",
+      "Lakefront private bungalow and penthouse-grade residence uniting frameless glazing, custom kitchens, and monolithic stone.",
     brief:
-      "Executed full civil grading, waterproofing, architectural lighting design, kitchen appliances integration, and move-in-ready deep cleaning.",
+      "Executed full civil grading, waterproofing, architectural lighting design, modular kitchen appliances integration, and move-in-ready deep cleaning.",
     disciplines: [
       "Space Planning & Design",
       "Civil & Structural Modifications",
@@ -1252,27 +1530,62 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     gallery: [
       {
         src: "/assets/img/wk-garden-pavilion-1080.webp",
-        alt: "Garden Pavilion over still water",
-        caption: "Plate 01 · Water-edge clubhouse pavilion at dusk",
+        alt: "Garden Pavilion bungalow over still water",
+        caption: "Plate 01 · Water-edge private bungalow at dusk",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/mf-lake-house-1080.webp",
         alt: "Glass lake pavilion surrounded by mature canopy",
         caption: "Plate 02 · Panoramic lakeside envelope and steel roof line",
+        tag: "Architecture",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/mf-lake-aerial-1080.webp",
+        alt: "Aerial composition across water and wooded perimeter",
+        caption: "Plate 03 · Waterfront civil grading and landscape integration",
+        tag: "Architecture",
+        span: "wide",
       },
       {
         src: "/assets/img/ba3-after-1080.webp",
         alt: "Warm veneered suite with lit art alcove",
-        caption: "Plate 03 · Handover interior joinery and bedside illumination",
+        caption: "Plate 04 · Handover bedroom joinery and bedside illumination",
+        tag: "Millwork & Craft",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/st-pond-dining-1080.webp",
+        alt: "Lake-facing private dining hall and brass suspension lights",
+        caption: "Plate 05 · Residence dining salon and concealed pantry millwork",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/la-green-hills-pond-1080.webp",
+        alt: "Still reflecting pool and basalt stone coping details",
+        caption: "Plate 06 · Waterproofed water body and natural stone coping",
+        tag: "Styling & MEP",
+        span: "square",
+      },
+      {
+        src: "/assets/img/mod-elevated-1080.webp",
+        alt: "Cantilevered deck overlooking private grove",
+        caption: "Plate 07 · Evening exterior lounge deck and architectural lighting",
+        tag: "Interiors",
+        span: "panorama",
       },
     ],
   },
   {
     slug: "club-o7-hospitality",
     code: "KBP-122",
-    title: "Club O7 Hospitality Precinct",
-    sectorId: "hospitality-education",
-    sectorLabel: "Hospitality, Lifestyle & Education",
+    title: "Club O7 Resort & Clubhouse",
+    sectorId: "hospitality",
+    sectorCode: "HSP",
+    sectorLabel: "Hospitality",
     location: "Shela, Ahmedabad",
     area: "84,000 sq. ft.",
     year: "2025",
@@ -1281,7 +1594,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     coverAlt: "Expansive hospitality water court lined by stone colonnades.",
     aspect: "wide",
     summary:
-      "Large-scale hospitality banquet courts, guest suites, and signature dining lounges delivered for continuous high-footfall operations.",
+      "Large-scale resort clubhouse, banquet bars, and signature dining lounges engineered for continuous high-footfall operations.",
     brief:
       "Balanced heavy-duty commercial acoustics, fire-fighting sprinkler compliance, kitchen utility plumbing, and rich decorative styling across banquets and lounges.",
     disciplines: [
@@ -1297,25 +1610,137 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/assets/img/zen-wedding-1080.webp",
         alt: "Hospitality water court at twilight",
         caption: "Plate 01 · Central reflection court and hospitality promenade",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/la-adobe-pond-1080.webp",
         alt: "Textured masonry walls meeting still water court",
         caption: "Plate 02 · Hand-finished facade plaster and external stone deck",
+        tag: "Architecture",
+        span: "wide",
       },
       {
         src: "/assets/img/st-pond-dining-1080.webp",
         alt: "Signature dining gallery with custom seating",
         caption: "Plate 03 · Banquet lounge furniture and ambient chandeliers",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/ba1-after-1080.webp",
+        alt: "Deep-toned hospitality lounge arrival foyer",
+        caption: "Plate 04 · Pigmented lime plaster foyer and custom console",
+        tag: "Millwork & Craft",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/in-pavilion-vault-1080.webp",
+        alt: "Vaulted pre-function cocktail hall",
+        caption: "Plate 05 · Acoustic ceiling vaulting and concealed sprinkler line",
+        tag: "Styling & MEP",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/dept3-styling-1080.webp",
+        alt: "Bespoke hospitality bar styling and warm metal accents",
+        caption: "Plate 06 · Final decor styling and hospitality bar fit-out",
+        tag: "Styling & MEP",
+        span: "square",
+      },
+      {
+        src: "/assets/img/la-pavilion-court-1080.webp",
+        alt: "Colonaded outdoor banquet colonnade illuminated at dusk",
+        caption: "Plate 07 · Event perimeter lighting and durable granite paving",
+        tag: "Interiors",
+        span: "panorama",
+      },
+    ],
+  },
+  {
+    slug: "aman-party-plot",
+    code: "KBP-126",
+    title: "Aman Party Plot & Open-Air Venue",
+    sectorId: "hospitality",
+    sectorCode: "HSP",
+    sectorLabel: "Hospitality",
+    location: "Ahmedabad",
+    area: "72,000 sq. ft.",
+    year: "2024",
+    delivery: "Permanent Venue Infrastructure",
+    coverImage: "/assets/img/la-pavilion-court-1080.webp",
+    coverAlt: "Permanent stone colonnade and open-air event court illuminated at dusk.",
+    aspect: "wide",
+    summary:
+      "Permanent party plot and open-air event infrastructure uniting stone colonnades, waterproofed greens, bridal suites, and high-load MEP.",
+    brief:
+      "Executed complete open-air venue infrastructure including permanent boundary pavilions, acoustic banquet dressing rooms, heavy-duty outdoor electrical distribution, pathway illumination, and landscape hardscaping.",
+    disciplines: [
+      "Space Planning & Design",
+      "Civil & Structural Modifications",
+      "MEP (Mechanical, Electrical & Plumbing)",
+      "Custom Carpentry & Millwork",
+      "Project Management & Handover",
+    ],
+    gallery: [
+      {
+        src: "/assets/img/la-pavilion-court-1080.webp",
+        alt: "Open-air party plot colonnade and illuminated lawn promenade",
+        caption: "Plate 01 · Permanent colonnaded reception deck and lawn court",
+        tag: "Architecture",
+        span: "hero",
+      },
+      {
+        src: "/assets/img/zen-wedding-1080.webp",
+        alt: "Reflective water promenade set for evening ceremonies",
+        caption: "Plate 02 · Central water spine and ceremonial seating terraces",
+        tag: "Architecture",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/la-adobe-pond-1080.webp",
+        alt: "Masonry backdrop walls meeting granite stepways",
+        caption: "Plate 03 · Lime-plaster boundary pavilions and granite steps",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/ba1-after-1080.webp",
+        alt: "Air-conditioned host and bridal lounge interior",
+        caption: "Plate 04 · Permanent host dressing suite with warm gallery finishes",
+        tag: "Millwork & Craft",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/oxygen-garden-1080.webp",
+        alt: "Manicured perimeter trees with recessed landscape uplighting",
+        caption: "Plate 05 · Outdoor turf grading and perimeter tree uplighting",
+        tag: "Styling & MEP",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/la-tree-court-1080.webp",
+        alt: "Shaded cocktail court beneath mature canopy",
+        caption: "Plate 06 · Permanent cocktail court paving and timber canopies",
+        tag: "Styling & MEP",
+        span: "square",
+      },
+      {
+        src: "/assets/img/dept3-landscape-1080.webp",
+        alt: "Evening pathway beacons across open-air grounds",
+        caption: "Plate 07 · Wayfinding bollards and heavy-duty event distribution",
+        tag: "Architecture",
+        span: "panorama",
       },
     ],
   },
   {
     slug: "rubamin-headquarters",
     code: "KBP-096",
-    title: "Rubamin Corporate & Plant Hub",
-    sectorId: "corporate-industrial",
-    sectorLabel: "Corporate, Automotive & Industrial",
+    title: "Rubamin Corporate & Office Hub",
+    sectorId: "commercial",
+    sectorCode: "COM",
+    sectorLabel: "Commercial",
     location: "Vadodara",
     area: "26,400 sq. ft.",
     year: "2023",
@@ -1324,7 +1749,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     coverAlt: "Exposed brick and stone corporate courtyard warmed by afternoon sun.",
     aspect: "wide",
     summary:
-      "Tactile brick-and-timber corporate headquarters integrating industrial heritage with precision modern meeting suites.",
+      "Tactile brick-and-timber commercial offices integrating executive cabins, acoustic boardrooms, and networked IT workspaces.",
     brief:
       "Executed custom exposed-brick wall cladding, executive wood paneling, acoustic partition cabins, networked conference infrastructure, and architectural signage.",
     disciplines: [
@@ -1339,16 +1764,128 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/assets/img/ar-house-of-the-sun-1080.webp",
         alt: "Sunlit masonry corporate courtyard",
         caption: "Plate 01 · Tactile brick envelope and shaded threshold",
+        tag: "Architecture",
+        span: "hero",
       },
       {
         src: "/assets/img/ar-brick-eave-1080.webp",
         alt: "Detailed cantilevered brick and window reveal",
         caption: "Plate 02 · Structural masonry detailing and window frames",
+        tag: "Architecture",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/learn-studio-1080.webp",
+        alt: "Executive operations table and engineered acoustic panelling",
+        caption: "Plate 03 · Boardroom timber joinery and integrated AV trunking",
+        tag: "Millwork & Craft",
+        span: "wide",
       },
       {
         src: "/assets/img/ba1-after-1080.webp",
         alt: "Rich deep-pigment gallery wall and illuminated sculpture",
-        caption: "Plate 03 · Final reception styling and signature lighting",
+        caption: "Plate 04 · Final reception styling and signature lighting",
+        tag: "Styling & MEP",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/in-sun-hall-1080.webp",
+        alt: "Double-height administrative foyer in stone and plaster",
+        caption: "Plate 05 · Main lobby terrazzo and acoustic stair balustrade",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/sty-materials-1080.webp",
+        alt: "Brick, timber veneer, and oxidized metal hardware palette",
+        caption: "Plate 06 · Material specification board for Vadodara office hub",
+        tag: "Millwork & Craft",
+        span: "square",
+      },
+      {
+        src: "/assets/img/dept3-architecture-1080.webp",
+        alt: "Shaded corporate veranda connecting executive suites",
+        caption: "Plate 07 · Climate-buffered gallery and solar-shaded glazing",
+        tag: "Interiors",
+        span: "panorama",
+      },
+    ],
+  },
+  {
+    slug: "navratna-flagship-showroom",
+    code: "KBP-135",
+    title: "Navratna Flagship Boutique & Display",
+    sectorId: "retail",
+    sectorCode: "RTL",
+    sectorLabel: "Retail",
+    location: "C.G. Road, Ahmedabad",
+    area: "8,600 sq. ft.",
+    year: "2025",
+    delivery: "Turnkey Retail & Fixtures",
+    coverImage: "/assets/img/dept3-styling-1080.webp",
+    coverAlt: "Warm mineral-plaster retail gallery with bespoke brass display fixtures.",
+    aspect: "wide",
+    summary:
+      "High-craft flagship retail showroom featuring custom brass vitrines, jewelry and eyewear display fixtures, and glare-free track optics.",
+    brief:
+      "Fabricated security-integrated jewellery & garment display millwork in our Shilaj workshop alongside specialized CRI-95 jewelry lighting, marble flooring, and VIP consultation salons.",
+    disciplines: [
+      "Space Planning & Design",
+      "Custom Carpentry & Millwork",
+      "Surface Finishes",
+      "MEP (Mechanical, Electrical & Plumbing)",
+      "Hardware, Appliances & Decor",
+      "Project Management & Handover",
+    ],
+    gallery: [
+      {
+        src: "/assets/img/dept3-styling-1080.webp",
+        alt: "Flagship boutique salon with warm terracotta plaster and brass fittings",
+        caption: "Plate 01 · Flagship salon with artisan plaster and brass hardware",
+        tag: "Architecture",
+        span: "hero",
+      },
+      {
+        src: "/assets/img/ba1-after-1080.webp",
+        alt: "Illuminated retail focal plinth and bronze accent wall",
+        caption: "Plate 02 · Feature display alcove with precision spot optics",
+        tag: "Styling & MEP",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/in-sun-hall-1080.webp",
+        alt: "Monolithic marble arrival gallery with floating staircase",
+        caption: "Plate 03 · Main showroom floor and VIP mezzanine ascent",
+        tag: "Interiors",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/vis-photo-3d-1080.webp",
+        alt: "3D retail fixture elevation and joinery detailing",
+        caption: "Plate 04 · Millwork fixture elevations prior to workshop milling",
+        tag: "Millwork & Craft",
+        span: "tall",
+      },
+      {
+        src: "/assets/img/sty-materials-1080.webp",
+        alt: "Velvet display linings, brushed brass, and rare stone samples",
+        caption: "Plate 05 · Retail showcase upholstery, veneers, and brass trim",
+        tag: "Millwork & Craft",
+        span: "wide",
+      },
+      {
+        src: "/assets/img/dept3-interior-1080.webp",
+        alt: "Private client consultation room overlooking courtyard",
+        caption: "Plate 06 · Private viewing room with acoustic drapery pockets",
+        tag: "Interiors",
+        span: "square",
+      },
+      {
+        src: "/assets/img/lens-photo-1080.webp",
+        alt: "Illuminated glazed street facade at dusk",
+        caption: "Plate 07 · Streetfront glazed facade and warm retail glow",
+        tag: "Architecture",
+        span: "panorama",
       },
     ],
   },

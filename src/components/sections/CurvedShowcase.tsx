@@ -39,7 +39,7 @@ const FRAG = [
   "precision highp float;",
   "uniform sampler2D uAtlas;",
   "uniform vec2 uRes;",
-  "uniform float uScroll,uN,uCols,uRows,uTanX,uPitch,uCard,uCellH,uCellY,uHover,uReady,uOutward;",
+  "uniform float uScroll,uN,uCols,uRows,uTanX,uPitch,uCard,uCellH,uCellY,uHover,uReady,uOutward,uBlur;",
   "uniform vec3 uBg;",
   "void main(){",
   " vec2 q=gl_FragCoord.xy/uRes;",
@@ -54,7 +54,27 @@ const FRAG = [
   " float u=(s-i-(1.-uCard)*.5)/uCard;",
   " if(uReady>.5&&i>=0.&&i<uN&&u>=0.&&u<=1.&&v>=0.&&v<=1.){",
   "  float cx=mod(i,uCols), cy=floor(i/uCols+.001);",
-  "  col=texture2D(uAtlas,vec2((cx+u)/uCols,(cy+v)/uRows)).rgb;",
+  "  float uMin=(cx+0.008)/uCols, uMax=(cx+0.992)/uCols;",
+  "  float vMin=(cy+0.008)/uRows, vMax=(cy+0.992)/uRows;",
+  "  vec2 baseUv=vec2((cx+u)/uCols,(cy+v)/uRows);",
+  "  float edgeBlur=smoothstep(0.32,0.98,abs(nx))*0.42;",
+  "  float blurAmt=clamp(edgeBlur+uBlur,0.,1.35);",
+  "  if(blurAmt>0.015){",
+  "   vec2 rad=vec2(blurAmt*0.028/uCols,blurAmt*0.016/uRows);",
+  "   vec3 acc=vec3(0.);",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(-rad.x,-rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(0.,-rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(rad.x,-rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(-rad.x,0.),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv,vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.16;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(rad.x,0.),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(-rad.x,rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(0.,rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.12;",
+  "   acc+=texture2D(uAtlas,clamp(baseUv+vec2(rad.x,rad.y),vec2(uMin,vMin),vec2(uMax,vMax))).rgb*0.09;",
+  "   col=acc;",
+  "  }else{",
+  "   col=texture2D(uAtlas,baseUv).rgb;",
+  "  }",
   "  if(abs(i-uHover)<.5) col=col*1.06+.015;",
   " }",
   " col*=mix(1.,.5,smoothstep(.5,1.08,abs(nx)));",
@@ -183,6 +203,7 @@ export function CurvedShowcase({
         "uHover",
         "uReady",
         "uOutward",
+        "uBlur",
         "uBg",
       ].forEach((n) => {
         U[n] = ctx.getUniformLocation(prog, n);
@@ -194,6 +215,7 @@ export function CurvedShowcase({
       ctx.uniform1f(U.uCols, COLS);
       ctx.uniform1f(U.uRows, ROWS);
       ctx.uniform1f(U.uOutward, outward ? 1 : 0);
+      ctx.uniform1f(U.uBlur, 0);
 
       tex = ctx.createTexture();
       ctx.activeTexture(ctx.TEXTURE0);
@@ -229,7 +251,7 @@ export function CurvedShowcase({
     const PAD = Math.round(CW * 0.018);
     const CH = IH + LH;
     const IMG_AR = (CW - 2 * PAD) / (IH - 2 * PAD);
-    const state = { ready: 0, scroll: 0.5, hover: -1 };
+    const state = { ready: 0, scroll: 0.5, hover: -1, blur: 0 };
     let lastCount = "01";
     let disposed = false;
 
@@ -246,6 +268,7 @@ export function CurvedShowcase({
       ctx.uniform1f(U.uCellY, geo.cellY);
       ctx.uniform1f(U.uHover, state.hover);
       ctx.uniform1f(U.uReady, state.ready);
+      ctx.uniform1f(U.uBlur, state.blur);
       ctx.drawArrays(ctx.TRIANGLE_STRIP, 0, 4);
 
       const k = Math.max(1, Math.min(N, Math.round(state.scroll + 0.5)));
@@ -431,12 +454,37 @@ export function CurvedShowcase({
     window.addEventListener("resize", layout);
 
     const o = { s: 0.5 };
+    let prevS = 0.5;
+    let blurRaf = 0;
+
+    const decayBlur = () => {
+      blurRaf = 0;
+      if (disposed) return;
+      state.blur *= 0.82;
+      if (state.blur > 0.008) {
+        draw();
+        blurRaf = requestAnimationFrame(decayBlur);
+      } else if (state.blur !== 0) {
+        state.blur = 0;
+        draw();
+      }
+    };
+
     const tw = gsap.to(o, {
       s: N - 0.5,
       ease: "none",
       onUpdate: () => {
+        const vel = Math.abs(o.s - prevS);
+        prevS = o.s;
         state.scroll = o.s;
+        const targetBlur = Math.min(1.15, vel * 14);
+        if (targetBlur > state.blur) {
+          state.blur = state.blur * 0.35 + targetBlur * 0.65;
+        }
         draw();
+        if (!blurRaf && state.blur > 0.008) {
+          blurRaf = requestAnimationFrame(decayBlur);
+        }
       },
       scrollTrigger: {
         trigger: root,
@@ -455,6 +503,7 @@ export function CurvedShowcase({
 
     return () => {
       disposed = true;
+      if (blurRaf) cancelAnimationFrame(blurRaf);
       io.disconnect();
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);

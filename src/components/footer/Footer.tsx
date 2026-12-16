@@ -1,13 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FOOTER_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function Footer() {
+  const pathname = usePathname();
   const router = useRouter();
-  const { scrollToTarget, scrollToTop, showToast } = useHpad();
+  const { openEnquiry, scrollToTarget, scrollToTop, showToast } = useHpad();
 
   const handleShare = () => {
     const shareData = {
@@ -65,17 +66,23 @@ export function Footer() {
                 target={isHash || isInternal ? undefined : "_blank"}
                 rel={isHash || isInternal ? undefined : "noopener noreferrer"}
                 onClick={
-                  isHash
+                  item.enquiryTab
                     ? (e) => {
                         e.preventDefault();
-                        scrollToTarget(item.href);
+                        openEnquiry(item.enquiryTab);
                       }
-                    : isInternal
+                    : isHash
                       ? (e) => {
                           e.preventDefault();
-                          router.push(item.href);
+                          scrollToTarget(item.href);
                         }
-                      : undefined
+                      : isInternal
+                        ? (e) => {
+                            e.preventDefault();
+                            if (item.href === "/" && pathname === "/") scrollToTop();
+                            else router.push(item.href);
+                          }
+                        : undefined
                 }
               >
                 <RollText text={item.label} />

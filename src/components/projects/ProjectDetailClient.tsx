@@ -1,0 +1,552 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import type { BentoSpan, ProjectRecord } from "@/lib/site-data";
+import { useHpad } from "@/components/providers/HpadProvider";
+import { soundEngine } from "@/lib/sound-engine";
+import styles from "./ProjectDetail.module.css";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+}
+
+const SPAN_CLASS_MAP: Record<BentoSpan, string> = {
+  hero: styles.spanHero,
+  wide: styles.spanWide,
+  tall: styles.spanTall,
+  square: styles.spanSquare,
+  panorama: styles.spanPanorama,
+};
+
+interface ProjectDetailClientProps {
+  project: ProjectRecord;
+  prevProject: ProjectRecord;
+  nextProject: ProjectRecord;
+}
+
+export function ProjectDetailClient({
+  project,
+  prevProject,
+  nextProject,
+}: ProjectDetailClientProps) {
+  const { openEnquiry, navigateToProject, isProjectTransitioning } = useHpad();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const heroImgRef = useRef<HTMLImageElement | null>(null);
+  const heroWrapRef = useRef<HTMLDivElement | null>(null);
+  const bentoGridRef = useRef<HTMLDivElement | null>(null);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const lightboxImgRef = useRef<HTMLImageElement | null>(null);
+  const hasPlayedIntroRef = useRef<string | null>(null);
+  const wasBehindCurtainRef = useRef(false);
+  const wasLightboxOpenRef = useRef(false);
+
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  // Hero & ScrollTrigger entrance animations synced cleanly with expanding image overlay
+  useGSAP(
+    () => {
+      const root = rootRef.current;
+      const titleEl = titleRef.current;
+      if (!root) return;
+
+      if (isProjectTransitioning) {
+        wasBehindCurtainRef.current = true;
+        return;
+      }
+      const wasBehindCurtain = wasBehindCurtainRef.current;
+      wasBehindCurtainRef.current = false;
+
+      const isFirstIntroForSlug = hasPlayedIntroRef.current !== project.slug;
+      hasPlayedIntroRef.current = project.slug;
+
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          hasMotion: "(prefers-reduced-motion: no-preference)",
+          reduceMotion: "(prefers-reduced-motion: reduce)",
+        },
+        (context) => {
+          const reduceMotion = Boolean(context.conditions?.reduceMotion);
+          if (reduceMotion) return;
+
+          const baseDelay = wasBehindCurtain ? 0.04 : 0.06;
+
+          let split: SplitText | null = null;
+          if (titleEl && isFirstIntroForSlug) {
+            let splitAnimated = false;
+            split = SplitText.create(titleEl, {
+              type: "lines,words",
+              mask: "lines",
+              autoSplit: true,
+              onSplit(self) {
+                if (splitAnimated) return;
+                splitAnimated = true;
+                return gsap.from(self.words, {
+                  yPercent: 108,
+                  filter: "blur(10px)",
+                  autoAlpha: 0,
+                  duration: 0.85,
+                  delay: baseDelay,
+                  stagger: 0.04,
+                  ease: "power4.out",
+                  clearProps: "transform,filter,opacity,visibility",
+                });
+              },
+            });
+          }
+
+          if (isFirstIntroForSlug) {
+            gsap.from("[data-detail-hero]", {
+              y: 18,
+              filter: "blur(12px)",
+              autoAlpha: 0,
+              duration: 0.78,
+              delay: baseDelay + 0.06,
+              stagger: 0.06,
+              ease: "power3.out",
+              clearProps: "transform,filter,opacity,visibility",
+            });
+          }
+
+          if (heroImgRef.current && heroWrapRef.current) {
+            gsap.fromTo(
+              heroImgRef.current,
+              { yPercent: 0, scale: 1 },
+              {
+                yPercent: 6,
+                scale: 1.05,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: heroWrapRef.current,
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: 0.6,
+                },
+              }
+            );
+          }
+
+          gsap.from("[data-bento-card]", {
+            y: 38,
+            scale: 0.96,
+            autoAlpha: 0,
+            clipPath: "inset(8% 0% 0% 0%)",
+            duration: 0.85,
+            stagger: { amount: 0.42, from: "start" },
+            ease: "power3.out",
+            clearProps: "transform,clipPath,opacity,visibility",
+            scrollTrigger: {
+              trigger: bentoGridRef.current,
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          gsap.from("[data-scope-reveal]", {
+            y: 22,
+            autoAlpha: 0,
+            duration: 0.7,
+            stagger: 0.06,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: {
+              trigger: "[data-scope-band]",
+              start: "top 84%",
+              once: true,
+            },
+          });
+
+          (document.fonts?.ready ?? Promise.resolve()).then(() => {
+            ScrollTrigger.refresh();
+          });
+
+          return () => {
+            split?.revert();
+          };
+        }
+      );
+
+      return () => {
+        mm.revert();
+      };
+    },
+    { scope: rootRef, dependencies: [project.slug, isProjectTransitioning] }
+  );
+
+  // Lightbox keyboard navigation & entrance
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const total = project.gallery.length;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxIdx(null);
+      } else if (e.key === "ArrowRight") {
+        setLightboxIdx((i) => (i === null ? 0 : (i + 1) % total));
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIdx((i) => (i === null ? 0 : (i - 1 + total) % total));
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIdx, project.gallery.length]);
+
+  useGSAP(
+    () => {
+      if (lightboxIdx === null || !lightboxRef.current) {
+        wasLightboxOpenRef.current = false;
+        return;
+      }
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const justOpened = !wasLightboxOpenRef.current;
+      wasLightboxOpenRef.current = true;
+      if (reduce) return;
+
+      if (justOpened) {
+        gsap.fromTo(
+          lightboxRef.current,
+          { autoAlpha: 0, scale: 0.985 },
+          { autoAlpha: 1, scale: 1, duration: 0.28, ease: "power2.out" }
+        );
+      }
+
+      if (lightboxImgRef.current) {
+        gsap.fromTo(
+          lightboxImgRef.current,
+          { filter: "blur(18px)", scale: 1.045, opacity: 0.25 },
+          {
+            filter: "blur(0px)",
+            scale: 1,
+            opacity: 1,
+            duration: 0.56,
+            ease: "expo.out",
+            clearProps: "filter,transform,opacity",
+          }
+        );
+      }
+    },
+    { dependencies: [lightboxIdx] }
+  );
+
+  const activePlate =
+    lightboxIdx !== null ? project.gallery[lightboxIdx] : null;
+
+  return (
+    <div ref={rootRef} className={styles.page}>
+      {/* 1. ARCHITECTURAL FULL-SCREEN HERO (Matches DepartmentDrawer clip-path handoff) */}
+      <section className={styles.hero} data-theme="night" data-studio="design">
+        <div ref={heroWrapRef} className={styles.heroVisualWrap}>
+          <img
+            ref={heroImgRef}
+            src={project.coverImage}
+            alt={project.coverAlt}
+            className={styles.heroVisualImg}
+          />
+          <div className={styles.heroVisualScrim} aria-hidden="true" />
+        </div>
+
+        <div className={styles.heroMetaBar} data-detail-hero="">
+          <button
+            type="button"
+            className={styles.backBtn}
+            onClick={() =>
+              navigateToProject({
+                slug: project.slug,
+                href: "/projects",
+                title: "Built Portfolio Archive",
+                code: "KBP · 1971",
+                subtitle: "All Commissions",
+                coverImage: project.coverImage,
+                direction: "back",
+              })
+            }
+          >
+            ← Back to Projects Archive
+          </button>
+
+          <span className={styles.heroCrumb}>
+            {project.code} · {project.sectorLabel}
+          </span>
+        </div>
+
+        <div className={styles.heroHeader}>
+          <div>
+            <span className={styles.heroOverline} data-detail-hero="">
+              <i className={styles.heroOverlineMark} aria-hidden="true" />
+              {project.sectorLabel}
+            </span>
+            <h1 ref={titleRef} className={styles.heroTitle}>
+              {project.title}
+            </h1>
+          </div>
+
+          <div className={styles.heroAside} data-detail-hero="">
+            <p className={styles.heroSummary}>
+              {project.summary}
+            </p>
+            <div className={styles.specStrip}>
+              <div className={styles.specCell}>
+                <span className={styles.specKey}>Location</span>
+                <span className={styles.specVal}>{project.location}</span>
+              </div>
+              <div className={styles.specCell}>
+                <span className={styles.specKey}>Executed Area</span>
+                <span className={styles.specVal}>{project.area}</span>
+              </div>
+              <div className={styles.specCell}>
+                <span className={styles.specKey}>Completion</span>
+                <span className={styles.specVal}>{project.year}</span>
+              </div>
+              <div className={styles.specCell}>
+                <span className={styles.specKey}>Delivery Scope</span>
+                <span className={styles.specVal}>{project.delivery}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. PROJECT PHOTO BENTO COLLECTION */}
+      <section
+        className={styles.bentoSection}
+        data-theme="paper"
+        data-studio="design"
+        aria-label={`${project.title} photographs`}
+      >
+        <div ref={bentoGridRef} className={styles.bentoGrid}>
+          {project.gallery.map((plate, idx) => (
+            <button
+              key={`${project.slug}-${idx}`}
+              type="button"
+              data-bento-card=""
+              className={`${styles.bentoCard} ${SPAN_CLASS_MAP[plate.span]}`}
+              onClick={() => {
+                soundEngine.play("click", { vol: 0.32 });
+                setLightboxIdx(idx);
+              }}
+              aria-label={`Inspect ${plate.caption}`}
+            >
+              <img
+                src={plate.src}
+                alt={plate.alt}
+                className={styles.bentoImg}
+                loading={idx < 2 ? "eager" : "lazy"}
+              />
+              <div className={styles.bentoHoverScrim} aria-hidden="true" />
+              <div className={styles.bentoHoverCaption} aria-hidden="true">
+                <span className={styles.bentoCap}>{plate.caption}</span>
+                <span className={styles.bentoExpandIcon}>↗</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. EXECUTION BRIEF & TURNKEY DELIVERABLES */}
+      <section
+        className={styles.scopeSection}
+        data-theme="night"
+        data-studio="design"
+        data-scope-band=""
+      >
+        <div className={styles.scopeGrid}>
+          <div data-scope-reveal="">
+            <span className={styles.scopeKicker}>Turnkey Execution Notes</span>
+            <h2 className={styles.scopeHeading}>
+              Single-point responsibility from drawing board to handover.
+            </h2>
+            <p className={styles.scopeBrief}>{project.brief}</p>
+            <button
+              type="button"
+              className={styles.linkUnderline}
+              onClick={() =>
+                openEnquiry(
+                  "turnkey",
+                  "studio",
+                  "Full Turnkey Package",
+                  project.title
+                )
+              }
+            >
+              Enquire About a Similar Commission ↗
+            </button>
+          </div>
+
+          <div className={styles.disciplinesBox}>
+            {project.disciplines.map((discipline, idx) => (
+              <div
+                key={discipline}
+                className={styles.disciplineRow}
+                data-scope-reveal=""
+              >
+                <span className={styles.disciplineIdx}>
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className={styles.disciplineName}>{discipline}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PREV / NEXT COMMISSION SWITCHER */}
+      <section
+        className={styles.adjacentSection}
+        data-theme="night"
+        data-studio="design"
+        aria-label="Adjacent commissions"
+      >
+        <div className={styles.adjacentGrid}>
+          <button
+            type="button"
+            className={styles.adjacentCard}
+            onClick={(e) =>
+              navigateToProject(
+                {
+                  slug: prevProject.slug,
+                  title: prevProject.title,
+                  code: prevProject.code,
+                  subtitle: `${prevProject.sectorLabel} · ${prevProject.location}`,
+                  coverImage: prevProject.coverImage,
+                  direction: "forward",
+                },
+                e.currentTarget
+              )
+            }
+          >
+            <div className={styles.adjacentThumbWrap}>
+              <img
+                src={prevProject.coverImage}
+                alt=""
+                className={styles.adjacentThumb}
+              />
+            </div>
+            <div className={styles.adjacentMeta}>
+              <span className={styles.adjacentDir}>← Previous Commission</span>
+              <span className={styles.adjacentTitle}>{prevProject.title}</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className={styles.adjacentCard}
+            onClick={(e) =>
+              navigateToProject(
+                {
+                  slug: nextProject.slug,
+                  title: nextProject.title,
+                  code: nextProject.code,
+                  subtitle: `${nextProject.sectorLabel} · ${nextProject.location}`,
+                  coverImage: nextProject.coverImage,
+                  direction: "forward",
+                },
+                e.currentTarget
+              )
+            }
+          >
+            <div className={styles.adjacentThumbWrap}>
+              <img
+                src={nextProject.coverImage}
+                alt=""
+                className={styles.adjacentThumb}
+              />
+            </div>
+            <div className={styles.adjacentMeta}>
+              <span className={styles.adjacentDir}>Next Commission →</span>
+              <span className={styles.adjacentTitle}>{nextProject.title}</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      {/* FULLSCREEN PLATE LIGHTBOX */}
+      {activePlate &&
+        createPortal(
+          <div
+            ref={lightboxRef}
+            className={styles.lightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePlate.caption}
+            onClick={() => setLightboxIdx(null)}
+          >
+            <div
+              className={styles.lightboxTop}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className={styles.lightboxCounter}>
+                {project.title} ·{" "}
+                {String((lightboxIdx ?? 0) + 1).padStart(2, "0")} /{" "}
+                {String(project.gallery.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                className={styles.lightboxClose}
+                onClick={() => setLightboxIdx(null)}
+                aria-label="Close photograph viewer"
+              >
+                Close ×
+              </button>
+            </div>
+
+            <div
+              className={styles.lightboxStage}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                ref={lightboxImgRef}
+                key={activePlate.src}
+                src={activePlate.src}
+                alt={activePlate.alt}
+                className={styles.lightboxImg}
+              />
+            </div>
+
+            <div
+              className={styles.lightboxBottom}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className={styles.lightboxCap}>{activePlate.caption}</span>
+              <div className={styles.lightboxNav}>
+                <button
+                  type="button"
+                  className={styles.lightboxNavBtn}
+                  onClick={() =>
+                    setLightboxIdx((i) =>
+                      i === null
+                        ? 0
+                        : (i - 1 + project.gallery.length) %
+                          project.gallery.length
+                    )
+                  }
+                >
+                  ← Prev Plate
+                </button>
+                <button
+                  type="button"
+                  className={styles.lightboxNavBtn}
+                  onClick={() =>
+                    setLightboxIdx((i) =>
+                      i === null ? 0 : (i + 1) % project.gallery.length
+                    )
+                  }
+                >
+                  Next Plate →
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+    </div>
+  );
+}
