@@ -164,14 +164,14 @@ export const MENU_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
-  { label: "Contact us", href: "#enquire", enquiryTab: "design" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 export const FOOTER_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
-  { label: "Contact us", href: "#enquire", enquiryTab: "design" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 export const HERO_CONFIG = {

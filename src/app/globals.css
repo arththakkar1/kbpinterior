@@ -2936,17 +2936,23 @@ a[href^="mailto:"] {
 }
 
 .sheet-panel {
+  --kbp-red: #c83232;
+  --obsidian: #121110;
+  --obsidian-soft: #191816;
+  --ice: #f5f2ec;
+  --hair-dark: rgba(245, 242, 236, 0.16);
   --btn-bg: var(--ice);
-  --btn-ink: var(--purple);
+  --btn-ink: var(--obsidian);
   --btn-hover: #fff;
   position: relative;
-  width: min(540px, 100%);
+  width: min(580px, 100%);
   height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--purple);
+  background: var(--obsidian);
   color: var(--ice);
-  padding: 26px clamp(22px, 3vw, 36px) 30px;
+  border-left: 1px solid var(--hair-dark);
+  padding: 28px clamp(22px, 3vw, 38px) 32px;
   display: flex;
   flex-direction: column;
   gap: 24px;
