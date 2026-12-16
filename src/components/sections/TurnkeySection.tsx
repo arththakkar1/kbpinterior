@@ -1,13 +1,12 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { TURNKEY_DISCIPLINES } from "@/lib/site-data";
 import { useRevealScope } from "@/lib/reveal";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function TurnkeySection() {
-  const { openEnquiry } = useHpad();
+  const { openEnquiry, cms } = useHpad();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [selectedScopes, setSelectedScopes] = useState<string[]>([]);
 
@@ -32,14 +31,10 @@ export function TurnkeySection() {
     <div ref={rootRef} className="wrap hpac-foot" id="turnkey-scope">
       <div className="tk-split">
         <aside className="tk-aside rv">
-          <p className="label tk-kicker">Turnkey Interior Scope · 01 — 08</p>
-          <h3 className="tk-heading">
-            Eight disciplines.
-            <br />
-            One handover.
-          </h3>
+          <p className="label tk-kicker">{cms.homeTurnkey.eyebrow}</p>
+          <h3 className="tk-heading">{cms.homeTurnkey.title}</h3>
           <p className="tk-lead">
-            Every turnkey interior project integrates technical design, civil
+            Every turnkey interior project integrates technical planning, civil
             execution, MEP engineering, workshop carpentry, finishes,
             furnishings, hardware, and site handover under single-point
             accountability.
@@ -78,7 +73,7 @@ export function TurnkeySection() {
         </aside>
 
         <ol className="tk-ledger" aria-label="Turnkey interior project stages">
-          {TURNKEY_DISCIPLINES.map((discipline, index) => {
+          {cms.homeTurnkey.disciplines.map((discipline, index) => {
             const isSelected = selectedScopes.includes(discipline.title);
 
             return (

@@ -54,7 +54,7 @@ function getUnifiedSpanClass(total: number, idx: number): string {
 
 export function ProjectsPageClient() {
   const router = useRouter();
-  const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
+  const { openEnquiry, scrollToTarget, navigateToProject, cms } = useHpad();
 
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -63,9 +63,9 @@ export function ProjectsPageClient() {
   const [wipePercent, setWipePercent] = useState(52);
 
   const filteredProjects = useMemo(() => {
-    if (sectorFilter === "all") return PROJECTS_CATALOG;
-    return PROJECTS_CATALOG.filter((p) => p.sectorId === sectorFilter);
-  }, [sectorFilter]);
+    if (sectorFilter === "all") return cms.projectsCatalog;
+    return cms.projectsCatalog.filter((p) => p.sectorId === sectorFilter);
+  }, [cms.projectsCatalog, sectorFilter]);
 
   // Redirect legacy hash deep-links cleanly to dedicated /projects/[slug] route
   useEffect(() => {
@@ -150,7 +150,7 @@ export function ProjectsPageClient() {
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
-            src="/assets/img/wk-garden-pavilion-1080.webp"
+            src={cms.projectsHero.bgImage}
             alt=""
             className={styles.heroBgImg}
             data-hero-bg=""
@@ -160,36 +160,33 @@ export function ProjectsPageClient() {
         <div className={styles.heroGridLines} aria-hidden="true" />
 
         <div className={styles.heroMetaBar} data-hero-meta="">
-          <span>KBP Interior · Built Monograph 1971—2026</span>
-          <span>Residential · Commercial · Hospitality · Retail</span>
+          <span>{cms.projectsHero.metaLeft}</span>
+          <span>{cms.projectsHero.metaRight}</span>
         </div>
 
         <div className={styles.heroCenter}>
           <div>
             <span className={styles.heroOverline}>
               <span className={styles.heroOverlineMark} aria-hidden="true" />
-              Selected Commissions
+              {cms.projectsHero.overline}
             </span>
             <h1 className={styles.heroDisplay}>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  Spaces Shaped
+                  {cms.projectsHero.titleLine1}
                 </span>
               </span>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  In <em className={styles.heroItalic}>Matter</em> &amp; Light.
+                  <em className={styles.heroItalic}>{cms.projectsHero.titleItalic}</em>{" "}
+                  {cms.projectsHero.titleLine2}
                 </span>
               </span>
             </h1>
           </div>
 
           <div className={styles.heroRightCol} data-hero-copy="">
-            <p className={styles.heroSummary}>
-              Luxury residences, corporate workspaces, hospitality venues, and
-              flagship retail showrooms executed from technical drawing through
-              workshop millwork and zero-snag handover.
-            </p>
+            <p className={styles.heroSummary}>{cms.projectsHero.summary}</p>
             <div className={styles.heroActions}>
               <a
                 href="#archive"
@@ -213,7 +210,7 @@ export function ProjectsPageClient() {
         </div>
 
         <div className={styles.ledgerStrip} aria-label="Portfolio highlights">
-          {HERO_METRICS.map((item) => (
+          {cms.projectsHero.metrics.map((item) => (
             <div key={item.label} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
               <span className={styles.ledgerKey}>{item.label}</span>
@@ -235,8 +232,8 @@ export function ProjectsPageClient() {
             {SECTOR_TABS.map((tab) => {
               const count =
                 tab.id === "all"
-                  ? PROJECTS_CATALOG.length
-                  : PROJECTS_CATALOG.filter((p) => p.sectorId === tab.id).length;
+                  ? cms.projectsCatalog.length
+                  : cms.projectsCatalog.filter((p) => p.sectorId === tab.id).length;
 
               return (
                 <button
@@ -388,18 +385,12 @@ export function ProjectsPageClient() {
         </div>
 
         <div className={styles.craftContent}>
-          <span className={styles.chapterTag}>01 — 08 Execution Standard</span>
-          <h2 className={styles.craftTitle}>
-            From bare concrete shell to move-in ready precision.
-          </h2>
-          <p className={styles.craftCopy}>
-            Move across the photograph to compare raw structural masonry and laid
-            marble sub-floors with workshop-milled paneling, integrated concealed
-            MEP services, and final turnkey styling.
-          </p>
+          <span className={styles.chapterTag}>{cms.projectsCurtain.chapterTag}</span>
+          <h2 className={styles.craftTitle}>{cms.projectsCurtain.title}</h2>
+          <p className={styles.craftCopy}>{cms.projectsCurtain.copy}</p>
 
           <div className={styles.wiperTabs} role="group" aria-label="Select transformation study">
-            {BEFORE_AFTER_PAIRS.map((pair, idx) => (
+            {cms.homeBeforeAfter.pairs.map((pair, idx) => (
               <button
                 key={pair.id}
                 type="button"
@@ -417,16 +408,14 @@ export function ProjectsPageClient() {
             className={styles.linkUnderline}
             onClick={() => openEnquiry("turnkey")}
           >
-            Commission Full Turnkey Execution ↗
+            {cms.projectsCurtain.ctaLabel} ↗
           </button>
         </div>
       </section>
 
       {/* 4. CLOSING BAND */}
       <section className={styles.closingBand} data-theme="paper" data-studio="design">
-        <h2 className={styles.closingTitle}>
-          Have technical drawings or starting from bare shell?
-        </h2>
+        <h2 className={styles.closingTitle}>{cms.projectsCurtain.closingTitle}</h2>
         <div className={styles.closingLinks}>
           <button
             type="button"

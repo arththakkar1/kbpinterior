@@ -47,7 +47,7 @@ const PRACTICE_CHAPTERS = [
     tab: "Today",
     kicker: "03 · Pan-India Scale",
     title: "Pan-India Delivery & HAFELE × KBP.",
-    copy: "Operating across Ahmedabad, Gujarat, and major cities nationwide with 125–200 craftsmen, engineers, and senior design specialists, KBP delivers landmark spaces—complemented by two in-house factories and our dedicated HAFELE × KBP architectural hardware and modular kitchen studio at Shilaj Circle.",
+    copy: "Operating across Ahmedabad, Gujarat, and major cities nationwide with 125–200 craftsmen, engineers, and senior interior specialists, KBP delivers landmark spaces—complemented by two in-house factories and our dedicated HAFELE × KBP architectural hardware and modular kitchen studio at Shilaj Circle.",
     stat: "200+",
     statDesc: "In-house specialists plus Shilaj Circle Experience Center",
   },
@@ -64,7 +64,7 @@ const LEADERSHIP_PILLARS = [
     num: "02",
     title: "Senior-Led Accountability",
     detail:
-      "Clear accountability lines uniting Project Operation, Design, Finance, Purchase, Logistics, Factory, and On-Site supervision teams.",
+      "Clear accountability lines uniting Project Operation, Planning, Finance, Purchase, Logistics, Factory, and On-Site supervision teams.",
   },
   {
     num: "03",
@@ -82,7 +82,7 @@ const DELIVERY_STAGES = [
   },
   {
     num: "02",
-    title: "Design Preparation",
+    title: "Drawing Preparation",
     copy: "Working drawings, technical MEP layouts, and detailed shop drawings prepared in close collaboration with lead architects.",
   },
   {
@@ -203,7 +203,7 @@ export function AboutPageClient() {
   const rootRef = useRef<HTMLDivElement>(null);
   const legacyStRef = useRef<ScrollTrigger | null>(null);
   const [activeChapter, setActiveChapter] = useState(0);
-  const { openEnquiry } = useHpad();
+  const { openEnquiry, cms } = useHpad();
 
   const jumpToChapter = (idx: number) => {
     setActiveChapter(idx);
@@ -356,7 +356,7 @@ export function AboutPageClient() {
         <div className={styles.heroGridLines} aria-hidden="true" />
 
         <div className={styles.heroMetaBar} data-hero-meta="">
-          <span>KBP Interior Projects · Design · Create · Deliver</span>
+          <span>KBP Interior Projects · Plan · Create · Deliver</span>
           <div className={styles.heroMetaLinks}>
             <a href="tel:+919898087683">+91 98980 87683</a>
             <a href="tel:+917802000567">+91 78020 00567</a>
@@ -370,30 +370,24 @@ export function AboutPageClient() {
           <div>
             <span className={styles.heroOverline}>
               <span className={styles.heroOverlineMark} aria-hidden="true" />
-              Ahmedabad, Gujarat · Pan-India Turnkey Execution
+              {cms.aboutHero.overline}
             </span>
             <h1 className={styles.heroDisplay}>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  Built on Precision.
+                  {cms.aboutHero.titleLine1}
                 </span>
               </span>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  Trusted Since <em className={styles.heroYearItalic}>1971.</em>
+                  <em className={styles.heroYearItalic}>{cms.aboutHero.titleAccent}</em>
                 </span>
               </span>
             </h1>
           </div>
 
           <div className={styles.heroRightCol} data-hero-copy="">
-            <p className={styles.heroSummary}>
-              Single-source turnkey interior execution from Ahmedabad to across
-              India. Collaborating with leading architects, design studios, and
-              corporate consultants, we unite five decades of fine woodworking
-              heritage with modern German panel-processing machinery and
-              disciplined on-site engineering.
-            </p>
+            <p className={styles.heroSummary}>{cms.aboutHero.summary}</p>
             <div className={styles.heroActionRow}>
               <button
                 type="button"
@@ -413,7 +407,7 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.ledgerStrip} aria-label="Practice metrics">
-          {LEDGER_METRICS.map((item) => (
+          {cms.aboutHero.metrics.map((item) => (
             <div key={item.label} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
               <span className={styles.ledgerKey}>{item.label}</span>
@@ -430,7 +424,7 @@ export function AboutPageClient() {
         data-legacy-section=""
       >
         <div className={styles.legacyMediaCol}>
-          {PRACTICE_CHAPTERS.map((chap, idx) => (
+          {cms.aboutLegacy.chapters.map((chap, idx) => (
             <img
               key={chap.tab}
               src={chap.src}
@@ -446,7 +440,7 @@ export function AboutPageClient() {
           <div className={styles.legacyHeaderRow}>
             <span className={styles.chapterTag}>Our Heritage &amp; Evolution</span>
             <div className={styles.legacyTabs} role="tablist" aria-label="Legacy chapters">
-              {PRACTICE_CHAPTERS.map((chap, idx) => (
+              {cms.aboutLegacy.chapters.map((chap, idx) => (
                 <button
                   key={chap.tab}
                   type="button"
@@ -463,7 +457,7 @@ export function AboutPageClient() {
           </div>
 
           <div className={styles.legacyStageBody}>
-            {PRACTICE_CHAPTERS.map((chap, idx) => (
+            {cms.aboutLegacy.chapters.map((chap, idx) => (
               <article
                 key={chap.tab}
                 className={styles.legacyAct}
@@ -480,14 +474,14 @@ export function AboutPageClient() {
           <div className={styles.legacyActFooter}>
             <div className={styles.legacyStatGroup}>
               <span className={styles.detailFigure}>
-                {PRACTICE_CHAPTERS[activeChapter]?.stat}
+                {cms.aboutLegacy.chapters[activeChapter]?.stat}
               </span>
               <p className={styles.detailCopy}>
-                {PRACTICE_CHAPTERS[activeChapter]?.statDesc}
+                {cms.aboutLegacy.chapters[activeChapter]?.statDesc}
               </p>
             </div>
             <span className={styles.legacyCounter}>
-              0{activeChapter + 1} / 0{PRACTICE_CHAPTERS.length}
+              0{activeChapter + 1} / 0{cms.aboutLegacy.chapters.length}
             </span>
           </div>
         </div>
@@ -505,55 +499,36 @@ export function AboutPageClient() {
           <div className={styles.founderPortraitWrap} data-founder-item="">
             <div className={styles.founderPortraitFrame}>
               <img
-                src="/assets/img/learn-studio-1080.webp"
-                alt="Architectural joinery craft and workshop floor at KBP Interior Projects"
+                src={cms.aboutFounder.portraitImage}
+                alt={cms.aboutFounder.name}
                 loading="lazy"
               />
             </div>
             <div className={styles.founderCaption}>
-              <span>Kishor B. Pawar</span>
+              <span>{cms.aboutFounder.name}</span>
               <span>Shilaj Workshop · Ahmedabad</span>
             </div>
           </div>
 
           <div className={styles.founderContent} data-founder-item="">
-            <span className={styles.chapterTag}>About the Founder</span>
+            <span className={styles.chapterTag}>{cms.aboutFounder.kicker}</span>
             <div>
-              <h2 className={styles.founderName}>Kishor B. Pawar</h2>
-              <p className={styles.founderRole}>Founder &amp; Managing Director</p>
+              <h2 className={styles.founderName}>{cms.aboutFounder.name}</h2>
+              <p className={styles.founderRole}>{cms.aboutFounder.role}</p>
             </div>
 
-            <p className={styles.founderBio}>
-              Leading KBP Interior Projects with a deep-rooted background in
-              architectural woodworking and turnkey site management, Kishor B.
-              Pawar has steered the company&apos;s evolution from a specialized
-              carpentry practice into a multi-disciplinary execution powerhouse.
-            </p>
-
-            <p className={styles.founderBio}>
-              Working directly alongside India&apos;s foremost architectural practices
-              and corporate leaders, his leadership philosophy centers on
-              technical transparency, factory-level precision, and proactive site
-              problem-solving—bridging traditional joinery craftsmanship with
-              imported German panel-processing machinery and precision architectural
-              hardware.
-            </p>
+            <p className={styles.founderBio}>{cms.aboutFounder.bio}</p>
 
             <blockquote className={styles.founderQuote}>
-              <p>
-                &ldquo;Great design only succeeds in the execution. Our role is to
-                take the weight of complex coordination off the architect and
-                client—delivering spaces where every joint, finish, and mechanism
-                performs effortlessly for decades.&rdquo;
-              </p>
+              <p>&ldquo;{cms.aboutFounder.quote}&rdquo;</p>
             </blockquote>
           </div>
         </div>
 
         <div className={styles.pillarsBlock} data-pillars-block="">
-          <span className={styles.chapterTag}>Leadership Pillars</span>
+          <span className={styles.chapterTag}>{cms.aboutFounder.pillarsHeading}</span>
           <div className={styles.pillarRule} />
-          {LEADERSHIP_PILLARS.map((pillar) => (
+          {cms.aboutFounder.pillars.map((pillar) => (
             <div key={pillar.title}>
               <div className={styles.pillarItem} data-pillar-item="">
                 <span className={styles.pillarIndex}>{pillar.num}</span>
@@ -568,13 +543,22 @@ export function AboutPageClient() {
 
       {/* 5. 7 CORE SECTORS SERVED — OUTWARD-CURVED WEBGL CAROUSEL */}
       <CurvedShowcase
-        items={SECTOR_CARDS}
-        label="7 Core Sectors Served"
+        items={cms.aboutSectors.cards.map((c) => ({
+          id: c.id,
+          name: c.name,
+          code: c.code,
+          image: c.image,
+          alt: c.name,
+          width: 1080,
+          height: 1350,
+          fx: 0.5,
+        }))}
+        label={cms.aboutSectors.label}
         sectionId="sectors"
         chapter="sectors"
         bed="play"
         curvature="outward"
-        ctaLabel="Explore Executed Projects"
+        ctaLabel={cms.aboutSectors.ctaLabel}
         ctaHref="/projects"
       />
 
@@ -588,20 +572,14 @@ export function AboutPageClient() {
       >
         <div className={styles.methodologyHead}>
           <div>
-            <span className={styles.chapterTag}>Execution Discipline</span>
-            <h2 className={styles.pillarsHeading}>
-              Structured Six-Stage Turnkey Delivery
-            </h2>
+            <span className={styles.chapterTag}>{cms.aboutMethodology.kicker}</span>
+            <h2 className={styles.pillarsHeading}>{cms.aboutMethodology.heading}</h2>
           </div>
-          <p className={styles.methodologyIntro}>
-            Every project follows an auditable six-stage workflow designed to
-            eliminate site ambiguity, lock in material quality, and guarantee
-            on-schedule key handover.
-          </p>
+          <p className={styles.methodologyIntro}>{cms.aboutMethodology.intro}</p>
         </div>
 
         <div className={styles.stagesGrid}>
-          {DELIVERY_STAGES.map((stage) => (
+          {cms.aboutMethodology.stages.map((stage) => (
             <article
               key={stage.num}
               className={styles.stageCell}
@@ -627,8 +605,8 @@ export function AboutPageClient() {
           <div className={styles.collageWrap}>
             <figure className={styles.collageMain} data-collage-main="">
               <img
-                src="/assets/img/ar-house-of-the-sun-1080.webp"
-                alt="KBP Shilaj 5,500 sq. ft. flagship architectural woodworking facility"
+                src={cms.aboutFactories.mainImage}
+                alt="KBP Shilaj flagship architectural woodworking facility"
                 width={1080}
                 height={720}
                 loading="lazy"
@@ -636,7 +614,7 @@ export function AboutPageClient() {
             </figure>
             <figure className={styles.collageInset} data-collage-inset="">
               <img
-                src="/assets/img/ba2-after-1080.webp"
+                src={cms.aboutFactories.insetImage}
                 alt="Precision millwork finishing and turnkey installation"
                 width={1080}
                 height={1350}
@@ -646,26 +624,13 @@ export function AboutPageClient() {
           </div>
 
           <div data-factories-copy="">
-            <span className={styles.chapterTag}>Manufacturing Infrastructure</span>
-            <h2 className={styles.factoriesTitle}>
-              Two Dedicated In-House Factories in Ahmedabad
-            </h2>
-            <p className={styles.factoriesCopy}>
-              Unlike conventional contractors who rely on fragmented third-party
-              workshops, KBP controls raw material processing, millimeter-accurate
-              joinery, and surface finishing across our 5,500 sq. ft. flagship
-              facility at Shilaj and our bulk production unit at Gota Meldi
-              Estate.
-            </p>
-            <p className={styles.factoriesCopy}>
-              Equipped with imported Optimus multi-head boring machines,
-              high-speed roller edge-banders, calibrated panel saws, and
-              centralized dust-extracted lines, parallel off-site fabrication
-              compresses on-site delivery timelines nationwide.
-            </p>
+            <span className={styles.chapterTag}>{cms.aboutFactories.kicker}</span>
+            <h2 className={styles.factoriesTitle}>{cms.aboutFactories.heading}</h2>
+            <p className={styles.factoriesCopy}>{cms.aboutFactories.copy1}</p>
+            <p className={styles.factoriesCopy}>{cms.aboutFactories.copy2}</p>
 
             <div className={styles.specLedger}>
-              {FACTORY_SPECS.map((spec) => (
+              {cms.aboutFactories.specs.map((spec) => (
                 <div key={spec.key} className={styles.specRow}>
                   <span className={styles.specKey}>{spec.key}</span>
                   <span className={styles.specVal}>{spec.val}</span>
@@ -676,70 +641,29 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.locationsGrid} aria-label="Offices and factory addresses">
-          <div className={styles.locationCol}>
-            <h3 className={styles.locationTitle}>Head Office (Ahmedabad)</h3>
-            <p className={styles.locationCopy}>
-              24, Ground Floor, The Orchid Shopping Mall, Near Goberdhan Party
-              Plot, Shilaj Road, Thaltej, Ahmedabad — 380059, Gujarat
-            </p>
-          </div>
-
-          <div className={styles.locationCol}>
-            <h3 className={styles.locationTitle}>HAFELE × KBP Showroom</h3>
-            <p className={styles.locationCopy}>
-              Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
-              Thaltej, Ahmedabad — 380058, Gujarat
-            </p>
-          </div>
-
-          <div className={styles.locationCol}>
-            <h3 className={styles.locationTitle}>Manufacturing Units</h3>
-            <p className={styles.locationCopy}>
-              <strong>Unit 1 (Shilaj):</strong> Suramya-7 Road, Jogani Mata
-              Mandir, Shilaj — 380058
-              <br />
-              <strong>Unit 2 (Gota):</strong> 1137/4, Meldi Estate, Nr. Rly.
-              Crossing, Gota, Ahmedabad
-            </p>
-          </div>
-
-          <div className={styles.locationCol}>
-            <h3 className={styles.locationTitle}>Direct Inquiries</h3>
-            <p className={styles.locationCopy}>
-              Mobile / WhatsApp:{" "}
-              <a href="tel:+919898087683" className={styles.locationLink}>
-                +91 98980 87683
-              </a>
-              <br />
-              Factory &amp; Projects:{" "}
-              <a href="tel:+917802000567" className={styles.locationLink}>
-                +91 78020 00567
-              </a>
-              <br />
-              <a
-                href="mailto:kbpinteriorprojects@gmail.com"
-                className={styles.locationLink}
-              >
-                kbpinteriorprojects@gmail.com
-              </a>
-            </p>
-          </div>
+          {cms.aboutLocations.cards.map((loc) => (
+            <div key={loc.title} className={styles.locationCol}>
+              <h3 className={styles.locationTitle}>{loc.title}</h3>
+              <p className={styles.locationCopy}>{loc.copy}</p>
+            </div>
+          ))}
         </div>
 
         <div className={styles.closingBand}>
-          <h2 className={styles.closingTitle}>
-            Let&apos;s build your next landmark space.
-          </h2>
+          <h2 className={styles.closingTitle}>{cms.aboutLocations.closingTitle}</h2>
           <div className={styles.heroActionRow}>
             <button
               type="button"
               className={styles.linkUnderline}
               onClick={() => openEnquiry("turnkey")}
             >
-              Request BOQ / Consultation ↗
+              {cms.aboutLocations.closingPrimaryCta} ↗
             </button>
-            <a href="tel:+919898087683" className={styles.linkUnderline}>
-              Call +91 98980 87683
+            <a
+              href={`tel:${cms.aboutLocations.closingPhone.replace(/[^+\d]/g, "")}`}
+              className={styles.linkUnderline}
+            >
+              Call {cms.aboutLocations.closingPhone}
             </a>
             <Link href="/projects" className={styles.linkUnderline}>
               Explore Portfolio

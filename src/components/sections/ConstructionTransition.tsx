@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRevealScope } from "@/lib/reveal";
@@ -147,7 +148,7 @@ export function ConstructionTransition() {
         data-theme="photo"
         data-studio="realty"
         data-bed="hpar"
-        aria-label="Places we design and build"
+        aria-label="Places we craft and build"
       >
         <figure className="interlude-img">
           <ParallaxFrame speed={0.1}>
@@ -165,7 +166,7 @@ export function ConstructionTransition() {
           </ParallaxFrame>
         </figure>
         <div className="interlude-words wrap">
-          <MaskedLines text="Places we design and build." />
+          <MaskedLines text="Places we craft and build." />
           <div className="interlude-actions rv">
             <button
               className="btn btn-fill"
@@ -175,15 +176,13 @@ export function ConstructionTransition() {
             >
               <RollText text="Book a visit" />
             </button>
-            <a
+            <Link
               className="btn btn-line"
-              href="https://hpad.co.in/realty/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open KBP Realty"
+              href="/about"
+              aria-label="About KBP Interior"
             >
-              <RollText text="Open KBP Realty" />
-            </a>
+              <RollText text="About KBP Interior" />
+            </Link>
           </div>
         </div>
       </section>
@@ -218,14 +217,9 @@ export function ConstructionTransition() {
               <p className="hp-sub label">
                 Turnkey interiors — from planning to final handover
               </p>
-              <a
-                className="hp-link label"
-                href="https://hpad.co.in/construction/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open KBP Construction
-              </a>
+              <Link className="hp-link label" href="/projects">
+                Explore Execution
+              </Link>
             </div>
           </div>
 

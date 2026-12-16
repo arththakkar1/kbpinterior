@@ -201,7 +201,7 @@ export const DEPARTMENTS: DepartmentData[] = [
   {
     id: "space-planning",
     number: "01 / 08",
-    name: "Space Planning & Design",
+    name: "Space Planning & Drawings",
     description:
       "Layout optimization, 2D/3D visualizations, material selection & detailed technical drawings — created in-house or with an external architect.",
     ctaLabel: "Explore scope",
@@ -214,7 +214,7 @@ export const DEPARTMENTS: DepartmentData[] = [
     imageWidth: 1080,
     imageHeight: 720,
     enquireLabel: "Enquire about Space Planning",
-    scopeTitle: "Space Planning & Design Deliverables",
+    scopeTitle: "Space Planning & Drawings Deliverables",
     scopeItems: [
       "Layout optimization for residential, corporate, healthcare, and hospitality spaces",
       "Photorealistic 2D/3D visualizations for clear pre-execution approval",
@@ -399,7 +399,7 @@ export const DEPARTMENTS: DepartmentData[] = [
       "Multi-coat architectural painting with dust-free surface preparation",
       "PU, melamine, and natural oil timber polishing",
       "Matched natural veneer and high-pressure laminate cladding",
-      "Designer wallpaper and acoustic textile wallcoverings",
+      "Artisan wallpaper and acoustic textile wallcoverings",
       "Specialized artisan lime-plaster, micro-cement, and textured wall finishes",
     ],
     gallery: [
@@ -637,7 +637,7 @@ export const REALTY_WORLDS: RealtyWorld[] = [
     name: "Monkey Forest",
     line: "Sixty plots. One forest.",
     ctaLabel: "Book a visit",
-    exploreHref: "https://hpad.co.in/monkey-forest",
+    exploreHref: "/projects",
     image: "/assets/img/mf-lake-aerial-1080.webp",
     imageAlt:
       "The glass house on the lake at Monkey Forest from the air, forest all around.",
@@ -651,7 +651,7 @@ export const REALTY_WORLDS: RealtyWorld[] = [
     name: "A Note of Zen",
     line: "Honest, quiet, alive.",
     ctaLabel: "Pre-book a visit",
-    exploreHref: "https://hpad.co.in/a-note-of-zen/",
+    exploreHref: "/projects",
     image: "/assets/img/zen-wedding-1080.webp",
     imageAlt:
       "From above: the long water at A Note of Zen filled with flowers for a wedding, guests seated on both sides.",
@@ -665,13 +665,13 @@ export const REALTY_WORLDS: RealtyWorld[] = [
     name: "Museum of Dreams",
     line: "Planted before it is built.",
     ctaLabel: "Book a viewing",
-    exploreHref: "https://hpad.co.in/museum-of-dreams/",
+    exploreHref: "/projects",
     image: "/assets/img/mod-elevated-1080.webp",
     imageAlt:
-      "Design visualisation: raised homes and a pool among palms at Museum of Dreams.",
+      "Architectural visualisation: raised homes and a pool among palms at Museum of Dreams.",
     imageWidth: 1080,
     imageHeight: 608,
-    tag: "Design visualisation",
+    tag: "Architectural visualisation",
   },
 ];
 
@@ -704,7 +704,7 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
   {
     id: "space-planning",
     number: "01",
-    title: "Space Planning & Design",
+    title: "Space Planning & Drawings",
     summary:
       "Created in-house or executed in collaboration with an external architect to establish spatial flow and buildable clarity.",
     items: [
@@ -822,7 +822,7 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
 
 export const TURNKEY_SCOPES = [
   { value: "Full Turnkey Package", label: "Full Turnkey" },
-  { value: "Space Planning & Design", label: "Space Planning" },
+  { value: "Space Planning & Drawings", label: "Space Planning" },
   { value: "Civil & Structural Modifications", label: "Civil & Structural" },
   { value: "MEP (Mechanical, Electrical & Plumbing)", label: "MEP" },
   { value: "Custom Carpentry & Millwork", label: "Carpentry & Millwork" },
@@ -867,7 +867,7 @@ export const CLIENT_SECTORS: ClientSector[] = [
 ];
 
 export const DESIGN_SCOPES = [
-  { value: "Space Planning & Design", label: "Space Planning" },
+  { value: "Space Planning & Drawings", label: "Space Planning" },
   { value: "Civil & Structural Modifications", label: "Civil & Structural" },
   { value: "MEP (Mechanical, Electrical & Plumbing)", label: "MEP" },
   { value: "Custom Carpentry & Millwork", label: "Carpentry & Millwork" },
@@ -976,7 +976,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed end-to-end as a turnkey hospitality commission, uniting civil stone paving, acoustic ceiling planes, dimmable warm luminaires, custom dining tables, and landscaped court transitions under single-point site delivery.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
@@ -1054,7 +1054,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed across multi-floor corporate offices and executive suites with book-matched stone flooring, concealed sprinkler and HVAC diffusers, custom veneered boardrooms, and architectural stair detailing.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
@@ -1210,7 +1210,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Managed phased vendor sequencing, bulk panel processing from our Gota Meldi Estate unit, structured server infrastructure, and zero-snag milestone handovers across operational wings.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
@@ -1288,7 +1288,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Coordinated high-bay showroom lighting rigs, bespoke display fixtures, customer lounges, custom reception monoliths, and outdoor forecourt lighting with strict schedule adherence.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
@@ -1519,9 +1519,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     summary:
       "Lakefront private bungalow and penthouse-grade residence uniting frameless glazing, custom kitchens, and monolithic stone.",
     brief:
-      "Executed full civil grading, waterproofing, architectural lighting design, modular kitchen appliances integration, and move-in-ready deep cleaning.",
+      "Executed full civil grading, waterproofing, architectural lighting layouts, modular kitchen appliances integration, and move-in-ready deep cleaning.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
@@ -1598,7 +1598,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Balanced heavy-duty commercial acoustics, fire-fighting sprinkler compliance, kitchen utility plumbing, and rich decorative styling across banquets and lounges.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Surface Finishes",
@@ -1676,7 +1676,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed complete open-air venue infrastructure including permanent boundary pavilions, acoustic banquet dressing rooms, heavy-duty outdoor electrical distribution, pathway illumination, and landscape hardscaping.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Civil & Structural Modifications",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
@@ -1830,7 +1830,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Fabricated security-integrated jewellery & garment display millwork in our Shilaj workshop alongside specialized CRI-95 jewelry lighting, marble flooring, and VIP consultation salons.",
     disciplines: [
-      "Space Planning & Design",
+      "Space Planning & Drawings",
       "Custom Carpentry & Millwork",
       "Surface Finishes",
       "MEP (Mechanical, Electrical & Plumbing)",

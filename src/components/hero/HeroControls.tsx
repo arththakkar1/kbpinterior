@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HERO_CONFIG } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function HeroControls() {
-  const { gated, enterOxygen, scrollToTarget } = useHpad();
+  const { gated, enterOxygen, scrollToTarget, cms } = useHpad();
   const [isDue, setIsDue] = useState(false);
 
   useEffect(() => {
@@ -18,19 +17,19 @@ export function HeroControls() {
   return (
     <>
       <div className="hero-cap">
-        <p className="hero-intro">{HERO_CONFIG.intro}</p>
+        <p className="hero-intro">{cms.homeHero.intro}</p>
         <a
           className="btn btn-fill hero-go"
           href="#work"
-          aria-label={HERO_CONFIG.ctaLabel}
+          aria-label={cms.homeHero.ctaLabel}
           onClick={(e) => {
             e.preventDefault();
             scrollToTarget("#work");
           }}
         >
-          <RollText text={HERO_CONFIG.ctaLabel} />
+          <RollText text={cms.homeHero.ctaLabel} />
         </a>
-        <p className="label">{HERO_CONFIG.caption}</p>
+        <p className="label">{cms.homeHero.caption}</p>
       </div>
 
       <a

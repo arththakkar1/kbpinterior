@@ -8,7 +8,7 @@ import { MaskedLines } from "@/components/ui/MaskedLines";
 import { ParallaxFrame } from "@/components/animations/ParallaxFrame";
 
 export function FinalEnquirySection() {
-  const { openEnquiry } = useHpad();
+  const { openEnquiry, cms } = useHpad();
   const sectionRef = useRef<HTMLElement | null>(null);
   useRevealScope(sectionRef);
 
@@ -24,8 +24,7 @@ export function FinalEnquirySection() {
       <figure className="begin-img">
         <ParallaxFrame speed={0.08}>
           <img
-            src="/assets/img/oxygen-garden-1080.webp"
-            srcSet="/assets/img/oxygen-garden-1080.webp 1080w, /assets/img/oxygen-garden-1600.webp 1600w"
+            src={cms.homeFinalCta.image}
             sizes="(max-width: 699px) 360px, 100vw"
             width={1080}
             height={1621}
@@ -37,36 +36,36 @@ export function FinalEnquirySection() {
       </figure>
 
       <div className="begin-words wrap">
-        <MaskedLines text="Begin with a conversation." />
+        <MaskedLines text={cms.homeFinalCta.headline} />
         <div className="begin-actions rv">
           <button
             className="btn btn-fill"
             type="button"
-            aria-label="Design a project"
+            aria-label={cms.homeFinalCta.primaryCta}
             onClick={() => openEnquiry("design")}
           >
-            <RollText text="Design a project" />
+            <RollText text={cms.homeFinalCta.primaryCta} />
           </button>
           <button
             className="btn btn-line"
             type="button"
-            aria-label="Visit a place"
+            aria-label={cms.homeFinalCta.secondaryCta}
             onClick={() => openEnquiry("visit")}
           >
-            <RollText text="Visit a place" />
+            <RollText text={cms.homeFinalCta.secondaryCta} />
           </button>
           <button
             className="btn btn-line"
             type="button"
-            aria-label="Build turnkey"
+            aria-label={cms.homeFinalCta.tertiaryCta}
             onClick={() => openEnquiry("turnkey")}
           >
-            <RollText text="Build turnkey" />
+            <RollText text={cms.homeFinalCta.tertiaryCta} />
           </button>
         </div>
       </div>
 
-      <p className="begin-cap label">Oxygen, our studio, Ahmedabad</p>
+      <p className="begin-cap label">{cms.homeFinalCta.caption}</p>
     </section>
   );
 }

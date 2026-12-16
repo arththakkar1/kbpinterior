@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { REALTY_WORLDS } from "@/lib/site-data";
@@ -11,7 +12,7 @@ import { soundEngine } from "@/lib/sound-engine";
 gsap.registerPlugin(ScrollTrigger);
 
 export function RealtySection() {
-  const { openEnquiry } = useHpad();
+  const { openEnquiry, cms } = useHpad();
   const runRef = useRef<HTMLElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -174,7 +175,7 @@ export function RealtySection() {
             aria-hidden="true"
           >
             <p className="hp-line">
-              KBP Interior and <span>Design</span>
+              KBP Interior and <span>Interiors</span>
             </p>
           </div>
 
@@ -188,17 +189,12 @@ export function RealtySection() {
               KBP Interior and <span>Realty</span>
             </p>
             <p className="hp-sub label">Land, planned with the care of a drawing</p>
-            <a
-              className="hp-link label"
-              href="https://hpad.co.in/realty/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open KBP Realty
-            </a>
+            <Link className="hp-link label" href="/projects">
+              Explore Portfolio
+            </Link>
           </div>
 
-          {REALTY_WORLDS.map((world) => (
+          {cms.homeRealty.items.map((world) => (
             <section
               key={world.id}
               className={`hpanel world world-${world.id}`}
@@ -273,15 +269,13 @@ export function RealtySection() {
                   >
                     <RollText text={world.ctaLabel} />
                   </button>
-                  <a
+                  <Link
                     className="btn btn-line"
-                    href={world.exploreHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={world.exploreHref || "/projects"}
                     aria-label="Explore"
                   >
                     <RollText text="Explore" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </section>

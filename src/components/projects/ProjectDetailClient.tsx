@@ -30,11 +30,14 @@ interface ProjectDetailClientProps {
 }
 
 export function ProjectDetailClient({
-  project,
+  project: initialProject,
   prevProject,
   nextProject,
 }: ProjectDetailClientProps) {
-  const { openEnquiry, navigateToProject, isProjectTransitioning } = useHpad();
+  const { openEnquiry, navigateToProject, isProjectTransitioning, cms } = useHpad();
+  const project =
+    cms.projectsCatalog.find((item) => item.slug === initialProject.slug) ??
+    initialProject;
   const rootRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const heroImgRef = useRef<HTMLImageElement | null>(null);

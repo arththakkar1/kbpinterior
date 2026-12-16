@@ -6,12 +6,12 @@ import { CustomCursor } from "@/components/interactive/CustomCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KBP Interior | Architecture, Turnkey Interiors & Design Studio",
+  title: "KBP Interior | Architecture, Turnkey Interiors & Contracting",
   description:
     "KBP Interior — Space planning and technical drawings, civil and structural modifications, MEP, custom carpentry, surface finishes, furnishings, hardware, and turnkey project handover.",
   openGraph: {
     type: "website",
-    title: "KBP Interior | Architecture & Turnkey Interior Design",
+    title: "KBP Interior | Architecture & Turnkey Interiors",
     description:
       "First, a drawing. Then, a place to live. 1.4M+ sq. ft. of turnkey interiors & architecture delivered since 1971.",
     siteName: "KBP Interior",

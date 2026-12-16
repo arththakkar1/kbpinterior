@@ -2,10 +2,12 @@
 
 import { useRef } from "react";
 import { useRevealScope } from "@/lib/reveal";
+import { useHpad } from "@/components/providers/HpadProvider";
 import { HopText } from "@/components/ui/HopText";
 import { RollText } from "@/components/ui/RollText";
 
 export function LearningSection() {
+  const { cms } = useHpad();
   const sectionRef = useRef<HTMLElement | null>(null);
   useRevealScope(sectionRef);
 
@@ -22,7 +24,7 @@ export function LearningSection() {
       <div className="learn-in wrap">
         <a
           className="learn-art"
-          href="https://hpad.co.in/learning"
+          href={cms.homeLearning.href}
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="Learn"
@@ -30,8 +32,7 @@ export function LearningSection() {
           aria-hidden="true"
         >
           <img
-            src="/assets/img/learn-studio-1080.webp"
-            srcSet="/assets/img/learn-studio-1080.webp 1080w, /assets/img/learn-studio-1600.webp 1600w"
+            src={cms.homeLearning.image}
             sizes="(max-width: 699px) 360px, (min-width: 900px) 52vw, 100vw"
             width={1080}
             height={540}
@@ -42,19 +43,19 @@ export function LearningSection() {
         </a>
 
         <div className="learn-words">
-          <h2 className="learn-title" id="learn-title" aria-label="KBP Learning">
-            <HopText text="KBP Learning" />
+          <h2 className="learn-title" id="learn-title" aria-label={cms.homeLearning.title}>
+            <HopText text={cms.homeLearning.title} />
           </h2>
-          <p className="learn-line rv">Learn at KBP Interior for free. For students only.</p>
+          <p className="learn-line rv">{cms.homeLearning.line}</p>
           <div className="learn-actions rv">
             <a
               className="btn btn-fill"
-              href="https://hpad.co.in/learning"
+              href={cms.homeLearning.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open KBP Learning"
+              aria-label={cms.homeLearning.ctaLabel}
             >
-              <RollText text="Open KBP Learning" />
+              <RollText text={cms.homeLearning.ctaLabel} />
             </a>
           </div>
         </div>

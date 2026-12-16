@@ -1,9 +1,12 @@
 "use client";
 
+import { useHpad } from "@/components/providers/HpadProvider";
 import { ContactForm } from "./ContactForm";
 import styles from "./ContactPage.module.css";
 
 export function ContactPageClient() {
+  const { cms } = useHpad();
+
   return (
     <section
       className={styles.page}
@@ -15,38 +18,34 @@ export function ContactPageClient() {
         <div>
           <span className={styles.eyebrow}>
             <span className={styles.eyebrowMark} aria-hidden="true" />
-            Contact Us
+            {cms.contactPage.eyebrow}
           </span>
-          <h1 className={styles.title}>Start a conversation.</h1>
-          <p className={styles.lead}>
-            Share your details and project domain below. Our studio team will
-            connect with you directly.
-          </p>
+          <h1 className={styles.title}>{cms.contactPage.title}</h1>
+          <p className={styles.lead}>{cms.contactPage.lead}</p>
 
           <div className={styles.studioMeta}>
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>Studio</span>
               <span className={styles.metaValue}>
-                Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
-                Thaltej, Ahmedabad — 380058
+                {cms.contactPage.studioAddress}
               </span>
             </div>
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>Email</span>
               <a
-                href="mailto:studio@kbpinterior.com"
+                href={`mailto:${cms.contactPage.email}`}
                 className={`${styles.metaValue} ${styles.metaLink}`}
               >
-                studio@kbpinterior.com
+                {cms.contactPage.email}
               </a>
             </div>
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>Phone</span>
               <a
-                href="tel:+919825000000"
+                href={`tel:${cms.contactPage.phone.replace(/[^+\d]/g, "")}`}
                 className={`${styles.metaValue} ${styles.metaLink}`}
               >
-                +91 98250 00000
+                {cms.contactPage.phone}
               </a>
             </div>
           </div>

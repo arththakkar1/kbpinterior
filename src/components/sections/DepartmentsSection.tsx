@@ -23,7 +23,7 @@ function hexToRgb(hex: string): [number, number, number] | null {
 }
 
 export function DepartmentsSection() {
-  const { openDeptDrawer } = useHpad();
+  const { openDeptDrawer, cms } = useHpad();
   const runRef = useRef<HTMLElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -222,7 +222,7 @@ export function DepartmentsSection() {
       <div ref={pinRef} className="hrun-pin">
         <p className="label dch-kicker">Departments</p>
         <div ref={trackRef} className="hrun-track">
-          {DEPARTMENTS.map((dept, index) => {
+          {cms.homeDepartments.map((dept, index) => {
             const Icon = DISCIPLINE_ICONS[dept.id];
             return (
               <article

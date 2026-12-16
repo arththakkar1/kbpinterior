@@ -1,14 +1,13 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { FOOTER_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function Footer() {
   const pathname = usePathname();
   const router = useRouter();
-  const { openEnquiry, scrollToTarget, scrollToTop, showToast } = useHpad();
+  const { openEnquiry, scrollToTarget, scrollToTop, showToast, cms } = useHpad();
 
   const handleShare = () => {
     const shareData = {
@@ -34,12 +33,11 @@ export function Footer() {
     <footer className="ft" data-theme="paper" data-studio="design">
       <figure className="ft-art">
         <img
-          src="/assets/img/watercolour-1080.webp"
-          srcSet="/assets/img/watercolour-1080.webp 1080w, /assets/img/watercolour-1600.webp 1600w"
+          src={cms.globalNav.footerArtwork}
           sizes="(max-width: 699px) 360px, 100vw"
           width={1080}
           height={525}
-          alt="Hiren Patel's watercolour of a lake, hills, trees and a red-roofed house, 2019."
+          alt={cms.globalNav.footerTagline}
           decoding="async"
           loading="lazy"
         />
@@ -55,7 +53,7 @@ export function Footer() {
         />
 
         <nav className="ft-links label" aria-label="Pages">
-          {FOOTER_LINKS.map((item) => {
+          {cms.globalNav.footerLinks.map((item) => {
             const isHash = item.href.startsWith("#");
             const isInternal = item.href.startsWith("/");
             return (
@@ -186,9 +184,11 @@ export function Footer() {
         </a>
         <a
           className="label ft-credit"
-          href="https://hpad.co.in/visions/"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/projects"
+          onClick={(e) => {
+            e.preventDefault();
+            router.push("/projects");
+          }}
         >
           Built by KBP Interior
         </a>

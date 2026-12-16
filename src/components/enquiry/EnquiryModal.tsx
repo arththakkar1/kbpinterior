@@ -5,7 +5,7 @@ import { useHpad } from "@/components/providers/HpadProvider";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export function EnquiryModal() {
-  const { enquiry, closeEnquiry } = useHpad();
+  const { enquiry, closeEnquiry, cms } = useHpad();
   const [isOpenVisual, setIsOpenVisual] = useState(false);
   const [hiddenAttr, setHiddenAttr] = useState(true);
 
@@ -77,7 +77,7 @@ export function EnquiryModal() {
       <div className="sheet-panel" data-lenis-prevent="">
         <div className="sheet-top">
           <h2 className="label" id="sheet-title">
-            Contact Us
+            {cms.contactForm.modalTitle}
           </h2>
           <button
             className="sheet-close label"
@@ -93,9 +93,7 @@ export function EnquiryModal() {
           idPrefix="modal-contact"
         />
 
-        <p className="sheet-foot label">
-          studio@kbpinterior.com &nbsp;/&nbsp; Shilaj Circle, Ahmedabad
-        </p>
+        <p className="sheet-foot label">{cms.contactForm.modalFooterNote}</p>
       </div>
     </div>
   );
