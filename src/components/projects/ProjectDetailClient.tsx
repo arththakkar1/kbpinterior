@@ -45,6 +45,7 @@ export function ProjectDetailClient({
   const hasPlayedIntroRef = useRef<string | null>(null);
   const wasBehindCurtainRef = useRef(false);
   const wasLightboxOpenRef = useRef(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -474,6 +475,7 @@ export function ProjectDetailClient({
           <div
             ref={lightboxRef}
             className={styles.lightbox}
+            data-theme="night"
             role="dialog"
             aria-modal="true"
             aria-label={activePlate.caption}
@@ -501,6 +503,64 @@ export function ProjectDetailClient({
             <div
               className={styles.lightboxStage}
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={(e) => {
+                if (!window.matchMedia("(max-width: 768px)").matches) return;
+                if (e.touches.length !== 1) return;
+                touchStartRef.current = {
+                  x: e.touches[0].clientX,
+                  y: e.touches[0].clientY,
+                };
+              }}
+              onTouchMove={(e) => {
+                if (!touchStartRef.current || !lightboxImgRef.current) return;
+                const dx = e.touches[0].clientX - touchStartRef.current.x;
+                const dy = e.touches[0].clientY - touchStartRef.current.y;
+                if (Math.abs(dx) > Math.abs(dy)) {
+                  if (Math.abs(dx) >= 48) {
+                    touchStartRef.current = null;
+                    setLightboxIdx((i) => {
+                      if (i === null) return 0;
+                      const total = project.gallery.length;
+                      return dx < 0 ? (i + 1) % total : (i - 1 + total) % total;
+                    });
+                    return;
+                  }
+                  lightboxImgRef.current.style.transform = `translate3d(${dx * 0.35}px, 0, 0)`;
+                }
+              }}
+              onTouchEnd={(e) => {
+                const start = touchStartRef.current;
+                touchStartRef.current = null;
+                if (!start) return;
+                const touch = e.changedTouches[0];
+                const dx = touch.clientX - start.x;
+                const dy = touch.clientY - start.y;
+                if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                  setLightboxIdx((i) => {
+                    if (i === null) return 0;
+                    const total = project.gallery.length;
+                    return dx < 0 ? (i + 1) % total : (i - 1 + total) % total;
+                  });
+                } else if (lightboxImgRef.current) {
+                  gsap.to(lightboxImgRef.current, {
+                    x: 0,
+                    duration: 0.25,
+                    ease: "power2.out",
+                    clearProps: "transform",
+                  });
+                }
+              }}
+              onTouchCancel={() => {
+                touchStartRef.current = null;
+                if (lightboxImgRef.current) {
+                  gsap.to(lightboxImgRef.current, {
+                    x: 0,
+                    duration: 0.25,
+                    ease: "power2.out",
+                    clearProps: "transform",
+                  });
+                }
+              }}
             >
               <img
                 ref={lightboxImgRef}

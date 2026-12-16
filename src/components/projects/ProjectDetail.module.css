@@ -530,12 +530,6 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ice);
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.lightboxClose:hover {
-  background: var(--ice);
-  color: var(--obsidian);
 }
 
 .lightboxStage {
@@ -543,6 +537,7 @@
   min-height: 0;
   display: grid;
   place-items: center;
+  touch-action: pan-y;
 }
 
 .lightboxImg {
@@ -584,12 +579,6 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ice);
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.lightboxNavBtn:hover {
-  background: var(--ice);
-  color: var(--obsidian);
 }
 
 /* ------------------------------------------------------------------ RESPONSIVE */
