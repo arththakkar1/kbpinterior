@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-mono: var(--font-dm-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+}
+
 @font-face {
   font-family: "PP Fragment Serif";
   src: url("/assets/fonts/pp-fragment/PPFragment-SerifLight.otf") format("opentype");

@@ -34,8 +34,9 @@ yarn-error.log*
 # vercel
 .vercel
 
-# deploy archives
+# deploy archives & raw source media
 *.zip
+/MODULAR KITCHENS/
 
 # typescript
 *.tsbuildinfo
