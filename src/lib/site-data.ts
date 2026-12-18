@@ -62,6 +62,7 @@ export interface ClientSector {
   number: string;
   title: string;
   image: string;
+  sectorTab: ProjectSectorId;
 }
 
 export type ProjectSectorId =
@@ -845,24 +846,28 @@ export const CLIENT_SECTORS: ClientSector[] = [
     number: "01",
     title: "Pharmaceuticals & Healthcare",
     image: "/assets/img/in-sun-hall-1080.webp",
+    sectorTab: "commercial",
   },
   {
     id: "corporate-industrial",
     number: "02",
     title: "Corporate, Automotive & Industrial",
     image: "/assets/img/ar-longview-1080.webp",
+    sectorTab: "commercial",
   },
   {
     id: "real-estate",
     number: "03",
     title: "Real Estate & Infrastructure",
     image: "/assets/img/mf-lake-house-1080.webp",
+    sectorTab: "residential",
   },
   {
     id: "hospitality-education",
     number: "04",
     title: "Hospitality, Lifestyle & Education",
     image: "/assets/img/wk-ks-verandah-1080.webp",
+    sectorTab: "hospitality",
   },
 ];
 

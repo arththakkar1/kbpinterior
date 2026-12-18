@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "motion/react";
 import { HpadProvider } from "@/components/providers/HpadProvider";
-import { HpadSprite } from "@/components/svg/HpadSymbols";
 import { CustomCursor } from "@/components/interactive/CustomCursor";
 import "./globals.css";
 
@@ -74,7 +73,6 @@ export default function RootLayout({
       </head>
       <body>
         <MotionConfig reducedMotion="user">
-          <HpadSprite />
           <a className="skip" href="#studio">
             Skip to content
           </a>

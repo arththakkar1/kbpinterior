@@ -46,22 +46,6 @@ export function FinalEnquirySection() {
           >
             <RollText text="Start a project" />
           </button>
-          <button
-            className="btn btn-line"
-            type="button"
-            aria-label="Visit the studio"
-            onClick={() => openEnquiry("visit")}
-          >
-            <RollText text="Visit the studio" />
-          </button>
-          <button
-            className="btn btn-line"
-            type="button"
-            aria-label="Turnkey enquiry"
-            onClick={() => openEnquiry("turnkey")}
-          >
-            <RollText text="Turnkey enquiry" />
-          </button>
         </div>
       </div>
 

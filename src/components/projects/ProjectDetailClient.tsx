@@ -283,6 +283,7 @@ export function ProjectDetailClient({
                 subtitle: fromSelectedProjects ? "KBP Interior" : "All Commissions",
                 coverImage: project.coverImage,
                 direction: "back",
+                useHistoryBack: true,
               })
             }
           >

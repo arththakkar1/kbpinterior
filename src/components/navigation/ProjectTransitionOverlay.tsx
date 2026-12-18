@@ -24,6 +24,8 @@ export interface ActiveProjectTransition {
   subtitle?: string;
   coverImage: string;
   direction: "forward" | "back";
+  useHistoryBack?: boolean;
+  fromPathname?: string;
   phase: "entering" | "exiting";
   origin: ProjectExpandOrigin | null;
 }

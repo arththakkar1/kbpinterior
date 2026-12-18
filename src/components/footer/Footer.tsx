@@ -1,9 +1,28 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FOOTER_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
+import styles from "./Footer.module.css";
+
+const SECTOR_LINKS = [
+  { label: "All Commissions", href: "/projects#archive" },
+  { label: "Residential", href: "/projects?sector=residential#archive" },
+  { label: "Commercial", href: "/projects?sector=commercial#archive" },
+  { label: "Hospitality", href: "/projects?sector=hospitality#archive" },
+  { label: "Retail", href: "/projects?sector=retail#archive" },
+];
+
+const PRACTICE_LINKS = [
+  { label: "Turnkey Disciplines (01–08)", href: "/#turnkey-scope" },
+  { label: "Technical Planning & Execution", href: "/#departments" },
+  { label: "Before & After Transformations", href: "/#construction" },
+  { label: "Leadership & Legacy (1971)", href: "/about#founder" },
+  { label: "Six-Stage Delivery Methodology", href: "/about#methodology" },
+  { label: "In-House Ahmedabad Factories", href: "/about#factories" },
+];
 
 export function Footer() {
   const pathname = usePathname();
@@ -30,169 +49,247 @@ export function Footer() {
     }
   };
 
+  const navigateRoute = (href: string) => {
+    try {
+      sessionStorage.removeItem("kbp-project-return-target");
+      sessionStorage.removeItem("kbp-projects-archive-scroll");
+      sessionStorage.removeItem("kbp-selected-projects-scroll");
+    } catch {
+      // ignore
+    }
+
+    const url = new URL(href, window.location.origin);
+    const samePath = url.pathname === pathname;
+
+    if (samePath) {
+      if (url.pathname === "/projects" && url.searchParams.has("sector")) {
+        const sector = url.searchParams.get("sector");
+        window.history.replaceState(null, "", href);
+        window.dispatchEvent(
+          new CustomEvent("kbp:projects-sector", { detail: sector })
+        );
+      }
+      if (url.hash) {
+        scrollToTarget(url.hash);
+      } else {
+        scrollToTop(true);
+      }
+      return;
+    }
+
+    router.push(href, { scroll: !url.hash });
+  };
+
   return (
-    <footer className="ft" data-theme="paper" data-studio="design">
-      <figure className="ft-art">
-        <img
-          src="/assets/img/watercolour-1080.webp"
-          sizes="(max-width: 699px) 360px, 100vw"
-          width={1080}
-          height={525}
-          alt="KBP Interior — Ahmedabad"
-          decoding="async"
-          loading="lazy"
-        />
-      </figure>
+    <footer className={styles.footer} data-theme="night" data-studio="design">
+      <div className={styles.inner}>
+        {/* Top Brand & Primary CTA */}
+        <div className={styles.topBand}>
+          <div className={styles.brandCol}>
+            <img
+              className={styles.brandLogo}
+              src="/assets/logos/kbp-red-white.png"
+              alt="KBP Interior"
+              width={132}
+              height={142}
+            />
+            <div>
+              <p className={styles.brandKicker}>
+                KBP Interior Projects · Est. 1971 · Ahmedabad &amp; Pan-India
+              </p>
+              <p className={styles.brandHeadline}>
+                First, a drawing. Then, a place built to last.
+              </p>
+            </div>
+          </div>
 
-      <div className="wrap ft-row">
-        <img
-          className="ft-mark"
-          src="/assets/logos/kbp-original.png"
-          alt="KBP Interior"
-          width={132}
-          height={142}
-        />
+          <div className={styles.ctaGroup}>
+            <button
+              type="button"
+              className={styles.ctaPrimary}
+              onClick={() => openEnquiry("turnkey")}
+            >
+              <RollText text="Start a Turnkey Brief" />
+              <span aria-hidden="true">↗</span>
+            </button>
+            <Link
+              href="/contact"
+              className={styles.ctaSecondary}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateRoute("/contact");
+              }}
+            >
+              <RollText text="Contact Us" />
+            </Link>
+          </div>
+        </div>
 
-        <nav className="ft-links label" aria-label="Pages">
-          {FOOTER_LINKS.map((item) => {
-            const isHash = item.href.startsWith("#");
-            const isInternal = item.href.startsWith("/");
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                aria-label={item.label}
-                target={isHash || isInternal ? undefined : "_blank"}
-                rel={isHash || isInternal ? undefined : "noopener noreferrer"}
-                onClick={
-                  item.enquiryTab
-                    ? (e) => {
-                        e.preventDefault();
-                        openEnquiry(item.enquiryTab);
-                      }
-                    : isHash
-                      ? (e) => {
-                          e.preventDefault();
-                          scrollToTarget(item.href);
-                        }
-                      : isInternal
-                        ? (e) => {
-                            e.preventDefault();
-                            if (item.href === "/" && pathname === "/") scrollToTop();
-                            else router.push(item.href);
-                          }
-                        : undefined
-                }
-              >
-                <RollText text={item.label} />
-              </a>
-            );
-          })}
-        </nav>
+        {/* Multi-column Sitemap Grid */}
+        <div className={styles.grid}>
+          <div>
+            <h2 className={styles.colHeading}>01 · Navigation</h2>
+            <ul className={styles.linkList}>
+              {FOOTER_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className={styles.navLink}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateRoute(item.href);
+                    }}
+                  >
+                    <RollText text={item.label} />
+                    <span className={styles.navArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="/#work"
+                  className={styles.navLink}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateRoute("/#work");
+                  }}
+                >
+                  <RollText text="Selected Projects" />
+                  <span className={styles.navArrow} aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/about#sectors"
+                  className={styles.navLink}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateRoute("/about#sectors");
+                  }}
+                >
+                  <RollText text="7 Core Sectors" />
+                  <span className={styles.navArrow} aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
-        <ul className="ft-family" aria-label="KBP Interior divisions">
-          <li>
-            <a
-              href="#realty"
-              aria-label="KBP Realty"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#realty");
-              }}
-            >
-              <span className="ft-division">KBP Realty</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="#construction"
-              aria-label="KBP Construction"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#construction");
-              }}
-            >
-              <span className="ft-division">KBP Construction</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="#monkey-forest"
-              aria-label="Monkey Forest"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#monkey-forest");
-              }}
-            >
-              <svg className="fam fam-mf">
-                <use href="#m-mf" />
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a
-              href="#a-note-of-zen"
-              aria-label="A Note of Zen"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#a-note-of-zen");
-              }}
-            >
-              <svg className="fam fam-zen">
-                <use href="#m-zen" />
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a
-              href="#museum-of-dreams"
-              aria-label="Museum of Dreams"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#museum-of-dreams");
-              }}
-            >
-              <svg className="fam fam-mod">
-                <use href="#m-mod" />
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </div>
+          <div>
+            <h2 className={styles.colHeading}>02 · Sectors</h2>
+            <ul className={styles.linkList}>
+              {SECTOR_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className={styles.navLink}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateRoute(item.href);
+                    }}
+                  >
+                    <RollText text={item.label} />
+                    <span className={styles.navArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      <div className="wrap ft-base">
-        <p className="label">© 2026 KBP Interior</p>
-        <a className="label" href="mailto:marketing@kbpinterior.com">
-          Media: marketing@kbpinterior.com
-        </a>
-        <button
-          className="label ft-share"
-          type="button"
-          aria-label="Share"
-          onClick={handleShare}
-        >
-          <RollText text="Share" />
-        </button>
-        <a
-          className="label ft-top"
-          href="#main"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToTop();
-          }}
-        >
-          Back to top
-        </a>
-        <a
-          className="label ft-credit"
-          href="/projects"
-          onClick={(e) => {
-            e.preventDefault();
-            router.push("/projects");
-          }}
-        >
-          Built by KBP Interior
-        </a>
+          <div>
+            <h2 className={styles.colHeading}>03 · Capabilities</h2>
+            <ul className={styles.linkList}>
+              {PRACTICE_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className={styles.navLink}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateRoute(item.href);
+                    }}
+                  >
+                    <RollText text={item.label} />
+                    <span className={styles.navArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={styles.colHeading}>04 · Studio &amp; Workshops</h2>
+            <div className={styles.studioStack}>
+              <p className={styles.studioLine}>
+                Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
+                Thaltej, Ahmedabad — 380058
+              </p>
+              <p className={styles.studioLine}>
+                Manufacturing Units: Shilaj Flagship Workshop &amp; Gota Meldi
+                Estate
+              </p>
+              <div className={styles.studioDirect}>
+                <a
+                  href="mailto:studio@kbpinterior.com"
+                  className={styles.directLink}
+                >
+                  studio@kbpinterior.com
+                </a>
+                <a href="tel:+919825000000" className={styles.directLink}>
+                  +91 98250 00000
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Base Row */}
+        <div className={styles.baseBar}>
+          <p className="label">© 2026 KBP Interior Projects</p>
+
+          <div className={styles.baseActions}>
+            <a className={styles.baseAction} href="mailto:studio@kbpinterior.com">
+              studio@kbpinterior.com
+            </a>
+            <button
+              className={styles.baseAction}
+              type="button"
+              aria-label="Share"
+              onClick={handleShare}
+            >
+              <RollText text="Share" />
+            </button>
+            <a
+              className={`${styles.baseAction} ${styles.topBtn}`}
+              href="#main"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop(true);
+              }}
+            >
+              Back to top ↑
+            </a>
+            <Link
+              className={styles.baseAction}
+              href="/projects"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateRoute("/projects");
+              }}
+            >
+              KBP Interior Portfolio
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

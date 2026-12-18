@@ -132,6 +132,23 @@ export function ProjectsPageClient() {
         sessionStorage.removeItem("kbp-project-return-target");
         sessionStorage.removeItem("kbp-selected-projects-scroll");
       }
+
+      const querySector = new URLSearchParams(window.location.search).get("sector");
+      if (
+        querySector &&
+        ["all", "residential", "commercial", "hospitality", "retail"].includes(
+          querySector
+        )
+      ) {
+        setSectorFilter(querySector as "all" | ProjectSectorId);
+        if (window.location.hash === "#archive") {
+          setTimeout(() => {
+            scrollToTarget("#archive");
+          }, 120);
+        }
+        return;
+      }
+
       const savedSector = sessionStorage.getItem("kbp-projects-archive-sector");
       if (
         savedSector &&
@@ -145,7 +162,25 @@ export function ProjectsPageClient() {
     } catch {
       // ignore
     }
-  }, []);
+
+    const onSectorEvent = (ev: Event) => {
+      const custom = ev as CustomEvent<string | null>;
+      const nextSector = custom.detail;
+      if (
+        nextSector &&
+        ["all", "residential", "commercial", "hospitality", "retail"].includes(
+          nextSector
+        )
+      ) {
+        setSectorFilter(nextSector as "all" | ProjectSectorId);
+        setTimeout(() => scrollToTarget("#archive"), 60);
+      }
+    };
+    window.addEventListener("kbp:projects-sector", onSectorEvent);
+    return () => {
+      window.removeEventListener("kbp:projects-sector", onSectorEvent);
+    };
+  }, [scrollToTarget]);
 
   const openProjectPage = (
     project: ProjectRecord,

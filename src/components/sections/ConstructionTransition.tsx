@@ -158,7 +158,7 @@ export function ConstructionTransition() {
               sizes="100vw"
               width={1080}
               height={720}
-              alt="The lake house at Monkey Forest lit at blue hour, mirrored in the lake, the forest around it."
+              alt="Contemporary glass-walled pavilion at blue hour reflected in still water."
               decoding="async"
               loading="lazy"
               style={{ objectPosition: "66% 50%" }}

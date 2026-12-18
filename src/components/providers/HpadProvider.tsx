@@ -44,6 +44,7 @@ export interface ProjectTransitionMeta {
   coverImage: string;
   href?: string;
   direction?: "forward" | "back";
+  useHistoryBack?: boolean;
 }
 
 interface HpadContextValue {
@@ -67,7 +68,7 @@ interface HpadContextValue {
   toggleSound: () => void;
   showToast: (msg: string) => void;
   scrollToTarget: (selectorOrEl: string | HTMLElement | null) => void;
-  scrollToTop: () => void;
+  scrollToTop: (stayOnPage?: boolean) => void;
   navigateToProject: (
     meta: ProjectTransitionMeta,
     sourceEl?: HTMLElement | null
@@ -113,6 +114,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   const transitionExpandDoneRef = useRef<number>(0);
   const originCacheRef = useRef<Record<string, ProjectExpandOrigin>>({});
   const transitionFailSafeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const useHistoryBackRef = useRef(false);
   const pendingRestoreScrollRef = useRef<number | null>(null);
   const stateRef = useRef({ gated: true, menuOpen: false, enquiryOpen: false, deptOpen: false });
   stateRef.current = {
@@ -291,19 +293,22 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     [enterOxygen, router, setMenuOpen]
   );
 
-  const scrollToTop = useCallback(() => {
-    if (pathname !== "/") {
+  const scrollToTop = useCallback(
+    (stayOnPage = false) => {
       if (stateRef.current.menuOpen) setMenuOpen(false);
-      router.push("/");
-      return;
-    }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.6 });
-    } else {
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    }
-  }, [pathname, router, setMenuOpen]);
+      if (!stayOnPage && pathname !== "/") {
+        router.push("/");
+        return;
+      }
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { duration: 1.4 });
+      } else {
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      }
+    },
+    [pathname, router, setMenuOpen]
+  );
 
   const navigateToProject = useCallback(
     (meta: ProjectTransitionMeta, sourceEl?: HTMLElement | null) => {
@@ -323,7 +328,11 @@ export function HpadProvider({ children }: { children: ReactNode }) {
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) {
-        router.push(targetHref);
+        if (meta.useHistoryBack && window.history.length > 1) {
+          router.back();
+        } else {
+          router.push(targetHref, { scroll: false });
+        }
         return;
       }
 
@@ -355,6 +364,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       }, 2800);
 
       lenisRef.current?.stop();
+      useHistoryBackRef.current = Boolean(meta.useHistoryBack);
       setProjectTransition({
         id,
         href: targetHref,
@@ -364,6 +374,8 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         subtitle: meta.subtitle,
         coverImage: meta.coverImage,
         direction: meta.direction ?? "forward",
+        useHistoryBack: meta.useHistoryBack,
+        fromPathname: pathname,
         phase: "entering",
         origin,
       });
@@ -376,7 +388,11 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       if (transitionIdRef.current !== id) return;
       if (transitionNavStartedRef.current === id) return;
       transitionNavStartedRef.current = id;
-      router.push(href, { scroll: false });
+      if (useHistoryBackRef.current && window.history.length > 1) {
+        router.back();
+      } else {
+        router.push(href, { scroll: false });
+      }
     },
     [router]
   );
@@ -387,7 +403,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       transitionExpandDoneRef.current = id;
       setProjectTransition((curr) => {
         if (!curr || curr.id !== id || curr.phase !== "entering") return curr;
-        if (window.location.pathname === curr.href) {
+        const arrived = curr.useHistoryBack
+          ? window.location.pathname !== curr.fromPathname
+          : window.location.pathname === curr.href;
+        if (arrived) {
           return { ...curr, phase: "exiting" };
         }
         return curr;
@@ -420,7 +439,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!projectTransition || projectTransition.phase !== "entering") return;
-    if (pathname !== projectTransition.href) return;
+    const arrived = projectTransition.useHistoryBack
+      ? pathname !== projectTransition.fromPathname
+      : pathname === projectTransition.href;
+    if (!arrived) return;
     if (transitionExpandDoneRef.current !== projectTransition.id) return;
 
     let raf2 = 0;
@@ -499,8 +521,26 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         pendingRestoreScrollRef.current = null;
       }, 2200);
     }
+    let hashTimer1: ReturnType<typeof setTimeout> | null = null;
+    let hashTimer2: ReturnType<typeof setTimeout> | null = null;
     if (!restoredScroll) {
+      const targetHash = window.location.hash;
       window.scrollTo(0, 0);
+      if (targetHash && targetHash !== "#top") {
+        const jumpToHash = () => {
+          ScrollTrigger.refresh();
+          const el = document.querySelector<HTMLElement>(targetHash);
+          if (!el) return;
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el, { offset: 0, duration: 1.2 });
+          } else {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          }
+        };
+        hashTimer1 = setTimeout(jumpToHash, 180);
+        hashTimer2 = setTimeout(jumpToHash, 450);
+      }
     }
     window.dispatchEvent(new Event("hrun:update"));
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -508,6 +548,8 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       cancelAnimationFrame(id);
       if (restoreTimer) clearTimeout(restoreTimer);
       if (clearFallbackTimer) clearTimeout(clearFallbackTimer);
+      if (hashTimer1) clearTimeout(hashTimer1);
+      if (hashTimer2) clearTimeout(hashTimer2);
     };
   }, [pathname, enterOxygen]);
 

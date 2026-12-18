@@ -10,6 +10,7 @@ import {
   type MouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import {
   CLIENT_SECTORS,
   CLIENTS_HEADER,
@@ -69,6 +70,7 @@ function positionPopupElement(
 }
 
 export function ClientsSection() {
+  const router = useRouter();
   const isClient = useIsClient();
   const [preview, setPreview] = useState<PreviewState>({
     open: false,
@@ -245,18 +247,17 @@ export function ClientsSection() {
     lastTouchTimeRef.current = Date.now();
   };
 
-  const handleClick = (
-    sector: ClientSector,
-    e: MouseEvent<HTMLButtonElement>
-  ) => {
-    const isCoarse = window.matchMedia("(hover: none)").matches;
-    if (!isCoarse) return;
-    if (preview.open && preview.item?.key === sector.id) {
-      closePreview();
-      return;
+  const handleClick = (sector: ClientSector) => {
+    closePreview();
+    soundEngine.play("click", { vol: 0.42 });
+    try {
+      sessionStorage.removeItem("kbp-project-return-target");
+      sessionStorage.removeItem("kbp-projects-archive-scroll");
+      sessionStorage.removeItem("kbp-projects-archive-sector");
+    } catch {
+      // ignore
     }
-    const { x, y } = getArrowCoords(e.currentTarget);
-    openForCoords(sector, x, y, "touch");
+    router.push(`/projects?sector=${sector.sectorTab}#archive`);
   };
 
   const activeKey = preview.open ? preview.item?.key : null;
@@ -303,7 +304,7 @@ export function ClientsSection() {
                   onMouseLeave={handleMouseLeave}
                   onFocus={(e) => handleFocus(sector, e)}
                   onBlur={closePreview}
-                  onClick={(e) => handleClick(sector, e)}
+                  onClick={() => handleClick(sector)}
                 >
                   <span className={styles.rowLeft}>
                     <span className={styles.num}>{sector.number}</span>
