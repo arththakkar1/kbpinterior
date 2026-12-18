@@ -54,7 +54,7 @@ function getUnifiedSpanClass(total: number, idx: number): string {
 
 export function ProjectsPageClient() {
   const router = useRouter();
-  const { openEnquiry, scrollToTarget, navigateToProject, cms } = useHpad();
+  const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
 
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -63,9 +63,9 @@ export function ProjectsPageClient() {
   const [wipePercent, setWipePercent] = useState(52);
 
   const filteredProjects = useMemo(() => {
-    if (sectorFilter === "all") return cms.projectsCatalog;
-    return cms.projectsCatalog.filter((p) => p.sectorId === sectorFilter);
-  }, [cms.projectsCatalog, sectorFilter]);
+    if (sectorFilter === "all") return PROJECTS_CATALOG;
+    return PROJECTS_CATALOG.filter((p) => p.sectorId === sectorFilter);
+  }, [sectorFilter]);
 
   // Redirect legacy hash deep-links cleanly to dedicated /projects/[slug] route
   useEffect(() => {
@@ -125,10 +125,39 @@ export function ProjectsPageClient() {
     return () => cancelAnimationFrame(rafId);
   }, [sectorFilter]);
 
+  useEffect(() => {
+    try {
+      const target = sessionStorage.getItem("kbp-project-return-target");
+      if (target === "selected-projects") {
+        sessionStorage.removeItem("kbp-project-return-target");
+        sessionStorage.removeItem("kbp-selected-projects-scroll");
+      }
+      const savedSector = sessionStorage.getItem("kbp-projects-archive-sector");
+      if (
+        savedSector &&
+        ["all", "residential", "commercial", "hospitality", "retail"].includes(
+          savedSector
+        )
+      ) {
+        setSectorFilter(savedSector as "all" | ProjectSectorId);
+        sessionStorage.removeItem("kbp-projects-archive-sector");
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
   const openProjectPage = (
     project: ProjectRecord,
     sourceEl?: HTMLElement | null
   ) => {
+    try {
+      sessionStorage.setItem("kbp-project-return-target", "projects-archive");
+      sessionStorage.setItem("kbp-projects-archive-scroll", String(window.scrollY));
+      sessionStorage.setItem("kbp-projects-archive-sector", sectorFilter);
+    } catch {
+      // ignore
+    }
     navigateToProject(
       {
         slug: project.slug,
@@ -150,7 +179,7 @@ export function ProjectsPageClient() {
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
-            src={cms.projectsHero.bgImage}
+            src="/assets/img/hero-realty-1600.webp"
             alt=""
             className={styles.heroBgImg}
             data-hero-bg=""
@@ -160,33 +189,37 @@ export function ProjectsPageClient() {
         <div className={styles.heroGridLines} aria-hidden="true" />
 
         <div className={styles.heroMetaBar} data-hero-meta="">
-          <span>{cms.projectsHero.metaLeft}</span>
-          <span>{cms.projectsHero.metaRight}</span>
+          <span>KBP Interior · Turnkey Portfolio</span>
+          <span>Ahmedabad &amp; Pan-India · Since 1971</span>
         </div>
 
         <div className={styles.heroCenter}>
           <div>
             <span className={styles.heroOverline}>
               <span className={styles.heroOverlineMark} aria-hidden="true" />
-              {cms.projectsHero.overline}
+              Selected Commissions
             </span>
             <h1 className={styles.heroDisplay}>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  {cms.projectsHero.titleLine1}
+                  Spaces Shaped
                 </span>
               </span>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  <em className={styles.heroItalic}>{cms.projectsHero.titleItalic}</em>{" "}
-                  {cms.projectsHero.titleLine2}
+                  <em className={styles.heroItalic}>In Matter &amp;</em>{" "}
+                  Light.
                 </span>
               </span>
             </h1>
           </div>
 
           <div className={styles.heroRightCol} data-hero-copy="">
-            <p className={styles.heroSummary}>{cms.projectsHero.summary}</p>
+            <p className={styles.heroSummary}>
+              Luxury residences, corporate workspaces, hospitality venues, and
+              flagship retail showrooms executed from technical drawing through
+              workshop millwork and zero-snag handover.
+            </p>
             <div className={styles.heroActions}>
               <a
                 href="#archive"
@@ -210,7 +243,7 @@ export function ProjectsPageClient() {
         </div>
 
         <div className={styles.ledgerStrip} aria-label="Portfolio highlights">
-          {cms.projectsHero.metrics.map((item) => (
+          {HERO_METRICS.map((item) => (
             <div key={item.label} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
               <span className={styles.ledgerKey}>{item.label}</span>
@@ -232,8 +265,8 @@ export function ProjectsPageClient() {
             {SECTOR_TABS.map((tab) => {
               const count =
                 tab.id === "all"
-                  ? cms.projectsCatalog.length
-                  : cms.projectsCatalog.filter((p) => p.sectorId === tab.id).length;
+                  ? PROJECTS_CATALOG.length
+                  : PROJECTS_CATALOG.filter((p) => p.sectorId === tab.id).length;
 
               return (
                 <button
@@ -385,12 +418,18 @@ export function ProjectsPageClient() {
         </div>
 
         <div className={styles.craftContent}>
-          <span className={styles.chapterTag}>{cms.projectsCurtain.chapterTag}</span>
-          <h2 className={styles.craftTitle}>{cms.projectsCurtain.title}</h2>
-          <p className={styles.craftCopy}>{cms.projectsCurtain.copy}</p>
+          <span className={styles.chapterTag}>Before &amp; After</span>
+          <h2 className={styles.craftTitle}>
+            From bare slab to lived-in architecture.
+          </h2>
+          <p className={styles.craftCopy}>
+            Slide the curtain across real KBP site studies — witnessing masonry,
+            concealed MEP, and custom workshop carpentry resolve into handed-over
+            interiors.
+          </p>
 
           <div className={styles.wiperTabs} role="group" aria-label="Select transformation study">
-            {cms.homeBeforeAfter.pairs.map((pair, idx) => (
+            {BEFORE_AFTER_PAIRS.map((pair, idx) => (
               <button
                 key={pair.id}
                 type="button"
@@ -408,14 +447,16 @@ export function ProjectsPageClient() {
             className={styles.linkUnderline}
             onClick={() => openEnquiry("turnkey")}
           >
-            {cms.projectsCurtain.ctaLabel} ↗
+            Commission a Turnkey Project ↗
           </button>
         </div>
       </section>
 
       {/* 4. CLOSING BAND */}
       <section className={styles.closingBand} data-theme="paper" data-studio="design">
-        <h2 className={styles.closingTitle}>{cms.projectsCurtain.closingTitle}</h2>
+        <h2 className={styles.closingTitle}>
+          Ready to build a space with permanence?
+        </h2>
         <div className={styles.closingLinks}>
           <button
             type="button"

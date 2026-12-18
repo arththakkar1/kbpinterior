@@ -14,7 +14,6 @@ export function Header() {
     toggleSound,
     scrollToTarget,
     scrollToTop,
-    cms,
   } = useHpad();
 
   const [dropOpen, setDropOpen] = useState(false);
@@ -174,7 +173,7 @@ export function Header() {
         <a
           className="hd-link"
           href="#enquire"
-          aria-label={cms.globalNav.headerCtaLabel}
+          aria-label="Enquire"
           onPointerEnter={() => setSymWave(true)}
           onPointerLeave={() => setSymWave(false)}
           onClick={(e) => {
@@ -182,7 +181,7 @@ export function Header() {
             openEnquiry("design");
           }}
         >
-          <RollText text={cms.globalNav.headerCtaLabel} />
+          <RollText text="Enquire" />
         </a>
 
         <button

@@ -14,7 +14,6 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { EnquiryTab, VisitPlaceId } from "@/lib/site-data";
-import { INITIAL_CMS_STATE, type AdminCmsState } from "@/lib/admin-cms-data";
 import { soundEngine } from "@/lib/sound-engine";
 import {
   ProjectTransitionOverlay,
@@ -74,8 +73,6 @@ interface HpadContextValue {
     sourceEl?: HTMLElement | null
   ) => void;
   isProjectTransitioning: boolean;
-  cms: AdminCmsState;
-  setCms: (next: AdminCmsState) => void;
 }
 
 const HpadContext = createContext<HpadContextValue | null>(null);
@@ -108,7 +105,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   });
   const [projectTransition, setProjectTransition] =
     useState<ActiveProjectTransition | null>(null);
-  const [cms, setCms] = useState<AdminCmsState>(INITIAL_CMS_STATE);
 
   const lenisRef = useRef<Lenis | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -117,6 +113,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   const transitionExpandDoneRef = useRef<number>(0);
   const originCacheRef = useRef<Record<string, ProjectExpandOrigin>>({});
   const transitionFailSafeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingRestoreScrollRef = useRef<number | null>(null);
   const stateRef = useRef({ gated: true, menuOpen: false, enquiryOpen: false, deptOpen: false });
   stateRef.current = {
     gated,
@@ -175,6 +172,15 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       soundEngine.unlock();
     }
     ScrollTrigger.refresh();
+    const restoreY = pendingRestoreScrollRef.current;
+    if (restoreY !== null) {
+      pendingRestoreScrollRef.current = null;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(restoreY, { immediate: true, force: true });
+      }
+      window.scrollTo(0, restoreY);
+      ScrollTrigger.refresh();
+    }
   }, []);
 
   const updateUrlParam = useCallback((key: string, val: string) => {
@@ -370,7 +376,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       if (transitionIdRef.current !== id) return;
       if (transitionNavStartedRef.current === id) return;
       transitionNavStartedRef.current = id;
-      router.push(href);
+      router.push(href, { scroll: false });
     },
     [router]
   );
@@ -401,6 +407,15 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       lenisRef.current?.start();
     }
     ScrollTrigger.refresh();
+    const restoreY = pendingRestoreScrollRef.current;
+    if (restoreY !== null) {
+      pendingRestoreScrollRef.current = null;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(restoreY, { immediate: true, force: true });
+      }
+      window.scrollTo(0, restoreY);
+      ScrollTrigger.refresh();
+    }
   }, []);
 
   useEffect(() => {
@@ -430,8 +445,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       enterOxygen();
     }
     if (lenisRef.current) {
-      if (pathname.startsWith("/admin")) lenisRef.current.stop();
-      else if (
+      if (
         !stateRef.current.gated &&
         !stateRef.current.menuOpen &&
         !stateRef.current.enquiryOpen &&
@@ -440,10 +454,61 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         lenisRef.current.start();
       }
     }
-    window.scrollTo(0, 0);
+    let restoredScroll = false;
+    try {
+      const target = sessionStorage.getItem("kbp-project-return-target");
+      if (pathname === "/" && target === "selected-projects") {
+        const rawY = sessionStorage.getItem("kbp-selected-projects-scroll");
+        sessionStorage.removeItem("kbp-project-return-target");
+        sessionStorage.removeItem("kbp-selected-projects-scroll");
+        const savedY = rawY ? Number(rawY) : NaN;
+        if (Number.isFinite(savedY) && savedY >= 0) {
+          pendingRestoreScrollRef.current = savedY;
+        }
+      } else if (pathname === "/projects" && target === "projects-archive") {
+        const rawY = sessionStorage.getItem("kbp-projects-archive-scroll");
+        sessionStorage.removeItem("kbp-project-return-target");
+        sessionStorage.removeItem("kbp-projects-archive-scroll");
+        const savedY = rawY ? Number(rawY) : NaN;
+        if (Number.isFinite(savedY) && savedY >= 0) {
+          pendingRestoreScrollRef.current = savedY;
+        }
+      } else if (pathname === "/" || pathname === "/projects") {
+        pendingRestoreScrollRef.current = null;
+      }
+    } catch {
+      // ignore
+    }
+
+    const activeRestoreY = pendingRestoreScrollRef.current;
+    let restoreTimer: ReturnType<typeof setTimeout> | null = null;
+    let clearFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    if ((pathname === "/" || pathname === "/projects") && activeRestoreY !== null) {
+      restoredScroll = true;
+      const applyScroll = () => {
+        ScrollTrigger.refresh();
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(activeRestoreY, { immediate: true, force: true });
+        }
+        window.scrollTo(0, activeRestoreY);
+        ScrollTrigger.update();
+      };
+      requestAnimationFrame(applyScroll);
+      restoreTimer = setTimeout(applyScroll, 160);
+      clearFallbackTimer = setTimeout(() => {
+        pendingRestoreScrollRef.current = null;
+      }, 2200);
+    }
+    if (!restoredScroll) {
+      window.scrollTo(0, 0);
+    }
     window.dispatchEvent(new Event("hrun:update"));
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      if (restoreTimer) clearTimeout(restoreTimer);
+      if (clearFallbackTimer) clearTimeout(clearFallbackTimer);
+    };
   }, [pathname, enterOxygen]);
 
   useEffect(() => {
@@ -494,11 +559,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     const unsubSound = soundEngine.subscribe((on) => setSoundOn(on));
     soundEngine.loadManifest();
 
-    // Smooth scroll: strictly on desktop fine-pointer, never on mobile, admin CMS, or reduced-motion
-    const isAdminRoute = window.location.pathname.startsWith("/admin");
+    // Smooth scroll: strictly on desktop fine-pointer, never on mobile or reduced-motion
     ScrollTrigger.config({ ignoreMobileResize: true });
     let tickerCb: ((t: number) => void) | null = null;
-    if (fine && !reduce && !isAdminRoute) {
+    if (fine && !reduce) {
       const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
       lenisRef.current = lenis;
       (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
@@ -631,63 +695,9 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     );
 
     const onHrunUpdate = () => probeSoon();
-    let cancelled = false;
-    fetch("/api/cms", { cache: "no-store" })
-      .then((res) => (res.ok ? (res.json() as Promise<Partial<AdminCmsState>>) : null))
-      .then((serverCms) => {
-        if (cancelled) return;
-        let next = serverCms ? { ...INITIAL_CMS_STATE, ...serverCms } : null;
-        try {
-          const localRaw = window.localStorage.getItem("kbp_admin_cms_draft_v1");
-          if (localRaw) {
-            const localParsed = JSON.parse(localRaw) as Partial<AdminCmsState>;
-            next = { ...(next ?? INITIAL_CMS_STATE), ...localParsed };
-          }
-        } catch {
-          // ignore
-        }
-        if (next) setCms(next);
-      })
-      .catch(() => {
-        try {
-          const localRaw = window.localStorage.getItem("kbp_admin_cms_draft_v1");
-          if (localRaw && !cancelled) {
-            const localParsed = JSON.parse(localRaw) as Partial<AdminCmsState>;
-            setCms({ ...INITIAL_CMS_STATE, ...localParsed });
-          }
-        } catch {
-          // ignore
-        }
-      });
-
-    let bc: BroadcastChannel | null = null;
-    if (typeof BroadcastChannel !== "undefined") {
-      bc = new BroadcastChannel("kbp-cms-sync");
-      bc.onmessage = (ev: MessageEvent<AdminCmsState>) => {
-        if (ev.data) setCms(ev.data);
-      };
-    }
-
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== "kbp_admin_cms_draft_v1") return;
-      try {
-        if (e.newValue) {
-          setCms({ ...INITIAL_CMS_STATE, ...(JSON.parse(e.newValue) as Partial<AdminCmsState>) });
-        } else {
-          setCms(INITIAL_CMS_STATE);
-        }
-      } catch {
-        // ignore
-      }
-    };
-    window.addEventListener("storage", onStorage);
-
     window.addEventListener("hrun:update", onHrunUpdate);
 
     return () => {
-      cancelled = true;
-      bc?.close();
-      window.removeEventListener("storage", onStorage);
       if (transitionFailSafeRef.current) {
         clearTimeout(transitionFailSafeRef.current);
         transitionFailSafeRef.current = null;
@@ -727,8 +737,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         scrollToTop,
         navigateToProject,
         isProjectTransitioning: projectTransition?.phase === "entering",
-        cms,
-        setCms,
       }}
     >
       {children}

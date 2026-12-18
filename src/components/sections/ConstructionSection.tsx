@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useHpad } from "@/components/providers/HpadProvider";
+import { BEFORE_AFTER_PAIRS } from "@/lib/site-data";
 import { observeReveals } from "@/lib/reveal";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { soundEngine } from "@/lib/sound-engine";
@@ -15,7 +15,6 @@ export function ConstructionBeforeAfter({
 }: {
   children?: React.ReactNode;
 }) {
-  const { cms } = useHpad();
   const headRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
@@ -134,10 +133,10 @@ export function ConstructionBeforeAfter({
           className="hpac-mark"
           src="/assets/logos/kbp-original.png"
           alt="KBP Interior Construction"
-          width={116}
-          height={124}
+          width={526}
+          height={224}
         />
-        <MaskedLines text={cms.homeBeforeAfter.title} />
+        <MaskedLines text={"Same four walls.\nCompletely different story."} />
         <p className="label rv">
           <span className="nw">Eight integrated disciplines</span> &nbsp;/&nbsp;{" "}
           <span className="nw">From space planning to final handover</span>
@@ -147,7 +146,7 @@ export function ConstructionBeforeAfter({
       <div ref={wrapRef} className="ba" data-ba="">
         <div ref={pinRef} className="ba-pin">
           <div className="ba-stage">
-            {cms.homeBeforeAfter.pairs.map((pair, idx) => (
+            {BEFORE_AFTER_PAIRS.map((pair, idx) => (
               <figure
                 key={pair.id}
                 className={`ba-pair ${idx === 0 ? "is-on" : ""}`}

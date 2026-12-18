@@ -1,13 +1,14 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { FOOTER_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function Footer() {
   const pathname = usePathname();
   const router = useRouter();
-  const { openEnquiry, scrollToTarget, scrollToTop, showToast, cms } = useHpad();
+  const { openEnquiry, scrollToTarget, scrollToTop, showToast } = useHpad();
 
   const handleShare = () => {
     const shareData = {
@@ -33,11 +34,11 @@ export function Footer() {
     <footer className="ft" data-theme="paper" data-studio="design">
       <figure className="ft-art">
         <img
-          src={cms.globalNav.footerArtwork}
+          src="/assets/img/watercolour-1080.webp"
           sizes="(max-width: 699px) 360px, 100vw"
           width={1080}
           height={525}
-          alt={cms.globalNav.footerTagline}
+          alt="KBP Interior — Ahmedabad"
           decoding="async"
           loading="lazy"
         />
@@ -53,7 +54,7 @@ export function Footer() {
         />
 
         <nav className="ft-links label" aria-label="Pages">
-          {cms.globalNav.footerLinks.map((item) => {
+          {FOOTER_LINKS.map((item) => {
             const isHash = item.href.startsWith("#");
             const isInternal = item.href.startsWith("/");
             return (

@@ -1,16 +1,17 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { PROJECTS_CATALOG, SELECTED_PROJECTS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { CurvedShowcase } from "@/components/sections/CurvedShowcase";
 
 export function SelectedProjects() {
   const router = useRouter();
-  const { cms } = useHpad();
+  const { navigateToProject } = useHpad();
 
   return (
     <CurvedShowcase
-      items={cms.homeSelectedProjects.items.map((p) => ({
+      items={SELECTED_PROJECTS.map((p) => ({
         id: p.slug,
         name: p.name,
         code: p.code,
@@ -19,15 +20,35 @@ export function SelectedProjects() {
         width: p.width,
         height: p.height,
         fx: p.fx,
-        href: p.href,
+        href: `/projects/${p.slug}`,
       }))}
-      label={cms.homeSelectedProjects.sectionLabel}
+      label="Selected Projects · 01 — 07"
       sectionId="work"
       chapter="work"
       bed="play"
-      ctaLabel={cms.homeSelectedProjects.ctaLabel}
+      ctaLabel="See all projects"
       ctaHref="/projects"
-      onItemSelect={(item) => router.push(item.href || "/projects")}
+      onItemSelect={(item) => {
+        try {
+          sessionStorage.setItem("kbp-project-return-target", "selected-projects");
+          sessionStorage.setItem("kbp-selected-projects-scroll", String(window.scrollY));
+        } catch {
+          // ignore
+        }
+        const matched = PROJECTS_CATALOG.find((c) => c.slug === item.id);
+        if (matched) {
+          navigateToProject({
+            slug: matched.slug,
+            title: matched.title,
+            code: matched.code,
+            subtitle: `${matched.sectorLabel} · ${matched.location}`,
+            coverImage: matched.coverImage,
+            direction: "forward",
+          });
+          return;
+        }
+        router.push(`/projects/${item.id}`);
+      }}
     />
   );
 }

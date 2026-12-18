@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRevealScope } from "@/lib/reveal";
-import { useHpad } from "@/components/providers/HpadProvider";
 
 export function FounderSection() {
-  const { cms } = useHpad();
-  const targetStr = cms.homeStats.figureNumber;
+  const targetStr = "1.4";
   const parsedNum = Number(targetStr);
   const isNumeric = Number.isFinite(parsedNum) && targetStr.trim() !== "";
   const [countVal, setCountVal] = useState(targetStr);
@@ -61,11 +59,11 @@ export function FounderSection() {
     >
       <figure className="band-img">
         <img
-          src={cms.homeStats.image}
+          src="/assets/img/states_image.png"
           sizes="100vw"
           width={2752}
           height={1536}
-          alt={cms.homeStats.imageAlt}
+          alt="KBP Interior — turnkey studio and custom courtyard craftsmanship."
           decoding="async"
           loading="lazy"
         />
@@ -73,9 +71,11 @@ export function FounderSection() {
       <div className="band-words">
         <p className="band-num">
           <span ref={numRef}>{isNumeric ? countVal : targetStr}</span>
-          {cms.homeStats.figureSuffix}
+          M+
         </p>
-        <p className="label rv">{cms.homeStats.caption}</p>
+        <p className="label rv">
+          Sq. ft. turnkey interiors executed since 1971 · Ahmedabad &amp; Pan-India
+        </p>
       </div>
     </section>
   );

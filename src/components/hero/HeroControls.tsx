@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useHpad } from "@/components/providers/HpadProvider";
+import { HERO_CONFIG } from "@/lib/site-data";
 import { RollText } from "@/components/ui/RollText";
 
 export function HeroControls() {
-  const { gated, enterOxygen, scrollToTarget, cms } = useHpad();
+  const { gated, enterOxygen, scrollToTarget } = useHpad();
   const [isDue, setIsDue] = useState(false);
 
   useEffect(() => {
@@ -17,19 +18,16 @@ export function HeroControls() {
   return (
     <>
       <div className="hero-cap">
-        <p className="hero-intro">{cms.homeHero.intro}</p>
+        <p className="hero-intro">{HERO_CONFIG.intro}</p>
         <a
           className="btn btn-fill hero-go"
-          href="#work"
-          aria-label={cms.homeHero.ctaLabel}
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToTarget("#work");
-          }}
+          href="/projects"
+          aria-label={HERO_CONFIG.ctaLabel}
+          
         >
-          <RollText text={cms.homeHero.ctaLabel} />
+          <RollText text={HERO_CONFIG.ctaLabel} />
         </a>
-        <p className="label">{cms.homeHero.caption}</p>
+        <p className="label">{HERO_CONFIG.caption}</p>
       </div>
 
       <a
@@ -60,7 +58,7 @@ export function HeroControls() {
               <i />
               <i />
             </span>
-            <span className="enter-l">Enter Oxygen</span>
+            <span className="enter-l">Explore KBP</span>
           </button>
           <p className="enter-note label">Sound on</p>
         </div>

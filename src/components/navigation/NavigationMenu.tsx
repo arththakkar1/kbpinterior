@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
+import { MENU_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { HopText } from "@/components/ui/HopText";
 import styles from "./NavigationMenu.module.css";
@@ -18,7 +19,6 @@ export function NavigationMenu() {
     scrollToTop,
     soundOn,
     toggleSound,
-    cms,
   } = useHpad();
   const menuRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -118,7 +118,7 @@ export function NavigationMenu() {
   return (
     <div ref={menuRef} className="menu" id="menu" aria-hidden={!menuOpen}>
       <nav ref={navRef} className={styles.nav} aria-label="Menu">
-        {cms.globalNav.menuLinks.map((item, idx) => {
+        {MENU_LINKS.map((item, idx) => {
           const isExternal = item.href.startsWith("http");
           const isCurrent =
             item.href === "/"
@@ -142,6 +142,11 @@ export function NavigationMenu() {
                 } else if (item.href === "/") {
                   e.preventDefault();
                   setMenuOpen(false);
+                  try {
+                    sessionStorage.removeItem("kbp-project-return-target");
+                  } catch {
+                    // ignore
+                  }
                   if (pathname === "/") scrollToTop();
                   else router.push("/");
                 } else if (!isExternal && item.href.startsWith("#")) {
@@ -151,6 +156,11 @@ export function NavigationMenu() {
                 } else if (!isExternal && item.href.startsWith("/")) {
                   e.preventDefault();
                   setMenuOpen(false);
+                  try {
+                    sessionStorage.removeItem("kbp-project-return-target");
+                  } catch {
+                    // ignore
+                  }
                   router.push(item.href);
                 }
               }}

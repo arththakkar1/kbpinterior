@@ -5,8 +5,6 @@ import { FounderSection } from "@/components/sections/FounderSection";
 import { DepartmentsSection } from "@/components/sections/DepartmentsSection";
 import { DepartmentDrawer } from "@/components/sections/DepartmentDrawer";
 import { SelectedProjects } from "@/components/sections/SelectedProjects";
-import { LearningSection } from "@/components/sections/LearningSection";
-import { RealtySection } from "@/components/sections/RealtySection";
 import { ConstructionTransition } from "@/components/sections/ConstructionTransition";
 import { ConstructionBeforeAfter } from "@/components/sections/ConstructionSection";
 import { TurnkeySection } from "@/components/sections/TurnkeySection";
@@ -26,8 +24,6 @@ export default function HomePage() {
         <FounderSection />
         <DepartmentsSection />
         <SelectedProjects />
-        <LearningSection />
-        <RealtySection />
         <ConstructionTransition />
         <ConstructionBeforeAfter>
           <TurnkeySection />

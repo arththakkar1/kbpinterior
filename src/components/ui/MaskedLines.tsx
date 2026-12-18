@@ -23,8 +23,11 @@ export function MaskedLines({ text, className = "h2" }: MaskedLinesProps) {
     }
 
     const computeLines = () => {
-      const words = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
-      if (!words.length) return;
+      const paragraphs = text
+        .split("\n")
+        .map((p) => p.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+      if (!paragraphs.length) return;
 
       // Measure word line breaks using a temporary off-flow mirror with identical typography
       const measure = document.createElement("div");
@@ -39,21 +42,26 @@ export function MaskedLines({ text, className = "h2" }: MaskedLinesProps) {
       measure.style.lineHeight = cs.lineHeight;
       measure.style.letterSpacing = cs.letterSpacing;
       measure.style.textTransform = cs.textTransform;
-      measure.innerHTML = words.map((w) => `<span>${w}</span>`).join(" ");
       document.body.appendChild(measure);
 
-      const nextLines: string[][] = [];
-      let top: number | null = null;
-      measure.querySelectorAll("span").forEach((span) => {
-        const t = span.offsetTop;
-        if (top === null || Math.abs(t - top) > 4) {
-          nextLines.push([]);
-          top = t;
-        }
-        nextLines[nextLines.length - 1].push(span.textContent || "");
-      });
+      const allLines: string[] = [];
+      for (const para of paragraphs) {
+        const words = para.split(" ").filter(Boolean);
+        measure.innerHTML = words.map((w) => `<span>${w}</span>`).join(" ");
+        const nextLines: string[][] = [];
+        let top: number | null = null;
+        measure.querySelectorAll("span").forEach((span) => {
+          const t = span.offsetTop;
+          if (top === null || Math.abs(t - top) > 4) {
+            nextLines.push([]);
+            top = t;
+          }
+          nextLines[nextLines.length - 1].push(span.textContent || "");
+        });
+        allLines.push(...nextLines.map((l) => l.join(" ")));
+      }
       measure.remove();
-      setLines(nextLines.map((l) => l.join(" ")));
+      setLines(allLines);
     };
 
     let lastWidth = window.innerWidth;

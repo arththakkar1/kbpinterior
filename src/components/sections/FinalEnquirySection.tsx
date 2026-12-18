@@ -8,7 +8,7 @@ import { MaskedLines } from "@/components/ui/MaskedLines";
 import { ParallaxFrame } from "@/components/animations/ParallaxFrame";
 
 export function FinalEnquirySection() {
-  const { openEnquiry, cms } = useHpad();
+  const { openEnquiry } = useHpad();
   const sectionRef = useRef<HTMLElement | null>(null);
   useRevealScope(sectionRef);
 
@@ -24,11 +24,11 @@ export function FinalEnquirySection() {
       <figure className="begin-img">
         <ParallaxFrame speed={0.08}>
           <img
-            src={cms.homeFinalCta.image}
+            src="/assets/img/begin-1080.webp"
             sizes="(max-width: 699px) 360px, 100vw"
             width={1080}
             height={1621}
-            alt="Oxygen, the studio: its curved roof and glass walls above the garden."
+            alt="KBP Interior studio pavilion and garden facade."
             decoding="async"
             loading="lazy"
           />
@@ -36,36 +36,36 @@ export function FinalEnquirySection() {
       </figure>
 
       <div className="begin-words wrap">
-        <MaskedLines text={cms.homeFinalCta.headline} />
+        <MaskedLines text="Places we craft and build." />
         <div className="begin-actions rv">
           <button
             className="btn btn-fill"
             type="button"
-            aria-label={cms.homeFinalCta.primaryCta}
+            aria-label="Start a project"
             onClick={() => openEnquiry("design")}
           >
-            <RollText text={cms.homeFinalCta.primaryCta} />
+            <RollText text="Start a project" />
           </button>
           <button
             className="btn btn-line"
             type="button"
-            aria-label={cms.homeFinalCta.secondaryCta}
+            aria-label="Visit the studio"
             onClick={() => openEnquiry("visit")}
           >
-            <RollText text={cms.homeFinalCta.secondaryCta} />
+            <RollText text="Visit the studio" />
           </button>
           <button
             className="btn btn-line"
             type="button"
-            aria-label={cms.homeFinalCta.tertiaryCta}
+            aria-label="Turnkey enquiry"
             onClick={() => openEnquiry("turnkey")}
           >
-            <RollText text={cms.homeFinalCta.tertiaryCta} />
+            <RollText text="Turnkey enquiry" />
           </button>
         </div>
       </div>
 
-      <p className="begin-cap label">{cms.homeFinalCta.caption}</p>
+      <p className="begin-cap label">Your next landmark space</p>
     </section>
   );
 }

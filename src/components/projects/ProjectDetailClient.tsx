@@ -30,14 +30,11 @@ interface ProjectDetailClientProps {
 }
 
 export function ProjectDetailClient({
-  project: initialProject,
+  project,
   prevProject,
   nextProject,
 }: ProjectDetailClientProps) {
-  const { openEnquiry, navigateToProject, isProjectTransitioning, cms } = useHpad();
-  const project =
-    cms.projectsCatalog.find((item) => item.slug === initialProject.slug) ??
-    initialProject;
+  const { openEnquiry, navigateToProject, isProjectTransitioning } = useHpad();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const heroImgRef = useRef<HTMLImageElement | null>(null);
@@ -48,6 +45,17 @@ export function ProjectDetailClient({
   const hasPlayedIntroRef = useRef<string | null>(null);
   const wasBehindCurtainRef = useRef(false);
   const wasLightboxOpenRef = useRef(false);
+  const [fromSelectedProjects, setFromSelectedProjects] = useState(false);
+
+  useEffect(() => {
+    try {
+      setFromSelectedProjects(
+        sessionStorage.getItem("kbp-project-return-target") === "selected-projects"
+      );
+    } catch {
+      // ignore
+    }
+  }, [project.slug]);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
@@ -269,16 +277,18 @@ export function ProjectDetailClient({
             onClick={() =>
               navigateToProject({
                 slug: project.slug,
-                href: "/projects",
-                title: "Built Portfolio Archive",
-                code: "KBP · 1971",
-                subtitle: "All Commissions",
+                href: fromSelectedProjects ? "/" : "/projects",
+                title: fromSelectedProjects ? "Selected Projects" : "Built Portfolio Archive",
+                code: fromSelectedProjects ? "01 — 07" : "KBP · 1971",
+                subtitle: fromSelectedProjects ? "KBP Interior" : "All Commissions",
                 coverImage: project.coverImage,
                 direction: "back",
               })
             }
           >
-            ← Back to Projects Archive
+            {fromSelectedProjects
+              ? "← Back to Selected Projects"
+              : "← Back to Projects Archive"}
           </button>
 
           <span className={styles.heroCrumb}>

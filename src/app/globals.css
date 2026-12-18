@@ -2164,9 +2164,9 @@ html.entered .enter {
   font-family: var(--serif);
   text-transform: none;
   letter-spacing: -.02em;
-  line-height: .96;
-  font-size: clamp(2.5rem, 1rem + 5vw, 6.4rem);
-  max-width: 12ch;
+  line-height: 1.08;
+  font-size: clamp(2.5rem, 1rem + 4.8vw, 6.2rem);
+  max-width: 32ch;
 }
 
 .hpac-head .label {

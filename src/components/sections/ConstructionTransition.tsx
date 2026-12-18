@@ -174,7 +174,7 @@ export function ConstructionTransition() {
               aria-label="Book a visit"
               onClick={() => openEnquiry("visit", "studio")}
             >
-              <RollText text="Book a visit" />
+              <RollText text="Connect with us" />
             </button>
             <Link
               className="btn btn-line"
@@ -203,7 +203,7 @@ export function ConstructionTransition() {
               aria-hidden="true"
             >
               <p className="hp-line">
-                KBP Interior and <span>Realty</span>
+                From Planning
               </p>
             </div>
             <div
@@ -212,13 +212,13 @@ export function ConstructionTransition() {
               data-studio="construction"
             >
               <p className="hp-line">
-                KBP Interior and <span>Construction</span>
+                To Final Handover
               </p>
               <p className="hp-sub label">
                 Turnkey interiors — from planning to final handover
               </p>
               <Link className="hp-link label" href="/projects">
-                Explore Execution
+                Explore our work
               </Link>
             </div>
           </div>

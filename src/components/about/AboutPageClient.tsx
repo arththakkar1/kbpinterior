@@ -203,7 +203,7 @@ export function AboutPageClient() {
   const rootRef = useRef<HTMLDivElement>(null);
   const legacyStRef = useRef<ScrollTrigger | null>(null);
   const [activeChapter, setActiveChapter] = useState(0);
-  const { openEnquiry, cms } = useHpad();
+  const { openEnquiry } = useHpad();
 
   const jumpToChapter = (idx: number) => {
     setActiveChapter(idx);
@@ -370,24 +370,28 @@ export function AboutPageClient() {
           <div>
             <span className={styles.heroOverline}>
               <span className={styles.heroOverlineMark} aria-hidden="true" />
-              {cms.aboutHero.overline}
+              KBP Interior Projects · Ahmedabad
             </span>
             <h1 className={styles.heroDisplay}>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  {cms.aboutHero.titleLine1}
+                  Crafted Since
                 </span>
               </span>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  <em className={styles.heroYearItalic}>{cms.aboutHero.titleAccent}</em>
+                  <em className={styles.heroYearItalic}>1971.</em>
                 </span>
               </span>
             </h1>
           </div>
 
           <div className={styles.heroRightCol} data-hero-copy="">
-            <p className={styles.heroSummary}>{cms.aboutHero.summary}</p>
+            <p className={styles.heroSummary}>
+              A third-generation turnkey interior and exterior contracting
+              practice delivering residential, corporate, healthcare, and
+              hospitality spaces across India with factory precision.
+            </p>
             <div className={styles.heroActionRow}>
               <button
                 type="button"
@@ -407,7 +411,7 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.ledgerStrip} aria-label="Practice metrics">
-          {cms.aboutHero.metrics.map((item) => (
+          {LEDGER_METRICS.map((item) => (
             <div key={item.label} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
               <span className={styles.ledgerKey}>{item.label}</span>
@@ -424,7 +428,7 @@ export function AboutPageClient() {
         data-legacy-section=""
       >
         <div className={styles.legacyMediaCol}>
-          {cms.aboutLegacy.chapters.map((chap, idx) => (
+          {PRACTICE_CHAPTERS.map((chap, idx) => (
             <img
               key={chap.tab}
               src={chap.src}
@@ -440,7 +444,7 @@ export function AboutPageClient() {
           <div className={styles.legacyHeaderRow}>
             <span className={styles.chapterTag}>Our Heritage &amp; Evolution</span>
             <div className={styles.legacyTabs} role="tablist" aria-label="Legacy chapters">
-              {cms.aboutLegacy.chapters.map((chap, idx) => (
+              {PRACTICE_CHAPTERS.map((chap, idx) => (
                 <button
                   key={chap.tab}
                   type="button"
@@ -457,7 +461,7 @@ export function AboutPageClient() {
           </div>
 
           <div className={styles.legacyStageBody}>
-            {cms.aboutLegacy.chapters.map((chap, idx) => (
+            {PRACTICE_CHAPTERS.map((chap, idx) => (
               <article
                 key={chap.tab}
                 className={styles.legacyAct}
@@ -474,14 +478,14 @@ export function AboutPageClient() {
           <div className={styles.legacyActFooter}>
             <div className={styles.legacyStatGroup}>
               <span className={styles.detailFigure}>
-                {cms.aboutLegacy.chapters[activeChapter]?.stat}
+                {PRACTICE_CHAPTERS[activeChapter]?.stat}
               </span>
               <p className={styles.detailCopy}>
-                {cms.aboutLegacy.chapters[activeChapter]?.statDesc}
+                {PRACTICE_CHAPTERS[activeChapter]?.statDesc}
               </p>
             </div>
             <span className={styles.legacyCounter}>
-              0{activeChapter + 1} / 0{cms.aboutLegacy.chapters.length}
+              0{activeChapter + 1} / 0{PRACTICE_CHAPTERS.length}
             </span>
           </div>
         </div>
@@ -499,36 +503,48 @@ export function AboutPageClient() {
           <div className={styles.founderPortraitWrap} data-founder-item="">
             <div className={styles.founderPortraitFrame}>
               <img
-                src={cms.aboutFounder.portraitImage}
-                alt={cms.aboutFounder.name}
+                src="/assets/img/founder-1080.webp"
+                alt="Jigneshbhai K. Panchal"
                 loading="lazy"
               />
             </div>
             <div className={styles.founderCaption}>
-              <span>{cms.aboutFounder.name}</span>
+              <span>Jigneshbhai K. Panchal</span>
               <span>Shilaj Workshop · Ahmedabad</span>
             </div>
           </div>
 
           <div className={styles.founderContent} data-founder-item="">
-            <span className={styles.chapterTag}>{cms.aboutFounder.kicker}</span>
+            <span className={styles.chapterTag}>Leadership &amp; Ethos</span>
             <div>
-              <h2 className={styles.founderName}>{cms.aboutFounder.name}</h2>
-              <p className={styles.founderRole}>{cms.aboutFounder.role}</p>
+              <h2 className={styles.founderName}>Jigneshbhai K. Panchal</h2>
+              <p className={styles.founderRole}>
+                Principal &amp; Managing Director · Second-Generation Master
+                Craftsman
+              </p>
             </div>
 
-            <p className={styles.founderBio}>{cms.aboutFounder.bio}</p>
+            <p className={styles.founderBio}>
+              Stepping into the workshop in the early nineties, Jigneshbhai
+              transformed KBP from a boutique carpentry practice into a
+              pan-India turnkey execution house—uniting multi-factory millwork
+              capacity with single-point site engineering.
+            </p>
 
             <blockquote className={styles.founderQuote}>
-              <p>&ldquo;{cms.aboutFounder.quote}&rdquo;</p>
+              <p>
+                &ldquo;A drawing is only a promise; true architecture is proven
+                at the joint, the tolerance, and the day the client walks in on
+                schedule.&rdquo;
+              </p>
             </blockquote>
           </div>
         </div>
 
         <div className={styles.pillarsBlock} data-pillars-block="">
-          <span className={styles.chapterTag}>{cms.aboutFounder.pillarsHeading}</span>
+          <span className={styles.chapterTag}>Core Operating Pillars</span>
           <div className={styles.pillarRule} />
-          {cms.aboutFounder.pillars.map((pillar) => (
+          {LEADERSHIP_PILLARS.map((pillar) => (
             <div key={pillar.title}>
               <div className={styles.pillarItem} data-pillar-item="">
                 <span className={styles.pillarIndex}>{pillar.num}</span>
@@ -543,22 +559,13 @@ export function AboutPageClient() {
 
       {/* 5. 7 CORE SECTORS SERVED — OUTWARD-CURVED WEBGL CAROUSEL */}
       <CurvedShowcase
-        items={cms.aboutSectors.cards.map((c) => ({
-          id: c.id,
-          name: c.name,
-          code: c.code,
-          image: c.image,
-          alt: c.name,
-          width: 1080,
-          height: 1350,
-          fx: 0.5,
-        }))}
-        label={cms.aboutSectors.label}
+        items={SECTOR_CARDS}
+        label="7 Core Sectors Served"
         sectionId="sectors"
         chapter="sectors"
         bed="play"
         curvature="outward"
-        ctaLabel={cms.aboutSectors.ctaLabel}
+        ctaLabel="Explore Portfolio"
         ctaHref="/projects"
       />
 
@@ -572,14 +579,17 @@ export function AboutPageClient() {
       >
         <div className={styles.methodologyHead}>
           <div>
-            <span className={styles.chapterTag}>{cms.aboutMethodology.kicker}</span>
-            <h2 className={styles.pillarsHeading}>{cms.aboutMethodology.heading}</h2>
+            <span className={styles.chapterTag}>Delivery Methodology</span>
+            <h2 className={styles.pillarsHeading}>Six stages to handover.</h2>
           </div>
-          <p className={styles.methodologyIntro}>{cms.aboutMethodology.intro}</p>
+          <p className={styles.methodologyIntro}>
+            Every turnkey commission follows a disciplined six-stage governance
+            protocol from initial Bill of Quantities to ready-to-occupy handover.
+          </p>
         </div>
 
         <div className={styles.stagesGrid}>
-          {cms.aboutMethodology.stages.map((stage) => (
+          {DELIVERY_STAGES.map((stage) => (
             <article
               key={stage.num}
               className={styles.stageCell}
@@ -605,7 +615,7 @@ export function AboutPageClient() {
           <div className={styles.collageWrap}>
             <figure className={styles.collageMain} data-collage-main="">
               <img
-                src={cms.aboutFactories.mainImage}
+                src="/assets/img/cr-beams-1080.webp"
                 alt="KBP Shilaj flagship architectural woodworking facility"
                 width={1080}
                 height={720}
@@ -614,7 +624,7 @@ export function AboutPageClient() {
             </figure>
             <figure className={styles.collageInset} data-collage-inset="">
               <img
-                src={cms.aboutFactories.insetImage}
+                src="/assets/img/cr-louvered-1080.webp"
                 alt="Precision millwork finishing and turnkey installation"
                 width={1080}
                 height={1350}
@@ -624,13 +634,22 @@ export function AboutPageClient() {
           </div>
 
           <div data-factories-copy="">
-            <span className={styles.chapterTag}>{cms.aboutFactories.kicker}</span>
-            <h2 className={styles.factoriesTitle}>{cms.aboutFactories.heading}</h2>
-            <p className={styles.factoriesCopy}>{cms.aboutFactories.copy1}</p>
-            <p className={styles.factoriesCopy}>{cms.aboutFactories.copy2}</p>
+            <span className={styles.chapterTag}>In-House Manufacturing</span>
+            <h2 className={styles.factoriesTitle}>Two Ahmedabad Factories.</h2>
+            <p className={styles.factoriesCopy}>
+              Our Shilaj flagship workshop and Gota Meldi Estate unit run
+              parallel off-site fabrication alongside on-site civil and MEP
+              works—protecting tolerance, finish consistency, and handover
+              schedules.
+            </p>
+            <p className={styles.factoriesCopy}>
+              Equipped with imported edge-banders, calibrated panel saws, and
+              centralized dust-extracted finishing bays, every wardrobe, acoustic
+              wall panel, and reception desk is dry-fitted before dispatch.
+            </p>
 
             <div className={styles.specLedger}>
-              {cms.aboutFactories.specs.map((spec) => (
+              {FACTORY_SPECS.map((spec) => (
                 <div key={spec.key} className={styles.specRow}>
                   <span className={styles.specKey}>{spec.key}</span>
                   <span className={styles.specVal}>{spec.val}</span>
@@ -641,29 +660,50 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.locationsGrid} aria-label="Offices and factory addresses">
-          {cms.aboutLocations.cards.map((loc) => (
-            <div key={loc.title} className={styles.locationCol}>
-              <h3 className={styles.locationTitle}>{loc.title}</h3>
-              <p className={styles.locationCopy}>{loc.copy}</p>
-            </div>
-          ))}
+          <div className={styles.locationCol}>
+            <h3 className={styles.locationTitle}>Head Office (Ahmedabad)</h3>
+            <p className={styles.locationCopy}>
+              Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
+              Thaltej, Ahmedabad — 380058
+            </p>
+          </div>
+          <div className={styles.locationCol}>
+            <h3 className={styles.locationTitle}>HAFELE × KBP Showroom</h3>
+            <p className={styles.locationCopy}>
+              Architectural Hardware &amp; Modular Kitchen Experience Center ·
+              Shilaj Circle, Ahmedabad
+            </p>
+          </div>
+          <div className={styles.locationCol}>
+            <h3 className={styles.locationTitle}>Manufacturing Units</h3>
+            <p className={styles.locationCopy}>
+              Unit 01: Near Suramya-7 Road, Shilaj Village · Unit 02: 1137/4
+              Meldi Estate, Gota, Ahmedabad
+            </p>
+          </div>
+          <div className={styles.locationCol}>
+            <h3 className={styles.locationTitle}>Direct Inquiries</h3>
+            <p className={styles.locationCopy}>
+              studio@kbpinterior.com · +91 98250 00000 · Monday to Saturday,
+              10:00 AM — 7:00 PM
+            </p>
+          </div>
         </div>
 
         <div className={styles.closingBand}>
-          <h2 className={styles.closingTitle}>{cms.aboutLocations.closingTitle}</h2>
+          <h2 className={styles.closingTitle}>
+            Let&apos;s build your next landmark space.
+          </h2>
           <div className={styles.heroActionRow}>
             <button
               type="button"
               className={styles.linkUnderline}
               onClick={() => openEnquiry("turnkey")}
             >
-              {cms.aboutLocations.closingPrimaryCta} ↗
+              Start a Turnkey Brief ↗
             </button>
-            <a
-              href={`tel:${cms.aboutLocations.closingPhone.replace(/[^+\d]/g, "")}`}
-              className={styles.linkUnderline}
-            >
-              Call {cms.aboutLocations.closingPhone}
+            <a href="tel:+919825000000" className={styles.linkUnderline}>
+              Call +91 98250 00000
             </a>
             <Link href="/projects" className={styles.linkUnderline}>
               Explore Portfolio

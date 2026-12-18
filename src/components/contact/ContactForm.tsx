@@ -1,32 +1,24 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import { useHpad } from "@/components/providers/HpadProvider";
+import { useState, type FormEvent } from "react";
 import styles from "./ContactPage.module.css";
+
+const DOMAINS = ["Residential", "Commercial", "Hospitality", "Retail"] as const;
 
 interface ContactFormProps {
   idPrefix?: string;
 }
 
 export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
-  const { cms } = useHpad();
-  const domains = cms.contactForm.domains.length
-    ? cms.contactForm.domains
-    : ["Residential"];
+  const domains = DOMAINS;
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
-  const [domain, setDomain] = useState(domains[0]);
+  const [domain, setDomain] = useState<string>(domains[0]);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (!domains.includes(domain)) {
-      setDomain(domains[0]);
-    }
-  }, [domains, domain]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -46,7 +38,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
   if (submitted) {
     return (
       <div className={styles.successBox} role="status">
-        <h3 className={styles.successTitle}>{cms.contactForm.successTitle}</h3>
+        <h3 className={styles.successTitle}>Message received.</h3>
         <p className={styles.successCopy}>
           Thank you, {name}. Our team will review your {domain.toLowerCase()}{" "}
           enquiry for {city} and reach out shortly.
@@ -163,7 +155,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
       </div>
 
       <button type="submit" className={styles.submitBtn}>
-        {cms.contactForm.submitLabel}
+        Send Message
       </button>
     </form>
   );

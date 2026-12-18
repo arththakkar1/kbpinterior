@@ -10,8 +10,11 @@ import {
   type MouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { type ClientSector } from "@/lib/site-data";
-import { useHpad } from "@/components/providers/HpadProvider";
+import {
+  CLIENT_SECTORS,
+  CLIENTS_HEADER,
+  type ClientSector,
+} from "@/lib/site-data";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { soundEngine } from "@/lib/sound-engine";
 import { useRevealScope } from "@/lib/reveal";
@@ -66,7 +69,6 @@ function positionPopupElement(
 }
 
 export function ClientsSection() {
-  const { cms } = useHpad();
   const isClient = useIsClient();
   const [preview, setPreview] = useState<PreviewState>({
     open: false,
@@ -271,10 +273,10 @@ export function ClientsSection() {
     >
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.head}>
-          <p className={`label ${styles.kicker} rv`}>{cms.homeClients.kicker}</p>
-          <MaskedLines text={cms.homeClients.title} className={`h2 ${styles.title}`} />
+          <p className={`label ${styles.kicker} rv`}>{CLIENTS_HEADER.kicker}</p>
+          <MaskedLines text={CLIENTS_HEADER.title} className={`h2 ${styles.title}`} />
           <div className={styles.rule} aria-hidden="true" />
-          <p className={`${styles.lead} rv`}>{cms.homeClients.subtitle}</p>
+          <p className={`${styles.lead} rv`}>{CLIENTS_HEADER.subtitle}</p>
         </div>
 
         <ul
@@ -283,7 +285,7 @@ export function ClientsSection() {
             if (inputModeRef.current === "mouse") closePreview();
           }}
         >
-          {cms.homeClients.sectors.map((sector, index) => {
+          {CLIENT_SECTORS.map((sector, index) => {
             const isActive = activeKey === sector.id;
 
             return (
