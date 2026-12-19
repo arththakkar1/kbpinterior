@@ -724,18 +724,15 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     };
     document.addEventListener("keydown", onKeyDown);
 
-    // Unlock audio on first valid user gesture outside the gate
+    // Unlock audio on the very first user gesture anywhere outside the sound toggle button
     const onFirstGesture = (e: Event) => {
-      if (e.type === "pointerdown" && (e as PointerEvent).pointerType !== "mouse") return;
-      if (e.type === "pointerup" && (e as PointerEvent).pointerType === "mouse") return;
       const target = e.target as HTMLElement | null;
       if (target?.closest(".hd-sound, [data-sound-toggle]")) return;
-      if (stateRef.current.gated && !target?.closest(".enter-go, .skip, .hero-down")) return;
       if (soundEngine.isWanted() && !soundEngine.isRunning()) {
         soundEngine.unlock();
       }
     };
-    ["pointerdown", "pointerup", "keydown", "touchend"].forEach((ev) =>
+    ["pointerdown", "click", "touchstart", "touchend", "keydown"].forEach((ev) =>
       document.addEventListener(ev, onFirstGesture, { passive: true, capture: true })
     );
 
@@ -752,7 +749,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("hrun:update", onHrunUpdate);
       document.removeEventListener("keydown", onKeyDown);
-      ["pointerdown", "pointerup", "keydown", "touchend"].forEach((ev) =>
+      ["pointerdown", "click", "touchstart", "touchend", "keydown"].forEach((ev) =>
         document.removeEventListener(ev, onFirstGesture, { capture: true })
       );
       if (tickerCb) gsap.ticker.remove(tickerCb);

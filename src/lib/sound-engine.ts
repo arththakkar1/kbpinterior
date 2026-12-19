@@ -3,24 +3,12 @@
 const TRACK_SRC = "/assets/audio/arulo-serene-view.mp3";
 const TARGET_VOLUME = 0.18;
 
-const BANDS: [number, number][] = [
-  [0, 3],
-  [3, 9],
-  [9, 26],
-  [26, 64],
-];
-
 class SoundEngine {
-  private ctx: AudioContext | null = null;
-  private master: GainNode | null = null;
-  private meter: AnalyserNode | null = null;
   private el: HTMLAudioElement | null = null;
-  private sourceConnected = false;
   private want = true;
-  private meterRaf = 0;
-  private meterN = 0;
-  private bins: Uint8Array<ArrayBuffer> | null = null;
-  private peaks = [0.05, 0.05, 0.05, 0.05];
+  private fadeRaf = 0;
+  private pauseTimer: ReturnType<typeof setTimeout> | null = null;
+  private lifecycleBound = false;
   private listeners = new Set<(on: boolean) => void>();
 
   public isWanted(): boolean {
@@ -28,7 +16,7 @@ class SoundEngine {
   }
 
   public isRunning(): boolean {
-    return this.want && !!this.el && !this.el.paused && (!this.ctx || this.ctx.state === "running");
+    return this.want && !!this.el && !this.el.paused;
   }
 
   public subscribe(cb: (on: boolean) => void): () => void {
@@ -37,8 +25,10 @@ class SoundEngine {
   }
 
   private emit(): void {
+    if (typeof document === "undefined") return;
     const H = document.documentElement;
     H.classList.toggle("sound-on", this.want);
+    H.classList.remove("sound-live");
     document
       .querySelectorAll<HTMLElement>(".hd-sound, [data-sound-toggle]")
       .forEach((b) => {
@@ -50,91 +40,74 @@ class SoundEngine {
         if (st) st.textContent = this.want ? "on" : "off";
       });
     this.listeners.forEach((cb) => cb(this.want));
-    if (this.isRunning() && this.meter && !this.meterRaf) {
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!still) {
-        this.meterRaf = requestAnimationFrame(this.meterLoop);
-      }
-    }
   }
 
-  private meterLoop = (): void => {
-    this.meterRaf = 0;
-    const bars = Array.from(
-      document.querySelectorAll<HTMLElement>('.hd-sound[data-hydrated="true"] i')
-    );
-    const H = document.documentElement;
-    if (
-      !this.meter ||
-      !this.want ||
-      !this.ctx ||
-      this.ctx.state !== "running" ||
-      !this.el ||
-      this.el.paused ||
-      document.hidden
-    ) {
-      H.classList.remove("sound-live");
-      bars.forEach((b) => {
-        b.style.height = "";
-      });
-      return;
-    }
-    this.meterRaf = requestAnimationFrame(this.meterLoop);
-    if ((this.meterN++ & 1) || H.classList.contains("hd-hide")) return;
-    if (!this.bins) {
-      this.bins = new Uint8Array(new ArrayBuffer(this.meter.frequencyBinCount));
-    }
-    this.meter.getByteFrequencyData(this.bins);
-    bars.forEach((b, k) => {
-      const range = BANDS[k];
-      if (!range || !this.bins) return;
-      let sum = 0;
-      for (let j = range[0]; j < range[1]; j++) {
-        sum += this.bins[j] ?? 0;
-      }
-      const v = sum / (range[1] - range[0]) / 255;
-      this.peaks[k] = Math.max(this.peaks[k] * 0.996, v, 0.05);
-      b.style.height = `${(12 + 88 * Math.min(1, v / this.peaks[k])).toFixed(0)}%`;
-    });
-    H.classList.add("sound-live");
-  };
+  private bindLifecycle(): void {
+    if (this.lifecycleBound || typeof window === "undefined") return;
+    this.lifecycleBound = true;
 
-  private ensureAudio(): void {
+    const resumeIfWanted = () => {
+      if (this.want && !document.hidden && (!this.el || this.el.paused)) {
+        this.unlock();
+      }
+    };
+
+    document.addEventListener("visibilitychange", resumeIfWanted);
+    window.addEventListener("pageshow", resumeIfWanted);
+  }
+
+  private ensureAudio(): HTMLAudioElement | null {
+    if (typeof window === "undefined") return null;
+    this.bindLifecycle();
     if (!this.el) {
       const el = new Audio(TRACK_SRC);
       el.loop = true;
       el.preload = "auto";
+      el.volume = 0;
+      el.setAttribute("playsinline", "");
       this.el = el;
     }
+    return this.el;
+  }
 
-    if (!this.ctx) {
-      const AC =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext })
-          .webkitAudioContext;
-      if (!AC) return;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = 0;
-      this.master.connect(this.ctx.destination);
-
-      this.meter = this.ctx.createAnalyser();
-      this.meter.fftSize = 256;
-      this.meter.smoothingTimeConstant = 0.7;
-      this.master.connect(this.meter);
+  private cancelPendingFade(): void {
+    if (this.fadeRaf) {
+      cancelAnimationFrame(this.fadeRaf);
+      this.fadeRaf = 0;
     }
-
-    if (this.ctx && this.master && this.el && !this.sourceConnected) {
-      this.ctx.createMediaElementSource(this.el).connect(this.master);
-      this.sourceConnected = true;
+    if (this.pauseTimer) {
+      clearTimeout(this.pauseTimer);
+      this.pauseTimer = null;
     }
   }
 
-  private ramp(to: number, seconds: number): void {
-    if (!this.ctx || !this.master) return;
-    this.master.gain.cancelScheduledValues(this.ctx.currentTime);
-    this.master.gain.setValueAtTime(this.master.gain.value, this.ctx.currentTime);
-    this.master.gain.linearRampToValueAtTime(to, this.ctx.currentTime + seconds);
+  private fadeTo(target: number, durationMs: number, onDone?: () => void): void {
+    const el = this.el;
+    if (!el) {
+      onDone?.();
+      return;
+    }
+    this.cancelPendingFade();
+    const startVol = el.volume;
+    const clampedTarget = Math.max(0, Math.min(1, target));
+    if (Math.abs(clampedTarget - startVol) < 0.002 || durationMs <= 0) {
+      el.volume = clampedTarget;
+      onDone?.();
+      return;
+    }
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.volume = Math.max(0, Math.min(1, startVol + (clampedTarget - startVol) * eased));
+      if (t < 1) {
+        this.fadeRaf = requestAnimationFrame(step);
+      } else {
+        this.fadeRaf = 0;
+        onDone?.();
+      }
+    };
+    this.fadeRaf = requestAnimationFrame(step);
   }
 
   public loadManifest(): Promise<null> {
@@ -143,34 +116,41 @@ class SoundEngine {
 
   public unlock(): Promise<void> {
     if (!this.want || typeof window === "undefined") return Promise.resolve();
-    this.ensureAudio();
-    const resumeP =
-      this.ctx && this.ctx.state === "suspended"
-        ? this.ctx.resume()
-        : Promise.resolve();
+    const el = this.ensureAudio();
+    if (!el) return Promise.resolve();
 
-    return resumeP
+    this.cancelPendingFade();
+    this.emit();
+
+    // Call play() synchronously inside the current gesture so Safari/Brave/Chrome never drop activation.
+    if (!el.paused) {
+      if (el.volume < TARGET_VOLUME - 0.005) {
+        this.fadeTo(TARGET_VOLUME, 600);
+      }
+      return Promise.resolve();
+    }
+
+    el.volume = Math.min(el.volume, TARGET_VOLUME);
+    return el
+      .play()
       .then(() => {
-        if (!this.want || !this.el) return;
-        const wasPaused = this.el.paused;
-        return this.el
-          .play()
-          .then(() => {
-            if (wasPaused) this.ramp(TARGET_VOLUME, 1.2);
-            this.emit();
-          })
-          .catch(() => {
-            this.emit();
-          });
+        if (!this.want) {
+          el.pause();
+          return;
+        }
+        this.fadeTo(TARGET_VOLUME, 900);
+        this.emit();
       })
-      .catch(() => {});
+      .catch(() => {
+        // Autoplay blocked before first gesture; keep want=true so the very next tap/click/key starts playback.
+        this.emit();
+      });
   }
 
   public setBed(_name: string, _force = false): void {
     if (!this.want) return;
-    if (this.ctx && this.ctx.state === "running" && this.el?.paused) {
-      this.el.play().catch(() => {});
-      this.ramp(TARGET_VOLUME, 1.0);
+    if (this.el?.paused) {
+      this.unlock();
     }
   }
 
@@ -183,22 +163,21 @@ class SoundEngine {
 
   public setOn(on: boolean): void {
     this.want = on;
+    this.cancelPendingFade();
     if (this.want) {
       this.unlock();
-    } else {
-      if (this.el) {
-        this.ramp(0, 0.25);
-        setTimeout(() => {
-          if (!this.want) {
-            this.el?.pause();
-            if (this.ctx && this.ctx.state === "running") {
-              this.ctx.suspend().then(() => this.emit());
-            }
-          }
-        }, 280);
-      } else if (this.ctx && this.ctx.state === "running") {
-        this.ctx.suspend().then(() => this.emit());
-      }
+    } else if (this.el && !this.el.paused) {
+      this.fadeTo(0, 260, () => {
+        if (!this.want) {
+          this.el?.pause();
+        }
+      });
+      this.pauseTimer = setTimeout(() => {
+        this.pauseTimer = null;
+        if (!this.want) {
+          this.el?.pause();
+        }
+      }, 320);
     }
     this.emit();
   }
