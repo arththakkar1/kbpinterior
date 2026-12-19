@@ -1,6 +1,5 @@
 "use client";
 
-const KEY = "kbp-sound-visit";
 const TRACK_SRC = "/assets/audio/arulo-serene-view.mp3";
 const TARGET_VOLUME = 0.18;
 
@@ -23,16 +22,6 @@ class SoundEngine {
   private bins: Uint8Array<ArrayBuffer> | null = null;
   private peaks = [0.05, 0.05, 0.05, 0.05];
   private listeners = new Set<(on: boolean) => void>();
-
-  constructor() {
-    if (typeof window !== "undefined") {
-      try {
-        this.want = sessionStorage.getItem(KEY) !== "off";
-      } catch {
-        this.want = true;
-      }
-    }
-  }
 
   public isWanted(): boolean {
     return this.want;
@@ -194,11 +183,6 @@ class SoundEngine {
 
   public setOn(on: boolean): void {
     this.want = on;
-    try {
-      sessionStorage.setItem(KEY, this.want ? "on" : "off");
-    } catch {
-      // ignore
-    }
     if (this.want) {
       this.unlock();
     } else {
