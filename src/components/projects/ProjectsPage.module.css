@@ -546,7 +546,14 @@
   overflow: hidden;
   background: #1a1917;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.wiperDragging {
+  touch-action: none;
 }
 
 .wiperBox:has(.wiperRange:focus-visible) {
@@ -583,12 +590,15 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .wiperAfterLayer {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
 }
 
 .wiperDivider {
@@ -596,8 +606,10 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(245, 242, 236, 0.88);
+  background: rgba(245, 242, 236, 0.92);
+  transform: translateX(-50%);
   pointer-events: none;
+  z-index: 2;
 }
 
 .wiperHandle {
@@ -605,17 +617,26 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 242, 236, 0.85);
-  background: rgba(18, 17, 16, 0.72);
+  border: 1px solid rgba(245, 242, 236, 0.9);
+  background: rgba(18, 17, 16, 0.78);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
   color: var(--ice);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: ew-resize;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.wiperDragging .wiperHandle {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(18, 17, 16, 0.94);
 }
 
 .wiperRange {
@@ -624,32 +645,39 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  cursor: ew-resize;
+  pointer-events: none;
   margin: 0;
-  z-index: 4;
+  z-index: 0;
 }
 
 .wiperTags {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 6px;
   pointer-events: none;
   z-index: 3;
 }
 
 .wiperTag {
   padding: 5px 10px;
-  background: rgba(18, 17, 16, 0.72);
+  background: rgba(18, 17, 16, 0.76);
   backdrop-filter: blur(8px);
   font-family: var(--mono);
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--ice);
+}
+
+.wiperTagShort {
+  display: none;
 }
 
 .craftContent {
@@ -868,6 +896,39 @@
   .indexCode,
   .indexCity {
     display: none;
+  }
+  .wiperBox {
+    max-width: 100%;
+    max-height: 68svh;
+  }
+  .wiperHandle {
+    width: 44px;
+    height: 44px;
+    font-size: 0.82rem;
+  }
+  .wiperTags {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .wiperTag {
+    padding: 4px 8px;
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+  }
+  .wiperTagFull {
+    display: none;
+  }
+  .wiperTagShort {
+    display: inline;
+  }
+  .wiperTabs {
+    gap: 4px 16px;
+  }
+  .wiperTabBtn {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 

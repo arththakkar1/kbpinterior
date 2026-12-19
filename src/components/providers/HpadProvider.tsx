@@ -600,6 +600,9 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     setSoundOn(soundEngine.isWanted());
     const unsubSound = soundEngine.subscribe((on) => setSoundOn(on));
     soundEngine.loadManifest();
+    if (soundEngine.isWanted()) {
+      soundEngine.unlock();
+    }
 
     // Smooth scroll: strictly on desktop fine-pointer, never on mobile or reduced-motion
     ScrollTrigger.config({ ignoreMobileResize: true });

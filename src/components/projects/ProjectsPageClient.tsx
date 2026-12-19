@@ -57,10 +57,27 @@ export function ProjectsPageClient() {
   const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
 
   const rootRef = useRef<HTMLDivElement>(null);
+  const wiperBoxRef = useRef<HTMLDivElement>(null);
+  const wiperTouchRef = useRef<{
+    active: boolean;
+    startX: number;
+    startY: number;
+    lockedAxis: "x" | "y" | null;
+  }>({ active: false, startX: 0, startY: 0, lockedAxis: null });
 
   const [sectorFilter, setSectorFilter] = useState<"all" | ProjectSectorId>("all");
   const [wiperIdx, setWiperIdx] = useState(0);
   const [wipePercent, setWipePercent] = useState(52);
+  const [isDraggingWiper, setIsDraggingWiper] = useState(false);
+
+  const updateWipeFromClientX = (clientX: number) => {
+    const el = wiperBoxRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0) return;
+    const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+    setWipePercent(Math.round(pct));
+  };
 
   const filteredProjects = useMemo(() => {
     if (sectorFilter === "all") return PROJECTS_CATALOG;
@@ -377,12 +394,82 @@ export function ProjectsPageClient() {
         aria-label="Site transformation comparison"
       >
         <div
-          className={styles.wiperBox}
+          ref={wiperBoxRef}
+          className={`${styles.wiperBox} ${isDraggingWiper ? styles.wiperDragging : ""}`}
+          onPointerDown={(e) => {
+            if (e.pointerType === "mouse") {
+              setIsDraggingWiper(true);
+              updateWipeFromClientX(e.clientX);
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId);
+              } catch {
+                // ignore
+              }
+              return;
+            }
+            wiperTouchRef.current = {
+              active: true,
+              startX: e.clientX,
+              startY: e.clientY,
+              lockedAxis: null,
+            };
+          }}
           onPointerMove={(e) => {
-            if (e.pointerType !== "mouse") return;
-            const r = e.currentTarget.getBoundingClientRect();
-            const pct = Math.max(4, Math.min(96, ((e.clientX - r.left) / r.width) * 100));
-            setWipePercent(Math.round(pct));
+            if (e.pointerType === "mouse") {
+              updateWipeFromClientX(e.clientX);
+              return;
+            }
+            const t = wiperTouchRef.current;
+            if (!t.active) return;
+            const dx = e.clientX - t.startX;
+            const dy = e.clientY - t.startY;
+            if (!t.lockedAxis) {
+              if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+              t.lockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+              if (t.lockedAxis === "x") {
+                setIsDraggingWiper(true);
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                  // ignore
+                }
+              }
+            }
+            if (t.lockedAxis === "x") {
+              updateWipeFromClientX(e.clientX);
+            }
+          }}
+          onPointerUp={(e) => {
+            if (e.pointerType !== "mouse") {
+              const t = wiperTouchRef.current;
+              // Tap anywhere on the comparison image to jump divider cleanly
+              if (t.active && !t.lockedAxis) {
+                updateWipeFromClientX(e.clientX);
+              }
+              wiperTouchRef.current = {
+                active: false,
+                startX: 0,
+                startY: 0,
+                lockedAxis: null,
+              };
+            }
+            setIsDraggingWiper(false);
+            try {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+            } catch {
+              // ignore
+            }
+          }}
+          onPointerCancel={() => {
+            wiperTouchRef.current = {
+              active: false,
+              startX: 0,
+              startY: 0,
+              lockedAxis: null,
+            };
+            setIsDraggingWiper(false);
           }}
         >
           {BEFORE_AFTER_PAIRS.map((pair, idx) => {
@@ -398,6 +485,7 @@ export function ProjectsPageClient() {
                   src={pair.beforeSrc}
                   alt={isActive ? pair.beforeAlt : ""}
                   className={styles.wiperImg}
+                  draggable={false}
                   loading="eager"
                 />
               </div>
@@ -420,6 +508,7 @@ export function ProjectsPageClient() {
                     src={pair.afterSrc}
                     alt={isActive ? pair.afterAlt : ""}
                     className={styles.wiperImg}
+                    draggable={false}
                     loading="eager"
                   />
                 </div>
@@ -432,13 +521,34 @@ export function ProjectsPageClient() {
             style={{ left: `${wipePercent}%` }}
             aria-hidden="true"
           >
-            <span className={styles.wiperHandle}>↔</span>
+            <span
+              className={styles.wiperHandle}
+              onPointerDown={(e) => {
+                if (e.pointerType === "mouse") return;
+                e.stopPropagation();
+                wiperTouchRef.current = {
+                  active: true,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  lockedAxis: "x",
+                };
+                setIsDraggingWiper(true);
+                try {
+                  wiperBoxRef.current?.setPointerCapture(e.pointerId);
+                } catch {
+                  // ignore
+                }
+                updateWipeFromClientX(e.clientX);
+              }}
+            >
+              ↔
+            </span>
           </div>
 
           <input
             type="range"
-            min={4}
-            max={96}
+            min={0}
+            max={100}
             value={wipePercent}
             aria-label="Compare on-site civil shell with finished handover interior"
             className={styles.wiperRange}
@@ -446,9 +556,15 @@ export function ProjectsPageClient() {
           />
 
           <div className={styles.wiperTags}>
-            <span className={styles.wiperTag}>On site · Civil &amp; MEP</span>
+            <span className={styles.wiperTag}>
+              <span className={styles.wiperTagFull}>On site · Civil &amp; MEP</span>
+              <span className={styles.wiperTagShort}>On site</span>
+            </span>
             <span className={styles.wiperTag}>{wipePercent}%</span>
-            <span className={styles.wiperTag}>Handed over · Turnkey</span>
+            <span className={styles.wiperTag}>
+              <span className={styles.wiperTagFull}>Handed over · Turnkey</span>
+              <span className={styles.wiperTagShort}>Handed over</span>
+            </span>
           </div>
         </div>
 
