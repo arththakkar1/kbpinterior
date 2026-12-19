@@ -13,7 +13,6 @@ import {
 } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { LayoutGrid } from "@/components/ui/layout-grid";
-import { soundEngine } from "@/lib/sound-engine";
 import styles from "./ProjectsPage.module.css";
 
 if (typeof window !== "undefined") {
@@ -327,7 +326,6 @@ export function ProjectsPageClient() {
                   className={styles.filterBtn}
                   aria-pressed={sectorFilter === tab.id}
                   onClick={() => {
-                    soundEngine.play("click", { vol: 0.4 });
                     setSectorFilter(tab.id);
                   }}
                 >

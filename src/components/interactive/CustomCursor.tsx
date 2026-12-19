@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { soundEngine } from "@/lib/sound-engine";
 
 const DARK_THEMES = new Set([
   "hero",
@@ -45,11 +44,6 @@ export function CustomCursor() {
         document.body.appendChild(s);
         setTimeout(() => s.remove(), 750);
       }
-
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('a, button, [role="tab"], label')) {
-        soundEngine.play("click", { vol: 0.55 });
-      }
     };
     document.addEventListener("pointerdown", onPointerDown, { passive: true });
 
@@ -78,9 +72,6 @@ export function CustomCursor() {
     const setMode = (m: string, text: string, dark: boolean) => {
       if (m !== mode) {
         cur.setAttribute("data-mode", m);
-        if ((m === "link" || m === "view") && mode !== m) {
-          soundEngine.play("hover", { vol: 0.3 });
-        }
         mode = m;
       }
       if (label.textContent !== text) label.textContent = text;

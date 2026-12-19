@@ -8,7 +8,6 @@ import { DISCIPLINE_ICONS } from "@/lib/discipline-icons";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import { HopText } from "@/components/ui/HopText";
-import { soundEngine } from "@/lib/sound-engine";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,7 +88,6 @@ export function DepartmentsSection() {
 
       const idx = Math.round(o.x);
       if (idx !== prevIdx) {
-        soundEngine.play("whoosh", { vol: 0.42, gap: 250 });
         prevIdx = idx;
         setActiveIndex(idx);
       }

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { MENU_LINKS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
+import { useBackgroundAudio } from "@/components/providers/BackgroundAudioProvider";
 import { HopText } from "@/components/ui/HopText";
 import styles from "./NavigationMenu.module.css";
 
@@ -17,9 +18,8 @@ export function NavigationMenu() {
     openEnquiry,
     scrollToTarget,
     scrollToTop,
-    soundOn,
-    toggleSound,
   } = useHpad();
+  const { soundOn, userMuted, toggleSound } = useBackgroundAudio();
   const menuRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const footRef = useRef<HTMLDivElement>(null);
@@ -203,9 +203,13 @@ export function NavigationMenu() {
           type="button"
           aria-pressed={soundOn}
           data-sound-toggle=""
+          data-sound-control=""
           onClick={toggleSound}
         >
-          Sound <span className="menu-sound-state">{soundOn ? "on" : "off"}</span>
+          Sound{" "}
+          <span className="menu-sound-state">
+            {soundOn ? "on" : userMuted ? "off" : "tap"}
+          </span>
         </button>
       </div>
     </div>

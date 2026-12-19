@@ -14,7 +14,6 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { EnquiryTab, VisitPlaceId } from "@/lib/site-data";
-import { soundEngine } from "@/lib/sound-engine";
 import {
   ProjectTransitionOverlay,
   type ActiveProjectTransition,
@@ -64,8 +63,6 @@ interface HpadContextValue {
   deptDrawer: DeptDrawerState;
   openDeptDrawer: (id: string, sourceEl?: HTMLElement | null) => void;
   closeDeptDrawer: () => void;
-  soundOn: boolean;
-  toggleSound: () => void;
   showToast: (msg: string) => void;
   scrollToTarget: (selectorOrEl: string | HTMLElement | null) => void;
   scrollToTop: (stayOnPage?: boolean) => void;
@@ -90,7 +87,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   const [gated, setGated] = useState(true);
   const [entered, setEntered] = useState(false);
   const [menuOpen, setMenuOpenState] = useState(false);
-  const [soundOn, setSoundOn] = useState(true);
   const [toastMsg, setToastMsg] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
   const [enquiry, setEnquiry] = useState<EnquiryContextState>({
@@ -156,7 +152,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const enterOxygen = useCallback((fromSoundBtn = false) => {
+  const enterOxygen = useCallback(() => {
     if (!stateRef.current.gated) return;
     stateRef.current.gated = false;
     try {
@@ -170,9 +166,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     H.classList.remove("gated");
     H.classList.add("entered");
     if (lenisRef.current) lenisRef.current.start();
-    if (!fromSoundBtn && soundEngine.isWanted() && !soundEngine.isRunning()) {
-      soundEngine.unlock();
-    }
     ScrollTrigger.refresh();
     const restoreY = pendingRestoreScrollRef.current;
     if (restoreY !== null) {
@@ -257,14 +250,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const toggleSound = useCallback(() => {
-    if (stateRef.current.gated) {
-      enterOxygen(true);
-    }
-    soundEngine.toggle();
-    setSoundOn(soundEngine.isWanted());
-  }, [enterOxygen]);
-
   const scrollToTarget = useCallback(
     (selectorOrEl: string | HTMLElement | null) => {
       if (stateRef.current.menuOpen) setMenuOpen(false);
@@ -323,7 +308,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      soundEngine.play("click", { vol: 0.42 });
       router.prefetch(targetHref);
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -597,13 +581,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       setTimeout(() => openEnquiry(tabParam, placeParam, scopeParam, aboutParam), 450);
     }
 
-    setSoundOn(soundEngine.isWanted());
-    const unsubSound = soundEngine.subscribe((on) => setSoundOn(on));
-    soundEngine.loadManifest();
-    if (soundEngine.isWanted()) {
-      soundEngine.unlock();
-    }
-
     // Smooth scroll: strictly on desktop fine-pointer, never on mobile or reduced-motion
     ScrollTrigger.config({ ignoreMobileResize: true });
     let tickerCb: ((t: number) => void) | null = null;
@@ -618,10 +595,9 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Probe active section theme/studio & audio bed
+    // Probe active section theme/studio
     let lastTheme = "";
     let lastStudio = "";
-    let lastBed = "calm";
     const probe = () => {
       const els = document.elementsFromPoint(window.innerWidth / 2, 30);
       for (const el of els) {
@@ -637,19 +613,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
           if (st !== lastStudio) {
             H.setAttribute("data-studio", st);
             lastStudio = st;
-          }
-          break;
-        }
-      }
-
-      const midEls = document.elementsFromPoint(window.innerWidth / 2, window.innerHeight / 2);
-      for (const el of midEls) {
-        const bedEl = el.closest("[data-bed]");
-        if (bedEl) {
-          const bed = bedEl.getAttribute("data-bed") || "calm";
-          if (bed !== lastBed) {
-            lastBed = bed;
-            soundEngine.setBed(bed);
           }
           break;
         }
@@ -724,18 +687,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     };
     document.addEventListener("keydown", onKeyDown);
 
-    // Unlock audio on the very first user gesture anywhere outside the sound toggle button
-    const onFirstGesture = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest(".hd-sound, [data-sound-toggle]")) return;
-      if (soundEngine.isWanted() && !soundEngine.isRunning()) {
-        soundEngine.unlock();
-      }
-    };
-    ["pointerdown", "click", "touchstart", "touchend", "keydown"].forEach((ev) =>
-      document.addEventListener(ev, onFirstGesture, { passive: true, capture: true })
-    );
-
     const onHrunUpdate = () => probeSoon();
     window.addEventListener("hrun:update", onHrunUpdate);
 
@@ -744,14 +695,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         clearTimeout(transitionFailSafeRef.current);
         transitionFailSafeRef.current = null;
       }
-      unsubSound();
       ro?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("hrun:update", onHrunUpdate);
       document.removeEventListener("keydown", onKeyDown);
-      ["pointerdown", "click", "touchstart", "touchend", "keydown"].forEach((ev) =>
-        document.removeEventListener(ev, onFirstGesture, { capture: true })
-      );
       if (tickerCb) gsap.ticker.remove(tickerCb);
       lenisRef.current?.destroy();
       lenisRef.current = null;
@@ -772,8 +719,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         deptDrawer,
         openDeptDrawer,
         closeDeptDrawer,
-        soundOn,
-        toggleSound,
         showToast,
         scrollToTarget,
         scrollToTop,

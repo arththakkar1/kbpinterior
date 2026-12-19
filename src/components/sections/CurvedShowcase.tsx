@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RollText } from "@/components/ui/RollText";
-import { soundEngine } from "@/lib/sound-engine";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -254,7 +253,6 @@ export function CurvedShowcase({
       if (lastCount !== t) {
         lastCount = t;
         setCounter(t);
-        soundEngine.play("paper", { vol: 0.3, gap: 180 });
       }
     };
 

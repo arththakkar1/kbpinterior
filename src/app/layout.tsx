@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "motion/react";
+import { BackgroundAudioProvider } from "@/components/providers/BackgroundAudioProvider";
 import { HpadProvider } from "@/components/providers/HpadProvider";
 import { CustomCursor } from "@/components/interactive/CustomCursor";
 import "./globals.css";
@@ -76,10 +77,12 @@ export default function RootLayout({
           <a className="skip" href="#studio">
             Skip to content
           </a>
-          <HpadProvider>
-            {children}
-            <CustomCursor />
-          </HpadProvider>
+          <BackgroundAudioProvider>
+            <HpadProvider>
+              {children}
+              <CustomCursor />
+            </HpadProvider>
+          </BackgroundAudioProvider>
         </MotionConfig>
       </body>
     </html>

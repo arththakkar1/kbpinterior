@@ -50,7 +50,7 @@ export function HeroControls() {
           <button
             className="enter-go"
             type="button"
-            onClick={() => enterOxygen(false)}
+            onClick={() => enterOxygen()}
           >
             <span className="enter-bars" aria-hidden="true">
               <i />

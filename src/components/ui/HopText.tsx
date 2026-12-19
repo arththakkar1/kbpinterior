@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { soundEngine } from "@/lib/sound-engine";
 
 interface HopTextProps {
   text: string;
@@ -44,18 +43,15 @@ export function HopText({ text }: HopTextProps) {
       lastEvent = e;
       if (!raf) raf = requestAnimationFrame(apply);
     };
-    const onEnter = () => soundEngine.play("hover", { vol: 0.25 });
     const onLeave = () => {
       for (const el of letters) el.style.transform = "";
     };
 
     root.addEventListener("pointermove", onMove);
-    root.addEventListener("pointerenter", onEnter);
     root.addEventListener("pointerleave", onLeave);
     return () => {
       if (raf) cancelAnimationFrame(raf);
       root.removeEventListener("pointermove", onMove);
-      root.removeEventListener("pointerenter", onEnter);
       root.removeEventListener("pointerleave", onLeave);
     };
   }, [text]);

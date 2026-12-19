@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { REALTY_WORLDS } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
-import { soundEngine } from "@/lib/sound-engine";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,15 +47,6 @@ export function RealtySection() {
 
       const idx = Math.round(o.x);
       if (idx !== prevIdx) {
-        const p = panels[idx];
-        const toRealty =
-          p?.getAttribute("data-bed") === "hpar" && p.classList.contains("hp-to");
-        if (prevIdx !== undefined && !toRealty) {
-          soundEngine.play(p?.classList.contains("hp-to") ? "chime" : "whoosh", {
-            vol: 0.42,
-            gap: 250,
-          });
-        }
         prevIdx = idx;
       }
 

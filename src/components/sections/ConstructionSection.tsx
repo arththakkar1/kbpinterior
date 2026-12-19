@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BEFORE_AFTER_PAIRS } from "@/lib/site-data";
 import { observeReveals } from "@/lib/reveal";
 import { MaskedLines } from "@/components/ui/MaskedLines";
-import { soundEngine } from "@/lib/sound-engine";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,9 +95,6 @@ export function ConstructionBeforeAfter({
             ? done.filter(Boolean).length
             : cur * 2 + (done[cur] ? 1 : 0);
           if (nextPhase !== phase) {
-            if (phase !== undefined) {
-              soundEngine.play("paper", { vol: 0.35, gap: 300 });
-            }
             phase = nextPhase;
           }
         },

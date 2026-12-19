@@ -8,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import type { BentoSpan, ProjectRecord } from "@/lib/site-data";
 import { useHpad } from "@/components/providers/HpadProvider";
-import { soundEngine } from "@/lib/sound-engine";
 import styles from "./ProjectDetail.module.css";
 
 if (typeof window !== "undefined") {
@@ -349,7 +348,6 @@ export function ProjectDetailClient({
               data-bento-card=""
               className={`${styles.bentoCard} ${SPAN_CLASS_MAP[plate.span]}`}
               onClick={() => {
-                soundEngine.play("click", { vol: 0.32 });
                 setLightboxIdx(idx);
               }}
               aria-label={`Inspect ${plate.caption}`}

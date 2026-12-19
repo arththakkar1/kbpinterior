@@ -17,7 +17,6 @@ import {
   type ClientSector,
 } from "@/lib/site-data";
 import { MaskedLines } from "@/components/ui/MaskedLines";
-import { soundEngine } from "@/lib/sound-engine";
 import { useRevealScope } from "@/lib/reveal";
 import styles from "./ClientsSection.module.css";
 
@@ -187,10 +186,6 @@ export function ClientsSection() {
       }
     }
 
-    if (preview.item?.key !== key || wasClosed) {
-      soundEngine.play("hover", { vol: 0.18 });
-    }
-
     setPreview({
       open: true,
       item: {
@@ -249,7 +244,6 @@ export function ClientsSection() {
 
   const handleClick = (sector: ClientSector) => {
     closePreview();
-    soundEngine.play("click", { vol: 0.42 });
     try {
       sessionStorage.removeItem("kbp-project-return-target");
       sessionStorage.removeItem("kbp-projects-archive-scroll");

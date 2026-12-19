@@ -9,7 +9,6 @@ import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { ParallaxFrame } from "@/components/animations/ParallaxFrame";
-import { soundEngine } from "@/lib/sound-engine";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,13 +63,6 @@ export function ConstructionTransition() {
 
       const idx = Math.round(o.x);
       if (idx !== prevIdx) {
-        const p = panels[idx];
-        if (prevIdx !== undefined) {
-          soundEngine.play(p?.classList.contains("hp-to") ? "chime" : "whoosh", {
-            vol: 0.42,
-            gap: 250,
-          });
-        }
         prevIdx = idx;
       }
 

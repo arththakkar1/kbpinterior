@@ -2,19 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useHpad } from "@/components/providers/HpadProvider";
+import { useBackgroundAudio } from "@/components/providers/BackgroundAudioProvider";
 import { RollText } from "@/components/ui/RollText";
-import { soundEngine } from "@/lib/sound-engine";
 
 export function Header() {
   const {
     menuOpen,
     setMenuOpen,
     openEnquiry,
-    soundOn,
-    toggleSound,
     scrollToTarget,
     scrollToTop,
   } = useHpad();
+  const { soundOn, soundLabel, toggleSound } = useBackgroundAudio();
 
   const [dropOpen, setDropOpen] = useState(false);
   const [peek, setPeek] = useState<"realty" | "construction" | null>(null);
@@ -35,7 +34,6 @@ export function Header() {
     setDropOpen((prev) => {
       if (prev !== next) {
         if (!next) setPeek(null);
-        soundEngine.play(next ? "open" : "close", { vol: 0.45 });
       }
       return next;
     });
@@ -116,7 +114,6 @@ export function Header() {
             data-peek-at="realty"
             onPointerEnter={() => {
               setPeek("realty");
-              soundEngine.play("hover", { vol: 0.4 });
             }}
             onPointerLeave={() => setPeek(null)}
             onFocus={() => setPeek("realty")}
@@ -136,7 +133,6 @@ export function Header() {
             data-peek-at="construction"
             onPointerEnter={() => {
               setPeek("construction");
-              soundEngine.play("hover", { vol: 0.4 });
             }}
             onPointerLeave={() => setPeek(null)}
             onFocus={() => setPeek("construction")}
@@ -158,9 +154,10 @@ export function Header() {
         <button
           className="hd-sound"
           type="button"
+          data-sound-control=""
           aria-pressed={soundOn}
-          aria-label="Sound"
-          data-label={soundOn ? "Sound on" : "Sound off"}
+          aria-label={soundLabel}
+          data-label={soundLabel}
           data-hydrated={hydrated ? "true" : undefined}
           onClick={toggleSound}
         >
