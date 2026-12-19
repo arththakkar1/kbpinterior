@@ -56,26 +56,32 @@ export function ProjectsPageClient() {
   const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const wiperBoxRef = useRef<HTMLDivElement>(null);
-  const wiperTouchRef = useRef<{
-    active: boolean;
-    startX: number;
-    startY: number;
-    lockedAxis: "x" | "y" | null;
-  }>({ active: false, startX: 0, startY: 0, lockedAxis: null });
+  const craftStageRef = useRef<HTMLElement>(null);
+  const craftScrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const studyProgressRef = useRef<number[]>([0.2, 0.52, 0.84]);
+  const pctLabelRef = useRef<HTMLSpanElement>(null);
 
   const [sectorFilter, setSectorFilter] = useState<"all" | ProjectSectorId>("all");
   const [wiperIdx, setWiperIdx] = useState(0);
-  const [wipePercent, setWipePercent] = useState(52);
-  const [isDraggingWiper, setIsDraggingWiper] = useState(false);
 
-  const updateWipeFromClientX = (clientX: number) => {
-    const el = wiperBoxRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.width <= 0) return;
-    const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
-    setWipePercent(Math.round(pct));
+  const jumpToStudy = (idx: number) => {
+    const st = craftScrollTriggerRef.current;
+    if (!st) {
+      setWiperIdx(idx);
+      return;
+    }
+    const progress = studyProgressRef.current[idx] ?? 0;
+    const targetY = st.start + (st.end - st.start) * progress;
+    const lenis = (
+      window as unknown as {
+        __lenis?: { scrollTo: (y: number, opts?: { duration?: number }) => void };
+      }
+    ).__lenis;
+    if (lenis) {
+      lenis.scrollTo(targetY, { duration: 1.0 });
+    } else {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
   };
 
   const filteredProjects = useMemo(() => {
@@ -132,6 +138,161 @@ export function ProjectsPageClient() {
 
     return () => ctx.revert();
   }, []);
+
+  // GSAP ScrollTrigger Before & After sequence (desktop & mobile)
+  useEffect(() => {
+    const stage = craftStageRef.current;
+    if (!stage) return;
+
+    const pairs = Array.from(stage.querySelectorAll<HTMLElement>("[data-ba-study]"));
+    if (!pairs.length) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      pairs.forEach((pair, i) => {
+        const after = pair.querySelector<HTMLElement>("[data-ba-after]");
+        const divider = pair.querySelector<HTMLElement>("[data-ba-divider]");
+        gsap.set(pair, { opacity: i === wiperIdx ? 1 : 0, scale: 1 });
+        if (after) gsap.set(after, { clipPath: "inset(0 0 0 50%)" });
+        if (divider) gsap.set(divider, { left: "50%", opacity: 1 });
+      });
+      if (pctLabelRef.current) pctLabelRef.current.textContent = "50%";
+      return;
+    }
+
+    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+    let activeIdx = -1;
+    let lastPct = -1;
+
+    const ctx = gsap.context(() => {
+      const wipeDuration = 1.0;
+      const holdDuration = 0.28;
+      const fadeDuration = 0.34;
+      const studyWindows: { start: number; wipeEnd: number; end: number }[] = [];
+
+      const tl = gsap.timeline({ defaults: { ease: "none" } });
+      let cursor = 0.08;
+
+      pairs.forEach((pair, i) => {
+        const after = pair.querySelector<HTMLElement>("[data-ba-after]");
+        const divider = pair.querySelector<HTMLElement>("[data-ba-divider]");
+
+        gsap.set(pair, {
+          opacity: i === 0 ? 1 : 0,
+          scale: i === 0 || isMobile ? 1 : 1.04,
+          zIndex: i === 0 ? 2 : 1,
+        });
+        if (after) gsap.set(after, { clipPath: "inset(0 0 0 100%)" });
+        if (divider) gsap.set(divider, { left: "100%", opacity: 1 });
+
+        if (i > 0) {
+          const prev = pairs[i - 1];
+          tl.set(pair, { zIndex: 2 }, cursor - fadeDuration)
+            .set(prev, { zIndex: 1 }, cursor - fadeDuration)
+            .to(prev, { opacity: 0, duration: fadeDuration, ease: "power1.inOut" }, cursor - fadeDuration)
+            .to(
+              pair,
+              {
+                opacity: 1,
+                scale: 1,
+                duration: fadeDuration,
+                ease: "power2.out",
+              },
+              cursor - fadeDuration
+            );
+        }
+
+        const start = cursor;
+        const wipeEnd = start + wipeDuration;
+
+        if (after) {
+          tl.to(
+            after,
+            { clipPath: "inset(0 0 0 0%)", duration: wipeDuration, ease: "power1.inOut" },
+            start
+          );
+        }
+        if (divider) {
+          tl.to(
+            divider,
+            { left: "0%", duration: wipeDuration, ease: "power1.inOut" },
+            start
+          );
+        }
+
+        const end = wipeEnd + holdDuration;
+        studyWindows.push({ start, wipeEnd, end });
+        cursor = end + (i < pairs.length - 1 ? fadeDuration : 0);
+      });
+
+      // Short trailing breath before unpinning into the closing band
+      tl.to({}, { duration: 0.25 });
+
+      const totalDuration = tl.duration();
+      studyProgressRef.current = studyWindows.map((w) =>
+        Math.min(1, Math.max(0, (w.start + wipeDuration * 0.55) / totalDuration))
+      );
+
+      const st = ScrollTrigger.create({
+        trigger: stage,
+        start: "top top",
+        end: () => `+=${Math.round(window.innerHeight * (isMobile ? 2.4 : 2.9))}`,
+        pin: true,
+        scrub: 0.55,
+        animation: tl,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const t = self.progress * totalDuration;
+          let idx = 0;
+          for (let i = 0; i < studyWindows.length; i++) {
+            if (t >= studyWindows[i].start - fadeDuration * 0.5) {
+              idx = i;
+            }
+          }
+
+          if (idx !== activeIdx) {
+            activeIdx = idx;
+            setWiperIdx(idx);
+          }
+
+          const win = studyWindows[idx];
+          if (win && pctLabelRef.current) {
+            const raw = (t - win.start) / (win.wipeEnd - win.start);
+            const eased = Math.min(1, Math.max(0, raw));
+            // Match GSAP power1.inOut readout closely
+            const smooth =
+              eased < 0.5
+                ? 2 * eased * eased
+                : 1 - Math.pow(-2 * eased + 2, 2) / 2;
+            const pct = Math.round(smooth * 100);
+            if (pct !== lastPct) {
+              lastPct = pct;
+              pctLabelRef.current.textContent = `${pct}%`;
+            }
+          }
+        },
+      });
+
+      craftScrollTriggerRef.current = st;
+    }, stage);
+
+    return () => {
+      craftScrollTriggerRef.current = null;
+      ctx.revert();
+    };
+  }, []);
+
+  // Reduced-motion tab switching fallback
+  useEffect(() => {
+    const stage = craftStageRef.current;
+    if (!stage) return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const pairs = Array.from(stage.querySelectorAll<HTMLElement>("[data-ba-study]"));
+    pairs.forEach((pair, i) => {
+      gsap.set(pair, { opacity: i === wiperIdx ? 1 : 0, zIndex: i === wiperIdx ? 2 : 1 });
+    });
+  }, [wiperIdx]);
 
   useEffect(() => {
     const rafId = requestAnimationFrame(() => {
@@ -384,99 +545,22 @@ export function ProjectsPageClient() {
         </div>
       </section>
 
-      {/* 3. INTERACTIVE ON-SITE TO HANDOVER CURTAIN */}
+      {/* 3. SCROLL-DRIVEN ON-SITE TO HANDOVER CURTAIN */}
       <section
+        ref={craftStageRef}
         className={styles.craftStage}
         data-theme="night"
         data-studio="construction"
         aria-label="Site transformation comparison"
       >
-        <div
-          ref={wiperBoxRef}
-          className={`${styles.wiperBox} ${isDraggingWiper ? styles.wiperDragging : ""}`}
-          onPointerDown={(e) => {
-            if (e.pointerType === "mouse") {
-              setIsDraggingWiper(true);
-              updateWipeFromClientX(e.clientX);
-              try {
-                e.currentTarget.setPointerCapture(e.pointerId);
-              } catch {
-                // ignore
-              }
-              return;
-            }
-            wiperTouchRef.current = {
-              active: true,
-              startX: e.clientX,
-              startY: e.clientY,
-              lockedAxis: null,
-            };
-          }}
-          onPointerMove={(e) => {
-            if (e.pointerType === "mouse") {
-              updateWipeFromClientX(e.clientX);
-              return;
-            }
-            const t = wiperTouchRef.current;
-            if (!t.active) return;
-            const dx = e.clientX - t.startX;
-            const dy = e.clientY - t.startY;
-            if (!t.lockedAxis) {
-              if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-              t.lockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
-              if (t.lockedAxis === "x") {
-                setIsDraggingWiper(true);
-                try {
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                } catch {
-                  // ignore
-                }
-              }
-            }
-            if (t.lockedAxis === "x") {
-              updateWipeFromClientX(e.clientX);
-            }
-          }}
-          onPointerUp={(e) => {
-            if (e.pointerType !== "mouse") {
-              const t = wiperTouchRef.current;
-              // Tap anywhere on the comparison image to jump divider cleanly
-              if (t.active && !t.lockedAxis) {
-                updateWipeFromClientX(e.clientX);
-              }
-              wiperTouchRef.current = {
-                active: false,
-                startX: 0,
-                startY: 0,
-                lockedAxis: null,
-              };
-            }
-            setIsDraggingWiper(false);
-            try {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              }
-            } catch {
-              // ignore
-            }
-          }}
-          onPointerCancel={() => {
-            wiperTouchRef.current = {
-              active: false,
-              startX: 0,
-              startY: 0,
-              lockedAxis: null,
-            };
-            setIsDraggingWiper(false);
-          }}
-        >
+        <div className={styles.wiperBox}>
           {BEFORE_AFTER_PAIRS.map((pair, idx) => {
             const isActive = wiperIdx === idx;
             return (
               <div
-                key={`before-${pair.id}`}
-                className={styles.wiperSlide}
-                data-active={isActive ? "true" : "false"}
+                key={pair.id}
+                data-ba-study=""
+                className={styles.wiperStudy}
                 aria-hidden={!isActive}
               >
                 <img
@@ -486,21 +570,10 @@ export function ProjectsPageClient() {
                   draggable={false}
                   loading="eager"
                 />
-              </div>
-            );
-          })}
-          <div
-            className={styles.wiperAfterLayer}
-            style={{ clipPath: `inset(0 0 0 ${wipePercent}%)` }}
-          >
-            {BEFORE_AFTER_PAIRS.map((pair, idx) => {
-              const isActive = wiperIdx === idx;
-              return (
                 <div
-                  key={`after-${pair.id}`}
-                  className={styles.wiperSlide}
-                  data-active={isActive ? "true" : "false"}
-                  aria-hidden={!isActive}
+                  data-ba-after=""
+                  className={styles.wiperAfterLayer}
+                  style={{ clipPath: "inset(0 0 0 100%)" }}
                 >
                   <img
                     src={pair.afterSrc}
@@ -510,55 +583,24 @@ export function ProjectsPageClient() {
                     loading="eager"
                   />
                 </div>
-              );
-            })}
-          </div>
-
-          <div
-            className={styles.wiperDivider}
-            style={{ left: `${wipePercent}%` }}
-            aria-hidden="true"
-          >
-            <span
-              className={styles.wiperHandle}
-              onPointerDown={(e) => {
-                if (e.pointerType === "mouse") return;
-                e.stopPropagation();
-                wiperTouchRef.current = {
-                  active: true,
-                  startX: e.clientX,
-                  startY: e.clientY,
-                  lockedAxis: "x",
-                };
-                setIsDraggingWiper(true);
-                try {
-                  wiperBoxRef.current?.setPointerCapture(e.pointerId);
-                } catch {
-                  // ignore
-                }
-                updateWipeFromClientX(e.clientX);
-              }}
-            >
-              ↔
-            </span>
-          </div>
-
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={wipePercent}
-            aria-label="Compare on-site civil shell with finished handover interior"
-            className={styles.wiperRange}
-            onChange={(e) => setWipePercent(Number(e.target.value))}
-          />
+                <div
+                  data-ba-divider=""
+                  className={styles.wiperDivider}
+                  style={{ left: "100%" }}
+                  aria-hidden="true"
+                />
+              </div>
+            );
+          })}
 
           <div className={styles.wiperTags}>
             <span className={styles.wiperTag}>
               <span className={styles.wiperTagFull}>On site · Civil &amp; MEP</span>
               <span className={styles.wiperTagShort}>On site</span>
             </span>
-            <span className={styles.wiperTag}>{wipePercent}%</span>
+            <span ref={pctLabelRef} className={styles.wiperTag}>
+              0%
+            </span>
             <span className={styles.wiperTag}>
               <span className={styles.wiperTagFull}>Handed over · Turnkey</span>
               <span className={styles.wiperTagShort}>Handed over</span>
@@ -572,8 +614,8 @@ export function ProjectsPageClient() {
             From bare slab to lived-in architecture.
           </h2>
           <p className={styles.craftCopy}>
-            Slide the curtain across real KBP site studies — witnessing masonry,
-            concealed MEP, and custom workshop carpentry resolve into handed-over
+            Scroll through real KBP site studies — witnessing masonry, concealed
+            MEP, and custom workshop carpentry resolve into handed-over
             interiors.
           </p>
 
@@ -584,7 +626,7 @@ export function ProjectsPageClient() {
                 type="button"
                 className={styles.wiperTabBtn}
                 aria-pressed={wiperIdx === idx}
-                onClick={() => setWiperIdx(idx)}
+                onClick={() => jumpToStudy(idx)}
               >
                 0{idx + 1} · {WIPER_LABELS[idx] ?? "Study"}
               </button>

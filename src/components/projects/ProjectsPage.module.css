@@ -529,11 +529,13 @@
 .craftStage {
   background: var(--obsidian);
   color: var(--ice);
-  padding: clamp(84px, 12vh, 148px) var(--gut);
+  min-height: 100svh;
+  padding: clamp(72px, 10svh, 128px) var(--gut);
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(36px, 5vw, 84px);
+  gap: clamp(28px, 5vw, 84px);
   align-items: center;
+  align-content: center;
 }
 
 .wiperBox {
@@ -547,40 +549,20 @@
   background: #1a1917;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  touch-action: pan-y;
-  cursor: ew-resize;
 }
 
-.wiperDragging {
-  touch-action: none;
-}
-
-.wiperBox:has(.wiperRange:focus-visible) {
-  outline: 2px solid var(--ice);
-  outline-offset: 4px;
-}
-
-.wiperSlide {
+.wiperStudy {
   position: absolute;
   inset: 0;
   opacity: 0;
-  filter: blur(22px) brightness(0.9);
-  transform: scale(1.06);
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, filter, transform;
   pointer-events: none;
-  z-index: 0;
+  will-change: opacity, transform;
+  z-index: 1;
 }
 
-.wiperSlide[data-active="true"] {
+.wiperStudy:first-child {
   opacity: 1;
-  filter: blur(0px) brightness(1);
-  transform: scale(1);
-  z-index: 1;
+  z-index: 2;
 }
 
 .wiperImg {
@@ -599,55 +581,20 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  will-change: clip-path;
 }
 
 .wiperDivider {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1px;
+  width: 1.5px;
   background: rgba(245, 242, 236, 0.92);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
   transform: translateX(-50%);
   pointer-events: none;
   z-index: 2;
-}
-
-.wiperHandle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(245, 242, 236, 0.9);
-  background: rgba(18, 17, 16, 0.78);
-  backdrop-filter: blur(8px);
-  display: grid;
-  place-items: center;
-  color: var(--ice);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  pointer-events: auto;
-  touch-action: none;
-  cursor: ew-resize;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.wiperDragging .wiperHandle {
-  transform: translate(-50%, -50%) scale(1.08);
-  background: rgba(18, 17, 16, 0.94);
-}
-
-.wiperRange {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-  margin: 0;
-  z-index: 0;
+  will-change: left;
 }
 
 .wiperTags {
@@ -897,14 +844,23 @@
   .indexCity {
     display: none;
   }
+  .craftStage {
+    padding: 52px var(--gut) 28px;
+    gap: 16px;
+  }
   .wiperBox {
     max-width: 100%;
-    max-height: 68svh;
+    max-height: min(42svh, 360px);
   }
-  .wiperHandle {
-    width: 44px;
-    height: 44px;
-    font-size: 0.82rem;
+  .craftContent {
+    gap: 12px;
+  }
+  .craftTitle {
+    font-size: clamp(1.65rem, 1.15rem + 2.2vw, 2.3rem);
+  }
+  .craftCopy {
+    font-size: 0.9rem;
+    line-height: 1.48;
   }
   .wiperTags {
     left: 10px;
@@ -923,10 +879,12 @@
     display: inline;
   }
   .wiperTabs {
-    gap: 4px 16px;
+    gap: 0 14px;
+    padding-top: 4px;
   }
   .wiperTabBtn {
-    min-height: 42px;
+    min-height: 36px;
+    padding: 6px 0;
     display: inline-flex;
     align-items: center;
   }
@@ -938,7 +896,6 @@
   }
 
   .plateOverlay,
-  .wiperHandle,
   .wiperTag {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -947,13 +904,6 @@
   .layoutGridSurface {
     animation: none;
     filter: none;
-  }
-
-  .wiperSlide {
-    filter: none;
-    transform: none;
-    transition: opacity 0.22s ease;
-    will-change: opacity;
   }
 }
 
@@ -964,11 +914,5 @@
     animation: none;
     filter: none;
     transition: none;
-  }
-
-  .wiperSlide {
-    filter: none;
-    transform: none;
-    transition: opacity 0.16s linear;
   }
 }
