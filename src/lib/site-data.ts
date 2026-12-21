@@ -165,6 +165,7 @@ export const MENU_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
+  { label: "Modular Kitchens", href: "/kbp-modular-kitchen" },
   { label: "Contact us", href: "/contact" },
 ];
 
@@ -172,22 +173,24 @@ export const FOOTER_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
+  { label: "Modular Kitchens", href: "/kbp-modular-kitchen" },
   { label: "Contact us", href: "/contact" },
 ];
 
 export const HERO_CONFIG = {
-  photo: "/assets/img/kbp-hero-1600.webp",
-  photoLg: "/assets/img/kbp-hero-2400.webp",
-  photoPortrait: "/assets/img/kbp-hero-portrait-1080.webp",
-  pencilColour: "/assets/img/kbp-hero-colour.webp",
-  pencilLines: "/assets/img/kbp-hero-lines.webp",
-  pencilColourSm: "/assets/img/kbp-hero-colour-1000.webp",
-  pencilLinesSm: "/assets/img/kbp-hero-lines-1000.webp",
-  svgDrawing: "/assets/img/kbp-hero-drawing.svg",
-  aspect: 2417 / 1860,
+  photo: "/assets/img/kbp-hero-atrium-1600.webp",
+  photoLg: "/assets/img/kbp-hero-atrium-2400.webp",
+  photo4k: "/assets/img/kbp-hero-atrium-3840.webp",
+  photoPortrait: "/assets/img/kbp-hero-atrium-portrait-1080.webp",
+  pencilColour: "/assets/img/kbp-hero-atrium-colour.webp",
+  pencilLines: "/assets/img/kbp-hero-atrium-lines.webp",
+  pencilColourSm: "/assets/img/kbp-hero-atrium-colour-1000.webp",
+  pencilLinesSm: "/assets/img/kbp-hero-atrium-lines-1000.webp",
+  svgDrawing: "/assets/img/kbp-hero-atrium-drawing.svg",
+  aspect: 16 / 9,
   water: [0, 0, 0, 0] as [number, number, number, number],
-  origin: [0.48, 0.44] as [number, number],
-  alt: "KBP Interior illuminated courtyard pavilion at dusk with glazed studio facade and glowing architectural floorplan.",
+  origin: [0.5, 0.5] as [number, number],
+  alt: "KBP Interior symmetrical glass and steel architectural atrium with timber slat ceilings and executive workspaces.",
   srHeading: "KBP Interior.",
   line1: "First, a drawing.",
   line2: "Then, a place to live.",
@@ -195,7 +198,7 @@ export const HERO_CONFIG = {
   intro:
     "Turnkey interior and exterior contracting in Ahmedabad, since 1971 — from space planning and technical drawings to custom millwork and final handover.",
   ctaLabel: "View projects",
-  caption: "KBP Interior, studio & courtyard",
+  caption: "KBP Interior, architectural atrium",
 };
 
 export const DEPARTMENTS: DepartmentData[] = [
@@ -842,32 +845,32 @@ export const CLIENTS_HEADER = {
 
 export const CLIENT_SECTORS: ClientSector[] = [
   {
-    id: "pharma-healthcare",
+    id: "residential",
     number: "01",
-    title: "Pharmaceuticals & Healthcare",
-    image: "/assets/img/in-sun-hall-1080.webp",
-    sectorTab: "commercial",
-  },
-  {
-    id: "corporate-industrial",
-    number: "02",
-    title: "Corporate, Automotive & Industrial",
-    image: "/assets/img/ar-longview-1080.webp",
-    sectorTab: "commercial",
-  },
-  {
-    id: "real-estate",
-    number: "03",
-    title: "Real Estate & Infrastructure",
+    title: "Residential",
     image: "/assets/img/mf-lake-house-1080.webp",
     sectorTab: "residential",
   },
   {
-    id: "hospitality-education",
-    number: "04",
-    title: "Hospitality, Lifestyle & Education",
+    id: "commercial",
+    number: "02",
+    title: "Commercial",
+    image: "/assets/img/ar-longview-1080.webp",
+    sectorTab: "commercial",
+  },
+  {
+    id: "hospitality",
+    number: "03",
+    title: "Hospitality",
     image: "/assets/img/wk-ks-verandah-1080.webp",
     sectorTab: "hospitality",
+  },
+  {
+    id: "retail",
+    number: "04",
+    title: "Retail",
+    image: "/assets/img/wk-green-hills-1080.webp",
+    sectorTab: "retail",
   },
 ];
 

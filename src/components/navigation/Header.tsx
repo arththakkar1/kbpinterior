@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { useBackgroundAudio } from "@/components/providers/BackgroundAudioProvider";
 import { RollText } from "@/components/ui/RollText";
@@ -10,13 +11,11 @@ export function Header() {
     menuOpen,
     setMenuOpen,
     openEnquiry,
-    scrollToTarget,
     scrollToTop,
   } = useHpad();
   const { soundOn, soundLabel, toggleSound } = useBackgroundAudio();
 
   const [dropOpen, setDropOpen] = useState(false);
-  const [peek, setPeek] = useState<"realty" | "construction" | null>(null);
   const [symWave, setSymWave] = useState(false);
   const [nudge, setNudge] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -31,12 +30,7 @@ export function Header() {
 
   const setDrop = (next: boolean) => {
     if (shutTimerRef.current) clearTimeout(shutTimerRef.current);
-    setDropOpen((prev) => {
-      if (prev !== next) {
-        if (!next) setPeek(null);
-      }
-      return next;
-    });
+    setDropOpen(next);
   };
 
   useEffect(() => {
@@ -61,7 +55,6 @@ export function Header() {
     <header
       className="hd"
       data-hd=""
-      data-peek={peek ?? undefined}
     >
       <div
         ref={logoRef}
@@ -108,45 +101,25 @@ export function Header() {
           <span className="hd-brand-text">KBP Interior</span>
         </a>
 
-        <nav className="hd-drop" aria-label="KBP Interior divisions">
-          <a
-            href="#realty"
-            data-peek-at="realty"
-            onPointerEnter={() => {
-              setPeek("realty");
-            }}
-            onPointerLeave={() => setPeek(null)}
-            onFocus={() => setPeek("realty")}
-            onClick={(e) => {
-              e.preventDefault();
-              setDrop(false);
-              scrollToTarget("#realty");
-            }}
+        <nav className="hd-drop" aria-label="KBP Interior sites">
+          <Link
+            href="/"
+            onClick={() => setDrop(false)}
           >
             <span className="hd-drop-brand" aria-hidden="true">
               KBP
             </span>
-            <span className="label">Realty</span>
-          </a>
-          <a
-            href="#construction"
-            data-peek-at="construction"
-            onPointerEnter={() => {
-              setPeek("construction");
-            }}
-            onPointerLeave={() => setPeek(null)}
-            onFocus={() => setPeek("construction")}
-            onClick={(e) => {
-              e.preventDefault();
-              setDrop(false);
-              scrollToTarget("#construction");
-            }}
+            <span className="label">Website</span>
+          </Link>
+          <Link
+            href="/kbp-modular-kitchen"
+            onClick={() => setDrop(false)}
           >
             <span className="hd-drop-brand" aria-hidden="true">
               KBP
             </span>
-            <span className="label">Construction</span>
-          </a>
+            <span className="label">Modular Kitchen</span>
+          </Link>
         </nav>
       </div>
 

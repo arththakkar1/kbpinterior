@@ -672,10 +672,10 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
         <source media="(orientation: portrait)" srcSet={HERO_CONFIG.photoPortrait} />
         <img
           src={HERO_CONFIG.photo}
-          srcSet={`${HERO_CONFIG.photo} 1600w, ${HERO_CONFIG.photoLg} 2400w`}
+          srcSet={`${HERO_CONFIG.photo} 1600w, ${HERO_CONFIG.photoLg} 2400w, ${HERO_CONFIG.photo4k} 3840w`}
           sizes="100vw"
           width={1600}
-          height={1231}
+          height={900}
           alt={HERO_CONFIG.alt}
           fetchPriority="high"
         />
@@ -686,7 +686,7 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
         alt=""
         aria-hidden="true"
         width={1600}
-        height={1231}
+        height={900}
       />
       <canvas ref={canvasRef} className="hero-gl" aria-hidden="true" />
     </div>
