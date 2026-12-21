@@ -6,9 +6,9 @@ import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { AboutPageClient } from "@/components/about/AboutPageClient";
 
 export const metadata: Metadata = {
-  title: "About Us | KBP Interior Projects — Plan · Create · Deliver",
+  title: "About | KBP Interior Projects — Heritage, Factories & Turnkey Craft",
   description:
-    "Founded in 1971 in Ahmedabad by Kishor B. Pawar, KBP Interior Projects delivers single-source turnkey execution across India with 1.4M+ sq. ft. delivered, 200+ specialists, two factories, and HAFELE X KBP at Shilaj Circle.",
+    "Established in 1971 in Ahmedabad, KBP Interior Projects delivers single-source turnkey execution across India — 1.4M+ sq. ft. completed, 200+ specialists, two manufacturing units, and the KBP Modular Kitchens division.",
 };
 
 export default function AboutPage() {

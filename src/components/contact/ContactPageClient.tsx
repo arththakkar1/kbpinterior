@@ -17,10 +17,10 @@ export function ContactPageClient() {
             <span className={styles.eyebrowMark} aria-hidden="true" />
             Contact Us
           </span>
-          <h1 className={styles.title}>Start a conversation.</h1>
+          <h1 className={styles.title}>Begin a conversation.</h1>
           <p className={styles.lead}>
-            Share your details and project domain below. Our studio team will
-            connect with you directly.
+            Share your project brief and sector below. A senior director from
+            our studio will respond directly.
           </p>
 
           <div className={styles.studioMeta}>
@@ -34,10 +34,10 @@ export function ContactPageClient() {
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>Email</span>
               <a
-                href="mailto:studio@kbpinterior.com"
+                href="mailto:kbpinteriorprojects@gmail.com"
                 className={`${styles.metaValue} ${styles.metaLink}`}
               >
-                studio@kbpinterior.com
+                kbpinteriorprojects@gmail.com
               </a>
             </div>
             <div className={styles.metaBlock}>

@@ -43,7 +43,7 @@ export function LearningSection() {
             <HopText text="KBP Studio" />
           </h2>
           <p className="learn-line rv">
-            Space planning, technical drawings, and turnkey execution in Ahmedabad.
+            Custom millwork, MEP, and turnkey execution in Ahmedabad.
           </p>
           <div className="learn-actions rv">
             <a

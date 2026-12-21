@@ -112,7 +112,7 @@ export function TurnkeyForm({
     const subject = about
       ? `Turnkey Brief — KBP Interior (${about})`
       : "Turnkey Brief — KBP Interior";
-    const mailto = `mailto:sales@kbpinterior.com?cc=admin@kbpinterior.com&subject=${encodeURIComponent(
+    const mailto = `mailto:kbpinteriorprojects@gmail.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(lines.join("\n"))}`;
 
@@ -165,9 +165,10 @@ export function TurnkeyForm({
 
         {scopeMode === "full" ? (
           <p className="tf-note">
-            Single-source delivery covering Space Planning &amp; Design, Civil
-            &amp; Structural, MEP, Workshop Carpentry, Surface Finishes,
-            Furnishings, Hardware &amp; Decor, and Final Handover.
+            Single-source delivery covering Pre-Construction &amp; Material
+            Curation, Civil &amp; Structural Works, MEP, Workshop Millwork,
+            Surface Finishes, Furniture &amp; Furnishings, Hardware &amp; Decor,
+            and Final Handover.
           </p>
         ) : (
           <fieldset className="tf-matrix">

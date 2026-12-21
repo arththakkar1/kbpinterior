@@ -428,8 +428,8 @@ export function ProjectsPageClient() {
 
           <div className={styles.heroRightCol} data-hero-copy="">
             <p className={styles.heroSummary}>
-              Luxury residences, corporate workspaces, hospitality venues, and
-              flagship retail showrooms executed from technical drawing through
+              Private residences, corporate headquarters, hospitality venues,
+              and retail flagships executed from approved plans through
               workshop millwork and zero-snag handover.
             </p>
             <div className={styles.heroActions}>
@@ -614,9 +614,9 @@ export function ProjectsPageClient() {
             From bare slab to lived-in architecture.
           </h2>
           <p className={styles.craftCopy}>
-            Scroll through real KBP site studies — witnessing masonry, concealed
-            MEP, and custom workshop carpentry resolve into handed-over
-            interiors.
+            Scroll through KBP site studies — tracing bare masonry, concealed
+            MEP infrastructure, and bespoke millwork as they resolve into
+            completed architecture.
           </p>
 
           <div className={styles.wiperTabs} role="group" aria-label="Select transformation study">
@@ -646,7 +646,7 @@ export function ProjectsPageClient() {
       {/* 4. CLOSING BAND */}
       <section className={styles.closingBand} data-theme="paper" data-studio="design">
         <h2 className={styles.closingTitle}>
-          Ready to build a space with permanence?
+          Ready to commission a space built to endure?
         </h2>
         <div className={styles.closingLinks}>
           <button

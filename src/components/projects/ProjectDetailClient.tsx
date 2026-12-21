@@ -379,7 +379,7 @@ export function ProjectDetailClient({
           <div data-scope-reveal="">
             <span className={styles.scopeKicker}>Turnkey Execution Notes</span>
             <h2 className={styles.scopeHeading}>
-              Single-point responsibility from drawing board to handover.
+              Single-point responsibility from site handover to key delivery.
             </h2>
             <p className={styles.scopeBrief}>{project.brief}</p>
             <button

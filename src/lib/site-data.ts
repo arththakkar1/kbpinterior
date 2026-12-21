@@ -196,7 +196,7 @@ export const HERO_CONFIG = {
   line2: "Then, a place to live.",
   touchHint: "Touch the photograph to see its drawing",
   intro:
-    "Turnkey interior and exterior contracting in Ahmedabad, since 1971 — from space planning and technical drawings to custom millwork and final handover.",
+    "Turnkey interior and exterior contracting from Ahmedabad since 1971 — executing approved plans through bespoke millwork and precision handover.",
   ctaLabel: "View projects",
   caption: "KBP Interior, architectural atrium",
 };
@@ -205,42 +205,42 @@ export const DEPARTMENTS: DepartmentData[] = [
   {
     id: "space-planning",
     number: "01 / 08",
-    name: "Space Planning & Drawings",
+    name: "Pre-Construction & Material Curation",
     description:
-      "Layout optimization, 2D/3D visualizations, material selection & detailed technical drawings — created in-house or with an external architect.",
+      "Site measurement, BOQ estimation, physical material sampling & project scheduling — executing directly from architect-approved plans.",
     ctaLabel: "Explore scope",
     theme: "paper",
     paperColor: "#F4F9FD",
     bed: "dept-visions",
-    image: "/assets/img/lens-drawing-1080.webp",
+    image: "/assets/img/sty-materials-1080.webp",
     imageAlt:
-      "Architectural line drawing and spatial layout study for a contemporary pavilion.",
+      "Curated architectural stone, timber veneer, textile swatches, and finish sample board.",
     imageWidth: 1080,
-    imageHeight: 720,
-    enquireLabel: "Enquire about Space Planning",
-    scopeTitle: "Space Planning & Drawings Deliverables",
+    imageHeight: 503,
+    enquireLabel: "Enquire about Pre-Construction",
+    scopeTitle: "Pre-Construction & Material Curation Deliverables",
     scopeItems: [
-      "Layout optimization for residential, corporate, healthcare, and hospitality spaces",
-      "Photorealistic 2D/3D visualizations for clear pre-execution approval",
-      "Material selection boards across stone, timber, veneers, textiles, and finishes",
-      "Detailed technical drawings created in-house or executed in collaboration with an external architect",
+      "On-site laser measurement, level verification, and shell feasibility assessment",
+      "Detailed itemised BOQ preparation and transparent cost estimation",
+      "Physical sample boards across stone, timber, veneers, laminates, textiles, and hardware",
+      "Phased execution scheduling and multi-trade readiness coordination",
     ],
     gallery: [
       {
-        src: "/assets/img/vis-photo-3d-1080.webp",
-        alt: "2D photography translated into a 3D spatial model on the studio screen.",
-        width: 1080,
-        height: 1920,
-      },
-      {
         src: "/assets/img/sty-materials-1080.webp",
-        alt: "Technical drawings paired with fabric swatches and a curated material board.",
+        alt: "Fabric swatches, veneer selections, and finish samples prepared for client sign-off.",
         width: 1080,
         height: 503,
       },
       {
+        src: "/assets/img/learn-studio-1080.webp",
+        alt: "Material review and sample fabrication inside the Ahmedabad workshop.",
+        width: 1080,
+        height: 540,
+      },
+      {
         src: "/assets/img/lens-photo-1080.webp",
-        alt: "Completed pavilion realizing the spatial planning drawings at dusk.",
+        alt: "Completed pavilion executed from approved plans at dusk.",
         width: 1080,
         height: 720,
       },
@@ -249,7 +249,7 @@ export const DEPARTMENTS: DepartmentData[] = [
   {
     id: "civil-structural",
     number: "02 / 08",
-    name: "Civil & Structural Modifications",
+    name: "Civil & Structural Works",
     description:
       "Flooring in tiles, marble & wood, false ceilings, drywall or glass partitions, wall cladding, and acoustic paneling.",
     ctaLabel: "Explore scope",
@@ -430,7 +430,7 @@ export const DEPARTMENTS: DepartmentData[] = [
   {
     id: "furniture-furnishings",
     number: "06 / 08",
-    name: "Loose Furniture & Soft Furnishings",
+    name: "Furniture & Soft Furnishings",
     description:
       "Sofas, workstations, chairs, beds, curtains, blinds, and rugs curated and scaled to complete every interior.",
     ctaLabel: "Explore scope",
@@ -443,7 +443,7 @@ export const DEPARTMENTS: DepartmentData[] = [
     imageWidth: 1080,
     imageHeight: 720,
     enquireLabel: "Enquire about Furniture & Furnishings",
-    scopeTitle: "Loose Furniture & Soft Furnishings",
+    scopeTitle: "Furniture & Soft Furnishings",
     scopeItems: [
       "Custom sofas, lounge seating, and modular residential upholstery",
       "Ergonomic workstations, conference tables, and task chairs for offices",
@@ -522,7 +522,7 @@ export const DEPARTMENTS: DepartmentData[] = [
     number: "08 / 08",
     name: "Project Management & Handover",
     description:
-      "Site supervision, vendor coordination, quality checks, snag-list clearance, deep cleaning, and final handover.",
+      "Site supervision, vendor orchestration, stage inspections, zero-snag closure, and occupation-ready handover.",
     ctaLabel: "Explore scope",
     theme: "paper",
     paperColor: "#F0F2F5",
@@ -672,10 +672,10 @@ export const REALTY_WORLDS: RealtyWorld[] = [
     exploreHref: "/projects",
     image: "/assets/img/mod-elevated-1080.webp",
     imageAlt:
-      "Architectural visualisation: raised homes and a pool among palms at Museum of Dreams.",
+      "Concept preview: raised homes and a pool among palms at Museum of Dreams.",
     imageWidth: 1080,
     imageHeight: 608,
-    tag: "Architectural visualisation",
+    tag: "Concept preview",
   },
 ];
 
@@ -708,28 +708,28 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
   {
     id: "space-planning",
     number: "01",
-    title: "Space Planning & Drawings",
+    title: "Pre-Construction & Material Curation",
     summary:
-      "Created in-house or executed in collaboration with an external architect to establish spatial flow and buildable clarity.",
+      "Site verification, budgeting, sampling, and scheduling prepared directly from architect-approved plans before work begins.",
     items: [
-      "Layout optimization",
-      "2D/3D visualizations",
-      "Material selection",
-      "Detailed technical drawings",
+      "Site measurement & feasibility",
+      "BOQ & cost estimation",
+      "Material & finish sampling",
+      "Project scheduling & phasing",
     ],
   },
   {
     id: "civil-structural",
     number: "02",
-    title: "Civil & Structural Modifications",
+    title: "Civil & Structural Works",
     summary:
-      "Foundational shell preparation shaping surfaces, partitions, ceilings, and acoustic balance across every room.",
+      "Foundational shell preparation shaping masonry, stone flooring, ceilings, partitions, and acoustic assemblies.",
     items: [
-      "Flooring (tiles, marble, wooden)",
+      "Masonry & structural alterations",
+      "Stone, tile & timber flooring",
       "False ceilings",
-      "Drywall or glass partitions",
-      "Wall cladding",
-      "Acoustic paneling",
+      "Drywall & glass partitions",
+      "Structural wall cladding & acoustics",
     ],
   },
   {
@@ -737,14 +737,14 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
     number: "03",
     title: "MEP (Mechanical, Electrical & Plumbing)",
     summary:
-      "Concealed engineering infrastructure integrated seamlessly behind finished ceilings, walls, and millwork.",
+      "Concealed engineering infrastructure integrated cleanly behind finished ceilings, walls, and millwork.",
     items: [
-      "Concealed wiring",
-      "Lighting installation",
-      "HVAC (air conditioning & ventilation)",
-      "Fire-fighting / sprinkler adjustments",
-      "Networking / data cabling",
-      "Plumbing lines",
+      "Electrical & concealed wiring",
+      "Architectural lighting installation",
+      "HVAC & ventilation",
+      "Fire-fighting & sprinkler systems",
+      "Data & structured cabling",
+      "Plumbing & drainage",
     ],
   },
   {
@@ -752,14 +752,13 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
     number: "04",
     title: "Custom Carpentry & Millwork",
     summary:
-      "Fabricated in a controlled workshop for joinery accuracy and assembled cleanly on-site.",
+      "Fabricated in our controlled Ahmedabad workshops for joinery accuracy and dry-fitted cleanly on site.",
     items: [
-      "Bespoke wardrobes",
+      "Wardrobes & built-in storage",
       "Modular kitchens",
-      "Reception desks",
-      "Wall paneling",
-      "Doors",
-      "Storage units",
+      "Custom counters & reception desks",
+      "Timber wall & ceiling joinery",
+      "Flush & solid-core doors",
     ],
   },
   {
@@ -767,29 +766,26 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
     number: "05",
     title: "Surface Finishes",
     summary:
-      "Layered paint, timber, veneer, and artisan wall treatments applied for lasting visual depth.",
+      "Layered paint, timber, veneer, and artisan wall treatments applied for enduring visual depth.",
     items: [
-      "Painting",
-      "Polishing",
-      "Veneer / laminate work",
-      "Wallpaper",
-      "Specialized artisan wall textures",
+      "Architectural painting",
+      "Timber & PU polishing",
+      "Veneer & laminate cladding",
+      "Wallpaper & wallcoverings",
+      "Lime-plaster & textured finishes",
     ],
   },
   {
     id: "furniture-furnishings",
     number: "06",
-    title: "Loose Furniture & Soft Furnishings",
+    title: "Furniture & Soft Furnishings",
     summary:
-      "Bespoke and curated furniture, seating, and textile layers proportioned to each space.",
+      "Bespoke and curated furniture, workplace seating, window treatments, and textiles proportioned to each interior.",
     items: [
-      "Sofas",
-      "Workstations",
-      "Chairs",
-      "Beds",
-      "Curtains",
-      "Blinds",
-      "Rugs",
+      "Bespoke residential furniture",
+      "Workstations & office seating",
+      "Curtains, drapery & blinds",
+      "Custom rugs & upholstery",
     ],
   },
   {
@@ -797,14 +793,13 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
     number: "07",
     title: "Hardware, Appliances & Decor",
     summary:
-      "Precision architectural hardware, integrated utilities, and finishing accessories installed for daily use.",
+      "Precision architectural hardware, integrated utilities, fixtures, and finishing decor installed for daily performance.",
     items: [
-      "Door locks",
-      "Hinges",
-      "Kitchen appliances",
-      "Sanitary fittings",
-      "Signage",
-      "Final styling accessories",
+      "Architectural door hardware",
+      "Built-in kitchen appliances",
+      "Bath & sanitary fixtures",
+      "Wayfinding & signage",
+      "Lighting fixtures & decor",
     ],
   },
   {
@@ -812,35 +807,33 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
     number: "08",
     title: "Project Management & Handover",
     summary:
-      "Single-point accountability from site execution through snag clearance to move-in-ready completion.",
+      "Single-point accountability from daily site execution through zero-snag closure to occupation-ready completion.",
     items: [
-      "Site supervision",
-      "Vendor coordination",
-      "Quality checks",
-      "Snag-list clearance",
-      "Deep cleaning",
-      "Final handover",
+      "Dedicated site supervision",
+      "Vendor & logistics coordination",
+      "Quality inspections & snag clearance",
+      "Final detailing & handover",
     ],
   },
 ];
 
 export const TURNKEY_SCOPES = [
   { value: "Full Turnkey Package", label: "Full Turnkey" },
-  { value: "Space Planning & Drawings", label: "Space Planning" },
-  { value: "Civil & Structural Modifications", label: "Civil & Structural" },
+  { value: "Pre-Construction & Material Curation", label: "Pre-Construction" },
+  { value: "Civil & Structural Works", label: "Civil & Structural" },
   { value: "MEP (Mechanical, Electrical & Plumbing)", label: "MEP" },
   { value: "Custom Carpentry & Millwork", label: "Carpentry & Millwork" },
   { value: "Surface Finishes", label: "Surface Finishes" },
-  { value: "Loose Furniture & Soft Furnishings", label: "Furniture & Furnishings" },
+  { value: "Furniture & Soft Furnishings", label: "Furniture & Furnishings" },
   { value: "Hardware, Appliances & Decor", label: "Hardware & Decor" },
   { value: "Project Management & Handover", label: "Management & Handover" },
 ] as const;
 
 export const CLIENTS_HEADER = {
   kicker: "Trusted Partnerships",
-  title: "Our Prestigious Clients & Associates",
+  title: "Enduring Client Partnerships",
   subtitle:
-    "Much of our growth comes from repeat commissions and direct referrals from India's foremost corporations, developers, healthcare leaders, and architectural practices.",
+    "Built on repeat commissions and direct referrals from India's foremost corporations, developers, institutions, and architectural practices.",
 } as const;
 
 export const CLIENT_SECTORS: ClientSector[] = [
@@ -875,12 +868,12 @@ export const CLIENT_SECTORS: ClientSector[] = [
 ];
 
 export const DESIGN_SCOPES = [
-  { value: "Space Planning & Drawings", label: "Space Planning" },
-  { value: "Civil & Structural Modifications", label: "Civil & Structural" },
+  { value: "Pre-Construction & Material Curation", label: "Pre-Construction" },
+  { value: "Civil & Structural Works", label: "Civil & Structural" },
   { value: "MEP (Mechanical, Electrical & Plumbing)", label: "MEP" },
   { value: "Custom Carpentry & Millwork", label: "Carpentry & Millwork" },
   { value: "Surface Finishes", label: "Surface Finishes" },
-  { value: "Loose Furniture & Soft Furnishings", label: "Furniture & Furnishings" },
+  { value: "Furniture & Soft Furnishings", label: "Furniture & Furnishings" },
   { value: "Hardware, Appliances & Decor", label: "Hardware & Decor" },
   { value: "Project Management & Handover", label: "Management & Handover" },
 ] as const;
@@ -898,14 +891,14 @@ export const VISIT_PLACES: {
     label: "Oxygen, the studio",
     chipClass: "c-oxy",
     name: "Oxygen, the studio",
-    email: "sales@kbpinterior.com",
+    email: "kbpinteriorprojects@gmail.com",
   },
   {
     value: "mf",
     label: "Monkey Forest",
     chipClass: "c-mf",
     name: "Monkey Forest",
-    email: "sales@kbpinterior.com",
+    email: "kbpinteriorprojects@gmail.com",
     whatsapp: "919537418264",
   },
   {
@@ -913,7 +906,7 @@ export const VISIT_PLACES: {
     label: "A Note of Zen",
     chipClass: "c-zen",
     name: "A Note of Zen",
-    email: "sales@kbpinterior.com",
+    email: "kbpinteriorprojects@gmail.com",
     whatsapp: "919537418264",
   },
   {
@@ -921,7 +914,7 @@ export const VISIT_PLACES: {
     label: "Museum of Dreams",
     chipClass: "c-mod",
     name: "Museum of Dreams",
-    email: "sales@kbpinterior.com",
+    email: "kbpinteriorprojects@gmail.com",
     whatsapp: "919537418264",
   },
 ];
@@ -984,11 +977,11 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed end-to-end as a turnkey hospitality commission, uniting civil stone paving, acoustic ceiling planes, dimmable warm luminaires, custom dining tables, and landscaped court transitions under single-point site delivery.",
     disciplines: [
-      "Space Planning & Drawings",
-      "Civil & Structural Modifications",
+      "Pre-Construction & Material Curation",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
-      "Loose Furniture & Soft Furnishings",
+      "Furniture & Soft Furnishings",
       "Project Management & Handover",
     ],
     gallery: [
@@ -1062,8 +1055,8 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed across multi-floor corporate offices and executive suites with book-matched stone flooring, concealed sprinkler and HVAC diffusers, custom veneered boardrooms, and architectural stair detailing.",
     disciplines: [
-      "Space Planning & Drawings",
-      "Civil & Structural Modifications",
+      "Pre-Construction & Material Curation",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
       "Surface Finishes",
@@ -1106,9 +1099,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         span: "wide",
       },
       {
-        src: "/assets/img/vis-photo-3d-1080.webp",
-        alt: "Detailed spatial coordination model prior to fabrication",
-        caption: "Plate 06 · 3D shop-drawing coordination prior to site execution",
+        src: "/assets/img/cr-beams-1080.webp",
+        alt: "Detailed site coordination prior to fabrication",
+        caption: "Plate 06 · On-site coordination prior to workshop execution",
         tag: "Styling & MEP",
         span: "square",
       },
@@ -1138,12 +1131,12 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     summary:
       "Luxury private villa uniting factory-milled Burmese teak ceilings, modular kitchens, custom wardrobes, and stone verandahs.",
     brief:
-      "Translated technical architectural drawings directly into factory-fabricated millwork, synchronized indirect cove lighting, motorized drapery pockets, and custom residential furniture across every living suite.",
+      "Executed directly from architect-approved plans into factory-fabricated millwork, synchronized indirect cove lighting, motorized drapery pockets, and custom residential furniture across every living suite.",
     disciplines: [
-      "Civil & Structural Modifications",
+      "Civil & Structural Works",
       "Custom Carpentry & Millwork",
       "Surface Finishes",
-      "Loose Furniture & Soft Furnishings",
+      "Furniture & Soft Furnishings",
       "Hardware, Appliances & Decor",
       "Project Management & Handover",
     ],
@@ -1218,11 +1211,11 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Managed phased vendor sequencing, bulk panel processing from our Gota Meldi Estate unit, structured server infrastructure, and zero-snag milestone handovers across operational wings.",
     disciplines: [
-      "Space Planning & Drawings",
-      "Civil & Structural Modifications",
+      "Pre-Construction & Material Curation",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
-      "Loose Furniture & Soft Furnishings",
+      "Furniture & Soft Furnishings",
       "Project Management & Handover",
     ],
     gallery: [
@@ -1296,8 +1289,8 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Coordinated high-bay showroom lighting rigs, bespoke display fixtures, customer lounges, custom reception monoliths, and outdoor forecourt lighting with strict schedule adherence.",
     disciplines: [
-      "Space Planning & Drawings",
-      "Civil & Structural Modifications",
+      "Pre-Construction & Material Curation",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
       "Hardware, Appliances & Decor",
@@ -1340,9 +1333,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         span: "wide",
       },
       {
-        src: "/assets/img/lens-drawing-1080.webp",
-        alt: "Technical coordination drawing for long-span bay grid",
-        caption: "Plate 06 · As-built technical layout and display lighting plan",
+        src: "/assets/img/cr-beams-1080.webp",
+        alt: "On-site coordination for long-span bay grid",
+        caption: "Plate 06 · As-built bay layout and display lighting execution",
         tag: "Styling & MEP",
         span: "square",
       },
@@ -1374,10 +1367,10 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Delivered sterile civil detailing, seamless medical-grade flooring, concealed nurse-call and HVAC routing, and soothing private care suites.",
     disciplines: [
-      "Civil & Structural Modifications",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Surface Finishes",
-      "Loose Furniture & Soft Furnishings",
+      "Furniture & Soft Furnishings",
       "Hardware, Appliances & Decor",
       "Project Management & Handover",
     ],
@@ -1454,7 +1447,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     disciplines: [
       "Custom Carpentry & Millwork",
       "Surface Finishes",
-      "Loose Furniture & Soft Furnishings",
+      "Furniture & Soft Furnishings",
       "Hardware, Appliances & Decor",
       "Project Management & Handover",
     ],
@@ -1529,8 +1522,8 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed full civil grading, waterproofing, architectural lighting layouts, modular kitchen appliances integration, and move-in-ready deep cleaning.",
     disciplines: [
-      "Space Planning & Drawings",
-      "Civil & Structural Modifications",
+      "Pre-Construction & Material Curation",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
       "Project Management & Handover",
@@ -1606,11 +1599,11 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Balanced heavy-duty commercial acoustics, fire-fighting sprinkler compliance, kitchen utility plumbing, and rich decorative styling across banquets and lounges.",
     disciplines: [
-      "Space Planning & Drawings",
-      "Civil & Structural Modifications",
+      "Pre-Construction & Material Curation",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Surface Finishes",
-      "Loose Furniture & Soft Furnishings",
+      "Furniture & Soft Furnishings",
       "Project Management & Handover",
     ],
     gallery: [
@@ -1684,8 +1677,8 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed complete open-air venue infrastructure including permanent boundary pavilions, acoustic banquet dressing rooms, heavy-duty outdoor electrical distribution, pathway illumination, and landscape hardscaping.",
     disciplines: [
-      "Space Planning & Drawings",
-      "Civil & Structural Modifications",
+      "Pre-Construction & Material Curation",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
       "Project Management & Handover",
@@ -1761,7 +1754,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Executed custom exposed-brick wall cladding, executive wood paneling, acoustic partition cabins, networked conference infrastructure, and architectural signage.",
     disciplines: [
-      "Civil & Structural Modifications",
+      "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
       "Custom Carpentry & Millwork",
       "Surface Finishes",
@@ -1838,7 +1831,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     brief:
       "Fabricated security-integrated jewellery & garment display millwork in our Shilaj workshop alongside specialized CRI-95 jewelry lighting, marble flooring, and VIP consultation salons.",
     disciplines: [
-      "Space Planning & Drawings",
+      "Pre-Construction & Material Curation",
       "Custom Carpentry & Millwork",
       "Surface Finishes",
       "MEP (Mechanical, Electrical & Plumbing)",
@@ -1868,9 +1861,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         span: "wide",
       },
       {
-        src: "/assets/img/vis-photo-3d-1080.webp",
-        alt: "3D retail fixture elevation and joinery detailing",
-        caption: "Plate 04 · Millwork fixture elevations prior to workshop milling",
+        src: "/assets/img/cr-louvered-1080.webp",
+        alt: "Retail fixture joinery and millwork detailing",
+        caption: "Plate 04 · Millwork fixture fabrication prior to site assembly",
         tag: "Millwork & Craft",
         span: "tall",
       },

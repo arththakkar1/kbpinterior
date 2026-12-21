@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { KITCHEN_NAV_LINKS } from "@/data/kitchenData";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +11,15 @@ interface KitchenNavbarProps {
 
 export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [dropOpen, setDropOpen] = useState(false);
+
+  const logoRef = useRef<HTMLDivElement | null>(null);
+  const shutTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const setDrop = (next: boolean) => {
+    if (shutTimerRef.current) clearTimeout(shutTimerRef.current);
+    setDropOpen(next);
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -17,7 +27,10 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (shutTimerRef.current) clearTimeout(shutTimerRef.current);
+    };
   }, []);
 
   return (
@@ -30,25 +43,91 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-12">
-        {/* Wordmark */}
-        <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            onAnchorClick("#hero");
+        {/* Wordmark + Site Switcher Dropdown */}
+        <div
+          ref={logoRef}
+          className="relative"
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setDrop(true);
           }}
-          className="inline-flex items-baseline gap-2.5 tracking-[0.18em]"
+          onPointerLeave={() => {
+            shutTimerRef.current = setTimeout(() => setDrop(false), 180);
+          }}
+          onFocus={() => setDrop(true)}
+          onBlur={(e) => {
+            if (!logoRef.current?.contains(e.relatedTarget as Node | null)) {
+              setDrop(false);
+            }
+          }}
         >
-          <span className="text-base font-medium uppercase">KBP</span>
-          <span
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              setDrop(false);
+              onAnchorClick("#hero");
+            }}
+            className="inline-flex items-baseline gap-2.5 py-2 tracking-[0.18em]"
+          >
+            <span className="text-base font-medium uppercase">KBP</span>
+            <span
+              className={cn(
+                "hidden font-mono text-[10px] uppercase tracking-[0.18em] sm:inline",
+                scrolled ? "text-[#6E6E6B]" : "text-white/70"
+              )}
+            >
+              Modular Kitchens
+            </span>
+          </a>
+
+          <nav
+            aria-label="KBP Interior sites"
             className={cn(
-              "hidden font-mono text-[10px] uppercase tracking-[0.18em] sm:inline",
-              scrolled ? "text-[#6E6E6B]" : "text-white/70"
+              "absolute -left-3 top-[calc(100%+6px)] grid min-w-[248px] gap-0.5 rounded-2xl border p-2 shadow-[0_14px_40px_rgba(18,18,20,0.16)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              scrolled
+                ? "border-neutral-200 bg-[#FAF9F6]/95 text-[#141414]"
+                : "border-white/15 bg-[#141414]/82 text-[#FAF9F6]",
+              dropOpen
+                ? "visible translate-y-0 opacity-100"
+                : "invisible -translate-y-2.5 opacity-0 pointer-events-none"
             )}
           >
-            Modular Kitchens
-          </span>
-        </a>
+            <Link
+              href="/"
+              onClick={() => setDrop(false)}
+              className={cn(
+                "group flex items-center justify-between gap-4 rounded-[10px] px-3 py-2.5 transition-colors duration-200",
+                scrolled ? "hover:bg-[#141414]/8" : "hover:bg-white/12"
+              )}
+            >
+              <span className="text-[15px] font-medium uppercase tracking-[0.04em] transition-transform duration-300 group-hover:translate-x-[3px]">
+                KBP
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-72">
+                Website
+              </span>
+            </Link>
+            <Link
+              href="/kbp-modular-kitchen"
+              onClick={(e) => {
+                e.preventDefault();
+                setDrop(false);
+                onAnchorClick("#hero");
+              }}
+              className={cn(
+                "group flex items-center justify-between gap-4 rounded-[10px] px-3 py-2.5 transition-colors duration-200",
+                scrolled ? "hover:bg-[#141414]/8" : "hover:bg-white/12"
+              )}
+            >
+              <span className="text-[15px] font-medium uppercase tracking-[0.04em] transition-transform duration-300 group-hover:translate-x-[3px]">
+                KBP
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-72">
+                Modular Kitchen
+              </span>
+            </Link>
+          </nav>
+        </div>
 
         {/* Anchor Links */}
         <nav

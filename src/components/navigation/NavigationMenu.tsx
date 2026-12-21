@@ -195,8 +195,8 @@ export function NavigationMenu() {
       </nav>
 
       <div ref={footRef} className="menu-foot">
-        <a className="label" href="mailto:sales@kbpinterior.com">
-          sales@kbpinterior.com
+        <a className="label" href="mailto:kbpinteriorprojects@gmail.com">
+          kbpinteriorprojects@gmail.com
         </a>
         <button
           className="label menu-sound"

@@ -17,7 +17,7 @@ const SECTOR_LINKS = [
 
 const PRACTICE_LINKS = [
   { label: "Turnkey Disciplines (01–08)", href: "/#turnkey-scope" },
-  { label: "Technical Planning & Execution", href: "/#departments" },
+  { label: "Turnkey Departments (01–08)", href: "/#departments" },
   { label: "Before & After Transformations", href: "/#construction" },
   { label: "Leadership & Legacy (1971)", href: "/about#founder" },
   { label: "Six-Stage Delivery Methodology", href: "/about#methodology" },
@@ -95,10 +95,10 @@ export function Footer() {
             />
             <div>
               <p className={styles.brandKicker}>
-                KBP Interior Projects · Est. 1971 · Ahmedabad &amp; Pan-India
+                KBP Interior Projects · Est. 1971 · Ahmedabad &amp; India
               </p>
               <p className={styles.brandHeadline}>
-                First, a drawing. Then, a place built to last.
+                First, a drawing. Then, a space built to endure.
               </p>
             </div>
           </div>
@@ -239,10 +239,10 @@ export function Footer() {
               </p>
               <div className={styles.studioDirect}>
                 <a
-                  href="mailto:studio@kbpinterior.com"
+                  href="mailto:kbpinteriorprojects@gmail.com"
                   className={styles.directLink}
                 >
-                  studio@kbpinterior.com
+                  kbpinteriorprojects@gmail.com
                 </a>
                 <a href="tel:+919825000000" className={styles.directLink}>
                   +91 98250 00000
@@ -257,8 +257,8 @@ export function Footer() {
           <p className="label">© 2026 KBP Interior Projects</p>
 
           <div className={styles.baseActions}>
-            <a className={styles.baseAction} href="mailto:studio@kbpinterior.com">
-              studio@kbpinterior.com
+            <a className={styles.baseAction} href="mailto:kbpinteriorprojects@gmail.com">
+              kbpinteriorprojects@gmail.com
             </a>
             <button
               className={styles.baseAction}

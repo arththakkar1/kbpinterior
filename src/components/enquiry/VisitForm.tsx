@@ -94,7 +94,7 @@ export function VisitForm({
         ? `A visit to ${selectedPlace.name} (${about})`
         : `A visit to ${selectedPlace.name}`;
       window.open(
-        `mailto:${selectedPlace.email}?cc=admin@kbpinterior.com&subject=${encodeURIComponent(
+        `mailto:${selectedPlace.email}?subject=${encodeURIComponent(
           subject
         )}&body=${encodeURIComponent(body)}`,
         "_blank",

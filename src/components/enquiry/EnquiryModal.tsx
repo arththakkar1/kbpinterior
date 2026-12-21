@@ -94,7 +94,7 @@ export function EnquiryModal() {
         />
 
         <p className="sheet-foot label">
-          studio@kbpinterior.com / Shilaj Circle, Ahmedabad
+          kbpinteriorprojects@gmail.com / Shilaj Circle, Ahmedabad
         </p>
       </div>
     </div>

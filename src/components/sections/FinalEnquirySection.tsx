@@ -36,7 +36,7 @@ export function FinalEnquirySection() {
       </figure>
 
       <div className="begin-words wrap">
-        <MaskedLines text="Places we craft and build." />
+        <MaskedLines text="Built with permanence." />
         <div className="begin-actions rv">
           <button
             className="btn btn-fill"
@@ -44,12 +44,12 @@ export function FinalEnquirySection() {
             aria-label="Start a project"
             onClick={() => openEnquiry("design")}
           >
-            <RollText text="Start a project" />
+            <RollText text="Commission a project" />
           </button>
         </div>
       </div>
 
-      <p className="begin-cap label">Your next landmark space</p>
+      <p className="begin-cap label">Commission your next space</p>
     </section>
   );
 }

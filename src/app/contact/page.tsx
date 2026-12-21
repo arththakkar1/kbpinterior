@@ -6,9 +6,9 @@ import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { ContactPageClient } from "@/components/contact/ContactPageClient";
 
 export const metadata: Metadata = {
-  title: "Contact Us | KBP Interior",
+  title: "Contact | KBP Interior",
   description:
-    "Connect with KBP Interior for residential, commercial, hospitality, and retail turnkey interior commissions.",
+    "Inquire with KBP Interior regarding residential, commercial, hospitality, and retail turnkey commissions across Ahmedabad and India.",
 };
 
 export default function ContactPage() {

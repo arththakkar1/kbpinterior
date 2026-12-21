@@ -33,12 +33,11 @@ export function TurnkeySection() {
       <div className="tk-split">
         <aside className="tk-aside rv">
           <p className="label tk-kicker">Turnkey Interior Scope · 01 — 08</p>
-          <h3 className="tk-heading">Eight disciplines. One handover.</h3>
+          <h3 className="tk-heading">Eight disciplines. Singular accountability.</h3>
           <p className="tk-lead">
-            Every turnkey interior project integrates technical planning, civil
-            execution, MEP engineering, workshop carpentry, finishes,
-            furnishings, hardware, and site handover under single-point
-            accountability.
+            Every turnkey commission unites pre-construction readiness, civil
+            works, MEP engineering, workshop millwork, surface craft,
+            furnishings, hardware, and precision handover under one roof.
           </p>
 
           <div className="tk-aside-foot">

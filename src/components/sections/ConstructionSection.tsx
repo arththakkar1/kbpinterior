@@ -135,7 +135,7 @@ export function ConstructionBeforeAfter({
         <MaskedLines text={"Same four walls.\nCompletely different story."} />
         <p className="label rv">
           <span className="nw">Eight integrated disciplines</span> &nbsp;/&nbsp;{" "}
-          <span className="nw">From space planning to final handover</span>
+          <span className="nw">From site readiness to final handover</span>
         </p>
       </div>
 

@@ -27,51 +27,51 @@ const PRACTICE_CHAPTERS = [
     alt: "Fine woodworking and studio craftsmanship in Ahmedabad",
     tab: "1971",
     kicker: "01 · The Foundation",
-    title: "Fine Carpentry & Furniture Contracting.",
-    copy: "KBP Interior Projects began in Ahmedabad with a dedicated focus on bespoke woodworking, architectural joinery, and precision furniture contracting. Built on hands-on workshop discipline and enduring material integrity, the practice became a trusted partner for discerning homeowners and local architects.",
+    title: "Bespoke Carpentry & Joinery.",
+    copy: "KBP Interior Projects began in Ahmedabad as a workshop rooted in bespoke woodworking, architectural joinery, and precision furniture contracting. Grounded in hands-on discipline and material integrity, the practice became a trusted collaborator for discerning homeowners and architects.",
     stat: "55+ Yrs",
-    statDesc: "Architectural woodworking & joinery discipline since 1971",
+    statDesc: "Architectural woodworking & joinery heritage since 1971",
   },
   {
     src: "/assets/img/sty-materials-1080.webp",
     alt: "Full-spectrum interior and exterior contracting execution",
     tab: "2015",
     kicker: "02 · Turnkey Expansion",
-    title: "Full-Spectrum Interior & Exterior Contracting.",
-    copy: "Recognizing the growing demand for single-point accountability on complex commercial and residential sites, KBP expanded into comprehensive turnkey execution—integrating civil works, MEP (Mechanical, Electrical, and Plumbing), architectural millwork, and surface finishing under one roof.",
+    title: "Integrated Interior & Exterior Contracting.",
+    copy: "Guided by the need for singular accountability on complex commercial and residential commissions, KBP evolved into a comprehensive turnkey practice—uniting civil works, MEP engineering, bespoke millwork, and surface finishing under one roof.",
     stat: "1.4M+",
-    statDesc: "Square feet delivered across Pan-India turnkey commissions",
+    statDesc: "Square feet delivered across pan-India turnkey commissions",
   },
   {
-    src: "/assets/img/vis-photo-3d-1080.webp",
-    alt: "Pan-India turnkey delivery and HAFELE X KBP showroom",
+    src: "/assets/img/wk-green-hills-1080.webp",
+    alt: "Pan-India turnkey delivery and KBP Modular Kitchens studio",
     tab: "Today",
     kicker: "03 · Pan-India Scale",
-    title: "Pan-India Delivery & HAFELE × KBP.",
-    copy: "Operating across Ahmedabad, Gujarat, and major cities nationwide with 125–200 craftsmen, engineers, and senior interior specialists, KBP delivers landmark spaces—complemented by two in-house factories and our dedicated HAFELE × KBP architectural hardware and modular kitchen studio at Shilaj Circle.",
+    title: "Pan-India Delivery & Modular Kitchens.",
+    copy: "Operating across Ahmedabad, Gujarat, and major metropolitan centres nationwide with 125–200 craftsmen, engineers, and senior specialists, KBP delivers enduring environments—supported by two dedicated manufacturing units and our KBP Modular Kitchens division.",
     stat: "200+",
-    statDesc: "In-house specialists plus Shilaj Circle Experience Center",
+    statDesc: "In-house specialists & dedicated manufacturing facilities",
   },
 ];
 
 const LEADERSHIP_PILLARS = [
   {
     num: "01",
-    title: "Direct Factory Value",
+    title: "Direct Factory Craft",
     detail:
-      "In-house manufacturing across our Shilaj and Gota units plus direct wholesale sourcing of major components eliminate middleman markups without compromising material grade.",
+      "In-house fabrication across our Shilaj and Gota facilities paired with direct procurement preserves architectural material grades while eliminating unnecessary intermediaries.",
   },
   {
     num: "02",
-    title: "Senior-Led Accountability",
+    title: "Senior-Led Stewardship",
     detail:
-      "Clear accountability lines uniting Project Operation, Planning, Finance, Purchase, Logistics, Factory, and On-Site supervision teams.",
+      "Disciplined governance connecting Project Operations, Planning, Finance, Procurement, Logistics, Factory Production, and On-Site Supervision under single-point accountability.",
   },
   {
     num: "03",
-    title: "Proactive Site Resolution",
+    title: "Foreseen Site Resolution",
     detail:
-      "Decades of greenfield and remodeling execution across complex commercial and clinical sites equip our supervisors to resolve site challenges ahead of schedule.",
+      "Decades of greenfield and adaptive commissions across complex corporate and clinical environments prepare our site engineers to resolve challenges before schedules slip.",
   },
 ];
 
@@ -83,8 +83,8 @@ const DELIVERY_STAGES = [
   },
   {
     num: "02",
-    title: "Drawing Preparation",
-    copy: "Working drawings, technical MEP layouts, and detailed shop drawings prepared in close collaboration with lead architects.",
+    title: "Site Coordination & Submittals",
+    copy: "Reviewing architect-issued plans, aligning MEP rough-in points, and preparing factory production specs prior to cutting.",
   },
   {
     num: "03",
@@ -104,7 +104,7 @@ const DELIVERY_STAGES = [
   {
     num: "06",
     title: "Final Handover",
-    copy: "Multi-point quality audit, thorough snag closure, deep cleaning, and ready-to-occupy key handover strictly on schedule.",
+    copy: "Exhaustive quality audit, zero-snag closure, meticulous detailing, and occupation-ready handover delivered strictly to schedule.",
   },
 ];
 
@@ -390,8 +390,8 @@ export function AboutPageClient() {
           <div className={styles.heroRightCol} data-hero-copy="">
             <p className={styles.heroSummary}>
               A third-generation turnkey interior and exterior contracting
-              practice delivering residential, corporate, healthcare, and
-              hospitality spaces across India with factory precision.
+              practice executing residences, workplaces, hospitality venues,
+              and retail flagships across India with factory precision.
             </p>
             <div className={styles.heroActionRow}>
               <button
@@ -672,9 +672,9 @@ export function AboutPageClient() {
             </p>
           </div>
           <div className={styles.locationCol}>
-            <h3 className={styles.locationTitle}>HAFELE × KBP Showroom</h3>
+            <h3 className={styles.locationTitle}>KBP Modular Kitchens</h3>
             <p className={styles.locationCopy}>
-              Architectural Hardware &amp; Modular Kitchen Experience Center ·
+              Architectural Kitchen Systems &amp; Bespoke Millwork Studio ·
               Shilaj Circle, Ahmedabad
             </p>
           </div>
@@ -688,7 +688,7 @@ export function AboutPageClient() {
           <div className={styles.locationCol}>
             <h3 className={styles.locationTitle}>Direct Inquiries</h3>
             <p className={styles.locationCopy}>
-              studio@kbpinterior.com · +91 98250 00000 · Monday to Saturday,
+              kbpinteriorprojects@gmail.com · +91 98250 00000 · Monday to Saturday,
               10:00 AM — 7:00 PM
             </p>
           </div>
@@ -696,7 +696,7 @@ export function AboutPageClient() {
 
         <div className={styles.closingBand}>
           <h2 className={styles.closingTitle}>
-            Let&apos;s build your next landmark space.
+            Let&apos;s shape your next enduring space.
           </h2>
           <div className={styles.heroActionRow}>
             <button

@@ -74,7 +74,7 @@ export function FounderSection() {
           M+
         </p>
         <p className="label rv">
-          Sq. ft. turnkey interiors executed since 1971 · Ahmedabad &amp; Pan-India
+          Sq. ft. of turnkey interiors delivered since 1971 · Ahmedabad &amp; Pan-India
         </p>
       </div>
     </section>

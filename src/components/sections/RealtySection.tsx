@@ -136,7 +136,7 @@ export function RealtySection() {
             aria-hidden="true"
           >
             <p className="hp-line">
-              KBP Interior and <span>Interiors</span>
+              KBP <span>Interiors</span>
             </p>
           </div>
 
@@ -147,9 +147,9 @@ export function RealtySection() {
             data-bed="hpar"
           >
             <p className="hp-line">
-              KBP Interior and <span>Realty</span>
+              KBP <span>Realty</span>
             </p>
-            <p className="hp-sub label">Land, planned with the care of a drawing</p>
+            <p className="hp-sub label">Land, conceived with architectural restraint</p>
             <Link className="hp-link label" href="/projects">
               Explore Portfolio
             </Link>

@@ -490,11 +490,11 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
 export const KITCHEN_SERVICES: KitchenServiceItem[] = [
   {
     id: "spatial-planning",
-    code: "SRV-01 · PLANNING",
-    title: "Spatial Ergonomics & Working Drawings",
+    code: "SRV-01 · READINESS",
+    title: "Site Measurement & MEP Coordination",
     summary:
-      "Laser site measurement, work-triangle optimization, detailed 2D/3D kitchen elevations, and exact electrical, gas, and plumbing rough-in layouts.",
-    deliverable: "MEP Rough-In & Shop Drawings",
+      "Laser site measurement, appliance niche verification, and exact electrical, gas, and plumbing rough-in coordination from approved layouts.",
+    deliverable: "Site Readiness & Rough-In Verification",
   },
   {
     id: "carcass-engineering",
@@ -599,15 +599,15 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
   },
   {
     id: "cad-spec-pack",
-    code: "DOC-03 / CAD",
-    title: "Technical Spec Sheet / CAD Pack",
-    subtitle: "MEP rough-in points, plumbing centers, 2D DWG blocks & millimeter carcass grids",
-    format: "DWG + PDF Pack",
+    code: "DOC-03 / SPEC",
+    title: "Technical Spec Sheet & Pre-Install Guide",
+    subtitle: "MEP rough-in points, plumbing centers & millimeter carcass sizing",
+    format: "PDF Specification",
     size: "31.6 MB",
     updated: "Rev. 05 · 2026",
     summaryNotes: [
       "Electrical load, appliance niche & downdraft ducting schedules",
-      "Standard 150 mm – 1200 mm base, wall, and tall cabinet CAD blocks",
+      "Standard 150 mm – 1200 mm base, wall, and tall cabinet sizing reference",
       "Plinth tolerance, wall flatness & pre-installation site checklist",
     ],
   },
@@ -615,15 +615,15 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
 
 export const CONSULTATION_INFO = {
   kicker: "06 · PRIVATE CONSULTATION",
-  heading: "Plan a modular kitchen tailored to your floor plan.",
+  heading: "Commission a modular kitchen tailored to your floor plan.",
   subcopy:
-    "Visit our Architectural Hardware & Modular Kitchen Experience Studio in Ahmedabad or share your dimensions for a custom layout & quotation.",
-  showroomName: "KBP × Häfele Kitchen Experience Studio",
+    "Visit the KBP Modular Kitchens Studio in Ahmedabad or share your approved layout and dimensions for a detailed quotation.",
+  showroomName: "KBP Modular Kitchens Studio",
   address:
     "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
   hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
   phone: "+91 98250 00000",
-  email: "kitchens@kbpinterior.com",
+  email: "kbpinteriorprojects@gmail.com",
   projectTypes: [
     "New Residence / Villa",
     "Apartment Remodel",

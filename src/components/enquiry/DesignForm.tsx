@@ -30,7 +30,7 @@ export function DesignForm({
   onSubmitted,
 }: DesignFormProps) {
   const [scopes, setScopes] = useState<string[]>([
-    initialScope || "Space Planning & Design",
+    initialScope || "Pre-Construction & Material Curation",
   ]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -88,7 +88,7 @@ export function DesignForm({
     const subject = about
       ? `A project with KBP Interior (${about})`
       : "A project with KBP Interior";
-    const mailto = `mailto:sales@kbpinterior.com?cc=admin@kbpinterior.com&subject=${encodeURIComponent(
+    const mailto = `mailto:kbpinteriorprojects@gmail.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(lines.join("\n"))}`;
 

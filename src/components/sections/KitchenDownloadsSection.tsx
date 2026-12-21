@@ -23,9 +23,9 @@ export function KitchenDownloadsSection() {
       ...doc.summaryNotes.map((n, idx) => `0${idx + 1}. ${n}`),
       "",
       "Showroom & Trade Desk:",
-      "KBP x Hafele Kitchen Experience Studio",
+      "KBP Modular Kitchens Studio",
       "Office 103, Swati Clover, Shilaj Circle, Ahmedabad - 380058",
-      "kitchens@kbpinterior.com | +91 98250 00000",
+      "kbpinteriorprojects@gmail.com | +91 98250 00000",
     ].join("\n");
 
     try {
