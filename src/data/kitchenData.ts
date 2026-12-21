@@ -128,7 +128,7 @@ export const KITCHEN_HERO = {
 export const PHILOSOPHY_INTRO = {
   kicker: "01 · DESIGN PHILOSOPHY",
   heading: "Built like architecture. Calibrated for daily ritual.",
-  body: "Drawing from five decades of bespoke woodworking in Ahmedabad and the disciplined geometry of European kitchen systems, we fabricate every modular kitchen to eliminate visual clutter in favor of shadow gaps, continuous grain, and effortless ergonomics.",
+  body: "Rooted in five decades of bespoke woodworking in Ahmedabad and the disciplined geometry of European kitchen systems, we fabricate every modular kitchen to eliminate visual clutter in favor of shadow gaps, continuous grain, and effortless ergonomics.",
 };
 
 export const PHILOSOPHY_TABS: PhilosophyTab[] = [
@@ -615,14 +615,16 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
 
 export const CONSULTATION_INFO = {
   kicker: "06 · PRIVATE CONSULTATION",
-  heading: "Commission a modular kitchen tailored to your floor plan.",
+  heading: "Build a modular kitchen tailored to your floor plan.",
   subcopy:
     "Visit the KBP Modular Kitchens Studio in Ahmedabad or share your approved layout and dimensions for a detailed quotation.",
   showroomName: "KBP Modular Kitchens Studio",
   address:
     "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
   hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
+  // TODO: Replace dummy placeholder with verified business phone number
   phone: "+91 98250 00000",
+  // TODO: Migrate to a custom domain email (e.g., info@ or projects@kbpinterior.com)
   email: "kbpinteriorprojects@gmail.com",
   projectTypes: [
     "New Residence / Villa",

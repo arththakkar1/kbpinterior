@@ -278,8 +278,8 @@ export function ProjectDetailClient({
                 slug: project.slug,
                 href: fromSelectedProjects ? "/" : "/projects",
                 title: fromSelectedProjects ? "Selected Projects" : "Built Portfolio Archive",
-                code: fromSelectedProjects ? "01 — 07" : "KBP · 1971",
-                subtitle: fromSelectedProjects ? "KBP Interior" : "All Commissions",
+                code: fromSelectedProjects ? "01 — 06" : "KBP · 1971",
+                subtitle: fromSelectedProjects ? "KBP Interior" : "All Projects",
                 coverImage: project.coverImage,
                 direction: "back",
                 useHistoryBack: true,
@@ -394,7 +394,7 @@ export function ProjectDetailClient({
                 )
               }
             >
-              Enquire About a Similar Commission ↗
+              Enquire About a Similar Project ↗
             </button>
           </div>
 
@@ -415,12 +415,12 @@ export function ProjectDetailClient({
         </div>
       </section>
 
-      {/* 4. PREV / NEXT COMMISSION SWITCHER */}
+      {/* 4. PREV / NEXT PROJECT SWITCHER */}
       <section
         className={styles.adjacentSection}
         data-theme="night"
         data-studio="design"
-        aria-label="Adjacent commissions"
+        aria-label="Adjacent projects"
       >
         <div className={styles.adjacentGrid}>
           <button
@@ -448,7 +448,7 @@ export function ProjectDetailClient({
               />
             </div>
             <div className={styles.adjacentMeta}>
-              <span className={styles.adjacentDir}>← Previous Commission</span>
+              <span className={styles.adjacentDir}>← Previous Project</span>
               <span className={styles.adjacentTitle}>{prevProject.title}</span>
             </div>
           </button>
@@ -478,7 +478,7 @@ export function ProjectDetailClient({
               />
             </div>
             <div className={styles.adjacentMeta}>
-              <span className={styles.adjacentDir}>Next Commission →</span>
+              <span className={styles.adjacentDir}>Next Project →</span>
               <span className={styles.adjacentTitle}>{nextProject.title}</span>
             </div>
           </button>

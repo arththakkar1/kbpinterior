@@ -22,7 +22,7 @@ export function SelectedProjects() {
         fx: p.fx,
         href: `/projects/${p.slug}`,
       }))}
-      label="Selected Projects · 01 — 07"
+      label="Selected Projects · 01 — 06"
       sectionId="work"
       chapter="work"
       bed="play"

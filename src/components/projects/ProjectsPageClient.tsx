@@ -20,7 +20,7 @@ if (typeof window !== "undefined") {
 }
 
 const SECTOR_TABS: { id: "all" | ProjectSectorId; label: string }[] = [
-  { id: "all", label: "All Commissions" },
+  { id: "all", label: "All Projects" },
   { id: "residential", label: "Residential" },
   { id: "commercial", label: "Commercial" },
   { id: "hospitality", label: "Hospitality" },
@@ -391,7 +391,7 @@ export function ProjectsPageClient() {
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
-            src="/assets/img/hero-realty-1600.webp"
+            src="/assets/img/hero-1600.webp"
             alt=""
             className={styles.heroBgImg}
             data-hero-bg=""
@@ -409,7 +409,7 @@ export function ProjectsPageClient() {
           <div>
             <span className={styles.heroOverline}>
               <span className={styles.heroOverlineMark} aria-hidden="true" />
-              Selected Commissions
+              Selected Projects
             </span>
             <h1 className={styles.heroDisplay}>
               <span className={styles.maskLine}>
@@ -638,7 +638,7 @@ export function ProjectsPageClient() {
             className={styles.linkUnderline}
             onClick={() => openEnquiry("turnkey")}
           >
-            Commission a Turnkey Project ↗
+            Request a BOQ Review ↗
           </button>
         </div>
       </section>
@@ -646,7 +646,7 @@ export function ProjectsPageClient() {
       {/* 4. CLOSING BAND */}
       <section className={styles.closingBand} data-theme="paper" data-studio="design">
         <h2 className={styles.closingTitle}>
-          Ready to commission a space built to endure?
+          Ready to build a space that endures?
         </h2>
         <div className={styles.closingLinks}>
           <button

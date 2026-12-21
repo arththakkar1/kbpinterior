@@ -8,7 +8,7 @@ import { RollText } from "@/components/ui/RollText";
 import styles from "./Footer.module.css";
 
 const SECTOR_LINKS = [
-  { label: "All Commissions", href: "/projects#archive" },
+  { label: "All Projects", href: "/projects#archive" },
   { label: "Residential", href: "/projects?sector=residential#archive" },
   { label: "Commercial", href: "/projects?sector=commercial#archive" },
   { label: "Hospitality", href: "/projects?sector=hospitality#archive" },
@@ -16,8 +16,7 @@ const SECTOR_LINKS = [
 ];
 
 const PRACTICE_LINKS = [
-  { label: "Turnkey Disciplines (01–08)", href: "/#turnkey-scope" },
-  { label: "Turnkey Departments (01–08)", href: "/#departments" },
+  { label: "Turnkey Disciplines (01–07)", href: "/#turnkey-scope" },
   { label: "Before & After Transformations", href: "/#construction" },
   { label: "Leadership & Legacy (1971)", href: "/about#founder" },
   { label: "Six-Stage Delivery Methodology", href: "/about#methodology" },
@@ -32,7 +31,7 @@ export function Footer() {
   const handleShare = () => {
     const shareData = {
       title: document.title,
-      text: "KBP Interior. First, a drawing. Then, a place to live.",
+      text: "KBP Interior. Your approved plans. Built to endure.",
       url: window.location.href.split("#")[0],
     };
     if (navigator.share) {
@@ -98,7 +97,7 @@ export function Footer() {
                 KBP Interior Projects · Est. 1971 · Ahmedabad &amp; India
               </p>
               <p className={styles.brandHeadline}>
-                First, a drawing. Then, a space built to endure.
+                Your approved plans. Built to endure.
               </p>
             </div>
           </div>
@@ -107,14 +106,16 @@ export function Footer() {
             <button
               type="button"
               className={styles.ctaPrimary}
+              aria-label="Request a BOQ Review"
               onClick={() => openEnquiry("turnkey")}
             >
-              <RollText text="Start a Turnkey Brief" />
+              <RollText text="Request a BOQ Review" />
               <span aria-hidden="true">↗</span>
             </button>
             <Link
               href="/contact"
               className={styles.ctaSecondary}
+              aria-label="Contact Us"
               onClick={(e) => {
                 e.preventDefault();
                 navigateRoute("/contact");
@@ -135,6 +136,7 @@ export function Footer() {
                   <a
                     href={item.href}
                     className={styles.navLink}
+                    aria-label={item.label}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateRoute(item.href);
@@ -151,6 +153,7 @@ export function Footer() {
                 <a
                   href="/#work"
                   className={styles.navLink}
+                  aria-label="Selected Projects"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateRoute("/#work");
@@ -166,12 +169,13 @@ export function Footer() {
                 <a
                   href="/about#sectors"
                   className={styles.navLink}
+                  aria-label="Core Sectors"
                   onClick={(e) => {
                     e.preventDefault();
                     navigateRoute("/about#sectors");
                   }}
                 >
-                  <RollText text="7 Core Sectors" />
+                  <RollText text="Core Sectors" />
                   <span className={styles.navArrow} aria-hidden="true">
                     →
                   </span>
@@ -188,6 +192,7 @@ export function Footer() {
                   <a
                     href={item.href}
                     className={styles.navLink}
+                    aria-label={item.label}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateRoute(item.href);
@@ -211,6 +216,7 @@ export function Footer() {
                   <a
                     href={item.href}
                     className={styles.navLink}
+                    aria-label={item.label}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateRoute(item.href);
@@ -227,7 +233,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className={styles.colHeading}>04 · Studio &amp; Workshops</h2>
+            <h2 className={styles.colHeading}>04 · Office &amp; Workshops</h2>
             <div className={styles.studioStack}>
               <p className={styles.studioLine}>
                 Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
@@ -238,12 +244,14 @@ export function Footer() {
                 Estate
               </p>
               <div className={styles.studioDirect}>
+                {/* TODO: Migrate to a custom domain email (e.g., info@ or projects@kbpinterior.com) */}
                 <a
                   href="mailto:kbpinteriorprojects@gmail.com"
                   className={styles.directLink}
                 >
                   kbpinteriorprojects@gmail.com
                 </a>
+                {/* TODO: Replace dummy placeholder with verified business phone number */}
                 <a href="tel:+919825000000" className={styles.directLink}>
                   +91 98250 00000
                 </a>

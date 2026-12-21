@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "KBP Interior | Turnkey Architecture & Bespoke Interiors",
     description:
-      "First, a drawing. Then, a place built to endure. Over 1.4M sq. ft. of turnkey interiors delivered across India since 1971.",
+      "Your approved plans. Built to endure. Over 1.4M sq. ft. of turnkey interiors delivered across India since 1971.",
     siteName: "KBP Interior",
     locale: "en_IN",
   },
@@ -74,9 +74,6 @@ export default function RootLayout({
       </head>
       <body>
         <MotionConfig reducedMotion="user">
-          <a className="skip" href="#studio">
-            Skip to content
-          </a>
           <BackgroundAudioProvider>
             <HpadProvider>
               {children}

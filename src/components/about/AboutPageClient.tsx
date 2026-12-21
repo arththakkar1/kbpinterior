@@ -5,10 +5,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useHpad } from "@/components/providers/HpadProvider";
-import {
-  CurvedShowcase,
-  type CurvedShowcaseItem,
-} from "@/components/sections/CurvedShowcase";
 import { InfiniteLogoCarousel } from "@/components/sections/InfiniteLogoCarousel";
 import styles from "./AboutPage.module.css";
 
@@ -23,8 +19,8 @@ const LEDGER_METRICS = [
 
 const PRACTICE_CHAPTERS = [
   {
-    src: "/assets/img/learn-studio-1600.webp",
-    alt: "Fine woodworking and studio craftsmanship in Ahmedabad",
+    src: "/assets/img/in-tree-court-living-1080.webp",
+    alt: "Fine woodworking and custom architectural joinery craftsmanship in Ahmedabad",
     tab: "1971",
     kicker: "01 · The Foundation",
     title: "Bespoke Carpentry & Joinery.",
@@ -38,9 +34,9 @@ const PRACTICE_CHAPTERS = [
     tab: "2015",
     kicker: "02 · Turnkey Expansion",
     title: "Integrated Interior & Exterior Contracting.",
-    copy: "Guided by the need for singular accountability on complex commercial and residential commissions, KBP evolved into a comprehensive turnkey practice—uniting civil works, MEP engineering, bespoke millwork, and surface finishing under one roof.",
+    copy: "Guided by the need for singular accountability on complex commercial and residential projects, KBP evolved into a comprehensive turnkey practice—uniting civil works, MEP engineering, bespoke millwork, and surface finishing under one roof.",
     stat: "1.4M+",
-    statDesc: "Square feet delivered across pan-India turnkey commissions",
+    statDesc: "Square feet delivered across pan-India turnkey projects",
   },
   {
     src: "/assets/img/wk-green-hills-1080.webp",
@@ -71,7 +67,7 @@ const LEADERSHIP_PILLARS = [
     num: "03",
     title: "Foreseen Site Resolution",
     detail:
-      "Decades of greenfield and adaptive commissions across complex corporate and clinical environments prepare our site engineers to resolve challenges before schedules slip.",
+      "Decades of greenfield and adaptive projects across complex corporate and clinical environments prepare our site engineers to resolve challenges before schedules slip.",
   },
 ];
 
@@ -108,16 +104,14 @@ const DELIVERY_STAGES = [
   },
 ];
 
-const SECTOR_CARDS: CurvedShowcaseItem[] = [
+const SECTOR_CARDS = [
   {
     id: "luxury-residences",
     name: "Luxury Residences & Penthouses",
     code: "01",
     image: "/assets/img/in-tree-court-living-1080.webp",
     alt: "Luxury Residences & Penthouses",
-    width: 1080,
-    height: 1350,
-    fx: 0.5,
+    sector: "residential",
   },
   {
     id: "corporate-hq",
@@ -125,9 +119,7 @@ const SECTOR_CARDS: CurvedShowcaseItem[] = [
     code: "02",
     image: "/assets/img/ar-longview-1080.webp",
     alt: "Corporate Headquarters & Branch Networks",
-    width: 1080,
-    height: 1350,
-    fx: 0.5,
+    sector: "commercial",
   },
   {
     id: "pharma-rd",
@@ -135,9 +127,7 @@ const SECTOR_CARDS: CurvedShowcaseItem[] = [
     code: "03",
     image: "/assets/img/mod-elevated-1080.webp",
     alt: "Pharmaceutical & R&D Campuses",
-    width: 1080,
-    height: 1350,
-    fx: 0.5,
+    sector: "commercial",
   },
   {
     id: "resorts-cafes-lounges",
@@ -145,9 +135,7 @@ const SECTOR_CARDS: CurvedShowcaseItem[] = [
     code: "04",
     image: "/assets/img/st-pond-dining-1080.webp",
     alt: "Hotels, Resorts, Cafés & Lounges",
-    width: 1080,
-    height: 1350,
-    fx: 0.5,
+    sector: "hospitality",
   },
   {
     id: "hospitals-healthcare",
@@ -155,9 +143,7 @@ const SECTOR_CARDS: CurvedShowcaseItem[] = [
     code: "05",
     image: "/assets/img/in-sun-hall-1080.webp",
     alt: "Hospitals & Healthcare Centres",
-    width: 1080,
-    height: 1350,
-    fx: 0.5,
+    sector: "commercial",
   },
   {
     id: "malls-retail-clubs",
@@ -165,9 +151,7 @@ const SECTOR_CARDS: CurvedShowcaseItem[] = [
     code: "06",
     image: "/assets/img/la-pavilion-court-1080.webp",
     alt: "Malls, Retail Flagships & Club Houses",
-    width: 1080,
-    height: 1350,
-    fx: 0.5,
+    sector: "retail",
   },
   {
     id: "universities-education",
@@ -175,9 +159,7 @@ const SECTOR_CARDS: CurvedShowcaseItem[] = [
     code: "07",
     image: "/assets/img/zen-wedding-1080.webp",
     alt: "Universities & Educational Institutions",
-    width: 1080,
-    height: 1350,
-    fx: 0.5,
+    sector: "hospitality",
   },
 ];
 
@@ -202,22 +184,8 @@ const FACTORY_SPECS = [
 
 export function AboutPageClient() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const legacyStRef = useRef<ScrollTrigger | null>(null);
   const [activeChapter, setActiveChapter] = useState(0);
   const { openEnquiry } = useHpad();
-
-  const jumpToChapter = (idx: number) => {
-    setActiveChapter(idx);
-    const st = legacyStRef.current;
-    if (!st) return;
-    const progress = (idx + 0.15) / PRACTICE_CHAPTERS.length;
-    const y = Math.round(st.start + (st.end - st.start) * progress);
-    const lenis = (window as unknown as {
-      __lenis?: { scrollTo: (y: number, o: object) => void };
-    }).__lenis;
-    if (lenis) lenis.scrollTo(y, { duration: 0.9 });
-    else window.scrollTo({ top: y, behavior: "smooth" });
-  };
 
   useEffect(() => {
     const root = rootRef.current;
@@ -228,108 +196,71 @@ export function AboutPageClient() {
     if (reduced || isMobile) return;
 
     const ctx = gsap.context(() => {
-      // 1. Full-Bleed Architectural Hero Blur-to-Sharp Entrance
+      // 1. Clean Hero Entrance (no sluggish blur filters below the fold)
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.fromTo(
         "[data-hero-bg]",
-        { filter: "blur(14px) saturate(0.84) contrast(1.06) brightness(0.68)", scale: 1.05 },
-        { filter: "blur(0px) saturate(0.84) contrast(1.06) brightness(0.68)", scale: 1, duration: 1.25 }
+        { scale: 1.04 },
+        { scale: 1, duration: 1.1 }
       )
         .from(
           "[data-hero-meta]",
-          { filter: "blur(8px)", opacity: 0, duration: 0.6 },
-          "-=0.95"
+          { opacity: 0, y: 12, duration: 0.5 },
+          "-=0.85"
         )
         .from(
           "[data-mask-line]",
-          { filter: "blur(14px)", opacity: 0, duration: 0.9, stagger: 0.12 },
-          "-=0.8"
+          { opacity: 0, y: 18, duration: 0.7, stagger: 0.08 },
+          "-=0.7"
         )
         .from(
           "[data-hero-copy]",
-          { filter: "blur(10px)", opacity: 0, duration: 0.7 },
-          "-=0.6"
+          { opacity: 0, y: 14, duration: 0.55 },
+          "-=0.5"
         )
         .from(
           "[data-ledger-item]",
-          { filter: "blur(10px)", opacity: 0, duration: 0.65, stagger: 0.07 },
-          "-=0.45"
+          { opacity: 0, y: 12, duration: 0.5, stagger: 0.05 },
+          "-=0.4"
         );
 
-      // 2. Desktop-only 100svh Full-Height Pinned 3-Act Legacy Stage
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 961px)", () => {
-        const legacyEl = root.querySelector<HTMLElement>("[data-legacy-section]");
-        if (!legacyEl) return;
-        const st = ScrollTrigger.create({
-          trigger: legacyEl,
-          start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 2.0)}`,
-          pin: true,
-          scrub: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              PRACTICE_CHAPTERS.length - 1,
-              Math.floor(self.progress * PRACTICE_CHAPTERS.length)
-            );
-            setActiveChapter(idx);
-          },
-        });
-        legacyStRef.current = st;
-        return () => {
-          legacyStRef.current = null;
-          st.kill();
-        };
-      });
-
-      // 3. Founder profile reveal (with separate pillars reveal below)
+      // 2. Crisp light reveals (triggered early at 90% viewport, no blur traps)
       gsap.from("[data-founder-item]", {
-        filter: "blur(12px)",
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
-        ease: "power3.out",
-        clearProps: "filter",
-        scrollTrigger: { trigger: "[data-founder-section]", start: "top 82%", once: true },
+        y: 16,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: { trigger: "[data-founder-section]", start: "top 90%", once: true },
       });
 
       gsap.from("[data-pillar-item]", {
-        filter: "blur(12px)",
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: "filter",
-        scrollTrigger: { trigger: "[data-pillars-block]", start: "top 84%", once: true },
-      });
-
-      // 5. Six-stage turnkey workflow reveal
-      gsap.from("[data-stage-cell]", {
-        filter: "blur(12px)",
-        opacity: 0,
-        duration: 0.75,
+        y: 14,
+        duration: 0.45,
         stagger: 0.07,
-        ease: "power3.out",
-        clearProps: "filter",
-        scrollTrigger: { trigger: "[data-methodology-section]", start: "top 82%", once: true },
+        ease: "power2.out",
+        scrollTrigger: { trigger: "[data-pillars-block]", start: "top 90%", once: true },
       });
 
-      // 6. Factories focus-blur reveal
-      gsap.from("[data-collage-main], [data-collage-inset], [data-factories-copy]", {
-        filter: "blur(14px)",
+      gsap.from("[data-stage-cell]", {
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: "power3.out",
-        clearProps: "filter",
-        scrollTrigger: { trigger: "[data-factories-section]", start: "top 82%", once: true },
+        y: 14,
+        duration: 0.45,
+        stagger: 0.05,
+        ease: "power2.out",
+        scrollTrigger: { trigger: "[data-methodology-section]", start: "top 90%", once: true },
+      });
+
+      gsap.from("[data-collage-main], [data-collage-inset], [data-factories-copy]", {
+        opacity: 0,
+        y: 16,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: { trigger: "[data-factories-section]", start: "top 90%", once: true },
       });
     }, root);
-
-    ScrollTrigger.sort();
-    ScrollTrigger.refresh();
 
     return () => ctx.revert();
   }, []);
@@ -453,7 +384,7 @@ export function AboutPageClient() {
                   aria-selected={idx === activeChapter}
                   className={styles.legacyTabBtn}
                   data-active={idx === activeChapter}
-                  onClick={() => jumpToChapter(idx)}
+                  onClick={() => setActiveChapter(idx)}
                 >
                   {chap.tab}
                 </button>
@@ -504,8 +435,8 @@ export function AboutPageClient() {
           <div className={styles.founderPortraitWrap} data-founder-item="">
             <div className={styles.founderPortraitFrame}>
               <img
-                src="/assets/img/founder-1080.webp"
-                alt="Jigneshbhai K. Panchal"
+                src="/assets/img/ar-house-of-the-sun-1080.webp"
+                alt="Architectural craftsmanship and studio execution under Jigneshbhai K. Panchal"
                 loading="lazy"
               />
             </div>
@@ -534,7 +465,7 @@ export function AboutPageClient() {
 
             <blockquote className={styles.founderQuote}>
               <p>
-                &ldquo;A drawing is only a promise; true architecture is proven
+                &ldquo;A vision is only a promise; true craft is proven
                 at the joint, the tolerance, and the day the client walks in on
                 schedule.&rdquo;
               </p>
@@ -558,17 +489,50 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      {/* 5. 7 CORE SECTORS SERVED — OUTWARD-CURVED WEBGL CAROUSEL */}
-      <CurvedShowcase
-        items={SECTOR_CARDS}
-        label="7 Core Sectors Served"
-        sectionId="sectors"
-        chapter="sectors"
-        bed="play"
-        curvature="outward"
-        ctaLabel="Explore Portfolio"
-        ctaHref="/projects"
-      />
+      {/* 5. 7 CORE SECTORS SERVED — SCANNABLE EDITORIAL GRID (NO SCROLL HIJACK) */}
+      <section
+        className={styles.sectorsSection}
+        id="sectors"
+        data-theme="night"
+        data-studio="design"
+        data-chapter="sectors"
+        aria-labelledby="sectors-heading"
+      >
+        <div className={styles.sectorsHead}>
+          <div>
+            <span className={styles.chapterTag}>7 Core Sectors Served</span>
+            <h2 id="sectors-heading" className={styles.sectorsHeading}>
+              Across typologies and scales.
+            </h2>
+          </div>
+          <Link href="/projects" className={styles.linkUnderlineDark}>
+            Explore Portfolio ↗
+          </Link>
+        </div>
+
+        <div className={styles.sectorsGrid}>
+          {SECTOR_CARDS.map((card) => (
+            <Link
+              key={card.id}
+              href={`/projects?sector=${card.sector}#archive`}
+              className={styles.sectorCard}
+            >
+              <img
+                src={card.image}
+                alt={card.alt}
+                className={styles.sectorCardImg}
+                loading="lazy"
+                decoding="async"
+              />
+              <div className={styles.sectorCardScrim} aria-hidden="true" />
+              <div className={styles.sectorCardBody}>
+                <span className={styles.sectorCardCode}>{card.code}</span>
+                <h3 className={styles.sectorCardTitle}>{card.name}</h3>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* 6. SIX-STAGE TURNKEY DELIVERY METHODOLOGY */}
       <section
@@ -584,7 +548,7 @@ export function AboutPageClient() {
             <h2 className={styles.pillarsHeading}>Six stages to handover.</h2>
           </div>
           <p className={styles.methodologyIntro}>
-            Every turnkey commission follows a disciplined six-stage governance
+            Every turnkey project follows a disciplined six-stage governance
             protocol from initial Bill of Quantities to ready-to-occupy handover.
           </p>
         </div>
@@ -619,7 +583,7 @@ export function AboutPageClient() {
           <div className={styles.collageWrap}>
             <figure className={styles.collageMain} data-collage-main="">
               <img
-                src="/assets/img/cr-beams-1080.webp"
+                src="/assets/img/dept3-interior-1080.webp"
                 alt="KBP Shilaj flagship architectural woodworking facility"
                 width={1080}
                 height={720}
@@ -628,10 +592,10 @@ export function AboutPageClient() {
             </figure>
             <figure className={styles.collageInset} data-collage-inset="">
               <img
-                src="/assets/img/cr-louvered-1080.webp"
+                src="/assets/img/in-spring-bedroom-1080.webp"
                 alt="Precision millwork finishing and turnkey installation"
                 width={1080}
-                height={1350}
+                height={720}
                 loading="lazy"
               />
             </figure>
@@ -688,6 +652,7 @@ export function AboutPageClient() {
           <div className={styles.locationCol}>
             <h3 className={styles.locationTitle}>Direct Inquiries</h3>
             <p className={styles.locationCopy}>
+              {/* TODO: Migrate to a custom domain email & replace dummy phone placeholder */}
               kbpinteriorprojects@gmail.com · +91 98250 00000 · Monday to Saturday,
               10:00 AM — 7:00 PM
             </p>

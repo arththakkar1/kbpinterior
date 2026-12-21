@@ -140,7 +140,7 @@ export function ConstructionTransition() {
         data-theme="photo"
         data-studio="realty"
         data-bed="hpar"
-        aria-label="Places we craft and build"
+        aria-label="Executed on site. Built in our workshops."
       >
         <figure className="interlude-img">
           <ParallaxFrame speed={0.1}>
@@ -158,7 +158,7 @@ export function ConstructionTransition() {
           </ParallaxFrame>
         </figure>
         <div className="interlude-words wrap">
-          <MaskedLines text="Places we craft and build." />
+          <MaskedLines text="Executed on site. Built in our workshops." />
           <div className="interlude-actions rv">
             <button
               className="btn btn-fill"

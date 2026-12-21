@@ -258,12 +258,10 @@
   color: rgba(245, 242, 236, 0.72);
 }
 
-/* ------------------------------------------------------------------ 2. OUR LEGACY (100SVH FULL-HEIGHT 3-ACT EDITORIAL PIN) */
+/* ------------------------------------------------------------------ 2. OUR LEGACY (TABBED EDITORIAL SPREAD — NO SCROLL PIN) */
 .legacy {
   position: relative;
-  height: 100svh;
-  min-height: 600px;
-  overflow: hidden;
+  min-height: 540px;
   background: var(--limestone);
   color: var(--ink);
   display: grid;
@@ -272,7 +270,7 @@
 
 .legacyMediaCol {
   position: relative;
-  height: 100%;
+  min-height: 520px;
   width: 100%;
   overflow: hidden;
   background: #23211e;
@@ -285,27 +283,24 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  filter: blur(16px);
-  transform: scale(1.04);
+  transform: scale(1.02);
   transition:
-    opacity 0.7s var(--ease),
-    filter 0.85s var(--ease),
-    transform 1.1s var(--ease);
+    opacity 0.45s var(--ease),
+    transform 0.65s var(--ease);
 }
 
 .legacyLayer[data-active="true"] {
   opacity: 1;
-  filter: blur(0px);
   transform: scale(1);
 }
 
 .legacyContentCol {
   position: relative;
-  height: 100%;
-  padding: calc(var(--hd-h) + clamp(24px, 4vh, 48px)) var(--gut) clamp(28px, 4.5vh, 52px) clamp(28px, 5vw, 80px);
+  padding: clamp(40px, 5vw, 68px) var(--gut) clamp(40px, 5vw, 68px) clamp(32px, 5vw, 80px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 28px;
   border-left: 1px solid var(--hair-light);
 }
 
@@ -363,30 +358,28 @@
 
 .legacyStageBody {
   position: relative;
-  flex: 1;
-  display: flex;
+  display: grid;
   align-items: center;
-  min-height: 0;
 }
 
 .legacyAct {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(18px, 2.8vh, 28px);
+  gap: 16px;
   opacity: 0;
-  filter: blur(10px);
+  transform: translateY(8px);
   pointer-events: none;
   transition:
-    opacity 0.6s var(--ease),
-    filter 0.7s var(--ease);
+    opacity 0.4s var(--ease),
+    transform 0.45s var(--ease);
 }
 
 .legacyAct[data-active="true"] {
   opacity: 1;
-  filter: blur(0px);
+  transform: translateY(0);
   pointer-events: auto;
 }
 
@@ -464,7 +457,7 @@
   position: relative;
   background: var(--obsidian);
   color: var(--ice);
-  padding: clamp(88px, 13vh, 160px) var(--gut);
+  padding: clamp(64px, 8vh, 108px) var(--gut);
 }
 
 .founderGrid {
@@ -691,12 +684,133 @@
   display: block;
 }
 
+/* ------------------------------------------------------------------ 4. 7 CORE SECTORS SERVED (SCANNABLE EDITORIAL GRID) */
+.sectorsSection {
+  position: relative;
+  background: var(--obsidian);
+  color: var(--ice);
+  padding: clamp(56px, 7.5vh, 96px) var(--gut);
+  border-top: 1px solid var(--hair-dark);
+}
+
+.sectorsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 36px;
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.sectorsHeading {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 8px 0 0;
+  color: var(--ice);
+}
+
+.linkUnderlineDark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+  color: var(--ice);
+  border-bottom: 1px solid rgba(245, 242, 236, 0.4);
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.linkUnderlineDark:hover {
+  border-bottom-color: var(--ice);
+  opacity: 0.85;
+}
+
+.sectorsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(270px, 24vw, 350px);
+  gap: 16px;
+}
+
+.sectorCard {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1b1a18;
+  border: 1px solid rgba(245, 242, 236, 0.1);
+}
+
+.sectorCard:first-child {
+  grid-column: span 2;
+}
+
+.sectorCardImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease);
+}
+
+.sectorCard:hover .sectorCardImg {
+  transform: scale(1.04);
+}
+
+.sectorCardScrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 15, 14, 0.48);
+  transition: background-color 0.35s ease;
+}
+
+.sectorCard:hover .sectorCardScrim {
+  background: rgba(16, 15, 14, 0.36);
+}
+
+.sectorCardBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px;
+}
+
+.sectorCardCode {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  color: rgba(245, 242, 236, 0.78);
+}
+
+.sectorCardTitle {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  line-height: 1.12;
+  color: var(--ice);
+  margin: 0;
+  max-width: 18ch;
+}
+
 /* ------------------------------------------------------------------ 5. SIX-STAGE TURNKEY DELIVERY METHODOLOGY (DEEP STONE) */
 .methodology {
   position: relative;
   background: var(--limestone-deep);
   color: var(--ink);
-  padding: clamp(88px, 13vh, 160px) var(--gut);
+  padding: clamp(64px, 8vh, 108px) var(--gut);
 }
 
 .methodologyHead {
@@ -779,7 +893,7 @@
     linear-gradient(to bottom, var(--obsidian-soft), var(--obsidian)),
     var(--obsidian);
   color: var(--ice);
-  padding: clamp(88px, 13vh, 160px) var(--gut) clamp(64px, 10vh, 120px);
+  padding: clamp(64px, 8vh, 108px) var(--gut) clamp(56px, 7.5vh, 96px);
 }
 
 .factoriesGrid {
@@ -966,9 +1080,14 @@
 
   .legacy {
     height: auto;
-    min-height: 100svh;
+    min-height: auto;
     grid-template-columns: 1fr;
     overflow: visible;
+  }
+
+  .sectorsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 260px;
   }
 
   .legacyMediaCol {
@@ -998,8 +1117,13 @@
   .specRow,
   .kitchenMatrix,
   .stagesGrid,
-  .locationsGrid {
+  .locationsGrid,
+  .sectorsGrid {
     grid-template-columns: 1fr;
+  }
+
+  .sectorCard:first-child {
+    grid-column: span 1;
   }
 
   .collageMain {

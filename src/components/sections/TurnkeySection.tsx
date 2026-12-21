@@ -32,10 +32,10 @@ export function TurnkeySection() {
     <div ref={rootRef} className="wrap hpac-foot" id="turnkey-scope">
       <div className="tk-split">
         <aside className="tk-aside rv">
-          <p className="label tk-kicker">Turnkey Interior Scope · 01 — 08</p>
-          <h3 className="tk-heading">Eight disciplines. Singular accountability.</h3>
+          <p className="label tk-kicker">Turnkey Interior Scope · 01 — 07</p>
+          <h3 className="tk-heading">Seven disciplines. Singular accountability.</h3>
           <p className="tk-lead">
-            Every turnkey commission unites pre-construction readiness, civil
+            Every turnkey project unites pre-construction readiness, civil
             works, MEP engineering, workshop millwork, surface craft,
             furnishings, hardware, and precision handover under one roof.
           </p>
@@ -47,8 +47,8 @@ export function TurnkeySection() {
                   ? `${String(selectedScopes.length).padStart(
                       2,
                       "0"
-                    )} / 08 disciplines in brief`
-                  : "Scope: Full Turnkey (01–08)"}
+                    )} / 07 disciplines in brief`
+                  : "Scope: Full Turnkey (01–07)"}
               </span>
               {selectedScopes.length > 0 ? (
                 <button

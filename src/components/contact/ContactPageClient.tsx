@@ -20,12 +20,12 @@ export function ContactPageClient() {
           <h1 className={styles.title}>Begin a conversation.</h1>
           <p className={styles.lead}>
             Share your project brief and sector below. A senior director from
-            our studio will respond directly.
+            our project team will respond directly.
           </p>
 
           <div className={styles.studioMeta}>
             <div className={styles.metaBlock}>
-              <span className={styles.metaLabel}>Studio</span>
+              <span className={styles.metaLabel}>Office</span>
               <span className={styles.metaValue}>
                 Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
                 Thaltej, Ahmedabad — 380058
@@ -33,6 +33,7 @@ export function ContactPageClient() {
             </div>
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>Email</span>
+              {/* TODO: Migrate to a custom domain email (e.g., info@ or projects@kbpinterior.com) */}
               <a
                 href="mailto:kbpinteriorprojects@gmail.com"
                 className={`${styles.metaValue} ${styles.metaLink}`}
@@ -42,6 +43,7 @@ export function ContactPageClient() {
             </div>
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>Phone</span>
+              {/* TODO: Replace dummy placeholder with verified business phone number */}
               <a
                 href="tel:+919825000000"
                 className={`${styles.metaValue} ${styles.metaLink}`}

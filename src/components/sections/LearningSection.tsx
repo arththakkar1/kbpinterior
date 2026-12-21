@@ -28,7 +28,7 @@ export function LearningSection() {
           aria-hidden="true"
         >
           <img
-            src="/assets/img/learning-1080.webp"
+            src="/assets/img/learn-studio-1080.webp"
             sizes="(max-width: 699px) 360px, (min-width: 900px) 52vw, 100vw"
             width={1080}
             height={540}

@@ -151,7 +151,7 @@ export function TurnkeyForm({
             aria-pressed={scopeMode === "full"}
             onClick={() => setScopeMode("full")}
           >
-            <span className="label">Full Turnkey (01–08)</span>
+            <span className="label">Full Turnkey (01–07)</span>
           </button>
           <button
             type="button"
@@ -165,10 +165,10 @@ export function TurnkeyForm({
 
         {scopeMode === "full" ? (
           <p className="tf-note">
-            Single-source delivery covering Pre-Construction &amp; Material
-            Curation, Civil &amp; Structural Works, MEP, Workshop Millwork,
-            Surface Finishes, Furniture &amp; Furnishings, Hardware &amp; Decor,
-            and Final Handover.
+            Single-source delivery covering Pre-Construction &amp; BOQ
+            Readiness, Civil &amp; Structural Works, MEP, Workshop Millwork
+            &amp; Hardware, Surface Finishes, Furniture &amp; Furnishings, and
+            Final Handover.
           </p>
         ) : (
           <fieldset className="tf-matrix">

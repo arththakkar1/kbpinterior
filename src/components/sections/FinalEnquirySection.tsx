@@ -24,7 +24,7 @@ export function FinalEnquirySection() {
       <figure className="begin-img">
         <ParallaxFrame speed={0.08}>
           <img
-            src="/assets/img/begin-1080.webp"
+            src="/assets/img/oxygen-garden-1600.webp"
             sizes="(max-width: 699px) 360px, 100vw"
             width={1080}
             height={1621}
@@ -44,12 +44,12 @@ export function FinalEnquirySection() {
             aria-label="Start a project"
             onClick={() => openEnquiry("design")}
           >
-            <RollText text="Commission a project" />
+            <RollText text="Start a project" />
           </button>
         </div>
       </div>
 
-      <p className="begin-cap label">Commission your next space</p>
+      <p className="begin-cap label">Build your next space</p>
     </section>
   );
 }

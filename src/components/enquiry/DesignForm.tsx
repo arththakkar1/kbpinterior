@@ -30,7 +30,7 @@ export function DesignForm({
   onSubmitted,
 }: DesignFormProps) {
   const [scopes, setScopes] = useState<string[]>([
-    initialScope || "Pre-Construction & Material Curation",
+    initialScope || "Pre-Construction & BOQ Readiness",
   ]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -238,9 +238,9 @@ export function DesignForm({
         <button
           className="btn btn-fill tf-submit"
           type="submit"
-          aria-label="Send to the studio"
+          aria-label="Send enquiry"
         >
-          <RollText text="Send to the studio" />
+          <RollText text="Send enquiry" />
         </button>
       </div>
     </form>
