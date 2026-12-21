@@ -9,6 +9,7 @@ import {
   CurvedShowcase,
   type CurvedShowcaseItem,
 } from "@/components/sections/CurvedShowcase";
+import { InfiniteLogoCarousel } from "@/components/sections/InfiniteLogoCarousel";
 import styles from "./AboutPage.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -602,6 +603,9 @@ export function AboutPageClient() {
           ))}
         </div>
       </section>
+
+      {/* 6.5 TRUSTED COMPANIES — INFINITE LOGO CAROUSEL */}
+      <InfiniteLogoCarousel />
 
       {/* 7. TWO DEDICATED IN-HOUSE FACTORIES + LOCATIONS DIRECTORY */}
       <section
