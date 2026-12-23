@@ -99,10 +99,18 @@ export interface TradeDownloadItem {
   summaryNotes: string[];
 }
 
+const REPLACED_KITCHEN_ASSETS = new Set([
+  "island-kitchen-07",
+  "island-kitchen-09",
+  "island-kitchen-10",
+]);
+
 const makeGallery = (folder: string, count = 10): string[] =>
   Array.from({ length: count }, (_, i) => {
     const num = String(i + 1).padStart(2, "0");
-    return `/assets/kitchens/${folder}/${num}.webp`;
+    const stem = `${folder}-kitchen-${num}`;
+    const suffix = REPLACED_KITCHEN_ASSETS.has(stem) ? "-v2" : "";
+    return `/images/modular-kitchens/${folder}/${stem}${suffix}.webp`;
   });
 
 export const KITCHEN_NAV_LINKS: KitchenNavLink[] = [
@@ -121,7 +129,7 @@ export const KITCHEN_HERO = {
     "Factory-engineered modular kitchens, sintered stone volumes, and silent hardware calibrated to the millimeter for modern residences.",
   ctaLabel: "Explore Collections",
   ctaHref: "#collections" as const,
-  image: "/assets/kitchens/island/01.webp",
+  image: "/images/modular-kitchens/island/island-kitchen-01.webp",
   alt: "Monolithic mitered stone island kitchen backed by tall smoked-oak cabinetry and linear warm cove lighting.",
 };
 
@@ -147,7 +155,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     moduleGrid: "150 mm / 300 mm / 600 mm",
     worktopProfile: "12 mm Sintered Stone",
     revealGap: "3.0 mm Precision Shadow",
-    image: "/assets/kitchens/l-shape/01.webp",
+    image: "/images/modular-kitchens/l-shape/l-shape-kitchen-01.webp",
     alt: "Minimalist handleless warm white oak lower drawers with stone-matte upper towers and integrated built-in ovens.",
   },
   {
@@ -165,7 +173,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     moduleGrid: "450 mm / 600 mm / 900 mm",
     worktopProfile: "20 mm Honed Quartzite",
     revealGap: "2.5 mm Mitered Edge",
-    image: "/assets/kitchens/parallel/01.webp",
+    image: "/images/modular-kitchens/parallel/parallel-kitchen-01.webp",
     alt: "Sunlit two-tone parallel galley kitchen in American walnut and satin alabaster lacquer.",
   },
   {
@@ -183,7 +191,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     moduleGrid: "600 mm / 900 mm / 1200 mm",
     worktopProfile: "60 mm Miter-Built Block",
     revealGap: "Zero-Plinth Floor Anchor",
-    image: "/assets/kitchens/island/02.webp",
+    image: "/images/modular-kitchens/island/island-kitchen-02.webp",
     alt: "Monolithic island block with architectural stone grain and recessed ambient backlighting.",
   },
   {
@@ -201,7 +209,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     moduleGrid: "300 mm / 600 mm / 750 mm",
     worktopProfile: "30 mm Honed Marble",
     revealGap: "4.0 mm Framed Reveal",
-    image: "/assets/kitchens/u-shape/01.webp",
+    image: "/images/modular-kitchens/u-shape/u-shape-kitchen-01.webp",
     alt: "Matte botanical forest green shaker U-shape kitchen paired with Calacatta marble and brass pulls.",
   },
 ];
@@ -238,7 +246,7 @@ export const KITCHEN_COLLECTIONS: KitchenSystem[] = [
       "Smoked Oak Veneer",
       "Fenix Matte",
     ],
-    image: "/assets/kitchens/island/01.webp",
+    image: "/images/modular-kitchens/island/island-kitchen-01.webp",
     alt: "Isola Monolith freestanding island kitchen in dark timber and honed limestone.",
     gallery: makeGallery("island"),
   },
@@ -273,7 +281,7 @@ export const KITCHEN_COLLECTIONS: KitchenSystem[] = [
       "Smoked Oak Veneer",
       "Sintered Stone / Laminam",
     ],
-    image: "/assets/kitchens/l-shape/01.webp",
+    image: "/images/modular-kitchens/l-shape/l-shape-kitchen-01.webp",
     alt: "Angolo L-Shape handleless white oak lower drawers and floor-to-ceiling tall oven housing.",
     gallery: makeGallery("l-shape"),
   },
@@ -308,7 +316,7 @@ export const KITCHEN_COLLECTIONS: KitchenSystem[] = [
       "Smoked Oak Veneer",
       "Aluminum / Fluted Glass",
     ],
-    image: "/assets/kitchens/parallel/01.webp",
+    image: "/images/modular-kitchens/parallel/parallel-kitchen-01.webp",
     alt: "Galleria Parallel dual-elevation kitchen combining rich walnut framing with alabaster fronts.",
     gallery: makeGallery("parallel"),
   },
@@ -343,7 +351,7 @@ export const KITCHEN_COLLECTIONS: KitchenSystem[] = [
       "Sintered Stone / Laminam",
       "Aluminum / Fluted Glass",
     ],
-    image: "/assets/kitchens/u-shape/01.webp",
+    image: "/images/modular-kitchens/u-shape/u-shape-kitchen-01.webp",
     alt: "Corte U-Shape symmetrical architectural kitchen with central window sink and marble splashback.",
     gallery: makeGallery("u-shape"),
   },
@@ -378,7 +386,7 @@ export const KITCHEN_COLLECTIONS: KitchenSystem[] = [
       "Matte Lacquer",
       "Sintered Stone / Laminam",
     ],
-    image: "/assets/kitchens/g-shape/01.webp",
+    image: "/images/modular-kitchens/g-shape/g-shape-kitchen-01.webp",
     alt: "Penisola G-Shape white oak and warm chalk cabinetry with cantilevered breakfast bar.",
     gallery: makeGallery("g-shape"),
   },
@@ -402,7 +410,7 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     },
     careNote:
       "Wipe daily with damp microfiber cloth and neutral pH cleaner. Avoid abrasive pads.",
-    image: "/assets/kitchens/l-shape/02.webp",
+    image: "/images/modular-kitchens/l-shape/l-shape-kitchen-02.webp",
     alt: "Matte warm alabaster lacquer surfaces paired with clean handleless joinery.",
   },
   {
@@ -422,7 +430,7 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     },
     careNote:
       "Clean along grain direction with dry or lightly misted cotton cloth; keep direct steam vented.",
-    image: "/assets/kitchens/island/03.webp",
+    image: "/images/modular-kitchens/island/island-kitchen-03.webp",
     alt: "Quarter-sawn smoked oak tall columns framing an architectural kitchen elevation.",
   },
   {
@@ -442,7 +450,7 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     },
     careNote:
       "Impervious to oils, turmeric, espresso, and citrus. Cut directly on surface if desired.",
-    image: "/assets/kitchens/island/05.webp",
+    image: "/images/modular-kitchens/island/island-kitchen-05.webp",
     alt: "Monolithic sintered stone worktop slabs with 45-degree mitered waterfall edges.",
   },
   {
@@ -462,7 +470,7 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     },
     careNote:
       "Use melamine magic sponge for superficial scuffs; warm damp cloth restores factory matte.",
-    image: "/assets/kitchens/u-shape/03.webp",
+    image: "/images/modular-kitchens/u-shape/u-shape-kitchen-03.webp",
     alt: "Anti-reflective supermatte cabinetry paired with vein-cut stone backsplashes.",
   },
   {
@@ -482,7 +490,7 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     },
     careNote:
       "Clean tempered fluted panes with ammonia-free glass mist; buff brushed profiles dry.",
-    image: "/assets/kitchens/parallel/04.webp",
+    image: "/images/modular-kitchens/parallel/parallel-kitchen-04.webp",
     alt: "Anodized structural cabinet framing paired with warm interior shelf lighting.",
   },
 ];

@@ -10,16 +10,16 @@ export interface ClientLogo {
 }
 
 export const TOP_CLIENT_LOGOS: ClientLogo[] = [
-  { id: "honda", name: "Honda", src: "/assets/logos/clients/honda.svg", height: 52 },
-  { id: "hyundai", name: "Hyundai", src: "/assets/logos/clients/hyundai.svg", height: 46 },
-  { id: "mahindra", name: "Mahindra", src: "/assets/logos/clients/mahindra.svg", height: 46 },
-  { id: "karcher", name: "Kärcher", src: "/assets/logos/clients/karcher.svg", height: 36 },
-  { id: "torrent-power", name: "Torrent Power", src: "/assets/logos/clients/torrent-power.svg", height: 40 },
-  { id: "torrent-pharma", name: "Torrent Pharma", src: "/assets/logos/clients/torrent-pharma.svg", height: 30 },
-  { id: "intas-pharma", name: "Intas Pharmaceuticals", src: "/assets/logos/clients/intas-pharma.svg", height: 42 },
-  { id: "eris", name: "Eris Lifesciences", src: "/assets/logos/clients/eris.svg", height: 46 },
-  { id: "havmor", name: "Havmor", src: "/assets/logos/clients/havmor.svg", height: 40 },
-  { id: "cept-university", name: "CEPT University", src: "/assets/logos/clients/cept-university.svg", height: 40 },
+  { id: "honda", name: "Honda", src: "/images/logos/clients/honda.svg", height: 52 },
+  { id: "hyundai", name: "Hyundai", src: "/images/logos/clients/hyundai.svg", height: 46 },
+  { id: "mahindra", name: "Mahindra", src: "/images/logos/clients/mahindra.svg", height: 46 },
+  { id: "karcher", name: "Kärcher", src: "/images/logos/clients/karcher.svg", height: 36 },
+  { id: "torrent-power", name: "Torrent Power", src: "/images/logos/clients/torrent-power.svg", height: 40 },
+  { id: "torrent-pharma", name: "Torrent Pharma", src: "/images/logos/clients/torrent-pharma.svg", height: 30 },
+  { id: "intas-pharma", name: "Intas Pharmaceuticals", src: "/images/logos/clients/intas-pharma.svg", height: 42 },
+  { id: "eris", name: "Eris Lifesciences", src: "/images/logos/clients/eris.svg", height: 46 },
+  { id: "havmor", name: "Havmor", src: "/images/logos/clients/havmor.svg", height: 40 },
+  { id: "cept-university", name: "CEPT University", src: "/images/logos/clients/cept-university.svg", height: 40 },
 ];
 
 interface InfiniteLogoCarouselProps {

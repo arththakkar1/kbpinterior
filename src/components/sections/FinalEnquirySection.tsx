@@ -24,7 +24,7 @@ export function FinalEnquirySection() {
       <figure className="begin-img">
         <ParallaxFrame speed={0.08}>
           <img
-            src="/assets/img/oxygen-garden-1600.webp"
+            src="/images/sections/enquiry-garden-facade-1600.webp"
             sizes="(max-width: 699px) 360px, 100vw"
             width={1080}
             height={1621}

@@ -145,8 +145,8 @@ export function ConstructionTransition() {
         <figure className="interlude-img">
           <ParallaxFrame speed={0.1}>
             <img
-              src="/assets/img/mf-lake-house-1080.webp"
-              srcSet="/assets/img/mf-lake-house-1080.webp 1080w, /assets/img/mf-lake-house-1600.webp 1600w"
+              src="/images/sections/interlude-lake-pavilion-1080.webp"
+              srcSet="/images/sections/interlude-lake-pavilion-1080.webp 1080w, /images/sections/interlude-lake-pavilion-1600.webp 1600w"
               sizes="100vw"
               width={1080}
               height={720}
@@ -219,7 +219,7 @@ export function ConstructionTransition() {
             <div ref={mFromRef} className="hm hm-from">
               <img
                 className="hm-mark"
-                src="/assets/logos/kbp-red-white.png"
+                src="/images/logos/kbp-red-white.png"
                 alt=""
                 width={360}
                 height={386}
@@ -228,7 +228,7 @@ export function ConstructionTransition() {
             <div ref={mToRef} className="hm hm-to">
               <img
                 className="hm-mark"
-                src="/assets/logos/kbp-original.png"
+                src="/images/logos/kbp-original.png"
                 alt=""
                 width={360}
                 height={386}

@@ -59,7 +59,7 @@ export function FounderSection() {
     >
       <figure className="band-img">
         <img
-          src="/assets/img/states_image.png"
+          src="/images/sections/stats-courtyard-banner-hd.webp"
           sizes="100vw"
           width={2752}
           height={1536}

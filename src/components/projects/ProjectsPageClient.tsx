@@ -391,7 +391,7 @@ export function ProjectsPageClient() {
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
-            src="/assets/img/hero-1600.webp"
+            src="/images/sections/projects-archive-hero-1600.webp"
             alt=""
             className={styles.heroBgImg}
             data-hero-bg=""
@@ -638,7 +638,7 @@ export function ProjectsPageClient() {
             className={styles.linkUnderline}
             onClick={() => openEnquiry("turnkey")}
           >
-            Request a BOQ Review ↗
+            Request a Project Review ↗
           </button>
         </div>
       </section>

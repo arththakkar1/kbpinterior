@@ -93,7 +93,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     open: false,
     tab: "design",
     place: "studio",
-    scope: "Pre-Construction & BOQ Readiness",
+    scope: "Design Analysis & Planning",
     about: "",
   });
   const [deptDrawer, setDeptDrawer] = useState<DeptDrawerState>({
@@ -198,7 +198,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     ) => {
       const resolvedScope =
         scope ??
-        (tab === "turnkey" ? "Full Turnkey Package" : "Pre-Construction & BOQ Readiness");
+        (tab === "turnkey" ? "Full Turnkey Package" : "Design Analysis & Planning");
       if (stateRef.current.menuOpen) setMenuOpen(false);
       if (stateRef.current.gated) enterOxygen();
       stateRef.current.enquiryOpen = true;
@@ -576,7 +576,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     const tabParam = q.get("enquire") as EnquiryTab | null;
     if (tabParam && ["design", "visit", "turnkey"].includes(tabParam)) {
       const placeParam = (q.get("place") as VisitPlaceId) || "studio";
-      const scopeParam = q.get("scope") || "Pre-Construction & BOQ Readiness";
+      const scopeParam = q.get("scope") || "Design Analysis & Planning";
       const aboutParam = q.get("about") || "";
       setTimeout(() => openEnquiry(tabParam, placeParam, scopeParam, aboutParam), 450);
     }

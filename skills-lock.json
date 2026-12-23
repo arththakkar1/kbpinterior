@@ -1,0 +1,845 @@
+{
+  "skills": {
+    "ai-agent-error-handling": {
+      "computedHash": "dfed59de443c26e64a74759f0d595ca9abf2e437d0b0b7110a09bba278ddbeb9",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:ebe0d03b5474470a220aab6263f4ba9aba73b2f96770439a192a58270a5b91d3"
+    },
+    "ai-agent-type-safety": {
+      "computedHash": "3a1b9a5c391eef7fb5567be70f1746b90c7365abe6430cf7acde3c48f0b818e5",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:fb050a4841e1eca91e9c4ef4c07ad08cb2582776c95905db3c48b85a5df91e15"
+    },
+    "ai-image-error-handling": {
+      "computedHash": "f6a8d0fbc90b53e585836257e50b43ad29eccd9c7fdb70ae2c90f1967a15b39d",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:ddef0bcb7976cdc6bcbd7f0782c251e0d1962e36557cc6300d81d29cfaa6ec47"
+    },
+    "ai-overviews-geo-seo": {
+      "computedHash": "305379eb88b4944a89f78380d8632db84ca50d24b410c598d70186633f2988db",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:25d558d1893f7a202bc87c683efc4f4be395eb25f24b0d11a309a047cd3169d9"
+    },
+    "ai-seo": {
+      "computedHash": "4a7f8ce4c0da55bd596524ee19fe6e3194d511f5f803e43479d66c2781066351",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:8db94277dba76ca5d4f780dc29551039128af89660079c6daeb8f6c04ff2a031"
+    },
+    "ai-video-error-handling": {
+      "computedHash": "aacd7c785b1e0df8c66b8450e3a5ceb75399ee2c55ca93a32a0bcb8078b8f77f",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:56ab11dd1dd85edf00251c588484bf3630638e06f39d887a8559fc43fa44eba1"
+    },
+    "amp-migration-cleanup": {
+      "computedHash": "a3efb9c5c88f59145c70d60c86b92327320849e28fcff1444c1278d9695846ff",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c169daaec8a94a6b24d2b38c7a58384d4975084a513992a43afa6d8579194115"
+    },
+    "analytics": {
+      "computedHash": "87f5d1c2237c8a32ec9148647c50e892b471e0634439ffec3fbec48f67e2ca8e",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d6148fab8f1d132a948c8a722d663b172a370459d7394d2b3e508e9201db9846"
+    },
+    "article-author-eeat": {
+      "computedHash": "78995ceb5fbb5e3d52317fcfda65bc3858f355331afec013e96c5942aedeb06a",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:980648c1e1c54be3c73a5e2c36ecacf6025f7dc3904eb37506e177ad903554d3"
+    },
+    "astro": {
+      "computedHash": "d788e693bd6ac7b401598e071992118ff90525ab5f2165476f86eafd7d466ea1",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c4d4dd4b09287cc796053cde9561d26fb0314701189f5b18d7e2114fc750036b"
+    },
+    "audit": {
+      "computedHash": "71b60754078ca0d81eac2c081f83dc75b8e0a5ae9fa24ad5e26ecd1b043f0c14",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:695d2a29db6094ca9424f2ae276d2b2b96f0ea5ba596926a9e216aebf19d51ea"
+    },
+    "backlink-anchor-audit": {
+      "computedHash": "0db45c7c24678572a5465c059a3bdf65c84a9789801297f3f386b671e4808394",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:a4bfad0be399cc4176568c2f4eca96680057300dcd0fa42b2531901eaee49d03"
+    },
+    "brand-guidelines": {
+      "computedHash": "8a7be647bdfe235cbda0a673a280c9ca4561a35419645fe49d66f79b073899b7",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:7ab5b29a76c7e7d0be0b0262e1bc3dc9d4c12becccfb821603131c855865021a"
+    },
+    "brandkit": {
+      "computedHash": "f91aca6230f5b07dd15ac96a45c1033d185a901c1ab070d3bfa339caa4cb41b2",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d7ca7bfc6cf01cdac651982e3bdee1aa689c54b18373b09b93a00e50e23d38c9"
+    },
+    "breadcrumb-schema-jsonld": {
+      "computedHash": "3b7c69df0ab2bc5f2be2e2352220e98af84d682fe87dcfcf7ab1d8b7135fa388",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:0336f9450ae14c9845add29e6f988ee80469813c5a18c04450b2d72f5ea618d6"
+    },
+    "broken-links-404-audit": {
+      "computedHash": "7413946c828e6d4f55089afc3a302c25f3209051775820c560b47a2670f540f8",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d55af5e035a64f2971ab0faa80666ea5033c7c4db9ab76f28d67f3e8e40cbbea"
+    },
+    "browser-agent-error-handling": {
+      "computedHash": "31a7ef76c90ed7e19831e385734becdf937a409dd759ff201c6cd542ab996693",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:2cbba645f1f1382ca1b844cf99f3885bf5fc38ad76fb88274f6ad86f5b835661"
+    },
+    "canonical-url-tags": {
+      "computedHash": "7cf653274dcddcbe57440ffd42e06c7f1a71ec3ad9368b662db61fd48ef523cd",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:390da101475ef7dca6c94e2c34c4bd9a1f004e2281d9d14dd8fdc1676efba598"
+    },
+    "cdn-edge-caching-seo": {
+      "computedHash": "87fd33c5cb280660c388cc46faa918d5f19d58e941d97eeff0be6341ddc2e75f",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:4ffd01a410dfc85555d064a8771e1aace0a0e220d7149fc16dad2012fc363a16"
+    },
+    "claude-code-type-safety": {
+      "computedHash": "5039d700606974df5082ec35e649206bdb7e7085d00300c79b62e53f29f71c29",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:251e62083b02c58d5e50141caadf4fd480e8523c33f97092f236dec695b7fc3d"
+    },
+    "cls-cumulative-layout-shift": {
+      "computedHash": "fa8cb4906d24272ddbde138692f6607273280813b26bb0b34b86a4e82f66b044",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:baa25878a0db73a23a24c261f9a33e6fde1105763f2af0aa18bf722cd1078b00"
+    },
+    "cmake-presets": {
+      "computedHash": "db8eff2c6ee0fb8b336ef0142ecd0dc69ea30149bfd96155c27f91c24f0883e7",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:09f054594089b19e3fe0f832f5c42b07e43776da2acff086c3f53d7a9e79b8dd"
+    },
+    "codex-type-safety": {
+      "computedHash": "14b5a2ec9acdaf1e71767c0d1a56c3e0f29a2f42d5087e28a38977d20eceb8d3",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:0fe571f0c2625e80e089098fc5386ed49b8d70aead786c1563d1dbbc8bea82a9"
+    },
+    "content-gap-analysis": {
+      "computedHash": "513214db5ade1365bf537870fd81e3d10dc3fea2c7102354e79f453a166e209c",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:e72bddfd78ccfb8072fe370c503302fa475f9e37798ff5dd334e2a112bc5f2f5"
+    },
+    "copywriting": {
+      "computedHash": "6fcf9b9ef59894c35e614db4070675e32303c3b745e31fa65978d553ad99c363",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:0a1554e9ce2c91fda5f66c1490123fcfbb90aa18dc2a1ee0f0da4fc43bcbc013"
+    },
+    "core-web-vitals": {
+      "computedHash": "2ef7559f1e8b1e9bac8a77beab6bfad54bf17be1673cb3c3afc99d6573afb1a9",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:62d39be6124ad43e567a9f2cdfb01a256c372af191b5e81959887829d9cceb3b"
+    },
+    "crawl-budget-optimization": {
+      "computedHash": "902f61c3c4306d366bdaa4f716eabfbd5305c9885ce1ace53139956f2bdb2695",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d9e0027fe09083094458c2b292d819ea8ae2bbc289aea9d9b18c6497170a5b13"
+    },
+    "cursor-type-safety": {
+      "computedHash": "98aeecbeaaa7a629bc48dd0c9795b34a93bc3b1764f20624fb7f6da465f98bfb",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d0e730e679f23959a6d104333fe6b535c02f01b16e40039393672a4176870dc6"
+    },
+    "drizzle-error-handling": {
+      "computedHash": "52d160bed866f6bf1c3520bd1c3aa3361744c33b9fc2807bfa95ae2091d3c431",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c97343c1b83537670e61aa8d6eba66c1cfa342a99903fe1ca439989e0b5581ff"
+    },
+    "duplicate-content-canonical": {
+      "computedHash": "79f31e46adea1f277c525ae60e3a71993cd7162db9efb3db80e1883824c3465a",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:aaeaf5ff6f66fae888a8d6a48d4e1e4628acc2cda8658651695a68f0b8b9f24b"
+    },
+    "dynamic-rendering-bots": {
+      "computedHash": "a4463b67fdbd3dbdcfc47c5ce483041cb711828e7dcaae7bd6456b9f328cdddf",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:1adb71a3c6ddaa6637ceaea8edb1e005cc2f9fc334fb409662f855415922d0ae"
+    },
+    "ecommerce-product-schema": {
+      "computedHash": "3d0c66c3803279734a36ec0d7d4ecefec7be4a35ff4ab1462919a1a0cbb56457",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:da234d69d0d4bab89dd4cf6f079400abd482170dc7ff61c718b4d84399ca85ef"
+    },
+    "faceted-navigation-seo": {
+      "computedHash": "3d0f5bc2ca0b287a46e6f99ce266f17aae739e0b69100e5f1aab16d2b52bab21",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:24306f86fe5649c70939b38892daca79f1569c6c92ed5a7915198f9422790bc4"
+    },
+    "faq-schema-rich-snippets": {
+      "computedHash": "81780519cd2e6663165c145649ec7c525c7ff1d4eacdc4487ef3bd5e4ee889e4",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:607c4acc9fbf33f20cf1d7c256d316c3c063a74eb10593c081274dd333840ea9"
+    },
+    "fastapi-error-handling": {
+      "computedHash": "6ef422ad162d6c2dedd85ee226b59c12baf7b0749bc9b50b77d4d7317cf8ea19",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:a8facb78f4e2f240036e97cc47d3a974e8679113169eaec52e65ea112c51b7ab"
+    },
+    "featured-snippet-formatting": {
+      "computedHash": "c13ec805cbf8d39d7568dbdb714ceab068edf8384e732814a3839c983d33352d",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c00b4e29c21ca075f451e6ad0a3860e6e36746cd0ef1ddc681129bf984961e79"
+    },
+    "firecrawl-error-handling": {
+      "computedHash": "1c00be8fbfb8478a678aa28ed0d1fb66d50ad4730ff459a590fb60652a2239d9",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:0ad63d9e677c30633107d0fa83b8e3e586ac2cc7f1ec5323e30e33f4f3555ec1"
+    },
+    "font-loading-swap-seo": {
+      "computedHash": "8b193267099e6d95b1b489c129f4c330d3bd1c075c0c53e7c2c5e3bef364f0a2",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:1411d4960ab3e38c5726b4baf9009021ecf401fea9a7076342b7dcf08ecdaa8f"
+    },
+    "golang-error-handling": {
+      "computedHash": "b739ee23cd6fda87353f0be58edf82886ffb9a0f6190b2a287b2aa6819193345",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:2c6ee2a56aa3b9c3ecb4c0030bef9a9d6a304f4c46112822dc4c83dc8f673c7e"
+    },
+    "google-search-console-api": {
+      "computedHash": "89a6bdad7210d83c17f81d10ce7a5be5b445a9098cdd9892b48bc3fe76fac934",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:f83f55d1dedaecd5ffbc3fc3042024ea88035d11917aa744ab0b92ea3692c92d"
+    },
+    "graphql-error-handling": {
+      "computedHash": "56dae0e32f494841b51403b8fe0c3999b0044f4654f3ec11f8d52bc698734f33",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:754c1440abcd92107e4fadbcb045e740442aa4ba58c357abaf9dc487dd33b657"
+    },
+    "gsap": {
+      "computedHash": "a9660ee749b0ef5cc7ebfebd15508690e9d836d76c8799368c311454c9f175fe",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:8b90aa83c098336627b6739a844cd9acc749d35a4c60fac8fb3c3016c4436a0b"
+    },
+    "hreflang-international-seo": {
+      "computedHash": "2a5531468b13e59182e998e72ab1432d005242d2ffbbdd988f7fc17692bc2c08",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:7ce37d83808afe301d257a3c91b0bad7b9043555908c04f14ee38e7474eb6a8c"
+    },
+    "https-hsts-security-seo": {
+      "computedHash": "09e379efbe4c9a41caff8a9d9bf0c4194801c5018986597eb8065fb855691bf7",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:0bf2facd2c3d697facb5775a753db67ff74b1a50969ad2290bb575c8b710171c"
+    },
+    "image-webp-avif-seo": {
+      "computedHash": "6774c709070c404f1e0e71dc32f236a0d04c8a2074f79a36fc826b44756609c4",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:f46ce180e4ac0651c13e88cb441713c31c97d5ba4e0458e11e1b0957459c0cc0"
+    },
+    "indexnow-instant-indexing": {
+      "computedHash": "9093c547f2fffb8789bac057655d3a4b1f365a07c1f2f71e454b74ec569df453",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:a5746ddeacf5716d0f6e789671367897888995405c0cb87e0ab6bface0025f83"
+    },
+    "inp-interaction-next-paint": {
+      "computedHash": "06b48c59881bd53e5d46c7d49ba905057c8f0e232de42721bfffac8eaf40fcf8",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:6e6fd74fe6af978ab0208757ee6ccb33ace3167a443e4c13f2c38f9874286cf0"
+    },
+    "internal-linking-graph": {
+      "computedHash": "d5fe057684b70a26a9c5db9a96e23f9a70b1b5e9fd1be2ebeabf2693182b0e8d",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:33a253ca5a31203b90fce7c63faa7472a2897c322c3567c557488b35b426fbd0"
+    },
+    "javascript-seo-hydration": {
+      "computedHash": "ed8d2cf88b912c6dd3fefbea10fc0b1f1df3d20731d734e3ea4c0724e901ca3d",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:0a1d9061701a7677bb6f192a9c533441a722f2f27e0ffab5f11e8696e5ef3b66"
+    },
+    "jupyter": {
+      "computedHash": "0dbe21241ac3b5e2ab91b0b7336b2c23fb20db1c4bc193b9469eae38567dd43d",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:5b683567c0b9fcd4a9d546a43d66be18ea373f2e8ec32d19c47018087d2e277a"
+    },
+    "keyword-clustering-intent": {
+      "computedHash": "46cfb10dfa2dcc52c7d366b3e355c783cc5358be6449bfd81c5e736e5425e33a",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c88218ddd837523c2546a658ea16dfea442fa394c157144b37cd8e8f65f3e697"
+    },
+    "kysely-typesafe-sql": {
+      "computedHash": "b569c01b4464b8e88ae173455ceab36e8bf74a4de2f02a01d048f31710ab61fd",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:497df649abab39a5cd090f64ef3a47b91dcf6e0e969ac744f6e7eb2990b009bf"
+    },
+    "landing-page-design": {
+      "computedHash": "3b781ad68ad0981d624633077c60a5be75c1f5feda7869cc42b25719bc82ce44",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:673840a8006e71a4d313a999614c6529d8b57cbedd50b5bffae64f352303a95c"
+    },
+    "langchain-error-handling": {
+      "computedHash": "0ed64d496f54fa1e3dcbffacd91e803a4da9e378635f47bcc81d29bb6b7dd521",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:2e5ec1f6cca906e7fbb2dd4699b82e6a4327714deec0ebd72a27fa3ab99e5bed"
+    },
+    "langchain-type-safety": {
+      "computedHash": "0639f0578359438ba4c3436c89613eccf319c8def26d3d9e59b7e31537f94a45",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:48a17bbe980b48fb906ac01df7d51782f76926970623cc309fd3e0360a18360b"
+    },
+    "lcp-largest-contentful-paint": {
+      "computedHash": "2d153f6930b7a45d8801384d48a3d3eeee7e57e2090ef6d3d8fb9d7b5207a56f",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:7a29b72dcbcf4a2706dfb819e4b35e249cac6cab5f847f55f75a06861984c2f6"
+    },
+    "lighthouse": {
+      "computedHash": "5a52d68e99b44a5e60136b9ec804f08c8f210ae21eacb7c80fe0427487a9ffc4",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:14b35d2aade673d21f698bedc84aafa0925d6fae900eeff83627312073f40ca8"
+    },
+    "lighthouse-ci-seo-checks": {
+      "computedHash": "4600e722c69b5ca60a53224fd7f6e66bfed5044edaf29329bc82fcc5d1186d0c",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:e2f4841193672754ba1f183e3fab7842360588fe1588152cf1dfc10565faba74"
+    },
+    "llms-txt-ai-crawlers": {
+      "computedHash": "221daf4fdae7d9dfb019b22b5b5b57152b30891fdaa88c2e308805d82c9ea0a5",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:1e74458904a14476c3339715dc7af98786e1000c32bd248164d0f557e023d9e1"
+    },
+    "local-seo-business-schema": {
+      "computedHash": "9fcb82e0c62f53e2192817a33a859dc52492a13e5bd69159c48ed2de7dab3b0b",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d63f1c84efd3f4c496cd01a931360b3373a05c14cbd674bbc475c0f8a4c10332"
+    },
+    "log-file-crawl-analysis": {
+      "computedHash": "0ce24f657e7273188f6d4790e4b24f3e182502d4283a3cee918b0a196211a118",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:39c8d70ae24b67705df8d549cbb9dfbc92b7f159a02e75aae4e2867755704528"
+    },
+    "marketing": {
+      "computedHash": "a16fcaa5698b06f3c69615de65fb3921e55f47f8a588f04473e5068deac1a9c8",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:6686ebd5afbedef3afd26e5cbba2de1b59965a4768602326520d9803c9885e83"
+    },
+    "mcp-error-handling": {
+      "computedHash": "b148fccfe4456b38301aa9636fa16893112a4b475459b4c7f40a92a75100316e",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:12b60369123ae1df394eac471f77c766cfca4c7560a7f337d54d2fa5a5313016"
+    },
+    "mcp-type-safety": {
+      "computedHash": "c5f4046ce47369daa7c5426d396a2b0b5457e87cb97d75ceee07779dd1c55924",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:b59fc7c9d5e7437bf6621ebec3cbbb44bf2d1ffde4b2792e72070d8505d1f696"
+    },
+    "meta-title-description-ai": {
+      "computedHash": "1a8de254ffcc295e4f735f3acd5ea6e3d9574a8143b438173c825a16131ffe01",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:38641ea76a0bb95b723c95889762af4abc6af0c967861d5d391da92e7106f2e6"
+    },
+    "microsoft-orleans-grains": {
+      "computedHash": "90e2f85f1cad8c254f2d5003a733d7a63cc6f0d4ab14c0af87198963ce57b858",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:363765dc118afa131fae15206f74b87015299072d4ca4932d682c679d9913ae1"
+    },
+    "mobile-first-indexing": {
+      "computedHash": "86bad9237e7c9e3f6efae917bbd62f0c98979a02b30ad249fa8b0b99a1ec171b",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:091ebb065a74c69635c2fda23bab030a266d8660dda72368eeaf2bb46824b752"
+    },
+    "nextjs-seo-metadata": {
+      "computedHash": "125ee67e93056436841751df4255746ee1fc464f8b38495303f389fbb720ff39",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:1c62a574888e9379c4bc8e11edb9333cde95bce7b3aa8c318f5cba0783c148cf"
+    },
+    "nsis-wix": {
+      "computedHash": "5d1c8aa3a487622f28cd5d4094ef4e573af34cc3dd4fe49d5f882ee0c7624a4e",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:fe77d5e77c6ca5494e72dddd4f035a32390396ed32d74ece0d207fb84be28abf"
+    },
+    "open-graph-twitter-cards": {
+      "computedHash": "dee1a207201e2345987882dcc2ec19829f54519c06571510fbe09bf6c64d19c9",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:8e61d1f054ca7d6571a43734b0290b7b8937688024d0bb1dc80dd89a9d128fa6"
+    },
+    "opencode-type-safety": {
+      "computedHash": "0107f3458a6fda1b269c42e692b8cd04b52c7db28ee338ce18897633b64e4234",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:06f6ade9eebafaafba77e6bdb3bd8ee797859474d4ddadf5e56e3a3e7e164d4e"
+    },
+    "orphan-page-detection": {
+      "computedHash": "391499f6ce998715fad96ba16c1fbb35a2571462f7e73d4bbfb5fe08c58f8c3c",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:2dab0e1a344c56ec656965281411b337fb32fb8cc3a53eccab2f691c7083f4fe"
+    },
+    "pagespeed-insights-api": {
+      "computedHash": "33a37748eb20d8415a1d4fe43b1fb83f6a4ee41e86be96a0c081c36d71426e49",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:e67cc3100230b060e2734fd918b776ba5ec01d4c823dddd2934c12c383d6b3d1"
+    },
+    "pagination-rel-next-prev": {
+      "computedHash": "28cdb2783e8d9d779849a2e1b16b8ac78ed52f0bc9d327e2e5c62628fc00ed28",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:ad7dce10a054edf51cf5b96b881b22d5719686289cc3202cae2bf01ae945a2fb"
+    },
+    "performance": {
+      "computedHash": "7fc51f5cb6fdf25f451bceba92d22dbb939c339b3be4733c6a7813d1902eaef6",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:2049a77bb458b7fa1fdc8071ef44e10aad86d9953ecca34d1861b335e3f29b8a"
+    },
+    "playwright-error-handling": {
+      "computedHash": "114c95170570f2b358b2cf81ade4de134d724a837ea2e1641e3607c79a390ada",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:8875e220f836704d22607b2233d32d5c14d4a0fa1c325affb77d1c1b8d77fd65"
+    },
+    "postgres-error-handling": {
+      "computedHash": "c3514c37ebf03fcbdaa7cdf06daa63b2833709862791441aa413b542781b8e97",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:fc712f6ee03fa33a929a03a3d7e6f8fec64e5f00df61c0c0cdc7cd605ed58258"
+    },
+    "prisma-error-handling": {
+      "computedHash": "f7e105af723632979f2903d766d2f7b0f70bb3b3b862908fd2564ddac8cfc590",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:831e1fb90f3952bd1b875752933220eb576639f536efe01726ab2a29f525e779"
+    },
+    "programmatic-seo-pages": {
+      "computedHash": "8b56f8b1518625fdf4084506a874de31a7be366266849de6db97fe265d58a555",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:8d03194a1da7515e13895f4297be5b9c01f487759dc94e193161963b3a102cb9"
+    },
+    "rag-error-handling": {
+      "computedHash": "63666f748f2b7dee755b70f0fd55a0f4059db6167fc7d53f1836233c9bd6d9b2",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:18642b1a100edf9caf1f04a606f06995c49204f783c73ae5dbc14b8f7a957e2b"
+    },
+    "rag-type-safety": {
+      "computedHash": "c4524bc69c4c9fe4ad7af443013beb84a5977cff344634303d89526efb06ff0a",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:ffaec736f283c7a303484aaef4f13cf4464f3e9e76dd69771298f01150950a01"
+    },
+    "redirect-chains-301": {
+      "computedHash": "5434a98c258ec76bf0d0ff6d2bb18a302577c4a0bcedee620dcae67076ac6735",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:00169ff0329282972a374074b1fecb93c7c491e25788008b8e7661968a5b435a"
+    },
+    "redis-error-handling": {
+      "computedHash": "1d9cda9a7c455f32360c0420d17b3f6d7a046bdff21de901165ca77ed7e6c100",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c8fe14b6678667f5ff0ac9f2556f90157a17f46e21f673baa2a9a1a1ea332899"
+    },
+    "remotion-error-handling": {
+      "computedHash": "ea08591e94d4515667de4a2a0539c43407d41560bf109d54bab1484328a1d4e6",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:05013ccebf66cdc2a59d6e1cbc5fdf1b2cef56dfd495b41a631f506c20254bef"
+    },
+    "roblox": {
+      "computedHash": "de05c21c7eb059eafbdc6ab21006582e7e1551b8926222f2492aa18a662d29d1",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:b4adadad11d7b84a99a564dd28143e21acd4d7eb511ddc9cc7925ac04f6c0086"
+    },
+    "robots-txt-rules": {
+      "computedHash": "5b94bdce99ccd406187917f10ddc67aa7146a4150a5c940add9ffccfe9bdb241",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:b69a762e6f890d078c6b5a3d54d564a1ffe300c9c56a74460fdad9483bf8c40e"
+    },
+    "roo-code": {
+      "computedHash": "462e1a0768aaa5208041f90649a3a49ab179c1f81ed6a251496ca4dc9e00e945",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:b9e0712c5fa5a4524877e2f4a0c6f566843b79e55c1f612e413203088b7b6d3d"
+    },
+    "rust-error-handling": {
+      "computedHash": "3aa92e937f351785e51290bf8e5d426b78327e340262af71aaa0963b0c9c08c9",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c0939c7ef3c3ac333f9e9f9964fa29bef4ec3d04eeb3ba6d8fe8b7ddce8ba712"
+    },
+    "saas-landing-page-seo": {
+      "computedHash": "708a84ea791bcd3fc0866fffa767738ef51450b9e83a5e18c2b87a48483518ce",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:f3d42ee0c63d6a3e8667b2596645bdcffe239f76b1f115a7a3dd3430c6857cd2"
+    },
+    "schema-org-json-ld": {
+      "computedHash": "902e8312950d08b46dc0ef3f40a49d98b26943ab5ffb4305e4bf270ba4daedac",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:9ea3cad77d3252e1e7e612738ea36418a89542dbba1fc56aefcf0e8f3462e844"
+    },
+    "screaming-frog-automation": {
+      "computedHash": "5f33d3967aca4e35fb653276fd8ef0be5322c860fd73383ce7fdf54879147a7c",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:72847c5a31b8bf7683960a05ffbde621ce7d54be7cc4d08296fdf69fc9fdc6ec"
+    },
+    "seo": {
+      "computedHash": "2f3b6f050695be34ae873aedd83d4cab8dd7100a5a8866a5be7ccb473e08e7c3",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:57b4fd74955cc976f67b5f51a4928026300c270ac0d80634b3683234945a6fdd"
+    },
+    "seo-audit": {
+      "computedHash": "acc1673152b76c5489681dbc21d747500086e7593cd452b99d474139c55603ee",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:c162384fec2b6a6625a95ed1ae2289d700f4a136de66b3696def53d9da1dd547"
+    },
+    "serp-feature-optimization": {
+      "computedHash": "b6f6797f5295934ba36aa44d8b2a9c78decc3d58577460869030efb40c621539",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d11fe3789093488f9dec93f9e4d1a08eb716e505dccc582cb2c556ab56115e96"
+    },
+    "shadcn-type-safety": {
+      "computedHash": "2daff77f83f45057c3bbcb50f9e1b4f93c3e6141107e82d7e82c2356b09809e5",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:4ce74617776058f7a4b54ecd4d2da3e621688e4a399ea3a663e971c5c935dd72"
+    },
+    "shadergraph-vfx": {
+      "computedHash": "0c25c2e1ee04648052e8a7411d4d668feab7260000c94a534509471db37f6005",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:d43107138391aba7cb6725e0c0348d459392090830bdf0f4185892835db1f142"
+    },
+    "site-migration-checklist": {
+      "computedHash": "b05e4b4f93b9a1d88cb4c8f5b2dc1aaeb6bd2584a776e2d367bb38c4ee6f3913",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:6d3e2ea6f5e0fb96cd2e4b65415a1bd50f41876d9294b7400277e88b6290108c"
+    },
+    "sitemap-xml-dynamic": {
+      "computedHash": "54602604690c55668b3cc7b8cde1965d5cd831598bd542039c3ced2ea8de6cb6",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:b2f79ec27472e3c62cad3f7c9775c4ba2758caa912b7bf2b32993ff7d67b8394"
+    },
+    "ssr-vs-csr-seo": {
+      "computedHash": "876ca7ed0ae2dc7ff70a4f0d23e74b478e92ab65d76ab8406bfa6e88b0f48272",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:41dfd881f8224d895aaaa09dab4e5fee71f0526ce6f0588e7420aadf90cf4a75"
+    },
+    "stagehand-browserbase": {
+      "computedHash": "11ff4215108ecdb630c70413864f4b31ce9c2b47442443aaf9cdf07e23d7e80f",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:bb98003c49475ed426194dce97b75990bfcdd3a72f430fff31edbb34af5c0f9b"
+    },
+    "supabase-error-handling": {
+      "computedHash": "8f429e7cb53e64ded5f4606b87efefa45e2d2c3fab9516dfb08089424a8b92d9",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:83df7a0e6b557ea0beb70328288155cd8067e45e6a5248b7faeead19f3505f48"
+    },
+    "tailwind-type-safety": {
+      "computedHash": "1ca7478c1bc33c000a3b6c4027c21b87bdbe13b027f987437ee946dab60bafb5",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:712e5e71c4bacc35529ab7af605d4535ba1a105ca206042c1dad63162ed1edab"
+    },
+    "technical-seo": {
+      "computedHash": "8a09f3ac9ef9f2a88541203ef03f575efa10c639b6bcaf5f82665a7f4416aa4b",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:e72350bc2c73f90c408a84d4b0f679a2983753e265c54c809ad270c5dd09a121"
+    },
+    "trpc-error-handling": {
+      "computedHash": "fd0fb69a9c20468769a327bdb069673ba8999853c1e69b81f24f535f039af789",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:3f5412498a2afb955f5fd19b567d89bf45c8f97579ae81b1463d92529ae58d1b"
+    },
+    "ttfb-server-response": {
+      "computedHash": "191d8b6741eeaae989b8df3d8f0d4d3f1b6d2a284cadddc109c915c72f04e666",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:70deac85bed8966e3740321b9c3be869911ac18f244a29d9a956c40258632f84"
+    },
+    "twilio": {
+      "computedHash": "b802c29a75eb4aa0f5ad3baca8991006562d80a5f162e8b59bb30b53058cd1b1",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:63dfa6fc3631ae28e920f80777f730c6b731f910021c54a1e5270ec4803747cd"
+    },
+    "typescript-type-safety": {
+      "computedHash": "a35c80a123a651ce0f331762ec35629dfdc84661a500f1de3b8a7947f4323f87",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:783a0da66a19f00837769fe9f9aa1e7d75a8125400f79600131d1911b6d32fee"
+    },
+    "vercel-ai-error-handling": {
+      "computedHash": "0cc8ff3419fc5018b238b9ca7727d987ec21a9260d11cc984ba897783e7e92cb",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:260872b8b143ea1983aa98638f6fe80dbca842a104c06e33cad295c7304a4e3c"
+    },
+    "vercel-ai-type-safety": {
+      "computedHash": "9a53e11e7786a261d3cb88a03f1bfb0c0a0bad85e19598b4536965eb2bfd9e43",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:36ec8c4d74891714658e37f61043e5b865db787eb75bca0b0c2149b523cc7964"
+    },
+    "video-object-schema": {
+      "computedHash": "d6e6be7d8e99247dd2acf54257e024e82c8a968a3a4887dccb514b0a178ee793",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:539a17cdee1b069d4921aac76404b2edc792c1b65f662a95e9d177853daf66d8"
+    },
+    "viem-account-abstraction": {
+      "computedHash": "b6227884ca2195b434cd92219aa787c2dce3c13ecfb5a72550d1ce83532f6cbd",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:76c6294dd022fac0f85f5f417fe24f7f31206cf4b615d9aa95604d8bbc41d84a"
+    },
+    "virtual-audio-driver": {
+      "computedHash": "ba7d42e57dc4dbe051d7181f54c9f0a276aecd62708fe0d144b7488cc05f812b",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:a03402928ce5082c8e37872b26146c2ef72efab0cd28fd98420828c3f6d0e67b"
+    },
+    "web-perf": {
+      "computedHash": "46edf03cf48c3ebec8e3d85a3b4003acdb1b006f9a9adb8ac77fd834e4be3d8b",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:aaae056e3ad6af7ec7784fd616674620e5bf042f145d0e2f26b9174f65baa186"
+    },
+    "windsurf-error-handling": {
+      "computedHash": "4730d666dfadc35e3e2fadc6a9f0b65368110438aebb399cf1b2e63e06d2c693",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:da7cbd206b08bd7b3fdf0f36d0d2c5c2be96990915bbe3b62b63c28837bc96e2"
+    },
+    "windsurf-type-safety": {
+      "computedHash": "f30da9312e72d849899e1d917b2ff9f7115ddf0c5c1c47d5cdd136f74178f1c3",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:eaaf6e94b07679739ac6e22dd0cb0837b8d8a5aa118ed8ddb97614438e1d87df"
+    },
+    "writing-beats": {
+      "computedHash": "bc83900533924ab1e7b8a976baa043163d31b40732eed709306f66d0ce246bc8",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:0d6491effc771ffd0f028038acc11cd6a1b9ba79048488388d907d3854ad90d3"
+    },
+    "writing-fragments": {
+      "computedHash": "a543a22a7ae5cf67357ce17570ba8a1959b6e5b686c99b33404ea481baa65d18",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:afbcc3a5821522a4f08ec801882eb56423850d52e4b79150ac4521371b31b9b1"
+    },
+    "writing-guidelines": {
+      "computedHash": "4432af36c154d7f4da89df3ef6b74674e1e3e791afed0665915667268bdef0a4",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:5f5c53235e9966b24ab30cf2b74f2fdbb7182ca8798402af8cc59d4998a89d1d"
+    },
+    "writing-shape": {
+      "computedHash": "31d85d746bab32727e02e9c5f013c4b8733b6905a6e69900879a7737041656a5",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:3d53afa3454428e46c872be26bfcdeedca3d85a1d416d3a446c875241bda4b64"
+    },
+    "youtube-thumbnail-design": {
+      "computedHash": "83ec4ad4b490fc05faa3652960549964edd7d672696afb9e785d00b337b982e9",
+      "source": "seo-audit-pro.surge.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://seo-audit-pro.surge.sh/",
+      "wellKnownDigest": "sha256:4e7cbd44bf48d4a6175ab12686682b01ff40d50f25113d69a6984d4a6665c3a0"
+    }
+  },
+  "version": 2
+}

@@ -127,7 +127,7 @@ export function ConstructionBeforeAfter({
       <div ref={headRef} className="wrap hpac-head">
         <img
           className="hpac-mark"
-          src="/assets/logos/kbp-original.png"
+          src="/images/logos/kbp-original.png"
           alt="KBP Interior Construction"
           width={526}
           height={224}

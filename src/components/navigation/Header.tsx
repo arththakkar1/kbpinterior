@@ -84,14 +84,14 @@ export function Header() {
           <span className="hd-kbp" aria-hidden="true">
             <img
               className="hd-kbp-img hd-kbp-dark"
-              src="/assets/logos/kbp-mark-dark.png"
+              src="/images/logos/kbp-mark-dark.png"
               alt=""
               width={40}
               height={39}
             />
             <img
               className="hd-kbp-img hd-kbp-light"
-              src="/assets/logos/kbp-mark-light.png"
+              src="/images/logos/kbp-mark-light.png"
               alt=""
               width={40}
               height={39}

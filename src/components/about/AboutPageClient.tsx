@@ -19,7 +19,7 @@ const LEDGER_METRICS = [
 
 const PRACTICE_CHAPTERS = [
   {
-    src: "/assets/img/in-tree-court-living-1080.webp",
+    src: "/images/departments/millwork-timber-living.webp",
     alt: "Fine woodworking and custom architectural joinery craftsmanship in Ahmedabad",
     tab: "1971",
     kicker: "01 · The Foundation",
@@ -29,7 +29,7 @@ const PRACTICE_CHAPTERS = [
     statDesc: "Architectural woodworking & joinery heritage since 1971",
   },
   {
-    src: "/assets/img/sty-materials-1080.webp",
+    src: "/images/departments/design-analysis-materials.webp",
     alt: "Full-spectrum interior and exterior contracting execution",
     tab: "2015",
     kicker: "02 · Turnkey Expansion",
@@ -39,7 +39,7 @@ const PRACTICE_CHAPTERS = [
     statDesc: "Square feet delivered across pan-India turnkey projects",
   },
   {
-    src: "/assets/img/wk-green-hills-1080.webp",
+    src: "/images/projects/green-hills-cover.webp",
     alt: "Pan-India turnkey delivery and KBP Modular Kitchens studio",
     tab: "Today",
     kicker: "03 · Pan-India Scale",
@@ -74,8 +74,8 @@ const LEADERSHIP_PILLARS = [
 const DELIVERY_STAGES = [
   {
     num: "01",
-    title: "BOQ Approval",
-    copy: "Detailed itemised Bill of Quantities aligned with architectural project scope, material specifications, and transparent budget targets.",
+    title: "Design Analysis & Planning",
+    copy: "Architectural scope review, material specifications, and phased execution planning aligned with approved drawings.",
   },
   {
     num: "02",
@@ -109,7 +109,7 @@ const SECTOR_CARDS = [
     id: "luxury-residences",
     name: "Luxury Residences & Penthouses",
     code: "01",
-    image: "/assets/img/in-tree-court-living-1080.webp",
+    image: "/images/departments/millwork-timber-living.webp",
     alt: "Luxury Residences & Penthouses",
     sector: "residential",
   },
@@ -117,7 +117,7 @@ const SECTOR_CARDS = [
     id: "corporate-hq",
     name: "Corporate HQs & Branch Networks",
     code: "02",
-    image: "/assets/img/ar-longview-1080.webp",
+    image: "/images/projects/torrent-campus-facade.webp",
     alt: "Corporate Headquarters & Branch Networks",
     sector: "commercial",
   },
@@ -125,7 +125,7 @@ const SECTOR_CARDS = [
     id: "pharma-rd",
     name: "Pharmaceutical & R&D Campuses",
     code: "03",
-    image: "/assets/img/mod-elevated-1080.webp",
+    image: "/images/projects/elevated-pavilion-exterior.webp",
     alt: "Pharmaceutical & R&D Campuses",
     sector: "commercial",
   },
@@ -133,7 +133,7 @@ const SECTOR_CARDS = [
     id: "resorts-cafes-lounges",
     name: "Hotels, Resorts, Cafés & Lounges",
     code: "04",
-    image: "/assets/img/st-pond-dining-1080.webp",
+    image: "/images/departments/furnishings-pond-dining.webp",
     alt: "Hotels, Resorts, Cafés & Lounges",
     sector: "hospitality",
   },
@@ -141,7 +141,7 @@ const SECTOR_CARDS = [
     id: "hospitals-healthcare",
     name: "Hospitals & Healthcare Centres",
     code: "05",
-    image: "/assets/img/in-sun-hall-1080.webp",
+    image: "/images/departments/civil-marble-hall.webp",
     alt: "Hospitals & Healthcare Centres",
     sector: "commercial",
   },
@@ -149,7 +149,7 @@ const SECTOR_CARDS = [
     id: "malls-retail-clubs",
     name: "Malls, Retail Flagships & Club Houses",
     code: "06",
-    image: "/assets/img/la-pavilion-court-1080.webp",
+    image: "/images/projects/club-o7-court.webp",
     alt: "Malls, Retail Flagships & Club Houses",
     sector: "retail",
   },
@@ -157,7 +157,7 @@ const SECTOR_CARDS = [
     id: "universities-education",
     name: "Universities & Educational Institutions",
     code: "07",
-    image: "/assets/img/zen-wedding-1080.webp",
+    image: "/images/projects/club-o7-water-venue.webp",
     alt: "Universities & Educational Institutions",
     sector: "hospitality",
   },
@@ -278,7 +278,7 @@ export function AboutPageClient() {
       >
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
-            src="/assets/img/work-house-of-verandahs-1080.webp"
+            src="/images/projects/house-of-verandahs-cover.webp"
             alt=""
             className={styles.heroBgImg}
             data-hero-bg=""
@@ -435,7 +435,7 @@ export function AboutPageClient() {
           <div className={styles.founderPortraitWrap} data-founder-item="">
             <div className={styles.founderPortraitFrame}>
               <img
-                src="/assets/img/ar-house-of-the-sun-1080.webp"
+                src="/images/projects/rubamin-hq-cover.webp"
                 alt="Architectural craftsmanship and studio execution under Jigneshbhai K. Panchal"
                 loading="lazy"
               />
@@ -549,7 +549,7 @@ export function AboutPageClient() {
           </div>
           <p className={styles.methodologyIntro}>
             Every turnkey project follows a disciplined six-stage governance
-            protocol from initial Bill of Quantities to ready-to-occupy handover.
+            protocol from initial design analysis and planning to ready-to-occupy handover.
           </p>
         </div>
 
@@ -583,7 +583,7 @@ export function AboutPageClient() {
           <div className={styles.collageWrap}>
             <figure className={styles.collageMain} data-collage-main="">
               <img
-                src="/assets/img/dept3-interior-1080.webp"
+                src="/images/departments/mep-dining-hall.webp"
                 alt="KBP Shilaj flagship architectural woodworking facility"
                 width={1080}
                 height={720}
@@ -592,7 +592,7 @@ export function AboutPageClient() {
             </figure>
             <figure className={styles.collageInset} data-collage-inset="">
               <img
-                src="/assets/img/in-spring-bedroom-1080.webp"
+                src="/images/departments/millwork-bedroom-joinery.webp"
                 alt="Precision millwork finishing and turnkey installation"
                 width={1080}
                 height={720}

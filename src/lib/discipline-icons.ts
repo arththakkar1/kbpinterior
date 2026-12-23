@@ -1,5 +1,4 @@
 import {
-  Armchair,
   ClipboardCheck,
   Compass,
   Hammer,
@@ -17,7 +16,6 @@ export const DISCIPLINE_ICONS: Record<DepartmentId, LucideIcon> = {
   mep: Zap,
   "carpentry-millwork": Hammer,
   "surface-finishes": Paintbrush,
-  "furniture-furnishings": Armchair,
   "hardware-decor": Wrench,
   "management-handover": ClipboardCheck,
 };

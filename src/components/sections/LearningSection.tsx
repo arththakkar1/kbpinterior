@@ -28,10 +28,10 @@ export function LearningSection() {
           aria-hidden="true"
         >
           <img
-            src="/assets/img/learn-studio-1080.webp"
+            src="/images/departments/workshop-joinery-studio.webp"
             sizes="(max-width: 699px) 360px, (min-width: 900px) 52vw, 100vw"
-            width={1080}
-            height={540}
+            width={1344}
+            height={756}
             alt=""
             decoding="async"
             loading="lazy"

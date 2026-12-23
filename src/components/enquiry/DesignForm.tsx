@@ -30,7 +30,7 @@ export function DesignForm({
   onSubmitted,
 }: DesignFormProps) {
   const [scopes, setScopes] = useState<string[]>([
-    initialScope || "Pre-Construction & BOQ Readiness",
+    initialScope || "Design Analysis & Planning",
   ]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");

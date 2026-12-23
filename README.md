@@ -1,6 +1,6 @@
 # KBP Interior — Architecture, Interior & Design
 
-A Next.js App Router website styled after [https://hpad.co.in/](https://hpad.co.in/) and customized for **KBP Interior**, featuring the KBP Interior branding and logos (`public/assets/logos/kbp-*.png`), PP Fragment typography (`PP Fragment Serif`, `Glare`, `Sans`, `Text`), WebGL drawing-to-photograph hero lens, pinned sideways department and realty chapters, WebGL curved project wall, scroll-driven construction before/after wipes, Web Audio sound engine, and three-mode enquiry sheet.
+A Next.js App Router website styled after [https://hpad.co.in/](https://hpad.co.in/) and customized for **KBP Interior**, featuring the KBP Interior branding and logos (`public/images/logos/kbp-*.png`), PP Fragment typography (`PP Fragment Serif`, `Glare`, `Sans`, `Text`), WebGL drawing-to-photograph hero lens, pinned sideways department and realty chapters, WebGL curved project wall, scroll-driven construction before/after wipes, Web Audio sound engine, and three-mode enquiry sheet.
 
 ## Stack
 

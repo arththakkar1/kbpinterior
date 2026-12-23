@@ -74,7 +74,7 @@ export function TurnkeyForm({
 
   const resolvedScopes =
     scopeMode === "full" || customScopes.length === 0
-      ? ["Full Turnkey Package (01–08)"]
+      ? ["Full Turnkey Package (01–06)"]
       : customScopes;
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -139,7 +139,7 @@ export function TurnkeyForm({
           <span className="label tf-label">01 / Scope of Execution</span>
           <span className="label tf-count">
             {scopeMode === "full" || customScopes.length === 0
-              ? "All 08 stages"
+              ? "All 06 stages"
               : `${String(customScopes.length).padStart(2, "0")} selected`}
           </span>
         </div>
@@ -151,7 +151,7 @@ export function TurnkeyForm({
             aria-pressed={scopeMode === "full"}
             onClick={() => setScopeMode("full")}
           >
-            <span className="label">Full Turnkey (01–07)</span>
+            <span className="label">Full Turnkey (01–06)</span>
           </button>
           <button
             type="button"
@@ -165,10 +165,9 @@ export function TurnkeyForm({
 
         {scopeMode === "full" ? (
           <p className="tf-note">
-            Single-source delivery covering Pre-Construction &amp; BOQ
-            Readiness, Civil &amp; Structural Works, MEP, Workshop Millwork
-            &amp; Hardware, Surface Finishes, Furniture &amp; Furnishings, and
-            Final Handover.
+            Single-source delivery covering Design Analysis &amp; Planning,
+            Civil &amp; Structural Works, MEP, Workshop Fabrication &amp;
+            Hardware, Surface Finishes, and Final Handover.
           </p>
         ) : (
           <fieldset className="tf-matrix">

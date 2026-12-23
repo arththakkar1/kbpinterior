@@ -61,13 +61,13 @@ export default function RootLayout({
         />
         <link
           rel="preload"
-          href="/assets/img/kbp-hero-atrium-colour.webp"
+          href="/images/hero/hero-atrium-colour-1600.webp"
           as="image"
           media="(prefers-reduced-motion: no-preference) and (min-width: 700px)"
         />
         <link
           rel="preload"
-          href="/assets/img/kbp-hero-atrium-lines.webp"
+          href="/images/hero/hero-atrium-lines-1600.webp"
           as="image"
           media="(prefers-reduced-motion: no-preference) and (min-width: 700px)"
         />

@@ -16,7 +16,7 @@ const SECTOR_LINKS = [
 ];
 
 const PRACTICE_LINKS = [
-  { label: "Turnkey Disciplines (01–07)", href: "/#turnkey-scope" },
+  { label: "Turnkey Disciplines (01–06)", href: "/#turnkey-scope" },
   { label: "Before & After Transformations", href: "/#construction" },
   { label: "Leadership & Legacy (1971)", href: "/about#founder" },
   { label: "Six-Stage Delivery Methodology", href: "/about#methodology" },
@@ -87,7 +87,7 @@ export function Footer() {
           <div className={styles.brandCol}>
             <img
               className={styles.brandLogo}
-              src="/assets/logos/kbp-red-white.png"
+              src="/images/logos/kbp-red-white.png"
               alt="KBP Interior"
               width={132}
               height={142}
@@ -106,23 +106,12 @@ export function Footer() {
             <button
               type="button"
               className={styles.ctaPrimary}
-              aria-label="Request a BOQ Review"
+              aria-label="Request a Project Review"
               onClick={() => openEnquiry("turnkey")}
             >
-              <RollText text="Request a BOQ Review" />
+              <RollText text="Request a Project Review" />
               <span aria-hidden="true">↗</span>
             </button>
-            <Link
-              href="/contact"
-              className={styles.ctaSecondary}
-              aria-label="Contact Us"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateRoute("/contact");
-              }}
-            >
-              <RollText text="Contact Us" />
-            </Link>
           </div>
         </div>
 
