@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { readFile, unlink } from "fs/promises";
 import path from "path";
-import { ADMIN_COOKIE_NAME, verifySuperuserToken } from "@/lib/pb";
+import {
+  ADMIN_COOKIE_NAME,
+  deleteMediaFromPB,
+  verifySuperuserToken,
+} from "@/lib/pb";
 
 const MIME_TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
@@ -59,7 +63,14 @@ export async function DELETE(
     const { filename } = await params;
     const safeName = path.basename(filename);
     if (!safeName || safeName !== filename) {
-      return NextResponse.json({ error: "Invalid filename" }, { status: 400 });
+      return NextResponse.json({ error: "Invalid identifier" }, { status: 400 });
+    }
+
+    // PocketBase record IDs have no extension
+    if (!safeName.includes(".")) {
+      const deleted = await deleteMediaFromPB(safeName, token);
+      if (deleted) return NextResponse.json({ ok: true });
+      return NextResponse.json({ error: "Image not found" }, { status: 404 });
     }
 
     const filePath = path.join(getUploadDir(), safeName);

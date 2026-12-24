@@ -14,6 +14,22 @@ export interface SiteContentRecord {
   updated: string;
 }
 
+export interface MediaRecord {
+  id: string;
+  file: string;
+  kind?: string;
+  originalName?: string;
+  created: string;
+  updated: string;
+}
+
+interface MediaChunkRecord {
+  id: string;
+  uploadId: string;
+  chunkIndex: number;
+  chunk: string;
+}
+
 export async function authSuperuser(identity: string, password: string) {
   const res = await fetch(
     `${PB_API_URL}/collections/_superusers/auth-with-password`,
@@ -142,4 +158,157 @@ export async function upsertSiteSection(
     throw new Error(await createRes.text());
   }
   return (await createRes.json()) as SiteContentRecord;
+}
+
+export async function uploadMediaToPB(
+  blob: Blob,
+  filename: string,
+  mimeType: string,
+  kind: "image" | "audio",
+  token: string
+) {
+  const fd = new FormData();
+  fd.append("file", blob, filename);
+  fd.append("kind", kind);
+  fd.append("originalName", filename);
+
+  const res = await fetch(`${PB_API_URL}/collections/media/records`, {
+    method: "POST",
+    headers: { Authorization: token },
+    body: fd,
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    throw new Error(await res.text());
+  }
+
+  const rec = (await res.json()) as MediaRecord;
+  return {
+    id: rec.id,
+    filename: rec.file,
+    originalName: rec.originalName || filename,
+    url: `${PB_API_URL}/files/media/${rec.id}/${rec.file}`,
+    size: blob.size,
+    type: mimeType,
+  };
+}
+
+export async function listMediaFromPB(
+  kind: "image" | "audio",
+  token: string
+) {
+  const filter = encodeURIComponent(`kind="${kind}"`);
+  const res = await fetch(
+    `${PB_API_URL}/collections/media/records?filter=${filter}&sort=-created&perPage=200`,
+    {
+      headers: { Authorization: token },
+      cache: "no-store",
+    }
+  );
+  if (!res.ok) {
+    throw new Error(await res.text());
+  }
+  const json = (await res.json()) as { items?: MediaRecord[] };
+  return (json.items || []).map((rec) => ({
+    id: rec.id,
+    filename: rec.originalName || rec.file,
+    url: `${PB_API_URL}/files/media/${rec.id}/${rec.file}`,
+    size: 0,
+    modifiedAt: rec.updated || rec.created,
+  }));
+}
+
+export async function deleteMediaFromPB(id: string, token: string) {
+  const res = await fetch(`${PB_API_URL}/collections/media/records/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: token },
+    cache: "no-store",
+  });
+  return res.ok;
+}
+
+export async function saveChunkToPB(
+  uploadId: string,
+  chunkIndex: number,
+  chunkBlob: Blob,
+  token: string
+) {
+  const fd = new FormData();
+  fd.append("uploadId", uploadId);
+  fd.append("chunkIndex", String(chunkIndex));
+  fd.append("chunk", chunkBlob, `chunk-${chunkIndex}.bin`);
+
+  const res = await fetch(`${PB_API_URL}/collections/media_chunks/records`, {
+    method: "POST",
+    headers: { Authorization: token },
+    body: fd,
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    throw new Error(await res.text());
+  }
+  return (await res.json()) as MediaChunkRecord;
+}
+
+export async function assembleChunksFromPB(
+  uploadId: string,
+  totalChunks: number,
+  filename: string,
+  mimeType: string,
+  kind: "image" | "audio",
+  token: string
+) {
+  const filter = encodeURIComponent(`uploadId="${uploadId}"`);
+  const listRes = await fetch(
+    `${PB_API_URL}/collections/media_chunks/records?filter=${filter}&sort=chunkIndex&perPage=500`,
+    {
+      headers: { Authorization: token },
+      cache: "no-store",
+    }
+  );
+  if (!listRes.ok) {
+    throw new Error(await listRes.text());
+  }
+  const listJson = (await listRes.json()) as { items?: MediaChunkRecord[] };
+  const chunks = (listJson.items || []).sort(
+    (a, b) => a.chunkIndex - b.chunkIndex
+  );
+
+  try {
+    if (chunks.length < totalChunks) {
+      throw new Error(
+        `Missing uploaded chunks (${chunks.length}/${totalChunks}). Please try again.`
+      );
+    }
+
+    const parts: ArrayBuffer[] = [];
+    for (const c of chunks) {
+      const fRes = await fetch(
+        `${PB_API_URL}/files/media_chunks/${c.id}/${c.chunk}`,
+        {
+          headers: { Authorization: token },
+          cache: "no-store",
+        }
+      );
+      if (!fRes.ok) {
+        throw new Error(`Failed to read chunk ${c.chunkIndex}`);
+      }
+      parts.push(await fRes.arrayBuffer());
+    }
+
+    const combined = new Blob(parts, { type: mimeType });
+    return await uploadMediaToPB(combined, filename, mimeType, kind, token);
+  } finally {
+    await Promise.allSettled(
+      chunks.map((c) =>
+        fetch(`${PB_API_URL}/collections/media_chunks/records/${c.id}`, {
+          method: "DELETE",
+          headers: { Authorization: token },
+          cache: "no-store",
+        })
+      )
+    );
+  }
 }

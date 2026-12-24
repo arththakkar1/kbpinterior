@@ -177,6 +177,7 @@ export function FooterContactEditor({
 }
 
 interface MediaFile {
+  id?: string;
   filename: string;
   url: string;
   size: number;
@@ -219,7 +220,7 @@ export function MediaLibraryEditor({
     setUploadProgress(0);
     try {
       await uploadMediaFile(file, "image", setUploadProgress);
-      onNotify("Image uploaded to Hostinger uploads/");
+      onNotify("Image uploaded to PocketBase storage");
       await loadFiles();
     } catch (err) {
       onNotify(err instanceof Error ? err.message : "Upload failed", true);
@@ -230,13 +231,16 @@ export function MediaLibraryEditor({
     }
   };
 
-  const handleDelete = async (filename: string) => {
+  const handleDelete = async (file: MediaFile) => {
+    const target = file.id || file.filename;
     try {
-      const res = await fetch(`/api/images/${encodeURIComponent(filename)}`, {
+      const res = await fetch(`/api/images/${encodeURIComponent(target)}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Delete failed");
-      setFiles((prev) => prev.filter((f) => f.filename !== filename));
+      setFiles((prev) =>
+        prev.filter((f) => (f.id || f.filename) !== target)
+      );
       onNotify("Deleted image");
     } catch {
       onNotify("Failed to delete image", true);
@@ -253,7 +257,7 @@ export function MediaLibraryEditor({
   return (
     <SectionCard
       title="Uploaded Media Library"
-      description="Images stored inside Hostinger UPLOAD_DIR (./uploads) and served via /api/images/[filename]."
+      description="Images stored persistently in PocketBase (Hostinger) so uploads work on Vercel and survive deployments."
       action={
         <div className="flex items-center gap-2">
           <button
@@ -294,7 +298,7 @@ export function MediaLibraryEditor({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {files.map((file) => (
             <div
-              key={file.filename}
+              key={file.id || file.filename}
               className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950"
             >
               <img
@@ -308,7 +312,9 @@ export function MediaLibraryEditor({
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] text-zinc-500">
-                    {(file.size / 1024).toFixed(1)} KB
+                    {file.size > 0
+                      ? `${(file.size / 1024).toFixed(1)} KB`
+                      : new Date(file.modifiedAt).toLocaleDateString()}
                   </span>
                   <div className="flex items-center gap-1">
                     <button
@@ -328,7 +334,7 @@ export function MediaLibraryEditor({
                     </button>
                     <button
                       type="button"
-                      onClick={() => void handleDelete(file.filename)}
+                      onClick={() => void handleDelete(file)}
                       className="rounded border border-zinc-800 p-1 text-zinc-400 hover:bg-red-500/15 hover:text-red-400"
                       title="Delete"
                     >

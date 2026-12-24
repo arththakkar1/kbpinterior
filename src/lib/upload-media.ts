@@ -58,6 +58,7 @@ export async function uploadMediaFile(
     onProgress?.(20);
     const formData = new FormData();
     formData.append(fieldName, file);
+    formData.append("originalName", file.name);
 
     const res = await fetch(endpoint, {
       method: "POST",
@@ -84,6 +85,7 @@ export async function uploadMediaFile(
     formData.append("chunkIndex", String(chunkIndex));
     formData.append("totalChunks", String(totalChunks));
     formData.append("mimeType", file.type);
+    formData.append("originalName", file.name);
     formData.append("originalSize", String(file.size));
 
     const res = await fetch(endpoint, {

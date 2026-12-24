@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { createWriteStream } from "fs";
-import { mkdir, readFile, rm, stat, writeFile } from "fs/promises";
-import path from "path";
-import { randomUUID } from "crypto";
-import { ADMIN_COOKIE_NAME, verifySuperuserToken } from "@/lib/pb";
+import {
+  ADMIN_COOKIE_NAME,
+  assembleChunksFromPB,
+  saveChunkToPB,
+  uploadMediaToPB,
+  verifySuperuserToken,
+} from "@/lib/pb";
 
 const allowedTypes = new Set([
   "audio/mpeg",
@@ -26,37 +28,17 @@ const extensions: Record<string, string> = {
 
 const UPLOAD_ID_RE = /^[a-zA-Z0-9-]{8,64}$/;
 
-async function assembleChunks(
-  chunkDir: string,
-  totalChunks: number,
-  targetPath: string
-) {
-  await new Promise<void>((resolve, reject) => {
-    const out = createWriteStream(targetPath);
-    out.on("error", reject);
-
-    (async () => {
-      try {
-        for (let i = 0; i < totalChunks; i++) {
-          const chunkPath = path.join(chunkDir, `${i}`);
-          const chunk = await readFile(chunkPath);
-          if (!out.write(chunk)) {
-            await new Promise<void>((r) => out.once("drain", () => r()));
-          }
-        }
-        out.end(() => resolve());
-      } catch (err) {
-        out.destroy();
-        reject(err);
-      }
-    })();
-  });
+async function getAdminToken(): Promise<string | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
+  if (!token) return null;
+  const ok = await verifySuperuserToken(token);
+  return ok ? token : null;
 }
 
 export async function POST(request: Request) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
-  if (!token || !(await verifySuperuserToken(token))) {
+  const token = await getAdminToken();
+  if (!token) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -79,9 +61,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const uploadDirectory =
-      process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
-    await mkdir(uploadDirectory, { recursive: true });
+    const ext = extensions[mimeType] || ".mp3";
+    const rawName = String(formData.get("originalName") || file.name || "");
+    const safeBase = rawName
+      .replace(/\.[^.]+$/, "")
+      .replace(/[^a-zA-Z0-9-_]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60);
+    const storedFilename = `${safeBase || "audio"}${ext}`;
 
     const uploadId = formData.get("uploadId");
     const totalChunksRaw = formData.get("totalChunks");
@@ -114,10 +101,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const chunkDir = path.join(uploadDirectory, ".chunks", uploadId);
-      await mkdir(chunkDir, { recursive: true });
-      const buffer = Buffer.from(await file.arrayBuffer());
-      await writeFile(path.join(chunkDir, `${chunkIndex}`), buffer);
+      await saveChunkToPB(uploadId, chunkIndex, file, token);
 
       if (chunkIndex < totalChunks - 1) {
         return NextResponse.json({
@@ -128,44 +112,29 @@ export async function POST(request: Request) {
         });
       }
 
-      const ext = extensions[mimeType] || ".mp3";
-      const storedName = `audio-${randomUUID()}${ext}`;
-      const targetPath = path.join(uploadDirectory, storedName);
-
-      try {
-        await assembleChunks(chunkDir, totalChunks, targetPath);
-      } finally {
-        await rm(chunkDir, { recursive: true, force: true });
-      }
-
-      const info = await stat(targetPath);
-      return NextResponse.json({
-        url: `/api/audio/${storedName}`,
-        filename: storedName,
-        size: info.size,
-        type: mimeType,
-        done: true,
-      });
+      const uploaded = await assembleChunksFromPB(
+        uploadId,
+        totalChunks,
+        storedFilename,
+        mimeType,
+        "audio",
+        token
+      );
+      return NextResponse.json({ ...uploaded, done: true });
     }
 
-    const ext = extensions[mimeType] || ".mp3";
-    const storedName = `audio-${randomUUID()}${ext}`;
-    const targetPath = path.join(uploadDirectory, storedName);
-
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(targetPath, buffer);
-
-    return NextResponse.json({
-      url: `/api/audio/${storedName}`,
-      filename: storedName,
-      size: file.size,
-      type: mimeType,
-    });
+    const uploaded = await uploadMediaToPB(
+      file,
+      storedFilename,
+      mimeType,
+      "audio",
+      token
+    );
+    return NextResponse.json(uploaded);
   } catch (error) {
     console.error("Audio upload error:", error);
-    return NextResponse.json(
-      { error: "Failed to upload audio" },
-      { status: 500 }
-    );
+    const message =
+      error instanceof Error ? error.message : "Failed to upload audio";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
