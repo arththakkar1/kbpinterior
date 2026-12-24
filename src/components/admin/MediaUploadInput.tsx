@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
+import { uploadMediaFile } from "@/lib/upload-media";
 
 interface MediaUploadInputProps {
   label: string;
@@ -18,6 +19,7 @@ export function MediaUploadInput({
   type = "image",
 }: MediaUploadInputProps) {
   const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -25,27 +27,17 @@ export function MediaUploadInput({
     if (!file) return;
 
     setUploading(true);
+    setProgress(0);
     setError("");
 
     try {
-      const formData = new FormData();
-      formData.append(type === "audio" ? "audio" : "image", file);
-
-      const res = await fetch(type === "audio" ? "/api/audio" : "/api/images", {
-        method: "POST",
-        body: formData,
-      });
-
-      const json = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok || !json.url) {
-        throw new Error(json.error || "Upload failed");
-      }
-
+      const json = await uploadMediaFile(file, type, setProgress);
       onChange(json.url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setUploading(false);
+      setProgress(0);
       e.target.value = "";
     }
   };
@@ -66,7 +58,11 @@ export function MediaUploadInput({
           className="w-full rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-neutral-100 focus:border-neutral-500 focus:outline-none"
         />
         <label className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-2 text-xs font-medium text-neutral-100 hover:bg-neutral-700">
-          {uploading ? "Uploading..." : `Upload ${type === "audio" ? "Audio" : "Image"}`}
+          {uploading
+            ? progress > 0
+              ? `Uploading ${progress}%...`
+              : "Uploading..."
+            : `Upload ${type === "audio" ? "Audio" : "Image"}`}
           <input
             type="file"
             accept={

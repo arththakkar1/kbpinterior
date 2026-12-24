@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent, type ReactNode } from "react";
+import { uploadMediaFile } from "@/lib/upload-media";
 import {
   ArrowDown,
   ArrowUp,
@@ -310,6 +311,7 @@ export function MediaUploadInput({
   compact?: boolean;
 }) {
   const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -317,27 +319,17 @@ export function MediaUploadInput({
     if (!file) return;
 
     setUploading(true);
+    setProgress(0);
     setError("");
 
     try {
-      const formData = new FormData();
-      formData.append(type === "audio" ? "audio" : "image", file);
-
-      const res = await fetch(type === "audio" ? "/api/audio" : "/api/images", {
-        method: "POST",
-        body: formData,
-      });
-
-      const json = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok || !json.url) {
-        throw new Error(json.error || "Upload failed");
-      }
-
+      const json = await uploadMediaFile(file, type, setProgress);
       onChange(json.url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setUploading(false);
+      setProgress(0);
       e.target.value = "";
     }
   };
@@ -364,7 +356,9 @@ export function MediaUploadInput({
             <Upload className="h-3.5 w-3.5" />
           )}
           {uploading
-            ? "Uploading..."
+            ? progress > 0
+              ? `Uploading ${progress}%...`
+              : "Uploading..."
             : `Upload ${type === "audio" ? "Audio" : "Image"}`}
           <input
             type="file"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, RefreshCw, Trash2, Upload } from "lucide-react";
 import type { FooterContactCmsData, SongCmsData } from "@/lib/cms-defaults";
+import { uploadMediaFile } from "@/lib/upload-media";
 import { Field, MediaUploadInput, SectionCard, TextArea } from "../ui";
 
 export function SongEditor({
@@ -190,6 +191,7 @@ export function MediaLibraryEditor({
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
 
   const loadFiles = async () => {
@@ -214,18 +216,16 @@ export function MediaLibraryEditor({
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    setUploadProgress(0);
     try {
-      const fd = new FormData();
-      fd.append("image", file);
-      const res = await fetch("/api/images", { method: "POST", body: fd });
-      const json = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok || !json.url) throw new Error(json.error || "Upload failed");
+      await uploadMediaFile(file, "image", setUploadProgress);
       onNotify("Image uploaded to Hostinger uploads/");
       await loadFiles();
     } catch (err) {
       onNotify(err instanceof Error ? err.message : "Upload failed", true);
     } finally {
       setUploading(false);
+      setUploadProgress(0);
       e.target.value = "";
     }
   };
@@ -265,7 +265,11 @@ export function MediaLibraryEditor({
           </button>
           <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-zinc-950 hover:bg-zinc-200">
             <Upload className="h-3.5 w-3.5" />
-            {uploading ? "Uploading..." : "Upload Image"}
+            {uploading
+              ? uploadProgress > 0
+                ? `Uploading ${uploadProgress}%...`
+                : "Uploading..."
+              : "Upload Image"}
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"

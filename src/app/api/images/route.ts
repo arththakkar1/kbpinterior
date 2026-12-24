@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { mkdir, readdir, stat, writeFile } from "fs/promises";
+import { createWriteStream } from "fs";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
 import { ADMIN_COOKIE_NAME, verifySuperuserToken } from "@/lib/pb";
@@ -22,6 +23,7 @@ const extensions: Record<string, string> = {
 };
 
 const imageExts = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
+const UPLOAD_ID_RE = /^[a-zA-Z0-9-]{8,64}$/;
 
 function getUploadDir() {
   return process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
@@ -32,6 +34,33 @@ async function requireAdmin() {
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   if (!token) return false;
   return verifySuperuserToken(token);
+}
+
+async function assembleChunks(
+  chunkDir: string,
+  totalChunks: number,
+  targetPath: string
+) {
+  await new Promise<void>((resolve, reject) => {
+    const out = createWriteStream(targetPath);
+    out.on("error", reject);
+
+    (async () => {
+      try {
+        for (let i = 0; i < totalChunks; i++) {
+          const chunkPath = path.join(chunkDir, `${i}`);
+          const chunk = await readFile(chunkPath);
+          if (!out.write(chunk)) {
+            await new Promise<void>((r) => out.once("drain", () => r()));
+          }
+        }
+        out.end(() => resolve());
+      } catch (err) {
+        out.destroy();
+        reject(err);
+      }
+    })();
+  });
 }
 
 export async function GET() {
@@ -85,7 +114,8 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!allowedTypes.has(file.type)) {
+    const mimeType = String(formData.get("mimeType") || file.type || "");
+    if (!allowedTypes.has(mimeType)) {
       return NextResponse.json(
         { error: "Only JPG, PNG, WEBP, GIF and SVG images are allowed" },
         { status: 400 }
@@ -95,7 +125,74 @@ export async function POST(request: Request) {
     const uploadDirectory = getUploadDir();
     await mkdir(uploadDirectory, { recursive: true });
 
-    const ext = extensions[file.type] || ".webp";
+    const uploadId = formData.get("uploadId");
+    const totalChunksRaw = formData.get("totalChunks");
+    const chunkIndexRaw = formData.get("chunkIndex");
+
+    // Chunked upload mode (for large files bypassing proxy 413 limits)
+    if (
+      typeof uploadId === "string" &&
+      totalChunksRaw !== null &&
+      chunkIndexRaw !== null
+    ) {
+      if (!UPLOAD_ID_RE.test(uploadId)) {
+        return NextResponse.json(
+          { error: "Invalid upload session ID" },
+          { status: 400 }
+        );
+      }
+
+      const totalChunks = Number(totalChunksRaw);
+      const chunkIndex = Number(chunkIndexRaw);
+      if (
+        !Number.isInteger(totalChunks) ||
+        !Number.isInteger(chunkIndex) ||
+        totalChunks < 1 ||
+        chunkIndex < 0 ||
+        chunkIndex >= totalChunks
+      ) {
+        return NextResponse.json(
+          { error: "Invalid chunk parameters" },
+          { status: 400 }
+        );
+      }
+
+      const chunkDir = path.join(uploadDirectory, ".chunks", uploadId);
+      await mkdir(chunkDir, { recursive: true });
+      const buffer = Buffer.from(await file.arrayBuffer());
+      await writeFile(path.join(chunkDir, `${chunkIndex}`), buffer);
+
+      if (chunkIndex < totalChunks - 1) {
+        return NextResponse.json({
+          ok: true,
+          done: false,
+          chunkIndex,
+          totalChunks,
+        });
+      }
+
+      const ext = extensions[mimeType] || ".webp";
+      const storedName = `${randomUUID()}${ext}`;
+      const targetPath = path.join(uploadDirectory, storedName);
+
+      try {
+        await assembleChunks(chunkDir, totalChunks, targetPath);
+      } finally {
+        await rm(chunkDir, { recursive: true, force: true });
+      }
+
+      const info = await stat(targetPath);
+      return NextResponse.json({
+        url: `/api/images/${storedName}`,
+        filename: storedName,
+        size: info.size,
+        type: mimeType,
+        done: true,
+      });
+    }
+
+    // Standard single-request upload
+    const ext = extensions[mimeType] || ".webp";
     const storedName = `${randomUUID()}${ext}`;
     const targetPath = path.join(uploadDirectory, storedName);
 
@@ -106,7 +203,7 @@ export async function POST(request: Request) {
       url: `/api/images/${storedName}`,
       filename: storedName,
       size: file.size,
-      type: file.type,
+      type: mimeType,
     });
   } catch (error) {
     console.error("Image upload error:", error);

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { mkdir, writeFile } from "fs/promises";
+import { createWriteStream } from "fs";
+import { mkdir, readFile, rm, stat, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
 import { ADMIN_COOKIE_NAME, verifySuperuserToken } from "@/lib/pb";
@@ -23,6 +24,35 @@ const extensions: Record<string, string> = {
   "audio/aac": ".aac",
 };
 
+const UPLOAD_ID_RE = /^[a-zA-Z0-9-]{8,64}$/;
+
+async function assembleChunks(
+  chunkDir: string,
+  totalChunks: number,
+  targetPath: string
+) {
+  await new Promise<void>((resolve, reject) => {
+    const out = createWriteStream(targetPath);
+    out.on("error", reject);
+
+    (async () => {
+      try {
+        for (let i = 0; i < totalChunks; i++) {
+          const chunkPath = path.join(chunkDir, `${i}`);
+          const chunk = await readFile(chunkPath);
+          if (!out.write(chunk)) {
+            await new Promise<void>((r) => out.once("drain", () => r()));
+          }
+        }
+        out.end(() => resolve());
+      } catch (err) {
+        out.destroy();
+        reject(err);
+      }
+    })();
+  });
+}
+
 export async function POST(request: Request) {
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
@@ -41,27 +71,84 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!allowedTypes.has(file.type)) {
+    const mimeType = String(formData.get("mimeType") || file.type || "");
+    if (!allowedTypes.has(mimeType)) {
       return NextResponse.json(
         { error: "Only MP3, WAV, OGG, M4A and AAC audio files are allowed" },
         { status: 400 }
       );
     }
 
-    const maxSize = 20 * 1024 * 1024;
-    if (file.size > maxSize) {
-      return NextResponse.json(
-        { error: "The maximum audio size is 20 MB" },
-        { status: 400 }
-      );
-    }
-
     const uploadDirectory =
       process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
-
     await mkdir(uploadDirectory, { recursive: true });
 
-    const ext = extensions[file.type] || ".mp3";
+    const uploadId = formData.get("uploadId");
+    const totalChunksRaw = formData.get("totalChunks");
+    const chunkIndexRaw = formData.get("chunkIndex");
+
+    if (
+      typeof uploadId === "string" &&
+      totalChunksRaw !== null &&
+      chunkIndexRaw !== null
+    ) {
+      if (!UPLOAD_ID_RE.test(uploadId)) {
+        return NextResponse.json(
+          { error: "Invalid upload session ID" },
+          { status: 400 }
+        );
+      }
+
+      const totalChunks = Number(totalChunksRaw);
+      const chunkIndex = Number(chunkIndexRaw);
+      if (
+        !Number.isInteger(totalChunks) ||
+        !Number.isInteger(chunkIndex) ||
+        totalChunks < 1 ||
+        chunkIndex < 0 ||
+        chunkIndex >= totalChunks
+      ) {
+        return NextResponse.json(
+          { error: "Invalid chunk parameters" },
+          { status: 400 }
+        );
+      }
+
+      const chunkDir = path.join(uploadDirectory, ".chunks", uploadId);
+      await mkdir(chunkDir, { recursive: true });
+      const buffer = Buffer.from(await file.arrayBuffer());
+      await writeFile(path.join(chunkDir, `${chunkIndex}`), buffer);
+
+      if (chunkIndex < totalChunks - 1) {
+        return NextResponse.json({
+          ok: true,
+          done: false,
+          chunkIndex,
+          totalChunks,
+        });
+      }
+
+      const ext = extensions[mimeType] || ".mp3";
+      const storedName = `audio-${randomUUID()}${ext}`;
+      const targetPath = path.join(uploadDirectory, storedName);
+
+      try {
+        await assembleChunks(chunkDir, totalChunks, targetPath);
+      } finally {
+        await rm(chunkDir, { recursive: true, force: true });
+      }
+
+      const info = await stat(targetPath);
+      return NextResponse.json({
+        url: `/api/audio/${storedName}`,
+        filename: storedName,
+        size: info.size,
+        type: mimeType,
+        done: true,
+      });
+    }
+
+    const ext = extensions[mimeType] || ".mp3";
     const storedName = `audio-${randomUUID()}${ext}`;
     const targetPath = path.join(uploadDirectory, storedName);
 
@@ -72,7 +159,7 @@ export async function POST(request: Request) {
       url: `/api/audio/${storedName}`,
       filename: storedName,
       size: file.size,
-      type: file.type,
+      type: mimeType,
     });
   } catch (error) {
     console.error("Audio upload error:", error);
