@@ -92,14 +92,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const maxSize = 5 * 1024 * 1024;
-    if (file.size > maxSize) {
-      return NextResponse.json(
-        { error: "The maximum image size is 5 MB" },
-        { status: 400 }
-      );
-    }
-
     const uploadDirectory = getUploadDir();
     await mkdir(uploadDirectory, { recursive: true });
 
