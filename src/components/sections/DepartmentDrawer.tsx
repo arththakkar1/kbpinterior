@@ -3,19 +3,20 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DEPARTMENTS } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function DepartmentDrawer() {
   const { deptDrawer, closeDeptDrawer, openEnquiry } = useHpad();
+  const { cms } = useCms();
   const dviewRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const heroImgRef = useRef<HTMLImageElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  const dept = DEPARTMENTS.find((d) => d.id === deptDrawer.id) ?? null;
+  const dept = cms.home_departments.find((d) => d.id === deptDrawer.id) ?? null;
 
   useEffect(() => {
     const dview = dviewRef.current;

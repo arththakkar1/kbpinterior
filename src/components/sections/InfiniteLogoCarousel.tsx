@@ -1,5 +1,6 @@
 "use client";
 
+import { useCms } from "@/components/providers/CmsProvider";
 import styles from "./InfiniteLogoCarousel.module.css";
 
 export interface ClientLogo {
@@ -29,10 +30,15 @@ interface InfiniteLogoCarouselProps {
 }
 
 export function InfiniteLogoCarousel({
-  kicker = "Trusted by",
-  heading = "Trusted by leading companies",
-  logos = TOP_CLIENT_LOGOS,
+  kicker,
+  heading,
+  logos,
 }: InfiniteLogoCarouselProps) {
+  const { cms } = useCms();
+  const resolvedKicker = kicker ?? cms.about_page.trustedCompanies.kicker;
+  const resolvedHeading = heading ?? cms.about_page.trustedCompanies.heading;
+  const resolvedLogos = logos ?? cms.home_clients.logos ?? TOP_CLIENT_LOGOS;
+
   return (
     <section
       className={styles.section}
@@ -42,9 +48,9 @@ export function InfiniteLogoCarousel({
       aria-labelledby="trusted-clients-heading"
     >
       <div className={styles.header}>
-        <p className={styles.kicker}>{kicker}</p>
+        <p className={styles.kicker}>{resolvedKicker}</p>
         <h2 id="trusted-clients-heading" className={styles.heading}>
-          {heading}
+          {resolvedHeading}
         </h2>
         <div className={styles.divider} aria-hidden="true" />
       </div>
@@ -52,7 +58,7 @@ export function InfiniteLogoCarousel({
       <div className={styles.viewport}>
         <div className={styles.track}>
           <ul className={styles.group}>
-            {logos.map((logo) => (
+            {resolvedLogos.map((logo) => (
               <li key={logo.id} className={styles.item}>
                 <img
                   src={logo.src}
@@ -67,7 +73,7 @@ export function InfiniteLogoCarousel({
           </ul>
 
           <ul className={styles.group} aria-hidden="true">
-            {logos.map((logo) => (
+            {resolvedLogos.map((logo) => (
               <li key={`${logo.id}-clone`} className={styles.item}>
                 <img
                   src={logo.src}

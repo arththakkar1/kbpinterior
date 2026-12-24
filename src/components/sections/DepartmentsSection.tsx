@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DEPARTMENTS } from "@/lib/site-data";
 import { DISCIPLINE_ICONS } from "@/lib/discipline-icons";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import { HopText } from "@/components/ui/HopText";
@@ -23,6 +23,8 @@ function hexToRgb(hex: string): [number, number, number] | null {
 
 export function DepartmentsSection() {
   const { openDeptDrawer } = useHpad();
+  const { cms } = useCms();
+  const departments = cms.home_departments;
   const runRef = useRef<HTMLElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -43,7 +45,7 @@ export function DepartmentsSection() {
     run.classList.add("is-h");
     const panels = Array.from(track.querySelectorAll<HTMLElement>(".hpanel"));
     const pics = panels.map((p) => p.querySelector<HTMLElement>(".world-img-in"));
-    const cols = DEPARTMENTS.map((d) => hexToRgb(d.paperColor));
+    const cols = departments.map((d) => hexToRgb(d.paperColor));
 
     const n = panels.length;
     const dw = n > 5 ? 0.55 : 0.9;
@@ -205,7 +207,7 @@ export function DepartmentsSection() {
       enterFocus?.scrollTrigger?.kill();
       enterFocus?.kill();
     };
-  }, []);
+  }, [departments]);
 
   return (
     <section
@@ -220,7 +222,7 @@ export function DepartmentsSection() {
       <div ref={pinRef} className="hrun-pin">
         <p className="label dch-kicker">Departments</p>
         <div ref={trackRef} className="hrun-track">
-          {DEPARTMENTS.map((dept, index) => {
+          {departments.map((dept, index) => {
             const Icon =
               DISCIPLINE_ICONS[dept.id] ?? DISCIPLINE_ICONS["space-planning"];
             return (

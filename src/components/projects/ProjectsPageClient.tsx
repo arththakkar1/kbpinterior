@@ -11,6 +11,7 @@ import {
   type ProjectRecord,
   type ProjectSectorId,
 } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { LayoutGrid } from "@/components/ui/layout-grid";
 import styles from "./ProjectsPage.module.css";
@@ -53,7 +54,11 @@ function getUnifiedSpanClass(total: number, idx: number): string {
 
 export function ProjectsPageClient() {
   const router = useRouter();
+  const { cms } = useCms();
   const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
+  const projectsPage = cms.projects_page;
+  const projectsCatalog = cms.projects;
+  const beforeAfterPairs = cms.home_before_after;
 
   const rootRef = useRef<HTMLDivElement>(null);
   const craftStageRef = useRef<HTMLElement>(null);
@@ -85,9 +90,9 @@ export function ProjectsPageClient() {
   };
 
   const filteredProjects = useMemo(() => {
-    if (sectorFilter === "all") return PROJECTS_CATALOG;
-    return PROJECTS_CATALOG.filter((p) => p.sectorId === sectorFilter);
-  }, [sectorFilter]);
+    if (sectorFilter === "all") return projectsCatalog;
+    return projectsCatalog.filter((p) => p.sectorId === sectorFilter);
+  }, [sectorFilter, projectsCatalog]);
 
   // Redirect legacy hash deep-links cleanly to dedicated /projects/[slug] route
   useEffect(() => {
@@ -391,7 +396,7 @@ export function ProjectsPageClient() {
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
-            src="/images/sections/projects-archive-hero-1600.webp"
+            src={projectsPage.hero.image}
             alt=""
             className={styles.heroBgImg}
             data-hero-bg=""
@@ -401,37 +406,33 @@ export function ProjectsPageClient() {
         <div className={styles.heroGridLines} aria-hidden="true" />
 
         <div className={styles.heroMetaBar} data-hero-meta="">
-          <span>KBP Interior · Turnkey Portfolio</span>
-          <span>Ahmedabad &amp; Pan-India · Since 1971</span>
+          <span>{projectsPage.hero.metaLeft}</span>
+          <span>{projectsPage.hero.metaRight}</span>
         </div>
 
         <div className={styles.heroCenter}>
           <div>
             <span className={styles.heroOverline}>
               <span className={styles.heroOverlineMark} aria-hidden="true" />
-              Selected Projects
+              {projectsPage.hero.overline}
             </span>
             <h1 className={styles.heroDisplay}>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  Spaces Shaped
+                  {projectsPage.hero.headlineLine1}
                 </span>
               </span>
               <span className={styles.maskLine}>
                 <span className={styles.maskInner} data-mask-line="">
-                  <em className={styles.heroItalic}>In Matter &amp;</em>{" "}
-                  Light.
+                  <em className={styles.heroItalic}>{projectsPage.hero.headlineLine2Italic}</em>{" "}
+                  {projectsPage.hero.headlineLine2Plain}
                 </span>
               </span>
             </h1>
           </div>
 
           <div className={styles.heroRightCol} data-hero-copy="">
-            <p className={styles.heroSummary}>
-              Private residences, corporate headquarters, hospitality venues,
-              and retail flagships executed from approved plans through
-              workshop millwork and zero-snag handover.
-            </p>
+            <p className={styles.heroSummary}>{projectsPage.hero.summary}</p>
             <div className={styles.heroActions}>
               <a
                 href="#archive"
@@ -455,7 +456,7 @@ export function ProjectsPageClient() {
         </div>
 
         <div className={styles.ledgerStrip} aria-label="Portfolio highlights">
-          {HERO_METRICS.map((item) => (
+          {(projectsPage.hero.metrics || HERO_METRICS).map((item) => (
             <div key={item.label} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
               <span className={styles.ledgerKey}>{item.label}</span>
@@ -477,8 +478,8 @@ export function ProjectsPageClient() {
             {SECTOR_TABS.map((tab) => {
               const count =
                 tab.id === "all"
-                  ? PROJECTS_CATALOG.length
-                  : PROJECTS_CATALOG.filter((p) => p.sectorId === tab.id).length;
+                  ? projectsCatalog.length
+                  : projectsCatalog.filter((p) => p.sectorId === tab.id).length;
 
               return (
                 <button
@@ -554,7 +555,7 @@ export function ProjectsPageClient() {
         aria-label="Site transformation comparison"
       >
         <div className={styles.wiperBox}>
-          {BEFORE_AFTER_PAIRS.map((pair, idx) => {
+          {beforeAfterPairs.map((pair, idx) => {
             const isActive = wiperIdx === idx;
             return (
               <div
@@ -609,18 +610,12 @@ export function ProjectsPageClient() {
         </div>
 
         <div className={styles.craftContent}>
-          <span className={styles.chapterTag}>Before &amp; After</span>
-          <h2 className={styles.craftTitle}>
-            From bare slab to lived-in architecture.
-          </h2>
-          <p className={styles.craftCopy}>
-            Scroll through KBP site studies — tracing bare masonry, concealed
-            MEP infrastructure, and bespoke millwork as they resolve into
-            completed architecture.
-          </p>
+          <span className={styles.chapterTag}>{projectsPage.craftSection.tag}</span>
+          <h2 className={styles.craftTitle}>{projectsPage.craftSection.heading}</h2>
+          <p className={styles.craftCopy}>{projectsPage.craftSection.copy}</p>
 
           <div className={styles.wiperTabs} role="group" aria-label="Select transformation study">
-            {BEFORE_AFTER_PAIRS.map((pair, idx) => (
+            {beforeAfterPairs.map((pair, idx) => (
               <button
                 key={pair.id}
                 type="button"
@@ -628,7 +623,7 @@ export function ProjectsPageClient() {
                 aria-pressed={wiperIdx === idx}
                 onClick={() => jumpToStudy(idx)}
               >
-                0{idx + 1} · {WIPER_LABELS[idx] ?? "Study"}
+                0{idx + 1} · {projectsPage.craftSection.wiperLabels[idx] ?? WIPER_LABELS[idx] ?? "Study"}
               </button>
             ))}
           </div>
@@ -638,23 +633,21 @@ export function ProjectsPageClient() {
             className={styles.linkUnderline}
             onClick={() => openEnquiry("turnkey")}
           >
-            Request a Project Review ↗
+            {projectsPage.craftSection.ctaLabel}
           </button>
         </div>
       </section>
 
       {/* 4. CLOSING BAND */}
       <section className={styles.closingBand} data-theme="paper" data-studio="design">
-        <h2 className={styles.closingTitle}>
-          Ready to build a space that endures?
-        </h2>
+        <h2 className={styles.closingTitle}>{projectsPage.closingBand.title}</h2>
         <div className={styles.closingLinks}>
           <button
             type="button"
             className={styles.linkUnderline}
             onClick={() => openEnquiry("turnkey")}
           >
-            Submit Project Brief ↗
+            {projectsPage.closingBand.ctaLabel}
           </button>
           <Link href="/about" className={styles.linkUnderline}>
             Our Practice &amp; Factories

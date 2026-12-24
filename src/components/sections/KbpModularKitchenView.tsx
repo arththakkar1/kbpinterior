@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useState, type CSSProperties } from "react";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
+import { useCms } from "@/components/providers/CmsProvider";
 import {
-  ALL_KITCHEN_PLATES,
   type KitchenLayoutType,
   type KitchenStylePlate,
   type KitchenSystem,
@@ -19,12 +19,43 @@ import { CollectionQuickViewDrawer } from "@/components/drawers/CollectionQuickV
 import { ProjectLightboxModal } from "@/components/drawers/ProjectLightboxModal";
 
 export function KbpModularKitchenView() {
+  const { cms } = useCms();
   const [selectedSystem, setSelectedSystem] = useState<KitchenSystem | null>(
     null
   );
   const [activeStyleIdx, setActiveStyleIdx] = useState<number | null>(null);
   const [preferredLayout, setPreferredLayout] =
     useState<KitchenLayoutType>("Island");
+
+  const allPlates = useMemo<KitchenStylePlate[]>(() => {
+    const shortMap: Record<KitchenLayoutType, string> = {
+      Island: "ISL",
+      "L-Shape": "LSH",
+      Parallel: "PAR",
+      "U-Shape": "USH",
+      "G-Shape": "GSH",
+    };
+    return cms.modular_kitchen_page.collections.flatMap((system) => {
+      const prefix = shortMap[system.category] || "KBP";
+      return (system.gallery || []).map((imgSrc, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        return {
+          id: `${system.id}-style-${num}`,
+          code: `${prefix}-${num} / ${system.category.toUpperCase()}`,
+          title: `${system.category} Kitchen · Style ${num}`,
+          layoutUsed: system.category,
+          systemName: system.name,
+          footprint: system.footprint,
+          carcassSpec: system.carcassSpec,
+          hardwareSpec: system.hardwareSpec,
+          palette: system.recommendedFinishes,
+          description: system.summary,
+          image: imgSrc,
+          alt: `${system.name} — ${system.category} modular kitchen configuration ${num}`,
+        };
+      });
+    });
+  }, [cms.modular_kitchen_page.collections]);
 
   const scrollToAnchor = useCallback((href: string) => {
     const id = href.replace(/^#/, "");
@@ -66,12 +97,12 @@ export function KbpModularKitchenView() {
   );
 
   const handleSelectStylePlate = useCallback((plate: KitchenStylePlate) => {
-    const idx = ALL_KITCHEN_PLATES.findIndex((p) => p.id === plate.id);
+    const idx = allPlates.findIndex((p) => p.id === plate.id);
     setActiveStyleIdx(idx >= 0 ? idx : 0);
-  }, []);
+  }, [allPlates]);
 
   const activeStylePlate =
-    activeStyleIdx !== null ? ALL_KITCHEN_PLATES[activeStyleIdx] : null;
+    activeStyleIdx !== null ? allPlates[activeStyleIdx] : null;
 
   return (
     <div
@@ -117,13 +148,12 @@ export function KbpModularKitchenView() {
           setActiveStyleIdx((idx) =>
             idx === null
               ? 0
-              : (idx - 1 + ALL_KITCHEN_PLATES.length) %
-                ALL_KITCHEN_PLATES.length
+              : (idx - 1 + allPlates.length) % Math.max(1, allPlates.length)
           )
         }
         onNext={() =>
           setActiveStyleIdx((idx) =>
-            idx === null ? 0 : (idx + 1) % ALL_KITCHEN_PLATES.length
+            idx === null ? 0 : (idx + 1) % Math.max(1, allPlates.length)
           )
         }
         onRequestLayout={handleRequestLayout}

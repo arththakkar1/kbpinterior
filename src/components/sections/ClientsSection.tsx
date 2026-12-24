@@ -11,11 +11,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import {
-  CLIENT_SECTORS,
-  CLIENTS_HEADER,
-  type ClientSector,
-} from "@/lib/site-data";
+import { type ClientSector } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { useRevealScope } from "@/lib/reveal";
 import styles from "./ClientsSection.module.css";
@@ -70,6 +67,9 @@ function positionPopupElement(
 
 export function ClientsSection() {
   const router = useRouter();
+  const { cms } = useCms();
+  const clientsHeader = cms.home_clients.header;
+  const clientSectors = cms.home_clients.sectors;
   const isClient = useIsClient();
   const [preview, setPreview] = useState<PreviewState>({
     open: false,
@@ -268,10 +268,10 @@ export function ClientsSection() {
     >
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.head}>
-          <p className={`label ${styles.kicker} rv`}>{CLIENTS_HEADER.kicker}</p>
-          <MaskedLines text={CLIENTS_HEADER.title} className={`h2 ${styles.title}`} />
+          <p className={`label ${styles.kicker} rv`}>{clientsHeader.kicker}</p>
+          <MaskedLines text={clientsHeader.title} className={`h2 ${styles.title}`} />
           <div className={styles.rule} aria-hidden="true" />
-          <p className={`${styles.lead} rv`}>{CLIENTS_HEADER.subtitle}</p>
+          <p className={`${styles.lead} rv`}>{clientsHeader.subtitle}</p>
         </div>
 
         <ul
@@ -280,7 +280,7 @@ export function ClientsSection() {
             if (inputModeRef.current === "mouse") closePreview();
           }}
         >
-          {CLIENT_SECTORS.map((sector, index) => {
+          {clientSectors.map((sector, index) => {
             const isActive = activeKey === sector.id;
 
             return (

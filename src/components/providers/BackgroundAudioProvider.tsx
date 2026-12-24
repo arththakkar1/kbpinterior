@@ -10,8 +10,10 @@ import {
   type ReactNode,
 } from "react";
 
-const TRACK_SRC = "/assets/audio/arulo-serene-view.mp3";
-const BG_VOLUME = 0.18;
+import { useCms } from "@/components/providers/CmsProvider";
+
+const DEFAULT_TRACK_SRC = "/assets/audio/arulo-serene-view.mp3";
+const DEFAULT_BG_VOLUME = 0.18;
 
 interface BackgroundAudioContextValue {
   /** True only when the <audio> element is genuinely playing and audible. */
@@ -52,6 +54,12 @@ export function BackgroundAudioProvider({
 }: {
   children: ReactNode;
 }) {
+  const { cms } = useCms();
+  const trackSrc = cms.song?.src || DEFAULT_TRACK_SRC;
+  const bgVolume =
+    typeof cms.song?.volume === "number" ? cms.song.volume : DEFAULT_BG_VOLUME;
+  const songEnabled = cms.song?.enabled !== false;
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userMutedRef = useRef(false);
   const blockedRef = useRef(false);
@@ -70,10 +78,10 @@ export function BackgroundAudioProvider({
 
   const play = useCallback(async (): Promise<boolean> => {
     const el = audioRef.current;
-    if (!el || userMutedRef.current) return false;
+    if (!el || userMutedRef.current || !songEnabled) return false;
 
     el.muted = false;
-    el.volume = BG_VOLUME;
+    el.volume = bgVolume;
 
     if (!el.paused && !el.ended) {
       blockedRef.current = false;
@@ -91,7 +99,7 @@ export function BackgroundAudioProvider({
       }
       blockedRef.current = false;
       el.muted = false;
-      el.volume = BG_VOLUME;
+      el.volume = bgVolume;
       clearGestureListenersRef.current?.();
       syncState();
       return true;
@@ -103,7 +111,7 @@ export function BackgroundAudioProvider({
       syncState();
       return false;
     }
-  }, [syncState]);
+  }, [syncState, bgVolume, songEnabled]);
 
   const toggleSound = useCallback(() => {
     const el = audioRef.current;
@@ -130,7 +138,7 @@ export function BackgroundAudioProvider({
     el.loop = true;
     el.preload = "auto";
     el.muted = false;
-    el.volume = BG_VOLUME;
+    el.volume = bgVolume;
 
     const onPlay = () => {
       blockedRef.current = false;
@@ -189,11 +197,11 @@ export function BackgroundAudioProvider({
       el.removeEventListener("ended", onEnded);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [play, syncState]);
+  }, [play, syncState, bgVolume]);
 
   // Autoplay immediately when not muted; if blocked, attach one-time gesture listeners.
   useEffect(() => {
-    if (userMuted) return;
+    if (userMuted || !songEnabled) return;
 
     let cancelled = false;
     let listenersAttached = false;
@@ -244,7 +252,7 @@ export function BackgroundAudioProvider({
       cancelled = true;
       removeGestureListeners();
     };
-  }, [userMuted, play]);
+  }, [userMuted, play, songEnabled]);
 
   const soundLabel = isPlaying
     ? "Sound on"
@@ -266,7 +274,7 @@ export function BackgroundAudioProvider({
       <audio
         ref={audioRef}
         id="kbp-bg-audio"
-        src={TRACK_SRC}
+        src={trackSrc}
         loop
         preload="auto"
         playsInline

@@ -1,9 +1,13 @@
 "use client";
 
+import { useCms } from "@/components/providers/CmsProvider";
 import { ContactForm } from "./ContactForm";
 import styles from "./ContactPage.module.css";
 
 export function ContactPageClient() {
+  const { cms } = useCms();
+  const c = cms.contact_page;
+
   return (
     <section
       className={styles.page}
@@ -15,42 +19,40 @@ export function ContactPageClient() {
         <div>
           <span className={styles.eyebrow}>
             <span className={styles.eyebrowMark} aria-hidden="true" />
-            Contact Us
+            {c.eyebrow}
           </span>
-          <h1 className={styles.title}>Begin a conversation.</h1>
-          <p className={styles.lead}>
-            Share your project brief and sector below. A senior director from
-            our project team will respond directly.
-          </p>
+          <h1 className={styles.title}>{c.title}</h1>
+          <p className={styles.lead}>{c.lead}</p>
 
           <div className={styles.studioMeta}>
             <div className={styles.metaBlock}>
-              <span className={styles.metaLabel}>Office</span>
-              <span className={styles.metaValue}>
-                Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
-                Thaltej, Ahmedabad — 380058
-              </span>
+              <span className={styles.metaLabel}>{c.officeLabel}</span>
+              <span className={styles.metaValue}>{c.address}</span>
             </div>
             <div className={styles.metaBlock}>
-              <span className={styles.metaLabel}>Email</span>
-              {/* TODO: Migrate to a custom domain email (e.g., info@ or projects@kbpinterior.com) */}
+              <span className={styles.metaLabel}>{c.emailLabel}</span>
               <a
-                href="mailto:kbpinteriorprojects@gmail.com"
+                href={`mailto:${c.email}`}
                 className={`${styles.metaValue} ${styles.metaLink}`}
               >
-                kbpinteriorprojects@gmail.com
+                {c.email}
               </a>
             </div>
             <div className={styles.metaBlock}>
-              <span className={styles.metaLabel}>Phone</span>
-              {/* TODO: Replace dummy placeholder with verified business phone number */}
+              <span className={styles.metaLabel}>{c.phoneLabel}</span>
               <a
-                href="tel:+919825000000"
+                href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}
                 className={`${styles.metaValue} ${styles.metaLink}`}
               >
-                +91 98250 00000
+                {c.phone}
               </a>
             </div>
+            {c.hours ? (
+              <div className={styles.metaBlock}>
+                <span className={styles.metaLabel}>Hours</span>
+                <span className={styles.metaValue}>{c.hours}</span>
+              </div>
+            ) : null}
           </div>
         </div>
 

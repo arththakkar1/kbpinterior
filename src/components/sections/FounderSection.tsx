@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRevealScope } from "@/lib/reveal";
+import { useCms } from "@/components/providers/CmsProvider";
 
 export function FounderSection() {
-  const targetStr = "1.4";
+  const { cms } = useCms();
+  const stats = cms.home_stats;
+  const targetStr = stats.number || "1.4";
   const parsedNum = Number(targetStr);
   const isNumeric = Number.isFinite(parsedNum) && targetStr.trim() !== "";
   const [countVal, setCountVal] = useState(targetStr);
@@ -59,11 +62,11 @@ export function FounderSection() {
     >
       <figure className="band-img">
         <img
-          src="/images/sections/stats-courtyard-banner-hd.webp"
+          src={stats.image || "/images/sections/stats-courtyard-banner-hd.webp"}
           sizes="100vw"
           width={2752}
           height={1536}
-          alt="KBP Interior — turnkey studio and custom courtyard craftsmanship."
+          alt={stats.imageAlt || "KBP Interior — turnkey studio and custom courtyard craftsmanship."}
           decoding="async"
           loading="lazy"
         />
@@ -71,11 +74,9 @@ export function FounderSection() {
       <div className="band-words">
         <p className="band-num">
           <span ref={numRef}>{isNumeric ? countVal : targetStr}</span>
-          M+
+          {stats.suffix || "M+"}
         </p>
-        <p className="label rv">
-          Sq. ft. of turnkey interiors delivered since 1971 · Ahmedabad &amp; Pan-India
-        </p>
+        <p className="label rv">{stats.label}</p>
       </div>
     </section>
   );

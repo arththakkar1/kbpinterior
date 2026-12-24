@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
-import { TRADE_DOWNLOADS, type TradeDownloadItem } from "@/data/kitchenData";
+import { useCms } from "@/components/providers/CmsProvider";
+import { type TradeDownloadItem } from "@/data/kitchenData";
 import {
   EditorialReveal,
   HairlineDivider,
 } from "@/components/animations/EditorialMotion";
 
 export function KitchenDownloadsSection() {
+  const { cms } = useCms();
+  const kitchen = cms.modular_kitchen_page;
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
 
   const handleDownload = (doc: TradeDownloadItem) => {
@@ -60,19 +63,18 @@ export function KitchenDownloadsSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <EditorialReveal className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-              05 · TRADE &amp; SPECIFICATIONS
+              {kitchen.downloadsTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414]">
-              Technical documentation for architects &amp; clients.
+              {kitchen.downloadsHeading}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#6E6E6B]">
-              Download verified specification sheets, material maintenance
-              protocols, and pre-installation MEP schedules.
+              {kitchen.downloadsLead}
             </p>
           </EditorialReveal>
 
           <div className="divide-y divide-neutral-200 border-y border-neutral-200 lg:col-span-8">
-            {TRADE_DOWNLOADS.map((doc) => {
+            {kitchen.downloads.map((doc) => {
               const isDownloaded = downloadedId === doc.id;
               return (
                 <button

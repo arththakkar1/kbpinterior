@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BEFORE_AFTER_PAIRS } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { observeReveals } from "@/lib/reveal";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 
@@ -14,6 +14,8 @@ export function ConstructionBeforeAfter({
 }: {
   children?: React.ReactNode;
 }) {
+  const { cms } = useCms();
+  const pairsData = cms.home_before_after;
   const headRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
@@ -142,7 +144,7 @@ export function ConstructionBeforeAfter({
       <div ref={wrapRef} className="ba" data-ba="">
         <div ref={pinRef} className="ba-pin">
           <div className="ba-stage">
-            {BEFORE_AFTER_PAIRS.map((pair, idx) => (
+            {pairsData.map((pair, idx) => (
               <figure
                 key={pair.id}
                 className={`ba-pair ${idx === 0 ? "is-on" : ""}`}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FOOTER_LINKS } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import styles from "./Footer.module.css";
@@ -26,6 +27,8 @@ const PRACTICE_LINKS = [
 export function Footer() {
   const pathname = usePathname();
   const router = useRouter();
+  const { cms } = useCms();
+  const fc = cms.footer_contact;
   const { openEnquiry, scrollToTarget, scrollToTop, showToast } = useHpad();
 
   const handleShare = () => {
@@ -93,12 +96,8 @@ export function Footer() {
               height={142}
             />
             <div>
-              <p className={styles.brandKicker}>
-                KBP Interior Projects · Est. 1971 · Ahmedabad &amp; India
-              </p>
-              <p className={styles.brandHeadline}>
-                Your approved plans. Built to endure.
-              </p>
+              <p className={styles.brandKicker}>{fc.brandKicker}</p>
+              <p className={styles.brandHeadline}>{fc.tagline}</p>
             </div>
           </div>
 
@@ -106,10 +105,10 @@ export function Footer() {
             <button
               type="button"
               className={styles.ctaPrimary}
-              aria-label="Request a Project Review"
+              aria-label={fc.ctaLabel}
               onClick={() => openEnquiry("turnkey")}
             >
-              <RollText text="Request a Project Review" />
+              <RollText text={fc.ctaLabel} />
               <span aria-hidden="true">↗</span>
             </button>
           </div>
@@ -224,25 +223,20 @@ export function Footer() {
           <div>
             <h2 className={styles.colHeading}>04 · Office &amp; Workshops</h2>
             <div className={styles.studioStack}>
-              <p className={styles.studioLine}>
-                Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd,
-                Thaltej, Ahmedabad — 380058
-              </p>
-              <p className={styles.studioLine}>
-                Manufacturing Units: Shilaj Flagship Workshop &amp; Gota Meldi
-                Estate
-              </p>
+              <p className={styles.studioLine}>{fc.address}</p>
+              <p className={styles.studioLine}>{fc.workshopsLine}</p>
               <div className={styles.studioDirect}>
-                {/* TODO: Migrate to a custom domain email (e.g., info@ or projects@kbpinterior.com) */}
                 <a
-                  href="mailto:kbpinteriorprojects@gmail.com"
+                  href={`mailto:${fc.email}`}
                   className={styles.directLink}
                 >
-                  kbpinteriorprojects@gmail.com
+                  {fc.email}
                 </a>
-                {/* TODO: Replace dummy placeholder with verified business phone number */}
-                <a href="tel:+919825000000" className={styles.directLink}>
-                  +91 98250 00000
+                <a
+                  href={`tel:${fc.phone.replace(/[^+\d]/g, "")}`}
+                  className={styles.directLink}
+                >
+                  {fc.phone}
                 </a>
               </div>
             </div>
@@ -251,11 +245,11 @@ export function Footer() {
 
         {/* Bottom Base Row */}
         <div className={styles.baseBar}>
-          <p className="label">© 2026 KBP Interior Projects</p>
+          <p className="label">{fc.copyright}</p>
 
           <div className={styles.baseActions}>
-            <a className={styles.baseAction} href="mailto:kbpinteriorprojects@gmail.com">
-              kbpinteriorprojects@gmail.com
+            <a className={styles.baseAction} href={`mailto:${fc.email}`}>
+              {fc.email}
             </a>
             <button
               className={styles.baseAction}

@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  MATERIAL_SWATCHES,
-  type MaterialSwatch,
-} from "@/data/kitchenData";
+import { useCms } from "@/components/providers/CmsProvider";
+import { type MaterialSwatch } from "@/data/kitchenData";
 import {
   EditorialReveal,
   HairlineDivider,
@@ -15,9 +13,12 @@ import { cn } from "@/lib/utils";
 const ARCH_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function KitchenMaterialsSection() {
-  const [activeSwatch, setActiveSwatch] = useState<MaterialSwatch>(
-    MATERIAL_SWATCHES[0]
-  );
+  const { cms } = useCms();
+  const kitchen = cms.modular_kitchen_page;
+  const swatches = kitchen.materials;
+  const [activeId, setActiveId] = useState<string>(swatches[0]?.id || "");
+  const activeSwatch: MaterialSwatch =
+    swatches.find((s) => s.id === activeId) ?? swatches[0];
 
   return (
     <section
@@ -31,30 +32,29 @@ export function KitchenMaterialsSection() {
         <EditorialReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-              03 · MATERIALS &amp; FINISHES
+              {kitchen.materialsTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414] sm:text-4xl">
-              Tactile permanence across every surface.
+              {kitchen.materialsHeading}
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#6E6E6B]">
-            Select or hover any sample below to inspect macro grain character,
-            kiln durability tolerances, and workshop edge specifications.
+            {kitchen.materialsLead}
           </p>
         </EditorialReveal>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Tactile Swatch List */}
           <div className="divide-y divide-neutral-200 border-y border-neutral-200 lg:col-span-5">
-            {MATERIAL_SWATCHES.map((swatch) => {
+            {swatches.map((swatch) => {
               const isSelected = activeSwatch.id === swatch.id;
               return (
                 <button
                   key={swatch.id}
                   type="button"
-                  onMouseEnter={() => setActiveSwatch(swatch)}
-                  onFocus={() => setActiveSwatch(swatch)}
-                  onClick={() => setActiveSwatch(swatch)}
+                  onMouseEnter={() => setActiveId(swatch.id)}
+                  onFocus={() => setActiveId(swatch.id)}
+                  onClick={() => setActiveId(swatch.id)}
                   className={cn(
                     "group flex w-full items-center justify-between gap-4 py-5 text-left transition-colors",
                     isSelected ? "bg-white px-4 -mx-4 sm:mx-0 sm:px-5" : "hover:bg-white/60"

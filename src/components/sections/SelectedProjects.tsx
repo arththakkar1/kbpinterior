@@ -1,17 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { PROJECTS_CATALOG, SELECTED_PROJECTS } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { CurvedShowcase } from "@/components/sections/CurvedShowcase";
 
 export function SelectedProjects() {
   const router = useRouter();
+  const { cms } = useCms();
   const { navigateToProject } = useHpad();
+
+  const items = cms.home_selected_projects;
 
   return (
     <CurvedShowcase
-      items={SELECTED_PROJECTS.map((p) => ({
+      items={items.map((p) => ({
         id: p.slug,
         name: p.name,
         code: p.code,
@@ -22,7 +25,7 @@ export function SelectedProjects() {
         fx: p.fx,
         href: `/projects/${p.slug}`,
       }))}
-      label="Selected Projects · 01 — 06"
+      label={`Selected Projects · 01 — ${String(items.length).padStart(2, "0")}`}
       sectionId="work"
       chapter="work"
       bed="play"
@@ -35,7 +38,7 @@ export function SelectedProjects() {
         } catch {
           // ignore
         }
-        const matched = PROJECTS_CATALOG.find((c) => c.slug === item.id);
+        const matched = cms.projects.find((c) => c.slug === item.id);
         if (matched) {
           navigateToProject({
             slug: matched.slug,

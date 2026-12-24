@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { KITCHEN_HERO } from "@/data/kitchenData";
+import { useCms } from "@/components/providers/CmsProvider";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -19,6 +19,8 @@ interface KitchenHeroSectionProps {
 const ARCH_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) {
+  const { cms } = useCms();
+  const kitchenHero = cms.modular_kitchen_page.hero;
   const sectionRef = useRef<HTMLElement>(null);
   const bgImgRef = useRef<HTMLImageElement>(null);
 
@@ -63,8 +65,8 @@ export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) 
       <div className="pointer-events-none absolute inset-0">
         <img
           ref={bgImgRef}
-          src={KITCHEN_HERO.image}
-          alt={KITCHEN_HERO.alt}
+          src={kitchenHero.image}
+          alt={kitchenHero.alt}
           loading="eager"
           decoding="async"
           className="h-full w-full object-cover will-change-transform"
@@ -85,7 +87,7 @@ export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) 
               transition={{ duration: 0.7, ease: ARCH_EASE }}
               className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/75"
             >
-              {KITCHEN_HERO.eyebrow}
+              {kitchenHero.eyebrow}
             </motion.p>
 
             <motion.h1
@@ -94,9 +96,9 @@ export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) 
               transition={{ duration: 0.9, delay: 0.1, ease: ARCH_EASE }}
               className="mt-4 max-w-4xl text-4xl font-light tracking-[-0.025em] leading-[1.06] text-white sm:text-5xl md:text-6xl lg:text-[64px]"
             >
-              <span className="block">{KITCHEN_HERO.headlineLine1}</span>
+              <span className="block">{kitchenHero.headlineLine1}</span>
               <span className="block text-white/85">
-                {KITCHEN_HERO.headlineLine2}
+                {kitchenHero.headlineLine2}
               </span>
             </motion.h1>
 
@@ -111,7 +113,7 @@ export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) 
                 onClick={onExploreClick}
                 className="group inline-flex items-center gap-3 border-b border-white/55 pb-2 font-mono text-xs uppercase tracking-[0.16em] text-white transition-colors hover:border-white"
               >
-                <span>{KITCHEN_HERO.ctaLabel}</span>
+                <span>{kitchenHero.ctaLabel}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
               </button>
             </motion.div>
@@ -124,10 +126,10 @@ export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) 
             className="lg:col-span-4 lg:text-right"
           >
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A7E72]">
-              {KITCHEN_HERO.code}
+              {kitchenHero.code}
             </p>
             <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-white/75 lg:ml-auto">
-              {KITCHEN_HERO.subcopy}
+              {kitchenHero.subcopy}
             </p>
           </motion.div>
         </div>

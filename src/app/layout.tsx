@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "motion/react";
+import { CmsProvider } from "@/components/providers/CmsProvider";
 import { BackgroundAudioProvider } from "@/components/providers/BackgroundAudioProvider";
 import { HpadProvider } from "@/components/providers/HpadProvider";
 import { CustomCursor } from "@/components/interactive/CustomCursor";
@@ -74,12 +75,14 @@ export default function RootLayout({
       </head>
       <body>
         <MotionConfig reducedMotion="user">
-          <BackgroundAudioProvider>
-            <HpadProvider>
-              {children}
-              <CustomCursor />
-            </HpadProvider>
-          </BackgroundAudioProvider>
+          <CmsProvider>
+            <BackgroundAudioProvider>
+              <HpadProvider>
+                {children}
+                <CustomCursor />
+              </HpadProvider>
+            </BackgroundAudioProvider>
+          </CmsProvider>
         </MotionConfig>
       </body>
     </html>

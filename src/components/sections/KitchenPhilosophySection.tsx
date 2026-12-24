@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { PHILOSOPHY_INTRO, PHILOSOPHY_TABS } from "@/data/kitchenData";
+import { useCms } from "@/components/providers/CmsProvider";
 import {
   EditorialReveal,
   HairlineDivider,
@@ -12,9 +12,11 @@ import { cn } from "@/lib/utils";
 const ARCH_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function KitchenPhilosophySection() {
-  const [activeId, setActiveId] = useState(PHILOSOPHY_TABS[0].id);
-  const activeTab =
-    PHILOSOPHY_TABS.find((t) => t.id === activeId) ?? PHILOSOPHY_TABS[0];
+  const { cms } = useCms();
+  const intro = cms.modular_kitchen_page.philosophyIntro;
+  const tabs = cms.modular_kitchen_page.philosophyTabs;
+  const [activeId, setActiveId] = useState(tabs[0].id);
+  const activeTab = tabs.find((t) => t.id === activeId) ?? tabs[0];
 
   return (
     <section
@@ -30,13 +32,13 @@ export function KitchenPhilosophySection() {
           <EditorialReveal className="flex flex-col justify-between lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-                {PHILOSOPHY_INTRO.kicker}
+                {intro.kicker}
               </p>
               <h2 className="mt-4 text-3xl font-light tracking-[-0.02em] leading-[1.15] text-[#141414] sm:text-4xl">
-                {PHILOSOPHY_INTRO.heading}
+                {intro.heading}
               </h2>
               <p className="mt-6 text-base leading-relaxed text-[#6E6E6B]">
-                {PHILOSOPHY_INTRO.body}
+                {intro.body}
               </p>
             </div>
 
@@ -79,7 +81,7 @@ export function KitchenPhilosophySection() {
               aria-label="Design Philosophy Styles"
               className="flex flex-wrap border-b border-neutral-200"
             >
-              {PHILOSOPHY_TABS.map((tab) => {
+              {tabs.map((tab) => {
                 const isSelected = tab.id === activeId;
                 return (
                   <button

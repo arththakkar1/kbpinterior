@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useCms } from "@/components/providers/CmsProvider";
 import {
-  KITCHEN_COLLECTIONS,
   type KitchenLayoutType,
   type KitchenSystem,
 } from "@/data/kitchenData";
@@ -32,13 +32,15 @@ const ARCH_EASE = [0.22, 1, 0.36, 1] as const;
 export function KitchenCollectionsSection({
   onSelectSystem,
 }: KitchenCollectionsSectionProps) {
+  const { cms } = useCms();
+  const kitchen = cms.modular_kitchen_page;
   const [filter, setFilter] = useState<"All" | KitchenLayoutType>("All");
   const railRef = useRef<HTMLDivElement>(null);
 
   const visibleSystems =
     filter === "All"
-      ? KITCHEN_COLLECTIONS
-      : KITCHEN_COLLECTIONS.filter((s) => s.category === filter);
+      ? kitchen.collections
+      : kitchen.collections.filter((s) => s.category === filter);
 
   const nudgeRail = (dir: -1 | 1) => {
     const rail = railRef.current;
@@ -62,10 +64,10 @@ export function KitchenCollectionsSection({
         <EditorialReveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-              02 · SIGNATURE KITCHEN SYSTEMS
+              {kitchen.collectionsTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414] sm:text-4xl">
-              Architectural typologies for every plan.
+              {kitchen.collectionsHeading}
             </h2>
           </div>
 

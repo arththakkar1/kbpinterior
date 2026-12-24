@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUp, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { useCms } from "@/components/providers/CmsProvider";
 import {
-  CONSULTATION_INFO,
   KITCHEN_NAV_LINKS,
   type KitchenLayoutType,
 } from "@/data/kitchenData";
@@ -21,10 +21,12 @@ export function KitchenConsultationFooter({
   preferredLayout,
   onAnchorClick,
 }: KitchenConsultationFooterProps) {
+  const { cms } = useCms();
+  const info = cms.modular_kitchen_page.consultation;
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [projectType, setProjectType] = useState(
-    CONSULTATION_INFO.projectTypes[0]
+    info.projectTypes[0] || "New Residence / Villa"
   );
   const [layoutPref, setLayoutPref] =
     useState<KitchenLayoutType>(preferredLayout);
@@ -50,13 +52,13 @@ export function KitchenConsultationFooter({
             <EditorialReveal className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-                  {CONSULTATION_INFO.kicker}
+                  {info.kicker}
                 </p>
                 <h2 className="mt-4 text-3xl font-light tracking-[-0.02em] leading-[1.15] text-[#141414] sm:text-4xl">
-                  {CONSULTATION_INFO.heading}
+                  {info.heading}
                 </h2>
                 <p className="mt-5 text-sm leading-relaxed text-[#6E6E6B]">
-                  {CONSULTATION_INFO.subcopy}
+                  {info.subcopy}
                 </p>
               </div>
 
@@ -66,10 +68,10 @@ export function KitchenConsultationFooter({
                     Experience Showroom
                   </p>
                   <p className="mt-1.5 font-medium text-[#141414]">
-                    {CONSULTATION_INFO.showroomName}
+                    {info.showroomName}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-[#6E6E6B]">
-                    {CONSULTATION_INFO.address}
+                    {info.address}
                   </p>
                 </div>
 
@@ -79,7 +81,7 @@ export function KitchenConsultationFooter({
                       Visiting Hours
                     </p>
                     <p className="mt-1 text-xs text-[#141414]">
-                      {CONSULTATION_INFO.hours}
+                      {info.hours}
                     </p>
                   </div>
                   <div>
@@ -87,16 +89,16 @@ export function KitchenConsultationFooter({
                       Direct Desk
                     </p>
                     <a
-                      href={`mailto:${CONSULTATION_INFO.email}`}
+                      href={`mailto:${info.email}`}
                       className="mt-1 block text-xs text-[#141414] underline decoration-neutral-300 underline-offset-4 hover:decoration-[#141414]"
                     >
-                      {CONSULTATION_INFO.email}
+                      {info.email}
                     </a>
                     <a
-                      href={`tel:${CONSULTATION_INFO.phone.replace(/[^+\d]/g, "")}`}
+                      href={`tel:${info.phone.replace(/[^+\d]/g, "")}`}
                       className="mt-1 block text-xs text-[#141414]"
                     >
-                      {CONSULTATION_INFO.phone}
+                      {info.phone}
                     </a>
                   </div>
                 </div>
@@ -192,7 +194,7 @@ export function KitchenConsultationFooter({
                         onChange={(e) => setProjectType(e.target.value)}
                         className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                       >
-                        {CONSULTATION_INFO.projectTypes.map((type) => (
+                        {info.projectTypes.map((type) => (
                           <option key={type} value={type}>
                             {type}
                           </option>
@@ -215,7 +217,7 @@ export function KitchenConsultationFooter({
                         }
                         className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                       >
-                        {CONSULTATION_INFO.layoutPreferences.map((layout) => (
+                        {info.layoutPreferences.map((layout) => (
                           <option key={layout} value={layout}>
                             {layout}
                           </option>
