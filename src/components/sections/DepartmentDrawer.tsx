@@ -155,14 +155,16 @@ export function DepartmentDrawer() {
         <div className="dview-body">
           <div className="dv-hero">
             <div className="dv-hero-img">
-              <img
-                ref={heroImgRef}
-                src={dept.image}
-                width={dept.imageWidth}
-                height={dept.imageHeight}
-                alt={`${dept.name} at KBP Interior`}
-                decoding="async"
-              />
+              {dept.image ? (
+                <img
+                  ref={heroImgRef}
+                  src={dept.image}
+                  width={dept.imageWidth}
+                  height={dept.imageHeight}
+                  alt={`${dept.name} at KBP Interior`}
+                  decoding="async"
+                />
+              ) : null}
             </div>
             <div className="dv-head wrap">
               <span className="label">{dept.number.split("/")[0].trim()} / KBP INTERIOR</span>
@@ -174,18 +176,20 @@ export function DepartmentDrawer() {
           </div>
 
           <div className="dv-strip wrap">
-            {dept.gallery.map((item) => (
-              <figure key={item.src}>
-                <img
-                  src={item.src}
-                  width={item.width}
-                  height={item.height}
-                  alt={item.alt}
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-            ))}
+            {dept.gallery
+              .filter((item) => Boolean(item.src))
+              .map((item, idx) => (
+                <figure key={`${item.src}-${idx}`}>
+                  <img
+                    src={item.src}
+                    width={item.width}
+                    height={item.height}
+                    alt={item.alt}
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </figure>
+              ))}
           </div>
 
           {dept.scopeItems?.length ? (
@@ -194,8 +198,8 @@ export function DepartmentDrawer() {
                 <h3 className="label dv-scope-title">{dept.scopeTitle}</h3>
               ) : null}
               <ul className="dv-scope-list">
-                {dept.scopeItems.map((item) => (
-                  <li key={item}>{item}</li>
+                {dept.scopeItems.map((item, idx) => (
+                  <li key={`${item}-${idx}`}>{item}</li>
                 ))}
               </ul>
             </div>

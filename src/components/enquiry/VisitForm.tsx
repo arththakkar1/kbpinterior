@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { VISIT_PLACES, type VisitPlaceId } from "@/lib/site-data";
+import { submitInquiry } from "@/lib/submit-inquiry";
 import { RollText } from "@/components/ui/RollText";
 import type { ConfirmationPayload } from "./DesignForm";
 
@@ -30,6 +31,8 @@ export function VisitForm({
   const [guests, setGuests] = useState("2");
   const [minDate, setMinDate] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     setPlace(initialPlace || "studio");
@@ -44,7 +47,7 @@ export function VisitForm({
   const selectedPlace =
     VISIT_PLACES.find((p) => p.value === place) ?? VISIT_PLACES[0];
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const submitter = (e.nativeEvent as SubmitEvent).submitter as
       | HTMLButtonElement
@@ -69,42 +72,56 @@ export function VisitForm({
       return;
     }
 
-    const lines = [
-      `Hello, I would like to visit ${selectedPlace.name}.`,
-      `Preferred day: ${date || "flexible"}`,
-      `Guests: ${guests || "2"}`,
-    ];
-    if (about) lines.push(`About: ${about}`);
-    lines.push("", `Name: ${trimmedName}`, `Phone: ${trimmedPhone}`, "", "Sent from the KBP Interior website");
-    const body = lines.join("\n");
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await submitInquiry({
+        formType: "visit",
+        name: trimmedName,
+        phone: trimmedPhone,
+        subject: `Visit request · ${selectedPlace.name}`,
+        message: `Preferred day: ${date || "flexible"} · Guests: ${guests || "2"}`,
+        details: {
+          place: selectedPlace.name,
+          placeId: place,
+          date: date || "flexible",
+          guests: guests || "2",
+          via,
+          about: about || "",
+        },
+      });
 
-    if (via === "whatsapp" && waNumber) {
-      window.open(
-        `https://wa.me/${waNumber}?text=${encodeURIComponent(body)}`,
-        "_blank",
-        "noopener"
+      if (via === "whatsapp" && waNumber) {
+        const lines = [
+          `Hello, I would like to visit ${selectedPlace.name}.`,
+          `Preferred day: ${date || "flexible"}`,
+          `Guests: ${guests || "2"}`,
+        ];
+        if (about) lines.push(`About: ${about}`);
+        lines.push("", `Name: ${trimmedName}`, `Phone: ${trimmedPhone}`, "", "Sent from the KBP Interior website");
+        window.open(
+          `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`,
+          "_blank",
+          "noopener"
+        );
+        onSubmitted({
+          firstName: trimmedName.split(" ")[0],
+          via: "whatsapp",
+          destinationLabel: selectedPlace.name,
+        });
+      } else {
+        onSubmitted({
+          firstName: trimmedName.split(" ")[0],
+          via: "email",
+          destinationLabel: "us",
+        });
+      }
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : "Could not send visit request. Please try again."
       );
-      onSubmitted({
-        firstName: trimmedName.split(" ")[0],
-        via: "whatsapp",
-        destinationLabel: selectedPlace.name,
-      });
-    } else {
-      const subject = about
-        ? `A visit to ${selectedPlace.name} (${about})`
-        : `A visit to ${selectedPlace.name}`;
-      window.open(
-        `mailto:${selectedPlace.email}?subject=${encodeURIComponent(
-          subject
-        )}&body=${encodeURIComponent(body)}`,
-        "_blank",
-        "noopener"
-      );
-      onSubmitted({
-        firstName: trimmedName.split(" ")[0],
-        via: "email",
-        destinationLabel: "us",
-      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -217,26 +234,34 @@ export function VisitForm({
         </label>
       </div>
 
+      {submitError ? (
+        <p className="err" role="alert" style={{ marginBottom: "12px" }}>
+          {submitError}
+        </p>
+      ) : null}
+
       <div className="form-send">
         {place !== "studio" ? (
           <>
             <button
               className="btn btn-fill"
               type="submit"
+              disabled={submitting}
               data-via="whatsapp"
               data-to="919537418264"
               aria-label="WhatsApp KBP Interior"
             >
-              <RollText text="WhatsApp KBP" />
+              <RollText text={submitting ? "Saving..." : "WhatsApp KBP"} />
             </button>
             <button
               className="btn btn-fill"
               type="submit"
+              disabled={submitting}
               data-via="whatsapp"
               data-to="917984611030"
               aria-label="WhatsApp Nirav"
             >
-              <RollText text="WhatsApp Nirav" />
+              <RollText text={submitting ? "Saving..." : "WhatsApp Nirav"} />
             </button>
           </>
         ) : null}
@@ -244,10 +269,11 @@ export function VisitForm({
         <button
           className={`btn ${place === "studio" ? "btn-fill" : "btn-line"}`}
           type="submit"
+          disabled={submitting}
           data-via="email"
-          aria-label="Email"
+          aria-label="Book visit"
         >
-          <RollText text="Email" />
+          <RollText text={submitting ? "Saving..." : place === "studio" ? "Request Visit" : "Submit"} />
         </button>
       </div>
     </form>

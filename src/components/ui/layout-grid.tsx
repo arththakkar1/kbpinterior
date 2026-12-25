@@ -79,6 +79,14 @@ export const LayoutGrid = ({
 };
 
 const ImageComponent = ({ card }: { card: LayoutGridCard }) => {
+  if (!card.thumbnail) {
+    return (
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full bg-neutral-200"
+      />
+    );
+  }
   return (
     <motion.img
       layoutId={`image-${card.id}-image`}

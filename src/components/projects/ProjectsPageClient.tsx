@@ -238,10 +238,14 @@ export function ProjectsPageClient() {
         Math.min(1, Math.max(0, (w.start + wipeDuration * 0.55) / totalDuration))
       );
 
+      const scrollMultiplier = Math.max(
+        isMobile ? 2.2 : 2.6,
+        pairs.length * (isMobile ? 0.85 : 1.0)
+      );
       const st = ScrollTrigger.create({
         trigger: stage,
         start: "top top",
-        end: () => `+=${Math.round(window.innerHeight * (isMobile ? 2.4 : 2.9))}`,
+        end: () => `+=${Math.round(window.innerHeight * scrollMultiplier)}`,
         pin: true,
         scrub: 0.55,
         animation: tl,
@@ -456,8 +460,8 @@ export function ProjectsPageClient() {
         </div>
 
         <div className={styles.ledgerStrip} aria-label="Portfolio highlights">
-          {(projectsPage.hero.metrics || HERO_METRICS).map((item) => (
-            <div key={item.label} className={styles.ledgerItem} data-ledger-item="">
+          {(projectsPage.hero.metrics || HERO_METRICS).map((item, idx) => (
+            <div key={`${item.label}-${idx}`} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
               <span className={styles.ledgerKey}>{item.label}</span>
             </div>
@@ -547,6 +551,7 @@ export function ProjectsPageClient() {
       </section>
 
       {/* 3. SCROLL-DRIVEN ON-SITE TO HANDOVER CURTAIN */}
+      {beforeAfterPairs.length > 0 ? (
       <section
         ref={craftStageRef}
         className={styles.craftStage}
@@ -559,30 +564,38 @@ export function ProjectsPageClient() {
             const isActive = wiperIdx === idx;
             return (
               <div
-                key={pair.id}
+                key={`${pair.id}-${idx}`}
                 data-ba-study=""
                 className={styles.wiperStudy}
                 aria-hidden={!isActive}
               >
-                <img
-                  src={pair.beforeSrc}
-                  alt={isActive ? pair.beforeAlt : ""}
-                  className={styles.wiperImg}
-                  draggable={false}
-                  loading="eager"
-                />
+                {pair.beforeSrc ? (
+                  <img
+                    src={pair.beforeSrc}
+                    alt={isActive ? pair.beforeAlt : ""}
+                    className={styles.wiperImg}
+                    draggable={false}
+                    loading="eager"
+                  />
+                ) : (
+                  <div className="ba-empty">On site</div>
+                )}
                 <div
                   data-ba-after=""
                   className={styles.wiperAfterLayer}
                   style={{ clipPath: "inset(0 0 0 100%)" }}
                 >
-                  <img
-                    src={pair.afterSrc}
-                    alt={isActive ? pair.afterAlt : ""}
-                    className={styles.wiperImg}
-                    draggable={false}
-                    loading="eager"
-                  />
+                  {pair.afterSrc ? (
+                    <img
+                      src={pair.afterSrc}
+                      alt={isActive ? pair.afterAlt : ""}
+                      className={styles.wiperImg}
+                      draggable={false}
+                      loading="eager"
+                    />
+                  ) : (
+                    <div className="ba-empty">Handed over</div>
+                  )}
                 </div>
                 <div
                   data-ba-divider=""
@@ -617,13 +630,13 @@ export function ProjectsPageClient() {
           <div className={styles.wiperTabs} role="group" aria-label="Select transformation study">
             {beforeAfterPairs.map((pair, idx) => (
               <button
-                key={pair.id}
+                key={`${pair.id}-${idx}`}
                 type="button"
                 className={styles.wiperTabBtn}
                 aria-pressed={wiperIdx === idx}
                 onClick={() => jumpToStudy(idx)}
               >
-                0{idx + 1} · {projectsPage.craftSection.wiperLabels[idx] ?? WIPER_LABELS[idx] ?? "Study"}
+                {String(idx + 1).padStart(2, "0")} · {projectsPage.craftSection.wiperLabels[idx] ?? WIPER_LABELS[idx] ?? `Study ${idx + 1}`}
               </button>
             ))}
           </div>
@@ -637,6 +650,7 @@ export function ProjectsPageClient() {
           </button>
         </div>
       </section>
+      ) : null}
 
       {/* 4. CLOSING BAND */}
       <section className={styles.closingBand} data-theme="paper" data-studio="design">

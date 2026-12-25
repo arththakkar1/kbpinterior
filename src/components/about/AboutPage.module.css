@@ -228,7 +228,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: clamp(16px, 2.5vw, 40px);
   padding-top: clamp(16px, 2.4vh, 24px);
   border-top: 1px solid var(--hair-dark);
@@ -986,7 +986,7 @@
   padding-top: clamp(32px, 5vh, 56px);
   border-top: 1px solid var(--hair-dark);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 28px clamp(20px, 3vw, 44px);
 }
 

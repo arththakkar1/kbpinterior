@@ -37,7 +37,10 @@ export function InfiniteLogoCarousel({
   const { cms } = useCms();
   const resolvedKicker = kicker ?? cms.about_page.trustedCompanies.kicker;
   const resolvedHeading = heading ?? cms.about_page.trustedCompanies.heading;
-  const resolvedLogos = logos ?? cms.home_clients.logos ?? TOP_CLIENT_LOGOS;
+  const resolvedLogos = (logos ?? cms.home_clients.logos ?? TOP_CLIENT_LOGOS).filter(
+    (logo) => Boolean(logo.src)
+  );
+  if (resolvedLogos.length === 0) return null;
 
   return (
     <section
@@ -58,8 +61,8 @@ export function InfiniteLogoCarousel({
       <div className={styles.viewport}>
         <div className={styles.track}>
           <ul className={styles.group}>
-            {resolvedLogos.map((logo) => (
-              <li key={logo.id} className={styles.item}>
+            {resolvedLogos.map((logo, idx) => (
+              <li key={`${logo.id}-${idx}`} className={styles.item}>
                 <img
                   src={logo.src}
                   alt={logo.name}
@@ -73,8 +76,8 @@ export function InfiniteLogoCarousel({
           </ul>
 
           <ul className={styles.group} aria-hidden="true">
-            {resolvedLogos.map((logo) => (
-              <li key={`${logo.id}-clone`} className={styles.item}>
+            {resolvedLogos.map((logo, idx) => (
+              <li key={`${logo.id}-clone-${idx}`} className={styles.item}>
                 <img
                   src={logo.src}
                   alt=""

@@ -23,6 +23,8 @@ interface AdminContextValue {
   saving: boolean;
   toast: { msg: string; error?: boolean } | null;
   theme: AdminTheme;
+  newInquiriesCount: number;
+  setNewInquiriesCount: (count: number) => void;
   toggleTheme: () => void;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -51,6 +53,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     null
   );
   const [theme, setTheme] = useState<AdminTheme>("dark");
+  const [newInquiriesCount, setNewInquiriesCount] = useState(0);
 
   useEffect(() => {
     try {
@@ -96,6 +99,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       setAuthenticated(true);
       setSections(json.sections || CMS_DEFAULTS);
       setDirtyKeys(new Set());
+      fetch("/api/admin/inquiries?status=new", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { items?: unknown[] } | null) => {
+          if (data?.items) setNewInquiriesCount(data.items.length);
+        })
+        .catch(() => {});
     } catch {
       setAuthenticated(false);
     }
@@ -123,6 +132,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     await fetch("/api/admin/logout", { method: "POST" });
     setAuthenticated(false);
     setDirtyKeys(new Set());
+    setNewInquiriesCount(0);
   }, []);
 
   const updateKey = useCallback(
@@ -204,6 +214,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         saving,
         toast,
         theme,
+        newInquiriesCount,
+        setNewInquiriesCount,
         toggleTheme,
         login,
         logout,

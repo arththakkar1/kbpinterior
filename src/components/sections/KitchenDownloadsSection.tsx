@@ -74,11 +74,11 @@ export function KitchenDownloadsSection() {
           </EditorialReveal>
 
           <div className="divide-y divide-neutral-200 border-y border-neutral-200 lg:col-span-8">
-            {kitchen.downloads.map((doc) => {
+            {kitchen.downloads.map((doc, idx) => {
               const isDownloaded = downloadedId === doc.id;
               return (
                 <button
-                  key={doc.id}
+                  key={`${doc.id}-${idx}`}
                   type="button"
                   onClick={() => handleDownload(doc)}
                   className="group flex w-full flex-col justify-between gap-4 py-6 text-left transition-colors hover:bg-white/70 sm:flex-row sm:items-center sm:px-4"

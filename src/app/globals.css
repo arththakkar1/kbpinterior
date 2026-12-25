@@ -2401,6 +2401,12 @@ html.entered .enter {
   padding: var(--hd-h) var(--gut) 3vh;
 }
 
+.ba-stage-viewport {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .ba-stage {
   position: relative;
   height: min(74vh, 74svh);
@@ -2436,6 +2442,20 @@ html.entered .enter {
 
 .ba-after {
   clip-path: inset(100% 0 0 0);
+}
+
+.ba-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d9d0c8 0%, #c8beb4 100%);
+  color: rgba(20, 20, 22, 0.45);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .ba-edge {
@@ -2479,12 +2499,25 @@ html.entered .enter {
 }
 
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .ba:not(.no-pin) .ba-stage-viewport {
+    --ba-gap: clamp(14px, 1.8vw, 28px);
+    width: min(100%, calc((100svh - var(--hd-h) - 150px) * 2.25 + 2 * var(--ba-gap)));
+    overflow: hidden;
+    padding-bottom: 56px;
+    margin-bottom: -56px;
+  }
+  .ba:not(.no-pin) .ba-stage-viewport.is-one {
+    width: min(100%, calc((100svh - var(--hd-h) - 150px) * 0.75));
+  }
+  .ba:not(.no-pin) .ba-stage-viewport.is-two {
+    width: min(100%, calc((100svh - var(--hd-h) - 150px) * 1.5 + var(--ba-gap)));
+  }
   .ba:not(.no-pin) .ba-stage {
     --ba-gap: clamp(14px, 1.8vw, 28px);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--ba-gap);
-    width: min(100%, calc((100svh - var(--hd-h) - 150px) * 2.25 + 2 * var(--ba-gap)));
+    width: 100%;
     height: auto;
     aspect-ratio: auto;
     max-width: none;
@@ -2492,6 +2525,23 @@ html.entered .enter {
     border-radius: 0;
     background: none;
     box-shadow: none;
+  }
+  .ba:not(.no-pin) .ba-stage-viewport.is-one .ba-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ba:not(.no-pin) .ba-stage-viewport.is-two .ba-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ba:not(.no-pin) .ba-stage.is-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--ba-gap);
+    width: 100%;
+    will-change: transform;
+  }
+  .ba:not(.no-pin) .ba-stage.is-rail .ba-pair {
+    flex: 0 0 calc((100% - 2 * var(--ba-gap)) / 3);
+    min-width: 0;
   }
   .ba:not(.no-pin) .ba-pair {
     position: relative;
@@ -2518,15 +2568,16 @@ html.entered .enter {
 }
 
 .no-pin .ba-pin { height: auto; padding: 30px var(--gut); }
+.no-pin .ba-stage-viewport { width: 100%; }
 .no-pin .ba-pair { position: relative; opacity: 1; }
 .no-pin .ba-frame { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .no-pin .ba-before, .no-pin .ba-after { position: relative; aspect-ratio: 3 / 4; clip-path: none; }
-.no-pin .ba-stage { display: grid; gap: 6px; width: min(100%, 1500px); height: auto; aspect-ratio: auto; max-width: 100%; max-height: none; overflow: visible; background: none; box-shadow: none; }
+.no-pin .ba-stage { display: grid; gap: 16px; width: min(100%, 1500px); height: auto; aspect-ratio: auto; max-width: 100%; max-height: none; overflow: visible; background: none; box-shadow: none; }
 .no-pin .ba-edge, .no-pin .ba-caps { display: none; }
 .no-pin .ba-cap { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; justify-items: center; padding: 10px 0 16px; }
 .no-pin .ba-cap-after { opacity: 1; }
 @media (min-width: 900px) {
-  .no-pin .ba-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 28px); }
+  .no-pin .ba-stage { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(14px, 1.8vw, 28px); }
 }
 @media (max-width: 699px) {
   .ba-stage { height: auto; width: 92vw; max-height: 70svh; }

@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUp, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { useCms } from "@/components/providers/CmsProvider";
+import { submitInquiry } from "@/lib/submit-inquiry";
 import {
   KITCHEN_NAV_LINKS,
   type KitchenLayoutType,
@@ -30,15 +31,44 @@ export function KitchenConsultationFooter({
   );
   const [layoutPref, setLayoutPref] =
     useState<KitchenLayoutType>(preferredLayout);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     setLayoutPref(preferredLayout);
   }, [preferredLayout]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    const trimmedContact = contact.trim();
+    const isEmail = trimmedContact.includes("@");
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      await submitInquiry({
+        formType: "kitchen",
+        name: name.trim(),
+        email: isEmail ? trimmedContact : "",
+        phone: isEmail ? "" : trimmedContact,
+        subject: `${layoutPref} · ${projectType}`,
+        message: `Project type: ${projectType} · Layout preference: ${layoutPref}`,
+        details: {
+          contact: trimmedContact,
+          projectType,
+          layoutPref,
+        },
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Could not submit consultation request. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -226,12 +256,19 @@ export function KitchenConsultationFooter({
                     </div>
                   </div>
 
+                  {submitError ? (
+                    <p role="alert" className="text-xs text-red-600">
+                      {submitError}
+                    </p>
+                  ) : null}
+
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] text-[#FAF9F6] transition-opacity hover:opacity-90 sm:w-auto sm:px-10"
+                      disabled={submitting}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] text-[#FAF9F6] transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto sm:px-10"
                     >
-                      Request Consultation
+                      {submitting ? "Submitting..." : "Request Consultation"}
                       <ArrowUpRight className="h-4 w-4" />
                     </button>
                   </div>

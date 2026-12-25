@@ -6,6 +6,42 @@ export const PB_API_URL = (
 
 export const ADMIN_COOKIE_NAME = "pb_admin_token";
 
+export type InquiryFormType =
+  | "contact"
+  | "design"
+  | "turnkey"
+  | "visit"
+  | "kitchen";
+
+export type InquiryStatus = "new" | "contacted" | "closed";
+
+export interface InquiryRecord {
+  id: string;
+  formType: InquiryFormType;
+  status: InquiryStatus;
+  name: string;
+  email?: string;
+  phone?: string;
+  city?: string;
+  subject?: string;
+  message?: string;
+  sourcePage?: string;
+  submittedAt: string;
+  details?: Record<string, unknown>;
+}
+
+export interface CreateInquiryInput {
+  formType: InquiryFormType;
+  name: string;
+  email?: string;
+  phone?: string;
+  city?: string;
+  subject?: string;
+  message?: string;
+  sourcePage?: string;
+  details?: Record<string, unknown>;
+}
+
 export interface SiteContentRecord {
   id: string;
   key: string;
@@ -314,4 +350,112 @@ export async function assembleChunksFromPB(
       )
     );
   }
+}
+
+export async function createInquiryInPB(input: CreateInquiryInput) {
+  const payload = {
+    formType: input.formType,
+    status: "new" as InquiryStatus,
+    name: input.name,
+    email: input.email || "",
+    phone: input.phone || "",
+    city: input.city || "",
+    subject: input.subject || "",
+    message: input.message || "",
+    sourcePage: input.sourcePage || "",
+    submittedAt: new Date().toISOString(),
+    details: input.details || {},
+  };
+
+  const res = await fetch(`${PB_API_URL}/collections/inquiries/records`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    throw new Error(await res.text());
+  }
+  return (await res.json()) as InquiryRecord;
+}
+
+export async function listInquiriesFromPB(
+  token: string,
+  filters?: { formType?: string; status?: string }
+) {
+  const clauses: string[] = [];
+  if (
+    filters?.formType &&
+    ["contact", "design", "turnkey", "visit", "kitchen"].includes(
+      filters.formType
+    )
+  ) {
+    clauses.push(`formType="${filters.formType}"`);
+  }
+  if (
+    filters?.status &&
+    ["new", "contacted", "closed"].includes(filters.status)
+  ) {
+    clauses.push(`status="${filters.status}"`);
+  }
+
+  const params = new URLSearchParams({
+    perPage: "500",
+    sort: "-submittedAt",
+  });
+  if (clauses.length > 0) {
+    params.set("filter", clauses.join(" && "));
+  }
+
+  const res = await fetch(
+    `${PB_API_URL}/collections/inquiries/records?${params.toString()}`,
+    {
+      headers: { Authorization: token },
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error(await res.text());
+  }
+  const json = (await res.json()) as { items?: InquiryRecord[] };
+  return json.items || [];
+}
+
+export async function updateInquiryStatusInPB(
+  id: string,
+  status: InquiryStatus,
+  token: string
+) {
+  const res = await fetch(
+    `${PB_API_URL}/collections/inquiries/records/${encodeURIComponent(id)}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: token,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ status }),
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    if (res.status === 404) return null;
+    throw new Error(await res.text());
+  }
+  return (await res.json()) as InquiryRecord;
+}
+
+export async function deleteInquiryFromPB(id: string, token: string) {
+  const res = await fetch(
+    `${PB_API_URL}/collections/inquiries/records/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+      headers: { Authorization: token },
+      cache: "no-store",
+    }
+  );
+  return res.ok;
 }

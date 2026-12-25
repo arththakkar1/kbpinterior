@@ -229,13 +229,14 @@ export function AboutPageClient() {
           "-=0.4"
         );
 
-      // 2. Crisp light reveals (triggered early at 90% viewport, no blur traps)
+      // 2. Crisp light reveals (clearProps ensures dynamically added items stay visible)
       gsap.from("[data-founder-item]", {
         opacity: 0,
         y: 16,
         duration: 0.5,
         stagger: 0.08,
         ease: "power2.out",
+        clearProps: "opacity,transform",
         scrollTrigger: { trigger: "[data-founder-section]", start: "top 90%", once: true },
       });
 
@@ -245,6 +246,7 @@ export function AboutPageClient() {
         duration: 0.45,
         stagger: 0.07,
         ease: "power2.out",
+        clearProps: "opacity,transform",
         scrollTrigger: { trigger: "[data-pillars-block]", start: "top 90%", once: true },
       });
 
@@ -254,6 +256,7 @@ export function AboutPageClient() {
         duration: 0.45,
         stagger: 0.05,
         ease: "power2.out",
+        clearProps: "opacity,transform",
         scrollTrigger: { trigger: "[data-methodology-section]", start: "top 90%", once: true },
       });
 
@@ -263,6 +266,7 @@ export function AboutPageClient() {
         duration: 0.55,
         stagger: 0.08,
         ease: "power2.out",
+        clearProps: "opacity,transform",
         scrollTrigger: { trigger: "[data-factories-section]", start: "top 90%", once: true },
       });
     }, root);
@@ -342,8 +346,8 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.ledgerStrip} aria-label="Practice metrics">
-          {(about.hero.metrics || LEDGER_METRICS).map((item) => (
-            <div key={item.label} className={styles.ledgerItem} data-ledger-item="">
+          {(about.hero.metrics || LEDGER_METRICS).map((item, idx) => (
+            <div key={`${item.label}-${idx}`} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
               <span className={styles.ledgerKey}>{item.label}</span>
             </div>
@@ -359,16 +363,18 @@ export function AboutPageClient() {
         data-legacy-section=""
       >
         <div className={styles.legacyMediaCol}>
-          {chapters.map((chap, idx) => (
-            <img
-              key={`${chap.tab}-${idx}`}
-              src={chap.src}
-              alt={chap.alt}
-              className={styles.legacyLayer}
-              data-active={idx === safeChapter}
-              loading="lazy"
-            />
-          ))}
+          {chapters.map((chap, idx) =>
+            chap.src ? (
+              <img
+                key={`${chap.tab}-${idx}`}
+                src={chap.src}
+                alt={chap.alt}
+                className={styles.legacyLayer}
+                data-active={idx === safeChapter}
+                loading="lazy"
+              />
+            ) : null
+          )}
         </div>
 
         <div className={styles.legacyContentCol}>
@@ -416,7 +422,7 @@ export function AboutPageClient() {
               </p>
             </div>
             <span className={styles.legacyCounter}>
-              0{safeChapter + 1} / 0{chapters.length}
+              {String(safeChapter + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
             </span>
           </div>
         </div>
@@ -463,8 +469,8 @@ export function AboutPageClient() {
         <div className={styles.pillarsBlock} data-pillars-block="">
           <span className={styles.chapterTag}>{about.founder.pillarsTag}</span>
           <div className={styles.pillarRule} />
-          {(about.founder.pillars || LEADERSHIP_PILLARS).map((pillar) => (
-            <div key={pillar.title}>
+          {(about.founder.pillars || LEADERSHIP_PILLARS).map((pillar, idx) => (
+            <div key={`${pillar.title}-${idx}`}>
               <div className={styles.pillarItem} data-pillar-item="">
                 <span className={styles.pillarIndex}>{pillar.num}</span>
                 <h3 className={styles.pillarTitle}>{pillar.title}</h3>
@@ -498,19 +504,21 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.sectorsGrid}>
-          {(about.sectorsSection.cards || SECTOR_CARDS).map((card) => (
+          {(about.sectorsSection.cards || SECTOR_CARDS).map((card, idx) => (
             <Link
-              key={card.id}
+              key={`${card.id}-${idx}`}
               href={`/projects?sector=${card.sector}#archive`}
               className={styles.sectorCard}
             >
-              <img
-                src={card.image}
-                alt={card.alt}
-                className={styles.sectorCardImg}
-                loading="lazy"
-                decoding="async"
-              />
+              {card.image ? (
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  className={styles.sectorCardImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : null}
               <div className={styles.sectorCardScrim} aria-hidden="true" />
               <div className={styles.sectorCardBody}>
                 <span className={styles.sectorCardCode}>{card.code}</span>
@@ -538,9 +546,9 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.stagesGrid}>
-          {(about.methodology.stages || DELIVERY_STAGES).map((stage) => (
+          {(about.methodology.stages || DELIVERY_STAGES).map((stage, idx) => (
             <article
-              key={stage.num}
+              key={`${stage.num}-${idx}`}
               className={styles.stageCell}
               data-stage-cell=""
             >
@@ -592,8 +600,8 @@ export function AboutPageClient() {
             <p className={styles.factoriesCopy}>{about.manufacturing.paragraph2}</p>
 
             <div className={styles.specLedger}>
-              {(about.manufacturing.specs || FACTORY_SPECS).map((spec) => (
-                <div key={spec.key} className={styles.specRow}>
+              {(about.manufacturing.specs || FACTORY_SPECS).map((spec, idx) => (
+                <div key={`${spec.key}-${idx}`} className={styles.specRow}>
                   <span className={styles.specKey}>{spec.key}</span>
                   <span className={styles.specVal}>{spec.val}</span>
                 </div>
@@ -603,8 +611,8 @@ export function AboutPageClient() {
         </div>
 
         <div className={styles.locationsGrid} aria-label="Offices and factory addresses">
-          {about.manufacturing.locations.map((loc) => (
-            <div key={loc.title} className={styles.locationCol}>
+          {about.manufacturing.locations.map((loc, idx) => (
+            <div key={`${loc.title}-${idx}`} className={styles.locationCol}>
               <h3 className={styles.locationTitle}>{loc.title}</h3>
               <p className={styles.locationCopy}>{loc.copy}</p>
             </div>

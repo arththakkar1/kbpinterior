@@ -35,7 +35,8 @@ export function ConstructionBeforeAfter({
     }
 
     const pairs = Array.from(wrap.querySelectorAll<HTMLElement>(".ba-pair"));
-    if (pairs.length === 0) {
+    const stage = wrap.querySelector<HTMLElement>(".ba-stage");
+    if (pairs.length === 0 || !stage) {
       return () => {
         cleanHeadReveal();
         cleanWrapReveal();
@@ -49,6 +50,7 @@ export function ConstructionBeforeAfter({
         cleanWrapReveal();
       };
     }
+    wrap.classList.remove("no-pin");
 
     const mm = gsap.matchMedia();
     const WIDE = "(min-width: 900px) and (min-aspect-ratio: 1/1)";
@@ -56,8 +58,21 @@ export function ConstructionBeforeAfter({
 
     mm.add({ wide: WIDE, narrow: `not all and ${WIDE}` }, (ctx) => {
       const wide = Boolean(ctx.conditions?.wide);
+      const isRail = wide && pairs.length > 3;
       const step = wide ? 1.15 : 1.5;
       const tl = gsap.timeline({ defaults: { ease: "none" } });
+
+      gsap.set(stage, { x: 0 });
+      pairs.forEach((p, idx) => {
+        gsap.set(p, { opacity: wide ? 1 : idx === 0 ? 1 : 0 });
+      });
+
+      const computeRailX = (index: number) => {
+        if (!isRail || index < 3) return 0;
+        const firstRect = pairs[0].getBoundingClientRect();
+        const targetRect = pairs[index - 2].getBoundingClientRect();
+        return -(targetRect.left - firstRect.left);
+      };
 
       pairs.forEach((pair, i) => {
         const after = pair.querySelector<HTMLElement>(".ba-after");
@@ -70,6 +85,16 @@ export function ConstructionBeforeAfter({
             pair,
             { opacity: 1, duration: 0.25 },
             t0 - 0.25
+          );
+        } else if (isRail && i >= 3) {
+          tl.to(
+            stage,
+            {
+              x: () => computeRailX(i),
+              duration: 0.38,
+              ease: "power2.inOut",
+            },
+            t0 - 0.35
           );
         }
         tl.set(edge, { opacity: 1 }, t0 + 0.05)
@@ -84,10 +109,15 @@ export function ConstructionBeforeAfter({
 
       tl.to({}, { duration: 0.5 });
 
+      const scrollMultiplier = Math.max(
+        wide ? 2.4 : 2.8,
+        pairs.length * (wide ? 0.9 : 1.15)
+      );
+
       const st = ScrollTrigger.create({
         trigger: wrap,
         start: "top top",
-        end: () => `+=${Math.round(window.innerHeight * (wide ? 2.6 : 3.4))}`,
+        end: () => `+=${Math.round(window.innerHeight * scrollMultiplier)}`,
         pin,
         scrub: 0.5,
         animation: tl,
@@ -114,6 +144,7 @@ export function ConstructionBeforeAfter({
       return () => {
         st.kill();
         tl.kill();
+        gsap.set(stage, { clearProps: "transform" });
         pairs.forEach((p) => p.classList.remove("is-after"));
         caps.classList.remove("is-after");
         phase = undefined;
@@ -126,6 +157,14 @@ export function ConstructionBeforeAfter({
       mm.revert();
     };
   }, [pairsData]);
+
+  const isRail = pairsData.length > 3;
+  const countClass =
+    pairsData.length === 1
+      ? "is-one"
+      : pairsData.length === 2
+        ? "is-two"
+        : "";
 
   return (
     <section
@@ -150,51 +189,63 @@ export function ConstructionBeforeAfter({
         </p>
       </div>
 
-      <div ref={wrapRef} className="ba" data-ba="">
-        <div ref={pinRef} className="ba-pin">
-          <div className="ba-stage">
-            {pairsData.map((pair, idx) => (
-              <figure
-                key={pair.id}
-                className={`ba-pair ${idx === 0 ? "is-on" : ""}`}
-              >
-                <div className="ba-frame">
-                  <div className="ba-before">
-                    <img
-                      src={pair.beforeSrc}
-                      width={960}
-                      height={1280}
-                      alt={pair.beforeAlt}
-                      decoding="async"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="ba-after">
-                    <img
-                      src={pair.afterSrc}
-                      width={1080}
-                      height={1920}
-                      alt={pair.afterAlt}
-                      decoding="async"
-                      loading="lazy"
-                    />
-                  </div>
-                  <i className="ba-edge" aria-hidden="true" />
-                </div>
-                <figcaption className="ba-cap label rv">
-                  <span className="ba-cap-before">On site</span>
-                  <span className="ba-cap-after">Handed over</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+      {pairsData.length > 0 ? (
+        <div ref={wrapRef} className="ba" data-ba="">
+          <div ref={pinRef} className="ba-pin">
+            <div className={`ba-stage-viewport ${countClass}`}>
+              <div className={`ba-stage ${isRail ? "is-rail" : ""}`}>
+                {pairsData.map((pair, idx) => (
+                  <figure
+                    key={`${pair.id}-${idx}`}
+                    className={`ba-pair ${idx === 0 ? "is-on" : ""}`}
+                  >
+                    <div className="ba-frame">
+                      <div className="ba-before">
+                        {pair.beforeSrc ? (
+                          <img
+                            src={pair.beforeSrc}
+                            width={960}
+                            height={1280}
+                            alt={pair.beforeAlt}
+                            decoding="async"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="ba-empty">On site</div>
+                        )}
+                      </div>
+                      <div className="ba-after">
+                        {pair.afterSrc ? (
+                          <img
+                            src={pair.afterSrc}
+                            width={1080}
+                            height={1920}
+                            alt={pair.afterAlt}
+                            decoding="async"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="ba-empty">Handed over</div>
+                        )}
+                      </div>
+                      <i className="ba-edge" aria-hidden="true" />
+                    </div>
+                    <figcaption className="ba-cap label rv">
+                      <span className="ba-cap-before">On site</span>
+                      <span className="ba-cap-after">Handed over</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
 
-          <p ref={capsRef} className="ba-caps label">
-            <span className="ba-cap-before">On site</span>
-            <span className="ba-cap-after">Handed over</span>
-          </p>
+            <p ref={capsRef} className="ba-caps label">
+              <span className="ba-cap-before">On site</span>
+              <span className="ba-cap-after">Handed over</span>
+            </p>
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {children}
     </section>

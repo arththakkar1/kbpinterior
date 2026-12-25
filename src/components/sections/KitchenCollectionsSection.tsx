@@ -130,9 +130,9 @@ export function KitchenCollectionsSection({
           )}
         >
           <AnimatePresence mode="popLayout">
-            {visibleSystems.map((system) => (
+            {visibleSystems.map((system, idx) => (
               <motion.article
-                key={system.id}
+                key={`${system.id}-${idx}`}
                 layout
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -147,13 +147,15 @@ export function KitchenCollectionsSection({
                 )}
               >
                 <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-neutral-100">
-                  <img
-                    src={system.image}
-                    alt={system.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                  />
+                  {system.image ? (
+                    <img
+                      src={system.image}
+                      alt={system.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    />
+                  ) : null}
                   <span className="absolute left-4 top-4 border border-white/25 bg-[#141414]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
                     {system.category}
                   </span>
@@ -180,7 +182,7 @@ export function KitchenCollectionsSection({
 
                   <div className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4">
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#141414]">
-                      {system.gallery.length} Plates · Quick View
+                      {(system.gallery || []).filter(Boolean).length} Plates · Quick View
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-[#8A7E72] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#141414]" />
                   </div>

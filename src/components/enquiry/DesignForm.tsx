@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { DESIGN_SCOPES } from "@/lib/site-data";
+import { submitInquiry } from "@/lib/submit-inquiry";
 import { RollText } from "@/components/ui/RollText";
 
 export interface ConfirmationPayload {
@@ -38,6 +39,8 @@ export function DesignForm({
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     if (initialScope) {
@@ -54,7 +57,7 @@ export function DesignForm({
     );
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const nextErr: FieldErrors = {};
     const trimmedName = name.trim();
@@ -74,30 +77,39 @@ export function DesignForm({
       return;
     }
 
-    const lines = [
-      "Hello KBP Interior,",
-      `I am thinking about: ${scopes.length ? scopes.join(", ") : "a project"}`,
-    ];
-    if (city.trim()) lines.push(`City: ${city.trim()}`);
-    if (about) lines.push(`About: ${about}`);
-    lines.push("", `Name: ${trimmedName}`, `Phone: ${trimmedPhone}`);
-    if (trimmedEmail) lines.push(`Email: ${trimmedEmail}`);
-    if (message.trim()) lines.push("", message.trim());
-    lines.push("", "Sent from the KBP Interior website");
-
-    const subject = about
-      ? `A project with KBP Interior (${about})`
-      : "A project with KBP Interior";
-    const mailto = `mailto:kbpinteriorprojects@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(lines.join("\n"))}`;
-
-    window.open(mailto, "_blank", "noopener");
-    onSubmitted({
-      firstName: trimmedName.split(" ")[0],
-      via: "email",
-      destinationLabel: "us",
-    });
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const subject = about
+        ? `Project Enquiry (${about})`
+        : scopes.length
+          ? scopes.join(", ")
+          : "Project Enquiry";
+      await submitInquiry({
+        formType: "design",
+        name: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        city: city.trim(),
+        subject,
+        message: message.trim(),
+        details: {
+          scopes,
+          about: about || "",
+        },
+      });
+      onSubmitted({
+        firstName: trimmedName.split(" ")[0],
+        via: "email",
+        destinationLabel: "us",
+      });
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : "Could not send enquiry. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -234,13 +246,20 @@ export function DesignForm({
         </label>
       </div>
 
+      {submitError ? (
+        <p className="err" role="alert" style={{ marginBottom: "12px" }}>
+          {submitError}
+        </p>
+      ) : null}
+
       <div className="form-send">
         <button
           className="btn btn-fill tf-submit"
           type="submit"
+          disabled={submitting}
           aria-label="Send enquiry"
         >
-          <RollText text="Send enquiry" />
+          <RollText text={submitting ? "Sending..." : "Send enquiry"} />
         </button>
       </div>
     </form>

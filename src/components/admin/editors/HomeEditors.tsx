@@ -1005,7 +1005,7 @@ export function BeforeAfterEditor({
         items.map((pair, idx) => (
           <CollapsibleItem
             key={pair.id || idx}
-            badge={`0${idx + 1}`}
+            badge={String(idx + 1).padStart(2, "0")}
             title={pair.id}
             subtitle={pair.afterAlt}
             previewImage={pair.afterSrc || pair.beforeSrc}

@@ -47,11 +47,11 @@ export function KitchenMaterialsSection() {
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Tactile Swatch List */}
           <div className="divide-y divide-neutral-200 border-y border-neutral-200 lg:col-span-5">
-            {swatches.map((swatch) => {
+            {swatches.map((swatch, idx) => {
               const isSelected = activeSwatch.id === swatch.id;
               return (
                 <button
-                  key={swatch.id}
+                  key={`${swatch.id}-${idx}`}
                   type="button"
                   onMouseEnter={() => setActiveId(swatch.id)}
                   onFocus={() => setActiveId(swatch.id)}
@@ -111,11 +111,13 @@ export function KitchenMaterialsSection() {
                 className="border border-neutral-200 bg-white"
               >
                 <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-neutral-100">
-                  <img
-                    src={activeSwatch.image}
-                    alt={activeSwatch.alt}
-                    className="h-full w-full object-cover"
-                  />
+                  {activeSwatch.image ? (
+                    <img
+                      src={activeSwatch.image}
+                      alt={activeSwatch.alt}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : null}
                   <div className="absolute bottom-4 left-4 border border-white/25 bg-[#141414]/80 px-3.5 py-2 text-white backdrop-blur-sm">
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D8D4CC]">
                       {activeSwatch.code}

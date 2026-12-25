@@ -21,6 +21,7 @@ import {
   Handshake,
   Home,
   Image as ImageIcon,
+  Inbox,
   Layers,
   LayoutDashboard,
   LayoutGrid,
@@ -355,6 +356,12 @@ const ROUTE_META: Record<string, RouteMeta> = {
     keys: ["modular_kitchen_page"],
     liveHref: "/kbp-modular-kitchen",
   },
+  // Inquiries
+  "/admin/inquiries": {
+    title: "Form Submissions & Enquiries",
+    breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "Inquiries" }],
+    keys: [],
+  },
   // Media
   "/admin/media": {
     title: "Media Library",
@@ -586,6 +593,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     saving,
     toast,
     theme,
+    newInquiriesCount,
     toggleTheme,
     login,
     logout,
@@ -787,13 +795,21 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
 
           <nav className="space-y-4">
-            {/* Overview */}
+            {/* Overview & Inquiries */}
             <div className="space-y-0.5">
               <NavLink
                 href="/admin"
                 label="Overview"
                 icon={LayoutDashboard}
                 active={pathname === "/admin"}
+                onNavigate={() => setSidebarOpen(false)}
+              />
+              <NavLink
+                href="/admin/inquiries"
+                label="Form Inquiries"
+                icon={Inbox}
+                active={pathname === "/admin/inquiries"}
+                badgeCount={newInquiriesCount}
                 onNavigate={() => setSidebarOpen(false)}
               />
             </div>
@@ -1079,6 +1095,7 @@ function NavLink({
   icon: Icon,
   active,
   dirty,
+  badgeCount,
   compact,
   onNavigate,
 }: {
@@ -1088,6 +1105,7 @@ function NavLink({
   icon: ComponentType<{ className?: string }>;
   active: boolean;
   dirty?: boolean;
+  badgeCount?: number;
   compact?: boolean;
   onNavigate: () => void;
 }) {
@@ -1115,6 +1133,11 @@ function NavLink({
         <Icon className="h-4 w-4 shrink-0 opacity-85" />
       )}
       <span className="flex-1 truncate">{label}</span>
+      {badgeCount && badgeCount > 0 ? (
+        <span className="rounded-full bg-amber-400 px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-[#09090b]">
+          {badgeCount}
+        </span>
+      ) : null}
       {dirty ? (
         <span
           className={`h-1.5 w-1.5 shrink-0 rounded-full ${

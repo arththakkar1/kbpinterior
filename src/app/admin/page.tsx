@@ -10,6 +10,7 @@ import {
   Globe,
   Handshake,
   Image as ImageIcon,
+  Inbox,
   Layers,
   LayoutGrid,
   Phone,
@@ -29,17 +30,14 @@ interface OverviewCard {
 }
 
 export default function AdminOverviewPage() {
-  const { sections, dirtyKeys, saving, saveKeys } = useAdmin();
+  const { sections, dirtyKeys, saving, saveKeys, newInquiriesCount } = useAdmin();
   const allDirty = Array.from(dirtyKeys);
 
   const stats = [
+    { label: "New Inquiries", value: newInquiriesCount },
     { label: "Departments", value: sections.home_departments.length },
     { label: "Archive Projects", value: sections.projects.length },
     { label: "Client Logos", value: sections.home_clients.logos.length },
-    {
-      label: "Kitchen Systems",
-      value: sections.modular_kitchen_page.collections.length,
-    },
   ];
 
   const groups: { title: string; items: OverviewCard[] }[] = [
@@ -130,6 +128,16 @@ export default function AdminOverviewPage() {
           desc: `${sections.contact_page.phone} · ${sections.contact_page.email}`,
           icon: Phone,
           keys: ["contact_page"],
+        },
+        {
+          href: "/admin/inquiries",
+          routeHint: "/admin/inquiries",
+          title: "Form Inquiries",
+          desc:
+            newInquiriesCount > 0
+              ? `${newInquiriesCount} new submission${newInquiriesCount === 1 ? "" : "s"} waiting for review`
+              : "View all Contact, Enquiry, Turnkey, Visit & Kitchen submissions",
+          icon: Inbox,
         },
         {
           href: "/admin/media",

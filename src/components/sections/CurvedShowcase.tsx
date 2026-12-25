@@ -93,6 +93,9 @@ export function CurvedShowcase({
   }, [router]);
 
   const totalLabel = String(items.length).padStart(2, "0");
+  const itemsKey = items
+    .map((item) => `${item.id}|${item.name}|${item.code}|${item.image}|${item.fx}`)
+    .join(";;");
 
   useEffect(() => {
     const root = pinRef.current;
@@ -105,13 +108,17 @@ export function CurvedShowcase({
     const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
     const fallbackFlat = () => {
       setIsFlat(true);
+      root.classList.remove("is-gl");
       root.classList.add("curve-flat");
     };
 
-    if (reduce || isMobile || !N) {
+    if (reduce || isMobile || N < 2) {
       fallbackFlat();
       return;
     }
+
+    setIsFlat(false);
+    root.classList.remove("curve-flat");
 
     let gl: WebGLRenderingContext | null = null;
     try {
@@ -300,6 +307,10 @@ export function CurvedShowcase({
 
     const loadImg = (src: string) =>
       new Promise<HTMLImageElement | null>((resolve) => {
+        if (!src) {
+          resolve(null);
+          return;
+        }
         const im = new Image();
         im.decoding = "async";
         im.onload = () => resolve(im);
@@ -511,7 +522,7 @@ export function CurvedShowcase({
       tw.scrollTrigger?.kill();
       tw.kill();
     };
-  }, [outward]);
+  }, [outward, itemsKey]);
 
   return (
     <section
@@ -534,7 +545,7 @@ export function CurvedShowcase({
             const href = item.href || "#enquire";
             const isExternal = href.startsWith("http");
             return (
-              <li key={item.id}>
+              <li key={`${item.id}-${i}`}>
                 <a
                   href={href}
                   target={isExternal ? "_blank" : undefined}
@@ -568,15 +579,17 @@ export function CurvedShowcase({
                 }}
                 onBlur={() => setPillText("")}
               >
-                <img
-                  src={item.image}
-                  sizes="(min-width: 900px) 30vw, 72vw"
-                  width={item.width}
-                  height={item.height}
-                  alt={item.alt}
-                  decoding="async"
-                  loading="lazy"
-                />
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    sizes="(min-width: 900px) 30vw, 72vw"
+                    width={item.width}
+                    height={item.height}
+                    alt={item.alt}
+                    decoding="async"
+                    loading="lazy"
+                  />
+                ) : null}
                 <span className="curve-name">{item.name}</span>
                 <span className="curve-code">{item.code}</span>
                 </a>

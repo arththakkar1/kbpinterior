@@ -45,7 +45,9 @@ export function KitchenProjectsSection({
     };
     return (kitchen.collections || []).flatMap((system) => {
       const prefix = shortMap[system.category] || "KBP";
-      return (system.gallery || []).map((imgSrc, idx) => {
+      return (system.gallery || [])
+        .filter(Boolean)
+        .map((imgSrc, idx) => {
         const num = String(idx + 1).padStart(2, "0");
         return {
           id: `${system.id}-style-${num}`,
@@ -142,9 +144,9 @@ export function KitchenProjectsSection({
         </EditorialReveal>
 
         <div className="mt-12 grid grid-cols-1 border-t border-l border-neutral-200 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
+          {services.map((service, idx) => (
             <article
-              key={service.id}
+              key={`${service.id}-${idx}`}
               className="flex flex-col justify-between border-b border-r border-neutral-200 bg-[#FAF9F6] p-6 sm:p-8"
             >
               <div>
@@ -215,9 +217,9 @@ export function KitchenProjectsSection({
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-            {paginatedPlates.map((plate) => (
+            {paginatedPlates.map((plate, idx) => (
               <button
-                key={plate.id}
+                key={`${plate.id}-${idx}`}
                 type="button"
                 onClick={() => onSelectProject(plate)}
                 className="group flex flex-col border border-neutral-200 bg-[#FAF9F6] text-left transition-colors hover:border-[#141414]"
@@ -249,11 +251,14 @@ export function KitchenProjectsSection({
           {/* Architectural Pagination Bar */}
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-neutral-200 pt-6 sm:flex-row">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-              Showing {String(startIndex + 1).padStart(2, "0")}–
-              {String(
-                Math.min(startIndex + ITEMS_PER_PAGE, filteredPlates.length)
-              ).padStart(2, "0")}{" "}
-              of {String(filteredPlates.length).padStart(2, "0")} styles
+              {filteredPlates.length === 0
+                ? "Showing 00 of 00 styles"
+                : `Showing ${String(startIndex + 1).padStart(2, "0")}–${String(
+                    Math.min(startIndex + ITEMS_PER_PAGE, filteredPlates.length)
+                  ).padStart(2, "0")} of ${String(filteredPlates.length).padStart(
+                    2,
+                    "0"
+                  )} styles`}
             </p>
 
             {totalPages > 1 && (

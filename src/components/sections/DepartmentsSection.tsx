@@ -42,7 +42,7 @@ export function DepartmentsSection() {
       return;
     }
 
-    run.classList.add("is-h");
+    run.classList.remove("is-h", "is-v", "is-live");
     const panels = Array.from(track.querySelectorAll<HTMLElement>(".hpanel"));
     const pics = panels.map((p) => p.querySelector<HTMLElement>(".world-img-in"));
     const cols = departments.map((d) => hexToRgb(d.paperColor));
@@ -50,10 +50,11 @@ export function DepartmentsSection() {
     const n = panels.length;
     if (n === 0) return;
     if (n === 1) {
-      run.classList.remove("is-h");
       run.classList.add("is-v");
+      track.style.transform = "";
       return;
     }
+    run.classList.add("is-h");
     const dw = n > 5 ? 0.55 : 0.9;
     const mv = n > 5 ? 0.55 : 0.9;
     const ed = n > 5 ? 0.4 : 0.55;
@@ -212,6 +213,8 @@ export function DepartmentsSection() {
       tw.kill();
       enterFocus?.scrollTrigger?.kill();
       enterFocus?.kill();
+      track.style.transform = "";
+      run.classList.remove("is-h", "is-v", "is-live");
     };
   }, [departments]);
 
@@ -284,14 +287,16 @@ export function DepartmentsSection() {
                   }
                 >
                   <span className="world-img-in">
-                    <img
-                      src={dept.image}
-                      width={dept.imageWidth}
-                      height={dept.imageHeight}
-                      alt={dept.imageAlt}
-                      decoding="async"
-                      loading="lazy"
-                    />
+                    {dept.image ? (
+                      <img
+                        src={dept.image}
+                        width={dept.imageWidth}
+                        height={dept.imageHeight}
+                        alt={dept.imageAlt}
+                        decoding="async"
+                        loading="lazy"
+                      />
+                    ) : null}
                   </span>
                 </button>
 

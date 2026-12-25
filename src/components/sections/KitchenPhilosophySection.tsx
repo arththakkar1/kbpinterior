@@ -82,11 +82,11 @@ export function KitchenPhilosophySection() {
               aria-label="Design Philosophy Styles"
               className="flex flex-wrap border-b border-neutral-200"
             >
-              {tabs.map((tab) => {
-                const isSelected = tab.id === activeId;
+              {tabs.map((tab, idx) => {
+                const isSelected = tab.id === activeTab.id;
                 return (
                   <button
-                    key={tab.id}
+                    key={`${tab.id}-${idx}`}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
@@ -128,11 +128,13 @@ export function KitchenPhilosophySection() {
                   transition={{ duration: 0.42, ease: ARCH_EASE }}
                 >
                   <div className="aspect-[4/4.2] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
-                    <img
-                      src={activeTab.image}
-                      alt={activeTab.alt}
-                      className="h-full w-full object-cover"
-                    />
+                    {activeTab.image ? (
+                      <img
+                        src={activeTab.image}
+                        alt={activeTab.alt}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : null}
                   </div>
 
                   <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
@@ -145,9 +147,9 @@ export function KitchenPhilosophySection() {
                       </p>
                     </div>
                     <ul className="space-y-2.5 border-t border-neutral-200 pt-4 md:col-span-6 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-                      {activeTab.traits.map((trait) => (
+                      {activeTab.traits.map((trait, idx) => (
                         <li
-                          key={trait}
+                          key={`${trait}-${idx}`}
                           className="flex items-start gap-2.5 text-xs leading-relaxed text-[#2C353D]"
                         >
                           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8A7E72]" />

@@ -174,6 +174,7 @@ export function ClientsSection() {
     y: number,
     mode: "mouse" | "focus" | "touch"
   ) => {
+    if (!sector.image) return;
     const key = sector.id;
     const wasClosed = !preview.open;
     inputModeRef.current = mode;
@@ -285,7 +286,7 @@ export function ClientsSection() {
 
             return (
               <li
-                key={sector.id}
+                key={`${sector.id}-${index}`}
                 className={`${styles.item} rv`}
                 style={{ "--rvd": `${index * 0.06}s` } as CSSProperties}
               >
