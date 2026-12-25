@@ -15,10 +15,11 @@ const ARCH_EASE = [0.22, 1, 0.36, 1] as const;
 export function KitchenMaterialsSection() {
   const { cms } = useCms();
   const kitchen = cms.modular_kitchen_page;
-  const swatches = kitchen.materials;
+  const swatches = kitchen.materials || [];
   const [activeId, setActiveId] = useState<string>(swatches[0]?.id || "");
-  const activeSwatch: MaterialSwatch =
+  const activeSwatch: MaterialSwatch | undefined =
     swatches.find((s) => s.id === activeId) ?? swatches[0];
+  if (!activeSwatch) return null;
 
   return (
     <section

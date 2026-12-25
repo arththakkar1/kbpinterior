@@ -235,7 +235,12 @@ export interface ModularKitchenCmsData {
   materialsHeading: string;
   materialsLead: string;
   materials: MaterialSwatch[];
+  servicesTag: string;
+  servicesHeading: string;
+  servicesLead: string;
   services: KitchenServiceItem[];
+  catalogueTag: string;
+  catalogueHeading: string;
   downloadsTag: string;
   downloadsHeading: string;
   downloadsLead: string;
@@ -632,7 +637,13 @@ export const CMS_DEFAULTS: CmsData = {
     materialsLead:
       "Select or hover any sample below to inspect macro grain character, kiln durability tolerances, and workshop edge specifications.",
     materials: MATERIAL_SWATCHES,
+    servicesTag: "04 · MODULAR KITCHEN SERVICES",
+    servicesHeading: "Single-point fabrication from plan to installation.",
+    servicesLead:
+      "Every kitchen we build is measured by laser, precision-milled in our Shilaj and Gota facilities, and fitted on site with clean factory joinery.",
     services: KITCHEN_SERVICES,
+    catalogueTag: "KITCHEN STYLES WE BUILD",
+    catalogueHeading: "Browse the modular kitchen typologies we manufacture.",
     downloadsTag: "05 · TRADE & SPECIFICATIONS",
     downloadsHeading: "Technical documentation for architects & clients.",
     downloadsLead:
@@ -646,6 +657,29 @@ export const CMS_DEFAULTS: CmsData = {
   },
 };
 
+function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function deepMerge<T>(defaults: T, incoming: unknown): T {
+  if (incoming === undefined || incoming === null) return defaults;
+  if (Array.isArray(defaults)) {
+    return (Array.isArray(incoming) ? incoming : defaults) as T;
+  }
+  if (isPlainObject(defaults) && isPlainObject(incoming)) {
+    const out: Record<string, unknown> = { ...defaults };
+    for (const k of Object.keys(incoming)) {
+      if (k in defaults) {
+        out[k] = deepMerge(defaults[k], incoming[k]);
+      } else {
+        out[k] = incoming[k];
+      }
+    }
+    return out as T;
+  }
+  return incoming as T;
+}
+
 export function mergeCmsWithDefaults(
   remote: Record<string, unknown>
 ): CmsData {
@@ -653,14 +687,7 @@ export function mergeCmsWithDefaults(
   for (const key of Object.keys(CMS_DEFAULTS) as CmsSectionKey[]) {
     const val = remote[key];
     if (val === undefined || val === null) continue;
-    const def = CMS_DEFAULTS[key];
-    if (Array.isArray(def)) {
-      result[key] = Array.isArray(val) ? val : def;
-    } else if (typeof def === "object") {
-      result[key] = { ...def, ...(val as Record<string, unknown>) };
-    } else {
-      result[key] = val;
-    }
+    result[key] = deepMerge(CMS_DEFAULTS[key], val);
   }
   return result as unknown as CmsData;
 }

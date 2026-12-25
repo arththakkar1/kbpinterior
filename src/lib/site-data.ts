@@ -37,7 +37,8 @@ export type DepartmentId =
   | "management-handover";
 
 export interface DepartmentData {
-  id: DepartmentId;
+  id: string;
+  icon?: DepartmentId;
   number: string;
   name: string;
   description: string;

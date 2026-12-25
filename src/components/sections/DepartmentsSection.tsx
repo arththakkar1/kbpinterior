@@ -48,6 +48,12 @@ export function DepartmentsSection() {
     const cols = departments.map((d) => hexToRgb(d.paperColor));
 
     const n = panels.length;
+    if (n === 0) return;
+    if (n === 1) {
+      run.classList.remove("is-h");
+      run.classList.add("is-v");
+      return;
+    }
     const dw = n > 5 ? 0.55 : 0.9;
     const mv = n > 5 ? 0.55 : 0.9;
     const ed = n > 5 ? 0.4 : 0.55;
@@ -224,10 +230,11 @@ export function DepartmentsSection() {
         <div ref={trackRef} className="hrun-track">
           {departments.map((dept, index) => {
             const Icon =
-              DISCIPLINE_ICONS[dept.id] ?? DISCIPLINE_ICONS["space-planning"];
+              DISCIPLINE_ICONS[dept.icon || dept.id] ??
+              DISCIPLINE_ICONS["space-planning"];
             return (
               <article
-                key={dept.id}
+                key={`${dept.id}-${index}`}
                 className={`hpanel dch ${index === 0 ? "is-in" : ""}`}
                 data-theme={dept.theme}
                 data-studio="design"

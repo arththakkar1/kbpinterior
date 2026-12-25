@@ -1,0 +1,136 @@
+/* Strictly scoped to /admin via .admin-root — never affects the live website */
+
+.admin-root {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.admin-root[data-admin-theme="dark"] {
+  color-scheme: dark;
+}
+
+.admin-root[data-admin-theme="light"] {
+  color-scheme: light;
+
+  /* Invert neutral zinc scale strictly inside /admin light mode */
+  --color-white: #18181b;
+  --color-zinc-50: #09090b;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #27272a;
+  --color-zinc-300: #27272a;
+  --color-zinc-400: #3f3f46;
+  --color-zinc-500: #52525b;
+  --color-zinc-600: #71717a;
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-900: #ffffff;
+  --color-zinc-950: #f4f4f6;
+
+  /* High-contrast status tokens on light surfaces */
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-950: #fef2f2;
+  --color-emerald-200: #065f46;
+  --color-emerald-400: #059669;
+  --color-emerald-950: #ecfdf5;
+}
+
+/* Crisp elevated card surfaces in light mode (exact classes so hover:bg-zinc-900/70 is not matched) */
+.admin-root[data-admin-theme="light"] .admin-card-surface,
+.admin-root[data-admin-theme="light"] .bg-zinc-900\/40,
+.admin-root[data-admin-theme="light"] .bg-zinc-900\/45,
+.admin-root[data-admin-theme="light"] .bg-zinc-900\/50,
+.admin-root[data-admin-theme="light"] .bg-zinc-900\/70,
+.admin-root[data-admin-theme="light"] .bg-zinc-900\/75 {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+
+/* Keep custom cursor and tap ring dark immediately when /admin is in light mode */
+body:has(.admin-root[data-admin-theme="light"]) .cur {
+  color: #18181b;
+}
+body:has(.admin-root[data-admin-theme="light"]) .tap-ring {
+  border-color: #18181b;
+}
+body:has(.admin-root[data-admin-theme="light"]) .cur[data-mode="view"] .cur-label {
+  color: #ffffff;
+}
+
+/* Solid translucent white header in light mode */
+.admin-root[data-admin-theme="light"] header.sticky {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+/* Clean sidebar contrast in light mode */
+.admin-root[data-admin-theme="light"] aside {
+  background-color: #fafafa;
+}
+
+/* Ensure crisp white text on solid primary dark/amber/red buttons in light mode */
+.admin-root[data-admin-theme="light"] .admin-primary-btn {
+  background-color: #18181b;
+  color: #ffffff;
+}
+.admin-root[data-admin-theme="light"] .admin-primary-btn:hover {
+  background-color: #27272a;
+}
+
+.admin-root[data-admin-theme="light"] .admin-nav-active {
+  background-color: #e4e4e7;
+  color: #09090b;
+}
+
+.admin-root[data-admin-theme="light"] .admin-nav-active .admin-nav-muted {
+  color: #3f3f46;
+}
+
+.admin-root[data-admin-theme="light"] .admin-nav-chevron {
+  color: #52525b;
+}
+
+.admin-root[data-admin-theme="light"] .admin-nav-chevron:hover {
+  background-color: rgba(24, 24, 27, 0.08);
+  color: #09090b;
+}
+
+.admin-root[data-admin-theme="light"] .admin-nav-active .admin-nav-chevron {
+  color: #3f3f46;
+}
+
+.admin-root[data-admin-theme="light"] .admin-nav-active .admin-nav-chevron:hover {
+  background-color: rgba(24, 24, 27, 0.1);
+  color: #09090b;
+}
+
+.admin-root[data-admin-theme="light"] svg.lucide {
+  stroke: currentColor;
+}
+
+.admin-root[data-admin-theme="light"] .hover\:bg-zinc-900\/70:hover {
+  background-color: rgba(24, 24, 27, 0.06);
+}
+
+.admin-root[data-admin-theme="dark"] .admin-nav-active .admin-nav-chevron:hover {
+  background-color: rgba(24, 24, 27, 0.1);
+  color: #09090b;
+}
+
+/* Crisp form inputs in light mode */
+.admin-root[data-admin-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.admin-root[data-admin-theme="light"] textarea,
+.admin-root[data-admin-theme="light"] select {
+  background-color: #ffffff;
+  border-color: #d4d4d8;
+  color: #18181b;
+}
+
+.admin-root[data-admin-theme="light"] input::placeholder,
+.admin-root[data-admin-theme="light"] textarea::placeholder {
+  color: #a1a1aa;
+}

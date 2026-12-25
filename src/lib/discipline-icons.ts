@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { DepartmentId } from "@/lib/site-data";
 
-export const DISCIPLINE_ICONS: Record<DepartmentId, LucideIcon> = {
+export const DISCIPLINE_ICONS: Record<string, LucideIcon> = {
   "space-planning": Compass,
   "civil-structural": Layers,
   mep: Zap,

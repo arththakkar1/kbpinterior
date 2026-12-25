@@ -10,8 +10,8 @@ export interface SiteContentRecord {
   id: string;
   key: string;
   data: unknown;
-  created: string;
-  updated: string;
+  created?: string;
+  updated?: string;
 }
 
 export interface MediaRecord {
@@ -19,8 +19,8 @@ export interface MediaRecord {
   file: string;
   kind?: string;
   originalName?: string;
-  created: string;
-  updated: string;
+  created?: string;
+  updated?: string;
 }
 
 interface MediaChunkRecord {
@@ -200,7 +200,7 @@ export async function listMediaFromPB(
 ) {
   const filter = encodeURIComponent(`kind="${kind}"`);
   const res = await fetch(
-    `${PB_API_URL}/collections/media/records?filter=${filter}&sort=-created&perPage=200`,
+    `${PB_API_URL}/collections/media/records?filter=${filter}&perPage=200`,
     {
       headers: { Authorization: token },
       cache: "no-store",
@@ -210,13 +210,16 @@ export async function listMediaFromPB(
     throw new Error(await res.text());
   }
   const json = (await res.json()) as { items?: MediaRecord[] };
-  return (json.items || []).map((rec) => ({
-    id: rec.id,
-    filename: rec.originalName || rec.file,
-    url: `${PB_API_URL}/files/media/${rec.id}/${rec.file}`,
-    size: 0,
-    modifiedAt: rec.updated || rec.created,
-  }));
+  return (json.items || [])
+    .slice()
+    .reverse()
+    .map((rec) => ({
+      id: rec.id,
+      filename: rec.originalName || rec.file,
+      url: `${PB_API_URL}/files/media/${rec.id}/${rec.file}`,
+      size: 0,
+      modifiedAt: rec.updated || rec.created || "",
+    }));
 }
 
 export async function deleteMediaFromPB(id: string, token: string) {

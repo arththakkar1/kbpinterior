@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy, RefreshCw, Trash2, Upload } from "lucide-react";
+import { Check, Copy, RefreshCw, Upload } from "lucide-react";
 import type { FooterContactCmsData, SongCmsData } from "@/lib/cms-defaults";
 import { uploadMediaFile } from "@/lib/upload-media";
-import { Field, MediaUploadInput, SectionCard, TextArea } from "../ui";
+import { useAdmin } from "../AdminContext";
+import {
+  ConfirmDeleteButton,
+  Field,
+  MediaUploadInput,
+  SectionCard,
+  TextArea,
+} from "../ui";
 
 export function SongEditor({
   data,
@@ -189,6 +196,7 @@ export function MediaLibraryEditor({
 }: {
   onNotify: (msg: string, isError?: boolean) => void;
 }) {
+  const { authenticated } = useAdmin();
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -210,8 +218,9 @@ export function MediaLibraryEditor({
   };
 
   useEffect(() => {
+    if (authenticated !== true) return;
     void loadFiles();
-  }, []);
+  }, [authenticated]);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -314,7 +323,9 @@ export function MediaLibraryEditor({
                   <span className="text-[10px] text-zinc-500">
                     {file.size > 0
                       ? `${(file.size / 1024).toFixed(1)} KB`
-                      : new Date(file.modifiedAt).toLocaleDateString()}
+                      : file.modifiedAt && !Number.isNaN(Date.parse(file.modifiedAt))
+                        ? new Date(file.modifiedAt).toLocaleDateString()
+                        : "PocketBase"}
                   </span>
                   <div className="flex items-center gap-1">
                     <button
@@ -332,14 +343,9 @@ export function MediaLibraryEditor({
                         </>
                       )}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleDelete(file)}
-                      className="rounded border border-zinc-800 p-1 text-zinc-400 hover:bg-red-500/15 hover:text-red-400"
-                      title="Delete"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
+                    <ConfirmDeleteButton
+                      onConfirm={() => void handleDelete(file)}
+                    />
                   </div>
                 </div>
               </div>

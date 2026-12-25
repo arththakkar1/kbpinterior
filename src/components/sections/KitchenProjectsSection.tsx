@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useCms } from "@/components/providers/CmsProvider";
 import {
-  ALL_KITCHEN_PLATES,
-  KITCHEN_SERVICES,
   type KitchenLayoutType,
   type KitchenStylePlate,
 } from "@/data/kitchenData";
@@ -32,6 +31,40 @@ const ITEMS_PER_PAGE = 10;
 export function KitchenProjectsSection({
   onSelectProject,
 }: KitchenProjectsSectionProps) {
+  const { cms } = useCms();
+  const kitchen = cms.modular_kitchen_page;
+  const services = kitchen.services || [];
+
+  const allPlates = useMemo<KitchenStylePlate[]>(() => {
+    const shortMap: Record<KitchenLayoutType, string> = {
+      Island: "ISL",
+      "L-Shape": "LSH",
+      Parallel: "PAR",
+      "U-Shape": "USH",
+      "G-Shape": "GSH",
+    };
+    return (kitchen.collections || []).flatMap((system) => {
+      const prefix = shortMap[system.category] || "KBP";
+      return (system.gallery || []).map((imgSrc, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        return {
+          id: `${system.id}-style-${num}`,
+          code: `${prefix}-${num} / ${system.category.toUpperCase()}`,
+          title: `${system.category} Kitchen · Style ${num}`,
+          layoutUsed: system.category,
+          systemName: system.name,
+          footprint: system.footprint,
+          carcassSpec: system.carcassSpec,
+          hardwareSpec: system.hardwareSpec,
+          palette: system.recommendedFinishes,
+          description: system.summary,
+          image: imgSrc,
+          alt: `${system.name} — ${system.category} modular kitchen configuration ${num}`,
+        };
+      });
+    });
+  }, [kitchen.collections]);
+
   const [archiveFilter, setArchiveFilter] = useState<"All" | KitchenLayoutType>(
     "All"
   );
@@ -40,8 +73,8 @@ export function KitchenProjectsSection({
 
   const filteredPlates =
     archiveFilter === "All"
-      ? ALL_KITCHEN_PLATES
-      : ALL_KITCHEN_PLATES.filter((p) => p.layoutUsed === archiveFilter);
+      ? allPlates
+      : allPlates.filter((p) => p.layoutUsed === archiveFilter);
 
   const totalPages = Math.max(
     1,
@@ -97,21 +130,19 @@ export function KitchenProjectsSection({
         <EditorialReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-              04 · MODULAR KITCHEN SERVICES
+              {kitchen.servicesTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414] sm:text-4xl">
-              Single-point fabrication from plan to installation.
+              {kitchen.servicesHeading}
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#6E6E6B]">
-            Every kitchen we build is measured by laser, precision-milled in
-            our Shilaj and Gota facilities, and fitted on site with clean
-            factory joinery.
+            {kitchen.servicesLead}
           </p>
         </EditorialReveal>
 
         <div className="mt-12 grid grid-cols-1 border-t border-l border-neutral-200 md:grid-cols-2 lg:grid-cols-3">
-          {KITCHEN_SERVICES.map((service) => (
+          {services.map((service) => (
             <article
               key={service.id}
               className="flex flex-col justify-between border-b border-r border-neutral-200 bg-[#FAF9F6] p-6 sm:p-8"
@@ -145,10 +176,10 @@ export function KitchenProjectsSection({
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-                KITCHEN STYLES WE BUILD · 50 CONFIGURATIONS
+                {kitchen.catalogueTag} · {allPlates.length} CONFIGURATIONS
               </p>
               <h3 className="mt-2.5 text-2xl font-light tracking-[-0.02em] text-[#141414] sm:text-3xl">
-                Browse the modular kitchen typologies we manufacture.
+                {kitchen.catalogueHeading}
               </h3>
             </div>
 
@@ -160,9 +191,8 @@ export function KitchenProjectsSection({
               {ARCHIVE_FILTERS.map((cat) => {
                 const count =
                   cat === "All"
-                    ? ALL_KITCHEN_PLATES.length
-                    : ALL_KITCHEN_PLATES.filter((p) => p.layoutUsed === cat)
-                        .length;
+                    ? allPlates.length
+                    : allPlates.filter((p) => p.layoutUsed === cat).length;
                 const isActive = archiveFilter === cat;
                 return (
                   <button

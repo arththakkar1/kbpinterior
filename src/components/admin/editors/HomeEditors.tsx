@@ -3,9 +3,11 @@
 import { Plus, X } from "lucide-react";
 import type {
   BeforeAfterPair,
+  BentoSpan,
   DepartmentData,
   DepartmentId,
   FeaturedProject,
+  ProjectGalleryPlate,
   ProjectHighlightCode,
   ProjectRecord,
   ProjectSectorId,
@@ -15,7 +17,9 @@ import type {
   HomeStatsCmsData,
 } from "@/lib/cms-defaults";
 import {
+  AddButton,
   CollapsibleItem,
+  EmptyState,
   Field,
   MediaUploadInput,
   moveItem,
@@ -25,11 +29,40 @@ import {
   TextArea,
 } from "../ui";
 
-const SECTOR_OPTIONS: { value: ProjectSectorId; label: string; code: ProjectHighlightCode }[] = [
+const SECTOR_OPTIONS: {
+  value: ProjectSectorId;
+  label: string;
+  code: ProjectHighlightCode;
+}[] = [
   { value: "residential", label: "Residential", code: "RES" },
   { value: "commercial", label: "Commercial", code: "COM" },
   { value: "hospitality", label: "Hospitality", code: "HSP" },
   { value: "retail", label: "Retail", code: "RTL" },
+];
+
+const ICON_OPTIONS: { value: DepartmentId; label: string }[] = [
+  { value: "space-planning", label: "Compass (Design & Planning)" },
+  { value: "civil-structural", label: "Layers (Civil & Structural)" },
+  { value: "mep", label: "Zap (MEP)" },
+  { value: "carpentry-millwork", label: "Hammer (Carpentry & Workshop)" },
+  { value: "surface-finishes", label: "Paintbrush (Surface Finishes)" },
+  { value: "hardware-decor", label: "Wrench (Hardware)" },
+  { value: "management-handover", label: "Clipboard (Management & Handover)" },
+];
+
+const PLATE_TAG_OPTIONS: { value: ProjectGalleryPlate["tag"]; label: string }[] = [
+  { value: "Architecture", label: "Architecture" },
+  { value: "Interiors", label: "Interiors" },
+  { value: "Millwork & Craft", label: "Millwork & Craft" },
+  { value: "Styling & MEP", label: "Styling & MEP" },
+];
+
+const BENTO_SPAN_OPTIONS: { value: BentoSpan; label: string }[] = [
+  { value: "hero", label: "Hero (Full Lead)" },
+  { value: "wide", label: "Wide" },
+  { value: "tall", label: "Tall" },
+  { value: "square", label: "Square" },
+  { value: "panorama", label: "Panorama" },
 ];
 
 export function HomeStatsEditor({
@@ -86,12 +119,13 @@ export function DepartmentsEditor({
 }) {
   const addDepartment = () => {
     const idx = items.length + 1;
-    const total = String(idx).padStart(2, "0");
+    const num = String(idx).padStart(2, "0");
     onChange([
       ...items,
       {
-        id: "space-planning" as DepartmentId,
-        number: `${total} / ${total}`,
+        id: `dept-${Date.now()}`,
+        icon: "space-planning",
+        number: `${num} / ${num}`,
         name: "New Department",
         description: "",
         ctaLabel: "Explore scope",
@@ -114,265 +148,342 @@ export function DepartmentsEditor({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-zinc-400">
-          {items.length} departments shown in the horizontal scroll section and
-          scope drawer.
+          {items.length} department{items.length === 1 ? "" : "s"} in the
+          horizontal scroll showcase and scope drawer.
         </p>
-        <button
-          type="button"
-          onClick={addDepartment}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-medium text-zinc-950 hover:bg-zinc-200"
-        >
-          <Plus className="h-3.5 w-3.5" /> Add Department
-        </button>
+        <AddButton label="Add Department" onClick={addDepartment} />
       </div>
 
-      {items.map((dept, idx) => (
-        <CollapsibleItem
-          key={`${dept.id}-${idx}`}
-          badge={dept.number}
-          title={dept.name}
-          subtitle={dept.description}
-          previewImage={dept.image}
-          defaultOpen={idx === 0}
-          onMoveUp={idx > 0 ? () => onChange(moveItem(items, idx, idx - 1)) : undefined}
-          onMoveDown={
-            idx < items.length - 1
-              ? () => onChange(moveItem(items, idx, idx + 1))
-              : undefined
-          }
-          onDelete={() => onChange(items.filter((_, i) => i !== idx))}
-        >
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Field
-              label="Number Label"
-              value={dept.number}
-              onChange={(v) => {
-                const next = [...items];
-                next[idx] = { ...dept, number: v };
-                onChange(next);
-              }}
-            />
-            <Field
-              label="Department Name"
-              value={dept.name}
-              onChange={(v) => {
-                const next = [...items];
-                next[idx] = { ...dept, name: v };
-                onChange(next);
-              }}
-            />
-            <Field
-              label="Panel Tint (Hex)"
-              type="color"
-              value={dept.paperColor || "#F4F9FD"}
-              onChange={(v) => {
-                const next = [...items];
-                next[idx] = { ...dept, paperColor: v };
-                onChange(next);
-              }}
-            />
-          </div>
-
-          <TextArea
-            label="Description"
-            value={dept.description}
-            onChange={(v) => {
+      {items.length === 0 ? (
+        <EmptyState
+          title="No departments yet"
+          description="Add your first department to display in the Home Page scroll showcase."
+          actionLabel="Add Department"
+          onAction={addDepartment}
+        />
+      ) : (
+        items.map((dept, idx) => (
+          <CollapsibleItem
+            key={`${dept.id}-${idx}`}
+            badge={dept.number}
+            title={dept.name}
+            subtitle={dept.description}
+            previewImage={dept.image}
+            defaultOpen={idx === 0}
+            onMoveUp={
+              idx > 0 ? () => onChange(moveItem(items, idx, idx - 1)) : undefined
+            }
+            onMoveDown={
+              idx < items.length - 1
+                ? () => onChange(moveItem(items, idx, idx + 1))
+                : undefined
+            }
+            onDuplicate={() => {
+              const copy: DepartmentData = {
+                ...dept,
+                id: `dept-${Date.now()}`,
+                name: `${dept.name} (Copy)`,
+                gallery: [...(dept.gallery || [])],
+                scopeItems: [...(dept.scopeItems || [])],
+              };
               const next = [...items];
-              next[idx] = { ...dept, description: v };
+              next.splice(idx + 1, 0, copy);
               onChange(next);
             }}
-          />
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field
-              label="Button CTA Label"
-              value={dept.ctaLabel}
-              onChange={(v) => {
-                const next = [...items];
-                next[idx] = { ...dept, ctaLabel: v };
-                onChange(next);
-              }}
-            />
-            <Field
-              label="Drawer Enquire Button"
-              value={dept.enquireLabel}
-              onChange={(v) => {
-                const next = [...items];
-                next[idx] = { ...dept, enquireLabel: v };
-                onChange(next);
-              }}
-            />
-          </div>
-
-          <MediaUploadInput
-            label="Main Department Image"
-            value={dept.image}
-            onChange={(v) => {
-              const next = [...items];
-              next[idx] = { ...dept, image: v };
-              onChange(next);
-            }}
-          />
-
-          <Field
-            label="Image Alt Text"
-            value={dept.imageAlt}
-            onChange={(v) => {
-              const next = [...items];
-              next[idx] = { ...dept, imageAlt: v };
-              onChange(next);
-            }}
-          />
-
-          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 space-y-4">
-            <Field
-              label="Scope Drawer Section Title"
-              value={dept.scopeTitle || ""}
-              onChange={(v) => {
-                const next = [...items];
-                next[idx] = { ...dept, scopeTitle: v };
-                onChange(next);
-              }}
-            />
-            <StringListEditor
-              label="Scope Deliverables"
-              items={dept.scopeItems || []}
-              onChange={(nextItems) => {
-                const next = [...items];
-                next[idx] = { ...dept, scopeItems: nextItems };
-                onChange(next);
-              }}
-              placeholder="Enter deliverable item..."
-            />
-          </div>
-
-          <div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4">
-            <div className="flex items-center justify-between">
-              <label className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                Drawer Gallery ({(dept.gallery || []).length})
-              </label>
-              <button
-                type="button"
-                onClick={() => {
+            onDelete={() => onChange(items.filter((_, i) => i !== idx))}
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Field
+                label="Number Label"
+                value={dept.number}
+                onChange={(v) => {
                   const next = [...items];
-                  next[idx] = {
-                    ...dept,
-                    gallery: [
-                      ...(dept.gallery || []),
-                      { src: "", alt: "", width: 1080, height: 720 },
-                    ],
-                  };
+                  next[idx] = { ...dept, number: v };
                   onChange(next);
                 }}
-                className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800 px-2 py-1 text-[11px] text-zinc-200 hover:bg-zinc-700"
-              >
-                <Plus className="h-3 w-3" /> Add Photo
-              </button>
+              />
+              <Field
+                label="Department Name"
+                value={dept.name}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[idx] = { ...dept, name: v };
+                  onChange(next);
+                }}
+              />
+              <SelectField
+                label="Icon"
+                value={dept.icon || (ICON_OPTIONS.some((o) => o.value === dept.id) ? dept.id : "space-planning")}
+                options={ICON_OPTIONS}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[idx] = { ...dept, icon: v as DepartmentId };
+                  onChange(next);
+                }}
+              />
+              <Field
+                label="Panel Tint (Hex)"
+                type="color"
+                value={dept.paperColor || "#F4F9FD"}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[idx] = { ...dept, paperColor: v };
+                  onChange(next);
+                }}
+              />
             </div>
-            {(dept.gallery || []).map((g, gi) => (
-              <div
-                key={gi}
-                className="space-y-2 rounded-lg border border-zinc-800 bg-zinc-950/60 p-3"
-              >
-                <div className="flex justify-between">
-                  <span className="text-[11px] text-zinc-500">
-                    Gallery Photo #{gi + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const next = [...items];
-                      next[idx] = {
-                        ...dept,
-                        gallery: dept.gallery.filter((_, i) => i !== gi),
-                      };
-                      onChange(next);
-                    }}
-                    className="text-zinc-500 hover:text-red-400"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-                <MediaUploadInput
-                  label="Image URL"
-                  compact
-                  value={g.src}
-                  onChange={(v) => {
-                    const nextG = [...dept.gallery];
-                    nextG[gi] = { ...g, src: v };
+
+            <TextArea
+              label="Description"
+              value={dept.description}
+              onChange={(v) => {
+                const next = [...items];
+                next[idx] = { ...dept, description: v };
+                onChange(next);
+              }}
+            />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field
+                label="Button CTA Label"
+                value={dept.ctaLabel}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[idx] = { ...dept, ctaLabel: v };
+                  onChange(next);
+                }}
+              />
+              <Field
+                label="Drawer Enquire Button"
+                value={dept.enquireLabel}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[idx] = { ...dept, enquireLabel: v };
+                  onChange(next);
+                }}
+              />
+            </div>
+
+            <MediaUploadInput
+              label="Main Department Image"
+              value={dept.image}
+              onChange={(v) => {
+                const next = [...items];
+                next[idx] = { ...dept, image: v };
+                onChange(next);
+              }}
+            />
+
+            <Field
+              label="Image Alt Text"
+              value={dept.imageAlt}
+              onChange={(v) => {
+                const next = [...items];
+                next[idx] = { ...dept, imageAlt: v };
+                onChange(next);
+              }}
+            />
+
+            <div className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+              <Field
+                label="Scope Drawer Section Title"
+                value={dept.scopeTitle || ""}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[idx] = { ...dept, scopeTitle: v };
+                  onChange(next);
+                }}
+              />
+              <StringListEditor
+                label="Scope Deliverables"
+                items={dept.scopeItems || []}
+                onChange={(nextItems) => {
+                  const next = [...items];
+                  next[idx] = { ...dept, scopeItems: nextItems };
+                  onChange(next);
+                }}
+                placeholder="Enter deliverable item..."
+              />
+            </div>
+
+            <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+              <div className="flex items-center justify-between">
+                <label className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                  Drawer Gallery ({(dept.gallery || []).length})
+                </label>
+                <AddButton
+                  label="Add Photo"
+                  variant="secondary"
+                  onClick={() => {
                     const next = [...items];
-                    next[idx] = { ...dept, gallery: nextG };
-                    onChange(next);
-                  }}
-                />
-                <Field
-                  label="Alt Caption"
-                  value={g.alt}
-                  onChange={(v) => {
-                    const nextG = [...dept.gallery];
-                    nextG[gi] = { ...g, alt: v };
-                    const next = [...items];
-                    next[idx] = { ...dept, gallery: nextG };
+                    next[idx] = {
+                      ...dept,
+                      gallery: [
+                        ...(dept.gallery || []),
+                        { src: "", alt: "", width: 1080, height: 720 },
+                      ],
+                    };
                     onChange(next);
                   }}
                 />
               </div>
-            ))}
-          </div>
-        </CollapsibleItem>
-      ))}
+              {(dept.gallery || []).map((g, gi) => (
+                <CollapsibleItem
+                  key={gi}
+                  badge={`#${gi + 1}`}
+                  title={g.alt || `Gallery Photo ${gi + 1}`}
+                  subtitle={g.src}
+                  previewImage={g.src}
+                  onMoveUp={
+                    gi > 0
+                      ? () => {
+                          const next = [...items];
+                          next[idx] = {
+                            ...dept,
+                            gallery: moveItem(dept.gallery, gi, gi - 1),
+                          };
+                          onChange(next);
+                        }
+                      : undefined
+                  }
+                  onMoveDown={
+                    gi < dept.gallery.length - 1
+                      ? () => {
+                          const next = [...items];
+                          next[idx] = {
+                            ...dept,
+                            gallery: moveItem(dept.gallery, gi, gi + 1),
+                          };
+                          onChange(next);
+                        }
+                      : undefined
+                  }
+                  onDelete={() => {
+                    const next = [...items];
+                    next[idx] = {
+                      ...dept,
+                      gallery: dept.gallery.filter((_, i) => i !== gi),
+                    };
+                    onChange(next);
+                  }}
+                >
+                  <MediaUploadInput
+                    label="Image URL"
+                    compact
+                    value={g.src}
+                    onChange={(v) => {
+                      const nextG = [...dept.gallery];
+                      nextG[gi] = { ...g, src: v };
+                      const next = [...items];
+                      next[idx] = { ...dept, gallery: nextG };
+                      onChange(next);
+                    }}
+                  />
+                  <Field
+                    label="Alt Caption"
+                    value={g.alt}
+                    onChange={(v) => {
+                      const nextG = [...dept.gallery];
+                      nextG[gi] = { ...g, alt: v };
+                      const next = [...items];
+                      next[idx] = { ...dept, gallery: nextG };
+                      onChange(next);
+                    }}
+                  />
+                </CollapsibleItem>
+              ))}
+            </div>
+          </CollapsibleItem>
+        ))
+      )}
     </div>
   );
 }
 
-export function SelectedProjectsEditor({
+export function FeaturedProjectsOnlyEditor({
   selected,
   onChangeSelected,
   catalog,
-  onChangeCatalog,
 }: {
   selected: FeaturedProject[];
   onChangeSelected: (next: FeaturedProject[]) => void;
   catalog: ProjectRecord[];
-  onChangeCatalog: (next: ProjectRecord[]) => void;
 }) {
+  const addFeatured = () =>
+    onChangeSelected([
+      ...selected,
+      {
+        slug: `project-${Date.now()}`,
+        name: "New Featured Project",
+        code: `KBP-${Math.floor(100 + Math.random() * 900)}`,
+        href: "/projects",
+        image: "",
+        alt: "",
+        width: 1080,
+        height: 720,
+        fx: 0.5,
+      },
+    ]);
+
   return (
-    <div className="space-y-8">
-      <SectionCard
-        title="Home Page Selected Projects Carousel"
-        description="Featured cards shown on the curved showcase on the home page."
-        action={
-          <button
-            type="button"
-            onClick={() =>
+    <SectionCard
+      title="Home Page Selected Projects Carousel"
+      description="Featured cards shown on the curved showcase on the Home Page."
+      action={<AddButton label="Add Featured Card" onClick={addFeatured} />}
+    >
+      {catalog.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 p-3">
+          <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+            Quick-add from Archive:
+          </span>
+          <select
+            defaultValue=""
+            onChange={(e) => {
+              const p = catalog.find((c) => c.slug === e.target.value);
+              if (!p) return;
               onChangeSelected([
                 ...selected,
                 {
-                  slug: `project-${Date.now()}`,
-                  name: "New Featured Project",
-                  code: `KBP-${Math.floor(100 + Math.random() * 900)}`,
-                  href: "/projects",
-                  image: "",
-                  alt: "",
+                  slug: p.slug,
+                  name: p.title,
+                  code: p.code,
+                  href: `/projects/${p.slug}`,
+                  image: p.coverImage,
+                  alt: p.coverAlt || p.title,
                   width: 1080,
                   height: 720,
                   fx: 0.5,
                 },
-              ])
-            }
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-zinc-950 hover:bg-zinc-200"
+              ]);
+              e.target.value = "";
+            }}
+            className="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none"
           >
-            <Plus className="h-3.5 w-3.5" /> Add Featured Card
-          </button>
-        }
-      >
+            <option value="">Choose a catalog project...</option>
+            {catalog.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.code} · {c.title}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
+
+      {selected.length === 0 ? (
+        <EmptyState
+          title="No featured projects"
+          description="Add a featured card or pick one from the archive catalog."
+          actionLabel="Add Featured Card"
+          onAction={addFeatured}
+        />
+      ) : (
         <div className="space-y-3">
           {selected.map((item, idx) => (
             <CollapsibleItem
               key={`${item.slug}-${idx}`}
               badge={item.code}
               title={item.name}
-              subtitle={item.slug}
+              subtitle={`/projects/${item.slug}`}
               previewImage={item.image}
               onMoveUp={
                 idx > 0
@@ -384,6 +495,14 @@ export function SelectedProjectsEditor({
                   ? () => onChangeSelected(moveItem(selected, idx, idx + 1))
                   : undefined
               }
+              onDuplicate={() => {
+                const next = [...selected];
+                next.splice(idx + 1, 0, {
+                  ...item,
+                  name: `${item.name} (Copy)`,
+                });
+                onChangeSelected(next);
+              }}
               onDelete={() =>
                 onChangeSelected(selected.filter((_, i) => i !== idx))
               }
@@ -412,7 +531,7 @@ export function SelectedProjectsEditor({
                   value={item.slug}
                   onChange={(v) => {
                     const next = [...selected];
-                    next[idx] = { ...item, slug: v };
+                    next[idx] = { ...item, slug: v, href: `/projects/${v}` };
                     onChangeSelected(next);
                   }}
                 />
@@ -438,51 +557,63 @@ export function SelectedProjectsEditor({
             </CollapsibleItem>
           ))}
         </div>
-      </SectionCard>
+      )}
+    </SectionCard>
+  );
+}
 
-      <SectionCard
-        title="Full Projects Archive Catalog"
-        description="Complete project list displayed on /projects and detail pages."
-        action={
-          <button
-            type="button"
-            onClick={() =>
-              onChangeCatalog([
-                {
-                  slug: `project-${Date.now()}`,
-                  code: `KBP-${Math.floor(100 + Math.random() * 900)}`,
-                  title: "New Project",
-                  sectorId: "residential",
-                  sectorCode: "RES",
-                  sectorLabel: "Residential",
-                  location: "Ahmedabad",
-                  area: "10,000 sq. ft.",
-                  year: "2026",
-                  delivery: "Full Turnkey (01–06)",
-                  coverImage: "",
-                  coverAlt: "",
-                  aspect: "wide",
-                  summary: "",
-                  brief: "",
-                  disciplines: ["Design Analysis & Planning"],
-                  gallery: [],
-                },
-                ...catalog,
-              ])
-            }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-100 hover:bg-zinc-700"
-          >
-            <Plus className="h-3.5 w-3.5" /> Add Catalog Project
-          </button>
-        }
-      >
+export function ProjectsCatalogEditor({
+  catalog,
+  onChangeCatalog,
+}: {
+  catalog: ProjectRecord[];
+  onChangeCatalog: (next: ProjectRecord[]) => void;
+}) {
+  const addProject = () =>
+    onChangeCatalog([
+      {
+        slug: `project-${Date.now()}`,
+        code: `KBP-${Math.floor(100 + Math.random() * 900)}`,
+        title: "New Project",
+        sectorId: "residential",
+        sectorCode: "RES",
+        sectorLabel: "Residential",
+        location: "Ahmedabad",
+        area: "10,000 sq. ft.",
+        year: "2026",
+        delivery: "Full Turnkey (01–06)",
+        coverImage: "",
+        coverAlt: "",
+        aspect: "wide",
+        summary: "",
+        brief: "",
+        disciplines: ["Design Analysis & Planning"],
+        gallery: [],
+      },
+      ...catalog,
+    ]);
+
+  return (
+    <SectionCard
+      title="Full Projects Archive Catalog"
+      description="Complete project list displayed on /projects and every /projects/[slug] detail page."
+      action={<AddButton label="Add Project" onClick={addProject} />}
+    >
+      {catalog.length === 0 ? (
+        <EmptyState
+          title="No projects in archive"
+          description="Add your first turnkey project."
+          actionLabel="Add Project"
+          onAction={addProject}
+        />
+      ) : (
         <div className="space-y-3">
           {catalog.map((proj, idx) => (
             <CollapsibleItem
               key={`${proj.slug}-${idx}`}
               badge={proj.code}
               title={proj.title}
-              subtitle={`${proj.sectorLabel} · ${proj.location} · ${proj.year}`}
+              subtitle={`${proj.sectorLabel} · ${proj.location} · ${proj.year} · ${(proj.gallery || []).length} plates`}
               previewImage={proj.coverImage}
               onMoveUp={
                 idx > 0
@@ -494,6 +625,17 @@ export function SelectedProjectsEditor({
                   ? () => onChangeCatalog(moveItem(catalog, idx, idx + 1))
                   : undefined
               }
+              onDuplicate={() => {
+                const next = [...catalog];
+                next.splice(idx + 1, 0, {
+                  ...proj,
+                  slug: `${proj.slug}-copy-${Date.now()}`,
+                  title: `${proj.title} (Copy)`,
+                  disciplines: [...(proj.disciplines || [])],
+                  gallery: [...(proj.gallery || [])],
+                });
+                onChangeCatalog(next);
+              }}
               onDelete={() =>
                 onChangeCatalog(catalog.filter((_, i) => i !== idx))
               }
@@ -528,7 +670,7 @@ export function SelectedProjectsEditor({
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 <SelectField
                   label="Sector"
                   value={proj.sectorId}
@@ -575,6 +717,19 @@ export function SelectedProjectsEditor({
                     onChangeCatalog(next);
                   }}
                 />
+                <SelectField
+                  label="Aspect Ratio"
+                  value={proj.aspect}
+                  options={[
+                    { value: "wide", label: "Wide" },
+                    { value: "tall", label: "Tall" },
+                  ]}
+                  onChange={(v) => {
+                    const next = [...catalog];
+                    next[idx] = { ...proj, aspect: v as "wide" | "tall" };
+                    onChangeCatalog(next);
+                  }}
+                />
               </div>
 
               <Field
@@ -616,6 +771,15 @@ export function SelectedProjectsEditor({
                   onChangeCatalog(next);
                 }}
               />
+              <Field
+                label="Cover Alt Text"
+                value={proj.coverAlt}
+                onChange={(v) => {
+                  const next = [...catalog];
+                  next[idx] = { ...proj, coverAlt: v };
+                  onChangeCatalog(next);
+                }}
+              />
 
               <StringListEditor
                 label="Disciplines"
@@ -626,10 +790,177 @@ export function SelectedProjectsEditor({
                   onChangeCatalog(next);
                 }}
               />
+
+              {/* Gallery Plates Editor */}
+              <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                    Project Gallery Plates ({(proj.gallery || []).length})
+                  </label>
+                  <AddButton
+                    label="Add Plate"
+                    variant="secondary"
+                    onClick={() => {
+                      const next = [...catalog];
+                      const pNum = String((proj.gallery || []).length + 1).padStart(
+                        2,
+                        "0"
+                      );
+                      next[idx] = {
+                        ...proj,
+                        gallery: [
+                          ...(proj.gallery || []),
+                          {
+                            src: "",
+                            alt: "",
+                            caption: `Plate ${pNum}`,
+                            tag: "Architecture",
+                            span: "wide",
+                          },
+                        ],
+                      };
+                      onChangeCatalog(next);
+                    }}
+                  />
+                </div>
+                {(proj.gallery || []).map((plate, pi) => (
+                  <CollapsibleItem
+                    key={pi}
+                    badge={plate.span}
+                    title={plate.caption || `Plate ${pi + 1}`}
+                    subtitle={plate.tag}
+                    previewImage={plate.src}
+                    onMoveUp={
+                      pi > 0
+                        ? () => {
+                            const next = [...catalog];
+                            next[idx] = {
+                              ...proj,
+                              gallery: moveItem(proj.gallery, pi, pi - 1),
+                            };
+                            onChangeCatalog(next);
+                          }
+                        : undefined
+                    }
+                    onMoveDown={
+                      pi < proj.gallery.length - 1
+                        ? () => {
+                            const next = [...catalog];
+                            next[idx] = {
+                              ...proj,
+                              gallery: moveItem(proj.gallery, pi, pi + 1),
+                            };
+                            onChangeCatalog(next);
+                          }
+                        : undefined
+                    }
+                    onDelete={() => {
+                      const next = [...catalog];
+                      next[idx] = {
+                        ...proj,
+                        gallery: proj.gallery.filter((_, i) => i !== pi),
+                      };
+                      onChangeCatalog(next);
+                    }}
+                  >
+                    <MediaUploadInput
+                      label="Plate Image"
+                      compact
+                      value={plate.src}
+                      onChange={(v) => {
+                        const nextG = [...proj.gallery];
+                        nextG[pi] = { ...plate, src: v };
+                        const next = [...catalog];
+                        next[idx] = { ...proj, gallery: nextG };
+                        onChangeCatalog(next);
+                      }}
+                    />
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <Field
+                        label="Caption"
+                        value={plate.caption}
+                        onChange={(v) => {
+                          const nextG = [...proj.gallery];
+                          nextG[pi] = { ...plate, caption: v };
+                          const next = [...catalog];
+                          next[idx] = { ...proj, gallery: nextG };
+                          onChangeCatalog(next);
+                        }}
+                      />
+                      <Field
+                        label="Alt Text"
+                        value={plate.alt}
+                        onChange={(v) => {
+                          const nextG = [...proj.gallery];
+                          nextG[pi] = { ...plate, alt: v };
+                          const next = [...catalog];
+                          next[idx] = { ...proj, gallery: nextG };
+                          onChangeCatalog(next);
+                        }}
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <SelectField
+                        label="Category Tag"
+                        value={plate.tag}
+                        options={PLATE_TAG_OPTIONS}
+                        onChange={(v) => {
+                          const nextG = [...proj.gallery];
+                          nextG[pi] = {
+                            ...plate,
+                            tag: v as ProjectGalleryPlate["tag"],
+                          };
+                          const next = [...catalog];
+                          next[idx] = { ...proj, gallery: nextG };
+                          onChangeCatalog(next);
+                        }}
+                      />
+                      <SelectField
+                        label="Bento Grid Span"
+                        value={plate.span}
+                        options={BENTO_SPAN_OPTIONS}
+                        onChange={(v) => {
+                          const nextG = [...proj.gallery];
+                          nextG[pi] = { ...plate, span: v as BentoSpan };
+                          const next = [...catalog];
+                          next[idx] = { ...proj, gallery: nextG };
+                          onChangeCatalog(next);
+                        }}
+                      />
+                    </div>
+                  </CollapsibleItem>
+                ))}
+              </div>
             </CollapsibleItem>
           ))}
         </div>
-      </SectionCard>
+      )}
+    </SectionCard>
+  );
+}
+
+export function SelectedProjectsEditor({
+  selected,
+  onChangeSelected,
+  catalog,
+  onChangeCatalog,
+}: {
+  selected: FeaturedProject[];
+  onChangeSelected: (next: FeaturedProject[]) => void;
+  catalog: ProjectRecord[];
+  onChangeCatalog: (next: ProjectRecord[]) => void;
+}) {
+  return (
+    <div className="space-y-8">
+      <FeaturedProjectsOnlyEditor
+        selected={selected}
+        onChangeSelected={onChangeSelected}
+        catalog={catalog}
+      />
+      <ProjectsCatalogEditor
+        catalog={catalog}
+        onChangeCatalog={onChangeCatalog}
+      />
     </div>
   );
 }
@@ -641,6 +972,18 @@ export function BeforeAfterEditor({
   items: BeforeAfterPair[];
   onChange: (next: BeforeAfterPair[]) => void;
 }) {
+  const addPair = () =>
+    onChange([
+      ...items,
+      {
+        id: `ba-${Date.now()}`,
+        beforeSrc: "",
+        beforeAlt: "Before construction site view",
+        afterSrc: "",
+        afterAlt: "Completed handed-over view",
+      },
+    ]);
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -648,95 +991,97 @@ export function BeforeAfterEditor({
           Used on both the Home Page and Projects Page scroll-driven Before /
           After curtain.
         </p>
-        <button
-          type="button"
-          onClick={() =>
-            onChange([
-              ...items,
-              {
-                id: `ba-${Date.now()}`,
-                beforeSrc: "",
-                beforeAlt: "Before construction site view",
-                afterSrc: "",
-                afterAlt: "Completed handed-over view",
-              },
-            ])
-          }
-          className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-medium text-zinc-950 hover:bg-zinc-200"
-        >
-          <Plus className="h-3.5 w-3.5" /> Add Comparison
-        </button>
+        <AddButton label="Add Comparison" onClick={addPair} />
       </div>
 
-      {items.map((pair, idx) => (
-        <CollapsibleItem
-          key={pair.id || idx}
-          badge={`0${idx + 1}`}
-          title={pair.id}
-          subtitle={pair.afterAlt}
-          previewImage={pair.afterSrc || pair.beforeSrc}
-          defaultOpen={idx === 0}
-          onMoveUp={idx > 0 ? () => onChange(moveItem(items, idx, idx - 1)) : undefined}
-          onMoveDown={
-            idx < items.length - 1
-              ? () => onChange(moveItem(items, idx, idx + 1))
-              : undefined
-          }
-          onDelete={() => onChange(items.filter((_, i) => i !== idx))}
-        >
-          <Field
-            label="Identifier"
-            value={pair.id}
-            onChange={(v) => {
+      {items.length === 0 ? (
+        <EmptyState
+          title="No Before & After studies"
+          description="Add a before/after photo pair to show site transformations."
+          actionLabel="Add Comparison"
+          onAction={addPair}
+        />
+      ) : (
+        items.map((pair, idx) => (
+          <CollapsibleItem
+            key={pair.id || idx}
+            badge={`0${idx + 1}`}
+            title={pair.id}
+            subtitle={pair.afterAlt}
+            previewImage={pair.afterSrc || pair.beforeSrc}
+            defaultOpen={idx === 0}
+            onMoveUp={
+              idx > 0 ? () => onChange(moveItem(items, idx, idx - 1)) : undefined
+            }
+            onMoveDown={
+              idx < items.length - 1
+                ? () => onChange(moveItem(items, idx, idx + 1))
+                : undefined
+            }
+            onDuplicate={() => {
               const next = [...items];
-              next[idx] = { ...pair, id: v };
+              next.splice(idx + 1, 0, {
+                ...pair,
+                id: `${pair.id}-copy-${Date.now()}`,
+              });
               onChange(next);
             }}
-          />
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4">
-              <MediaUploadInput
-                label="Before Image (On Site)"
-                value={pair.beforeSrc}
-                onChange={(v) => {
-                  const next = [...items];
-                  next[idx] = { ...pair, beforeSrc: v };
-                  onChange(next);
-                }}
-              />
-              <Field
-                label="Before Caption / Alt"
-                value={pair.beforeAlt}
-                onChange={(v) => {
-                  const next = [...items];
-                  next[idx] = { ...pair, beforeAlt: v };
-                  onChange(next);
-                }}
-              />
+            onDelete={() => onChange(items.filter((_, i) => i !== idx))}
+          >
+            <Field
+              label="Identifier"
+              value={pair.id}
+              onChange={(v) => {
+                const next = [...items];
+                next[idx] = { ...pair, id: v };
+                onChange(next);
+              }}
+            />
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4">
+                <MediaUploadInput
+                  label="Before Image (On Site)"
+                  value={pair.beforeSrc}
+                  onChange={(v) => {
+                    const next = [...items];
+                    next[idx] = { ...pair, beforeSrc: v };
+                    onChange(next);
+                  }}
+                />
+                <Field
+                  label="Before Caption / Alt"
+                  value={pair.beforeAlt}
+                  onChange={(v) => {
+                    const next = [...items];
+                    next[idx] = { ...pair, beforeAlt: v };
+                    onChange(next);
+                  }}
+                />
+              </div>
+              <div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4">
+                <MediaUploadInput
+                  label="After Image (Handed Over)"
+                  value={pair.afterSrc}
+                  onChange={(v) => {
+                    const next = [...items];
+                    next[idx] = { ...pair, afterSrc: v };
+                    onChange(next);
+                  }}
+                />
+                <Field
+                  label="After Caption / Alt"
+                  value={pair.afterAlt}
+                  onChange={(v) => {
+                    const next = [...items];
+                    next[idx] = { ...pair, afterAlt: v };
+                    onChange(next);
+                  }}
+                />
+              </div>
             </div>
-            <div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4">
-              <MediaUploadInput
-                label="After Image (Handed Over)"
-                value={pair.afterSrc}
-                onChange={(v) => {
-                  const next = [...items];
-                  next[idx] = { ...pair, afterSrc: v };
-                  onChange(next);
-                }}
-              />
-              <Field
-                label="After Caption / Alt"
-                value={pair.afterAlt}
-                onChange={(v) => {
-                  const next = [...items];
-                  next[idx] = { ...pair, afterAlt: v };
-                  onChange(next);
-                }}
-              />
-            </div>
-          </div>
-        </CollapsibleItem>
-      ))}
+          </CollapsibleItem>
+        ))
+      )}
     </div>
   );
 }
@@ -748,6 +1093,35 @@ export function ClientsEditor({
   data: HomeClientsCmsData;
   onChange: (next: HomeClientsCmsData) => void;
 }) {
+  const addSector = () =>
+    onChange({
+      ...data,
+      sectors: [
+        ...(data.sectors || []),
+        {
+          id: `sector-${Date.now()}`,
+          number: String((data.sectors?.length || 0) + 1).padStart(2, "0"),
+          title: "New Sector",
+          image: "",
+          sectorTab: "commercial",
+        },
+      ],
+    });
+
+  const addLogo = () =>
+    onChange({
+      ...data,
+      logos: [
+        ...(data.logos || []),
+        {
+          id: `logo-${Date.now()}`,
+          name: "New Client",
+          src: "",
+          height: 42,
+        },
+      ],
+    });
+
   return (
     <div className="space-y-6">
       <SectionCard title="Section Header">
@@ -779,183 +1153,194 @@ export function ClientsEditor({
       <SectionCard
         title="Client Sector Hover Photos"
         description="Interactive sector rows on the home page Client Partnerships section."
-        action={
-          <button
-            type="button"
-            onClick={() =>
-              onChange({
-                ...data,
-                sectors: [
-                  ...(data.sectors || []),
-                  {
-                    id: `sector-${Date.now()}`,
-                    number: `0${(data.sectors?.length || 0) + 1}`,
-                    title: "New Sector",
-                    image: "",
-                    sectorTab: "commercial",
-                  },
-                ],
-              })
-            }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs text-zinc-100 hover:bg-zinc-700"
-          >
-            <Plus className="h-3.5 w-3.5" /> Add Sector
-          </button>
-        }
+        action={<AddButton label="Add Sector" variant="secondary" onClick={addSector} />}
       >
-        <div className="space-y-3">
-          {(data.sectors || []).map((sec, idx) => (
-            <CollapsibleItem
-              key={sec.id || idx}
-              badge={sec.number}
-              title={sec.title}
-              subtitle={`Links to sector: ${sec.sectorTab}`}
-              previewImage={sec.image}
-              onDelete={() =>
-                onChange({
-                  ...data,
-                  sectors: data.sectors.filter((_, i) => i !== idx),
-                })
-              }
-            >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <Field
-                  label="Number"
-                  value={sec.number}
-                  onChange={(v) => {
-                    const next = [...data.sectors];
-                    next[idx] = { ...sec, number: v };
-                    onChange({ ...data, sectors: next });
-                  }}
-                />
-                <Field
-                  label="Title"
-                  value={sec.title}
-                  onChange={(v) => {
-                    const next = [...data.sectors];
-                    next[idx] = { ...sec, title: v };
-                    onChange({ ...data, sectors: next });
-                  }}
-                />
-                <SelectField
-                  label="Target Filter Tab"
-                  value={sec.sectorTab}
-                  options={SECTOR_OPTIONS.map((o) => ({
-                    value: o.value,
-                    label: o.label,
-                  }))}
-                  onChange={(v) => {
-                    const next = [...data.sectors];
-                    next[idx] = { ...sec, sectorTab: v as ProjectSectorId };
-                    onChange({ ...data, sectors: next });
-                  }}
-                />
-              </div>
-              <MediaUploadInput
-                label="Hover Preview Photo"
-                value={sec.image}
-                onChange={(v) => {
+        {(data.sectors || []).length === 0 ? (
+          <EmptyState
+            title="No sectors"
+            description="Add sector rows for hover previews on the Home Page."
+            actionLabel="Add Sector"
+            onAction={addSector}
+          />
+        ) : (
+          <div className="space-y-3">
+            {(data.sectors || []).map((sec, idx) => (
+              <CollapsibleItem
+                key={sec.id || idx}
+                badge={sec.number}
+                title={sec.title}
+                subtitle={`Links to sector: ${sec.sectorTab}`}
+                previewImage={sec.image}
+                onMoveUp={
+                  idx > 0
+                    ? () =>
+                        onChange({
+                          ...data,
+                          sectors: moveItem(data.sectors, idx, idx - 1),
+                        })
+                    : undefined
+                }
+                onMoveDown={
+                  idx < data.sectors.length - 1
+                    ? () =>
+                        onChange({
+                          ...data,
+                          sectors: moveItem(data.sectors, idx, idx + 1),
+                        })
+                    : undefined
+                }
+                onDuplicate={() => {
                   const next = [...data.sectors];
-                  next[idx] = { ...sec, image: v };
+                  next.splice(idx + 1, 0, {
+                    ...sec,
+                    id: `sector-${Date.now()}`,
+                    title: `${sec.title} (Copy)`,
+                  });
                   onChange({ ...data, sectors: next });
                 }}
-              />
-            </CollapsibleItem>
-          ))}
-        </div>
+                onDelete={() =>
+                  onChange({
+                    ...data,
+                    sectors: data.sectors.filter((_, i) => i !== idx),
+                  })
+                }
+              >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <Field
+                    label="Number"
+                    value={sec.number}
+                    onChange={(v) => {
+                      const next = [...data.sectors];
+                      next[idx] = { ...sec, number: v };
+                      onChange({ ...data, sectors: next });
+                    }}
+                  />
+                  <Field
+                    label="Title"
+                    value={sec.title}
+                    onChange={(v) => {
+                      const next = [...data.sectors];
+                      next[idx] = { ...sec, title: v };
+                      onChange({ ...data, sectors: next });
+                    }}
+                  />
+                  <SelectField
+                    label="Target Filter Tab"
+                    value={sec.sectorTab}
+                    options={SECTOR_OPTIONS.map((o) => ({
+                      value: o.value,
+                      label: o.label,
+                    }))}
+                    onChange={(v) => {
+                      const next = [...data.sectors];
+                      next[idx] = { ...sec, sectorTab: v as ProjectSectorId };
+                      onChange({ ...data, sectors: next });
+                    }}
+                  />
+                </div>
+                <MediaUploadInput
+                  label="Hover Preview Photo"
+                  value={sec.image}
+                  onChange={(v) => {
+                    const next = [...data.sectors];
+                    next[idx] = { ...sec, image: v };
+                    onChange({ ...data, sectors: next });
+                  }}
+                />
+              </CollapsibleItem>
+            ))}
+          </div>
+        )}
       </SectionCard>
 
       <SectionCard
         title="Partner & Client Logos Carousel"
         description="Logos displayed in the Infinite Logo Carousel on the About page."
-        action={
-          <button
-            type="button"
-            onClick={() =>
-              onChange({
-                ...data,
-                logos: [
-                  ...(data.logos || []),
-                  {
-                    id: `logo-${Date.now()}`,
-                    name: "New Client",
-                    src: "",
-                    height: 42,
-                  },
-                ],
-              })
-            }
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-zinc-950 hover:bg-zinc-200"
-          >
-            <Plus className="h-3.5 w-3.5" /> Add Client Logo
-          </button>
-        }
+        action={<AddButton label="Add Client Logo" onClick={addLogo} />}
       >
-        <div className="space-y-3">
-          {(data.logos || []).map((logo, idx) => (
-            <CollapsibleItem
-              key={logo.id || idx}
-              title={logo.name}
-              subtitle={`Height: ${logo.height || 42}px`}
-              previewImage={logo.src}
-              onMoveUp={
-                idx > 0
-                  ? () =>
-                      onChange({
-                        ...data,
-                        logos: moveItem(data.logos, idx, idx - 1),
-                      })
-                  : undefined
-              }
-              onMoveDown={
-                idx < data.logos.length - 1
-                  ? () =>
-                      onChange({
-                        ...data,
-                        logos: moveItem(data.logos, idx, idx + 1),
-                      })
-                  : undefined
-              }
-              onDelete={() =>
-                onChange({
-                  ...data,
-                  logos: data.logos.filter((_, i) => i !== idx),
-                })
-              }
-            >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Field
-                  label="Company Name"
-                  value={logo.name}
-                  onChange={(v) => {
-                    const next = [...data.logos];
-                    next[idx] = { ...logo, name: v };
-                    onChange({ ...data, logos: next });
-                  }}
-                />
-                <Field
-                  label="Logo Height (px)"
-                  type="number"
-                  value={String(logo.height || 42)}
-                  onChange={(v) => {
-                    const next = [...data.logos];
-                    next[idx] = { ...logo, height: Number(v) || 40 };
-                    onChange({ ...data, logos: next });
-                  }}
-                />
-              </div>
-              <MediaUploadInput
-                label="Logo File (SVG / PNG / WEBP)"
-                value={logo.src}
-                onChange={(v) => {
+        {(data.logos || []).length === 0 ? (
+          <EmptyState
+            title="No client logos"
+            description="Add SVG, PNG, or WEBP logos for the marquee carousel."
+            actionLabel="Add Client Logo"
+            onAction={addLogo}
+          />
+        ) : (
+          <div className="space-y-3">
+            {(data.logos || []).map((logo, idx) => (
+              <CollapsibleItem
+                key={logo.id || idx}
+                title={logo.name}
+                subtitle={`Height: ${logo.height || 42}px`}
+                previewImage={logo.src}
+                onMoveUp={
+                  idx > 0
+                    ? () =>
+                        onChange({
+                          ...data,
+                          logos: moveItem(data.logos, idx, idx - 1),
+                        })
+                    : undefined
+                }
+                onMoveDown={
+                  idx < data.logos.length - 1
+                    ? () =>
+                        onChange({
+                          ...data,
+                          logos: moveItem(data.logos, idx, idx + 1),
+                        })
+                    : undefined
+                }
+                onDuplicate={() => {
                   const next = [...data.logos];
-                  next[idx] = { ...logo, src: v };
+                  next.splice(idx + 1, 0, {
+                    ...logo,
+                    id: `logo-${Date.now()}`,
+                    name: `${logo.name} (Copy)`,
+                  });
                   onChange({ ...data, logos: next });
                 }}
-              />
-            </CollapsibleItem>
-          ))}
-        </div>
+                onDelete={() =>
+                  onChange({
+                    ...data,
+                    logos: data.logos.filter((_, i) => i !== idx),
+                  })
+                }
+              >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field
+                    label="Company Name"
+                    value={logo.name}
+                    onChange={(v) => {
+                      const next = [...data.logos];
+                      next[idx] = { ...logo, name: v };
+                      onChange({ ...data, logos: next });
+                    }}
+                  />
+                  <Field
+                    label="Logo Height (px)"
+                    type="number"
+                    value={String(logo.height || 42)}
+                    onChange={(v) => {
+                      const next = [...data.logos];
+                      next[idx] = { ...logo, height: Number(v) || 40 };
+                      onChange({ ...data, logos: next });
+                    }}
+                  />
+                </div>
+                <MediaUploadInput
+                  label="Logo File (SVG / PNG / WEBP)"
+                  value={logo.src}
+                  onChange={(v) => {
+                    const next = [...data.logos];
+                    next[idx] = { ...logo, src: v };
+                    onChange({ ...data, logos: next });
+                  }}
+                />
+              </CollapsibleItem>
+            ))}
+          </div>
+        )}
       </SectionCard>
     </div>
   );

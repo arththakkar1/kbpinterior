@@ -1,0 +1,1124 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, type ComponentType, type FormEvent, type ReactNode } from "react";
+import {
+  BarChart3,
+  BookOpen,
+  Building2,
+  ChefHat,
+  ChevronDown,
+  ChevronRight,
+  Compass,
+  Download,
+  ExternalLink,
+  Factory,
+  FileText,
+  FolderKanban,
+  Globe,
+  Grid3X3,
+  Handshake,
+  Home,
+  Image as ImageIcon,
+  Layers,
+  LayoutDashboard,
+  LayoutGrid,
+  LogOut,
+  Menu,
+  MessageSquare,
+  Moon,
+  Music,
+  Palette,
+  Phone,
+  RotateCcw,
+  Save,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Sun,
+  UserCheck,
+  Wrench,
+  X,
+} from "lucide-react";
+import type { CmsSectionKey } from "@/lib/cms-defaults";
+import { useAdmin } from "./AdminContext";
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface RouteMeta {
+  title: string;
+  breadcrumb: BreadcrumbItem[];
+  keys: CmsSectionKey[];
+  liveHref?: string;
+}
+
+interface NavChild {
+  href: string;
+  label: string;
+  num: string;
+  icon: ComponentType<{ className?: string }>;
+  keys: CmsSectionKey[];
+}
+
+interface NavGroup {
+  id: string;
+  href: string;
+  label: string;
+  icon: ComponentType<{ className?: string }>;
+  keys: CmsSectionKey[];
+  children: NavChild[];
+}
+
+const ROUTE_META: Record<string, RouteMeta> = {
+  "/admin": {
+    title: "Dashboard Overview",
+    breadcrumb: [{ label: "Admin" }, { label: "Overview" }],
+    keys: [],
+    liveHref: "/",
+  },
+  // Global
+  "/admin/global": {
+    title: "Global Settings",
+    breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "Global" }],
+    keys: ["song", "footer_contact"],
+    liveHref: "/",
+  },
+  "/admin/global/song": {
+    title: "Background Audio",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Global", href: "/admin/global" },
+      { label: "Song" },
+    ],
+    keys: ["song"],
+    liveHref: "/",
+  },
+  "/admin/global/footer": {
+    title: "Footer & Contact Details",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Global", href: "/admin/global" },
+      { label: "Footer" },
+    ],
+    keys: ["footer_contact"],
+    liveHref: "/",
+  },
+  // Home
+  "/admin/home": {
+    title: "Home Page Sections",
+    breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "Home Page" }],
+    keys: [],
+    liveHref: "/",
+  },
+  "/admin/home/stats": {
+    title: "Stats Band",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Home Page", href: "/admin/home" },
+      { label: "Stats Band" },
+    ],
+    keys: ["home_stats"],
+    liveHref: "/",
+  },
+  "/admin/home/departments": {
+    title: "Departments",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Home Page", href: "/admin/home" },
+      { label: "Departments" },
+    ],
+    keys: ["home_departments"],
+    liveHref: "/#departments",
+  },
+  "/admin/home/selected-projects": {
+    title: "Selected Projects",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Home Page", href: "/admin/home" },
+      { label: "Selected Projects" },
+    ],
+    keys: ["home_selected_projects"],
+    liveHref: "/#selected-projects",
+  },
+  "/admin/home/before-after": {
+    title: "Before & After",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Home Page", href: "/admin/home" },
+      { label: "Before & After" },
+    ],
+    keys: ["home_before_after"],
+    liveHref: "/",
+  },
+  "/admin/home/clients": {
+    title: "Client Partnerships & Logos",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Home Page", href: "/admin/home" },
+      { label: "Clients" },
+    ],
+    keys: ["home_clients"],
+    liveHref: "/",
+  },
+  // About
+  "/admin/about": {
+    title: "About Page Sections",
+    breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "About Page" }],
+    keys: [],
+    liveHref: "/about",
+  },
+  "/admin/about/hero": {
+    title: "About Hero",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "About Page", href: "/admin/about" },
+      { label: "Hero" },
+    ],
+    keys: ["about_page"],
+    liveHref: "/about",
+  },
+  "/admin/about/heritage": {
+    title: "Heritage Chapters",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "About Page", href: "/admin/about" },
+      { label: "Heritage" },
+    ],
+    keys: ["about_page"],
+    liveHref: "/about",
+  },
+  "/admin/about/founder": {
+    title: "Founder & Leadership Pillars",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "About Page", href: "/admin/about" },
+      { label: "Founder" },
+    ],
+    keys: ["about_page"],
+    liveHref: "/about",
+  },
+  "/admin/about/sectors": {
+    title: "7 Sectors Section",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "About Page", href: "/admin/about" },
+      { label: "7 Sectors" },
+    ],
+    keys: ["about_page"],
+    liveHref: "/about",
+  },
+  "/admin/about/methodology": {
+    title: "Methodology Stages",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "About Page", href: "/admin/about" },
+      { label: "Methodology" },
+    ],
+    keys: ["about_page"],
+    liveHref: "/about",
+  },
+  "/admin/about/trusted": {
+    title: "Trusted By Leading Companies",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "About Page", href: "/admin/about" },
+      { label: "Trusted By" },
+    ],
+    keys: ["about_page"],
+    liveHref: "/about",
+  },
+  "/admin/about/manufacturing": {
+    title: "In-House Manufacturing",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "About Page", href: "/admin/about" },
+      { label: "Manufacturing" },
+    ],
+    keys: ["about_page"],
+    liveHref: "/about",
+  },
+  // Projects
+  "/admin/projects": {
+    title: "Projects Page Sections",
+    breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "Projects Page" }],
+    keys: [],
+    liveHref: "/projects",
+  },
+  "/admin/projects/hero": {
+    title: "Projects Hero & Page Copy",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Projects Page", href: "/admin/projects" },
+      { label: "Hero & Copy" },
+    ],
+    keys: ["projects_page"],
+    liveHref: "/projects",
+  },
+  "/admin/projects/archive": {
+    title: "Full Projects Archive Catalog",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Projects Page", href: "/admin/projects" },
+      { label: "Archive Catalog" },
+    ],
+    keys: ["projects"],
+    liveHref: "/projects",
+  },
+  // Contact
+  "/admin/contact": {
+    title: "Contact Page",
+    breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "Contact Page" }],
+    keys: ["contact_page"],
+    liveHref: "/contact",
+  },
+  // Modular Kitchens
+  "/admin/modular-kitchen": {
+    title: "Modular Kitchens Sections",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens" },
+    ],
+    keys: [],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  "/admin/modular-kitchen/hero": {
+    title: "Kitchen Hero",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Hero" },
+    ],
+    keys: ["modular_kitchen_page"],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  "/admin/modular-kitchen/philosophy": {
+    title: "Design Philosophy Tabs",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Philosophy" },
+    ],
+    keys: ["modular_kitchen_page"],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  "/admin/modular-kitchen/collections": {
+    title: "Kitchen Collections & Plates",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Collections" },
+    ],
+    keys: ["modular_kitchen_page"],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  "/admin/modular-kitchen/materials": {
+    title: "Materials & Finishes",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Materials" },
+    ],
+    keys: ["modular_kitchen_page"],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  "/admin/modular-kitchen/services": {
+    title: "Services & Capabilities",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Services" },
+    ],
+    keys: ["modular_kitchen_page"],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  "/admin/modular-kitchen/downloads": {
+    title: "Downloads & Brochures",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Downloads" },
+    ],
+    keys: ["modular_kitchen_page"],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  "/admin/modular-kitchen/consultation": {
+    title: "Consultation & Showroom Footer",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Consultation" },
+    ],
+    keys: ["modular_kitchen_page"],
+    liveHref: "/kbp-modular-kitchen",
+  },
+  // Media
+  "/admin/media": {
+    title: "Media Library",
+    breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "Media Library" }],
+    keys: [],
+  },
+};
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "global",
+    href: "/admin/global",
+    label: "Global",
+    icon: Globe,
+    keys: ["song", "footer_contact"],
+    children: [
+      {
+        href: "/admin/global/song",
+        num: "01",
+        label: "Background Audio",
+        icon: Music,
+        keys: ["song"],
+      },
+      {
+        href: "/admin/global/footer",
+        num: "02",
+        label: "Footer & Contact",
+        icon: FileText,
+        keys: ["footer_contact"],
+      },
+    ],
+  },
+  {
+    id: "home",
+    href: "/admin/home",
+    label: "Home Page",
+    icon: Home,
+    keys: [
+      "home_stats",
+      "home_departments",
+      "home_selected_projects",
+      "home_before_after",
+      "home_clients",
+    ],
+    children: [
+      {
+        href: "/admin/home/stats",
+        num: "01",
+        label: "Stats Band",
+        icon: BarChart3,
+        keys: ["home_stats"],
+      },
+      {
+        href: "/admin/home/departments",
+        num: "02",
+        label: "Departments",
+        icon: Layers,
+        keys: ["home_departments"],
+      },
+      {
+        href: "/admin/home/selected-projects",
+        num: "03",
+        label: "Selected Projects",
+        icon: FolderKanban,
+        keys: ["home_selected_projects"],
+      },
+      {
+        href: "/admin/home/before-after",
+        num: "04",
+        label: "Before & After",
+        icon: SlidersHorizontal,
+        keys: ["home_before_after"],
+      },
+      {
+        href: "/admin/home/clients",
+        num: "05",
+        label: "Client Partnerships",
+        icon: Handshake,
+        keys: ["home_clients"],
+      },
+    ],
+  },
+  {
+    id: "about",
+    href: "/admin/about",
+    label: "About Page",
+    icon: Building2,
+    keys: ["about_page"],
+    children: [
+      {
+        href: "/admin/about/hero",
+        num: "01",
+        label: "Hero",
+        icon: Sparkles,
+        keys: ["about_page"],
+      },
+      {
+        href: "/admin/about/heritage",
+        num: "02",
+        label: "Heritage",
+        icon: BookOpen,
+        keys: ["about_page"],
+      },
+      {
+        href: "/admin/about/founder",
+        num: "03",
+        label: "Founder & Pillars",
+        icon: UserCheck,
+        keys: ["about_page"],
+      },
+      {
+        href: "/admin/about/sectors",
+        num: "04",
+        label: "7 Sectors",
+        icon: Grid3X3,
+        keys: ["about_page"],
+      },
+      {
+        href: "/admin/about/methodology",
+        num: "05",
+        label: "Methodology",
+        icon: Compass,
+        keys: ["about_page"],
+      },
+      {
+        href: "/admin/about/trusted",
+        num: "06",
+        label: "Trusted By",
+        icon: Handshake,
+        keys: ["about_page"],
+      },
+      {
+        href: "/admin/about/manufacturing",
+        num: "07",
+        label: "Manufacturing",
+        icon: Factory,
+        keys: ["about_page"],
+      },
+    ],
+  },
+  {
+    id: "projects",
+    href: "/admin/projects",
+    label: "Projects Page",
+    icon: FolderKanban,
+    keys: ["projects_page", "projects"],
+    children: [
+      {
+        href: "/admin/projects/hero",
+        num: "01",
+        label: "Hero & Copy",
+        icon: FileText,
+        keys: ["projects_page"],
+      },
+      {
+        href: "/admin/projects/archive",
+        num: "02",
+        label: "Archive Catalog",
+        icon: LayoutGrid,
+        keys: ["projects"],
+      },
+    ],
+  },
+  {
+    id: "modular-kitchen",
+    href: "/admin/modular-kitchen",
+    label: "Modular Kitchens",
+    icon: ChefHat,
+    keys: ["modular_kitchen_page"],
+    children: [
+      {
+        href: "/admin/modular-kitchen/hero",
+        num: "01",
+        label: "Hero",
+        icon: Sparkles,
+        keys: ["modular_kitchen_page"],
+      },
+      {
+        href: "/admin/modular-kitchen/philosophy",
+        num: "02",
+        label: "Philosophy",
+        icon: BookOpen,
+        keys: ["modular_kitchen_page"],
+      },
+      {
+        href: "/admin/modular-kitchen/collections",
+        num: "03",
+        label: "Collections",
+        icon: LayoutGrid,
+        keys: ["modular_kitchen_page"],
+      },
+      {
+        href: "/admin/modular-kitchen/materials",
+        num: "04",
+        label: "Materials",
+        icon: Palette,
+        keys: ["modular_kitchen_page"],
+      },
+      {
+        href: "/admin/modular-kitchen/services",
+        num: "05",
+        label: "Services",
+        icon: Wrench,
+        keys: ["modular_kitchen_page"],
+      },
+      {
+        href: "/admin/modular-kitchen/downloads",
+        num: "06",
+        label: "Downloads",
+        icon: Download,
+        keys: ["modular_kitchen_page"],
+      },
+      {
+        href: "/admin/modular-kitchen/consultation",
+        num: "07",
+        label: "Consultation",
+        icon: MessageSquare,
+        keys: ["modular_kitchen_page"],
+      },
+    ],
+  },
+];
+
+export function AdminShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const {
+    authenticated,
+    dirtyKeys,
+    saving,
+    toast,
+    theme,
+    toggleTheme,
+    login,
+    logout,
+    saveKeys,
+    resetKeys,
+  } = useAdmin();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+
+  const toggleGroup = (id: string) => {
+    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleLogin = async (e: FormEvent) => {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError("");
+    try {
+      await login(email, password);
+      setPassword("");
+    } catch (err) {
+      setLoginError(err instanceof Error ? err.message : "Login failed");
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  if (authenticated === null) {
+    return (
+      <div
+        className="admin-root flex min-h-screen items-center justify-center bg-zinc-950 text-zinc-300"
+        data-admin-theme={theme}
+        data-theme={theme === "light" ? "paper" : "hero"}
+      >
+        <p className="font-mono text-xs uppercase tracking-widest">
+          Connecting to KBP CMS...
+        </p>
+        <div hidden aria-hidden="true" inert>
+          {children}
+        </div>
+      </div>
+    );
+  }
+
+  if (!authenticated) {
+    return (
+      <div
+        className="admin-root relative flex min-h-screen items-center justify-center bg-zinc-950 p-6 text-zinc-100"
+        data-admin-theme={theme}
+        data-theme={theme === "light" ? "paper" : "hero"}
+      >
+        <div className="fixed right-5 top-5 z-10">
+          <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
+        </div>
+        <form
+          onSubmit={handleLogin}
+          className="w-full max-w-md space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8 shadow-2xl"
+        >
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+                KBP Interior Projects · Est. 1971
+              </p>
+              <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">
+                CMS Admin Panel
+              </h1>
+              <p className="mt-1 text-xs text-zinc-400">
+                Sign in with your Hostinger PocketBase superuser account.
+              </p>
+            </div>
+            <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-2.5">
+              <ShieldCheck className="h-5 w-5 text-zinc-200" />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-email"
+                className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400"
+              >
+                Superuser Email
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                autoComplete="email"
+                required
+                placeholder="you@domain.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-password"
+                className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400"
+              >
+                Password
+              </label>
+              <input
+                id="admin-password"
+                type="password"
+                autoComplete="current-password"
+                required
+                placeholder="Enter password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {loginError ? (
+            <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              {loginError}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={loggingIn}
+            className="admin-primary-btn w-full rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
+          >
+            {loggingIn ? "Authenticating..." : "Sign In to Dashboard"}
+          </button>
+        </form>
+        <div hidden aria-hidden="true" inert>
+          {children}
+        </div>
+      </div>
+    );
+  }
+
+  const meta = ROUTE_META[pathname] ?? {
+    title: "Admin",
+    breadcrumb: [{ label: "Admin", href: "/admin" }],
+    keys: [],
+  };
+  const allDirtyKeys = Array.from(dirtyKeys);
+  const routeDirty = meta.keys.some((k) => dirtyKeys.has(k));
+  const showSaveAll =
+    allDirtyKeys.length > 0 &&
+    (meta.keys.length === 0 ||
+      allDirtyKeys.some((k) => !meta.keys.includes(k)));
+
+  return (
+    <div
+      className="admin-root flex min-h-screen bg-zinc-950 text-zinc-100"
+      data-admin-theme={theme}
+      data-theme={theme === "light" ? "paper" : "hero"}
+    >
+      {sidebarOpen ? (
+        <div
+          className="fixed inset-0 z-40 bg-black/70 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      ) : null}
+
+      {/* Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between border-r border-zinc-800/80 bg-zinc-950 p-4 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+          <div className="mb-5 flex items-center justify-between px-1.5 pt-1">
+            <Link
+              href="/admin"
+              onClick={() => setSidebarOpen(false)}
+              className="block"
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                KBP Interior
+              </p>
+              <h2 className="text-base font-semibold tracking-tight text-white">
+                CMS Studio
+              </h2>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 lg:hidden"
+              aria-label="Close navigation"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <nav className="space-y-4">
+            {/* Overview */}
+            <div className="space-y-0.5">
+              <NavLink
+                href="/admin"
+                label="Overview"
+                icon={LayoutDashboard}
+                active={pathname === "/admin"}
+                onNavigate={() => setSidebarOpen(false)}
+              />
+            </div>
+
+            {/* Collapsible Page Groups */}
+            <div className="space-y-1">
+              {NAV_GROUPS.map((group) => {
+                const GroupIcon = group.icon;
+                const isGroupRoute = pathname === group.href;
+                const hasActiveChild = group.children.some(
+                  (c) => pathname === c.href
+                );
+                const isOpen =
+                  collapsed[group.id] !== undefined
+                    ? !collapsed[group.id]
+                    : isGroupRoute || hasActiveChild || group.id === "home";
+                const groupDirty = group.keys.some((k) => dirtyKeys.has(k));
+
+                return (
+                  <div
+                    key={group.id}
+                    className={`rounded-xl transition ${
+                      isOpen && !isGroupRoute
+                        ? "bg-zinc-900/40 pb-1.5"
+                        : ""
+                    }`}
+                  >
+                    <div
+                      className={`flex items-stretch overflow-hidden rounded-xl transition ${
+                        isGroupRoute
+                          ? "admin-nav-active bg-white text-zinc-950 shadow-sm"
+                          : hasActiveChild
+                            ? "text-white hover:bg-zinc-900/70"
+                            : "text-zinc-300 hover:bg-zinc-900/70 hover:text-white"
+                      }`}
+                    >
+                      <Link
+                        href={group.href}
+                        onClick={() => setSidebarOpen(false)}
+                        className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2.5 text-[13px] font-medium"
+                      >
+                        <GroupIcon className="h-4 w-4 shrink-0 opacity-85" />
+                        <span className="truncate">{group.label}</span>
+                        {groupDirty ? (
+                          <span
+                            className={`ml-auto h-1.5 w-1.5 shrink-0 rounded-full ${
+                              isGroupRoute ? "bg-amber-500" : "bg-amber-400"
+                            }`}
+                            title="Unsaved changes in this group"
+                          />
+                        ) : null}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleGroup(group.id)}
+                        className={`admin-nav-chevron flex shrink-0 items-center justify-center self-stretch px-3 transition ${
+                          isGroupRoute
+                            ? "admin-nav-muted text-zinc-600"
+                            : "text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-100"
+                        }`}
+                        aria-label={`Toggle ${group.label} sections`}
+                      >
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                            isOpen ? "rotate-0" : "-rotate-90"
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {isOpen ? (
+                      <div className="ml-4 mt-1 space-y-0.5 border-l border-zinc-800/80 pl-2.5 pr-1.5">
+                        {group.children.map((child) => (
+                          <NavLink
+                            key={child.href}
+                            href={child.href}
+                            num={child.num}
+                            label={child.label}
+                            icon={child.icon}
+                            active={pathname === child.href}
+                            dirty={child.keys.some((k) => dirtyKeys.has(k))}
+                            compact
+                            onNavigate={() => setSidebarOpen(false)}
+                          />
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Standalone Pages & Assets */}
+            <div className="space-y-1 border-t border-zinc-800/70 pt-3">
+              <p className="px-2.5 pb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                Direct Pages & Assets
+              </p>
+              <NavLink
+                href="/admin/contact"
+                label="Contact Page"
+                icon={Phone}
+                active={pathname === "/admin/contact"}
+                dirty={dirtyKeys.has("contact_page")}
+                onNavigate={() => setSidebarOpen(false)}
+              />
+              <NavLink
+                href="/admin/media"
+                label="Media Library"
+                icon={ImageIcon}
+                active={pathname === "/admin/media"}
+                onNavigate={() => setSidebarOpen(false)}
+              />
+            </div>
+          </nav>
+        </div>
+
+        <div className="mt-4 space-y-2 border-t border-zinc-800/80 pt-3">
+          {allDirtyKeys.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => void saveKeys(allDirtyKeys)}
+              disabled={saving}
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-200 transition hover:bg-amber-500/20 disabled:opacity-50"
+            >
+              <Save className="h-3.5 w-3.5" />
+              Save All ({allDirtyKeys.length})
+            </button>
+          ) : null}
+          <a
+            href={meta.liveHref || "/"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-xs text-zinc-200 hover:bg-zinc-800"
+          >
+            <ExternalLink className="h-3.5 w-3.5" /> View Live Site
+          </a>
+          <button
+            type="button"
+            onClick={() => void logout()}
+            className="flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs text-zinc-400 hover:bg-zinc-900 hover:text-red-400"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 bg-zinc-950/90 px-4 py-3.5 backdrop-blur-md sm:px-8">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="rounded-lg border border-zinc-800 p-2 text-zinc-300 hover:bg-zinc-900 lg:hidden"
+              aria-label="Open navigation"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+            <div>
+              <div className="flex flex-wrap items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+                {meta.breadcrumb.map((part, i) => (
+                  <span key={`${part.label}-${i}`} className="flex items-center gap-1">
+                    {i > 0 ? <ChevronRight className="h-3 w-3" /> : null}
+                    {part.href ? (
+                      <Link
+                        href={part.href}
+                        className="transition hover:text-zinc-200"
+                      >
+                        {part.label}
+                      </Link>
+                    ) : (
+                      <span className="text-zinc-300">{part.label}</span>
+                    )}
+                  </span>
+                ))}
+              </div>
+              <h1 className="text-lg font-semibold tracking-tight text-white">
+                {meta.title}
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
+
+            {routeDirty ? (
+              <span className="hidden rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-300 sm:inline-block">
+                Unsaved changes
+              </span>
+            ) : null}
+
+            {showSaveAll ? (
+              <button
+                type="button"
+                onClick={() => void saveKeys(allDirtyKeys)}
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-200 transition hover:bg-amber-500/25 disabled:opacity-50"
+              >
+                <Save className="h-3.5 w-3.5" />
+                Save All ({allDirtyKeys.length})
+              </button>
+            ) : null}
+
+            {meta.keys.length > 0 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => resetKeys(meta.keys)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-900"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void saveKeys(meta.keys)}
+                  disabled={saving}
+                  className="admin-primary-btn inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  {saving ? "Saving..." : "Save Changes"}
+                </button>
+              </>
+            ) : null}
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">
+          {children}
+        </main>
+      </div>
+
+      {toast ? (
+        <div
+          className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-2.5 text-xs font-medium shadow-2xl ${
+            toast.error
+              ? "border-red-500/40 bg-red-950/90 text-red-200"
+              : "border-emerald-500/40 bg-emerald-950/90 text-emerald-200"
+          }`}
+        >
+          {toast.msg}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function ThemeToggleButton({
+  theme,
+  onToggle,
+}: {
+  theme: "dark" | "light";
+  onToggle: () => void;
+}) {
+  const isDark = theme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={isDark ? "Switch admin to light theme" : "Switch admin to dark theme"}
+      title={isDark ? "Switch to light theme (Admin only)" : "Switch to dark theme (Admin only)"}
+      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-zinc-600 hover:bg-zinc-800"
+    >
+      {isDark ? (
+        <>
+          <Sun className="h-3.5 w-3.5 text-amber-400" />
+          <span className="hidden sm:inline">Light</span>
+        </>
+      ) : (
+        <>
+          <Moon className="h-3.5 w-3.5 text-zinc-300" />
+          <span className="hidden sm:inline">Dark</span>
+        </>
+      )}
+    </button>
+  );
+}
+
+function NavLink({
+  href,
+  label,
+  num,
+  icon: Icon,
+  active,
+  dirty,
+  compact,
+  onNavigate,
+}: {
+  href: string;
+  label: string;
+  num?: string;
+  icon: ComponentType<{ className?: string }>;
+  active: boolean;
+  dirty?: boolean;
+  compact?: boolean;
+  onNavigate: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      className={`flex w-full items-center gap-2.5 rounded-xl transition ${
+        compact ? "px-2.5 py-2 text-[12px]" : "px-3 py-2.5 text-[13px] font-medium"
+      } ${
+        active
+          ? "admin-nav-active bg-white font-medium text-zinc-950 shadow-sm"
+          : "text-zinc-300 hover:bg-zinc-900/70 hover:text-white"
+      }`}
+    >
+      {num ? (
+        <span
+          className={`font-mono text-[10px] ${
+            active ? "admin-nav-muted text-zinc-600" : "text-zinc-500"
+          }`}
+        >
+          {num}
+        </span>
+      ) : (
+        <Icon className="h-4 w-4 shrink-0 opacity-85" />
+      )}
+      <span className="flex-1 truncate">{label}</span>
+      {dirty ? (
+        <span
+          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+            active ? "bg-amber-500" : "bg-amber-400"
+          }`}
+          title="Unsaved changes"
+        />
+      ) : null}
+    </Link>
+  );
+}

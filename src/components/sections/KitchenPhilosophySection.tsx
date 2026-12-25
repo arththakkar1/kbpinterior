@@ -14,9 +14,10 @@ const ARCH_EASE = [0.22, 1, 0.36, 1] as const;
 export function KitchenPhilosophySection() {
   const { cms } = useCms();
   const intro = cms.modular_kitchen_page.philosophyIntro;
-  const tabs = cms.modular_kitchen_page.philosophyTabs;
-  const [activeId, setActiveId] = useState(tabs[0].id);
+  const tabs = cms.modular_kitchen_page.philosophyTabs || [];
+  const [activeId, setActiveId] = useState(tabs[0]?.id || "");
   const activeTab = tabs.find((t) => t.id === activeId) ?? tabs[0];
+  if (!activeTab) return null;
 
   return (
     <section

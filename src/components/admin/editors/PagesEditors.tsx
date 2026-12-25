@@ -1,13 +1,15 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import Link from "next/link";
 import type {
   AboutPageCmsData,
   ContactPageCmsData,
   ProjectsPageCmsData,
 } from "@/lib/cms-defaults";
 import {
+  AddButton,
   CollapsibleItem,
+  EmptyState,
   Field,
   MediaUploadInput,
   moveItem,
@@ -24,7 +26,7 @@ const SECTOR_FILTER_OPTS = [
   { value: "retail", label: "Retail" },
 ];
 
-export function AboutPageEditor({
+export function AboutHeroEditor({
   data,
   onChange,
 }: {
@@ -32,140 +34,212 @@ export function AboutPageEditor({
   onChange: (next: AboutPageCmsData) => void;
 }) {
   return (
-    <div className="space-y-6">
-      {/* HERO */}
-      <SectionCard
-        title="Hero Section"
-        description="Full-bleed opening banner and headline metrics on /about."
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field
-            label="Overline"
-            value={data.hero.overline}
-            onChange={(v) => onChange({ ...data, hero: { ...data.hero, overline: v } })}
-          />
-          <Field
-            label="Top Meta Line"
-            value={data.hero.metaLeft}
-            onChange={(v) => onChange({ ...data, hero: { ...data.hero, metaLeft: v } })}
-          />
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field
-            label="Headline Line 1"
-            value={data.hero.headlineLine1}
-            onChange={(v) =>
-              onChange({ ...data, hero: { ...data.hero, headlineLine1: v } })
-            }
-          />
-          <Field
-            label="Headline Line 2 (Italic)"
-            value={data.hero.headlineLine2}
-            onChange={(v) =>
-              onChange({ ...data, hero: { ...data.hero, headlineLine2: v } })
-            }
-          />
-        </div>
-        <TextArea
-          label="Hero Summary"
-          value={data.hero.summary}
-          onChange={(v) => onChange({ ...data, hero: { ...data.hero, summary: v } })}
+    <SectionCard
+      title="About Hero Section"
+      description="Full-bleed opening banner, contact bar, and ledger metrics on /about."
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field
+          label="Overline"
+          value={data.hero.overline}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, overline: v } })
+          }
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Field
-            label="Phone 1"
-            value={data.hero.phone1}
-            onChange={(v) => onChange({ ...data, hero: { ...data.hero, phone1: v } })}
-          />
-          <Field
-            label="Phone 2"
-            value={data.hero.phone2}
-            onChange={(v) => onChange({ ...data, hero: { ...data.hero, phone2: v } })}
-          />
-          <Field
-            label="Email"
-            type="email"
-            value={data.hero.email}
-            onChange={(v) => onChange({ ...data, hero: { ...data.hero, email: v } })}
-          />
-        </div>
-        <MediaUploadInput
-          label="Hero Background Image"
-          value={data.hero.image}
-          onChange={(v) => onChange({ ...data, hero: { ...data.hero, image: v } })}
+        <Field
+          label="Top Meta Line"
+          value={data.hero.metaLeft}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, metaLeft: v } })
+          }
         />
-        <div className="space-y-2 pt-2">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-            Hero Ledger Metrics
-          </p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {data.hero.metrics.map((m, idx) => (
-              <div
-                key={idx}
-                className="grid grid-cols-3 gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 p-3"
-              >
-                <Field
-                  label="Number"
-                  value={m.num}
-                  onChange={(v) => {
-                    const next = [...data.hero.metrics];
-                    next[idx] = { ...m, num: v };
-                    onChange({ ...data, hero: { ...data.hero, metrics: next } });
-                  }}
-                />
-                <div className="col-span-2">
-                  <Field
-                    label="Label"
-                    value={m.label}
-                    onChange={(v) => {
-                      const next = [...data.hero.metrics];
-                      next[idx] = { ...m, label: v };
-                      onChange({ ...data, hero: { ...data.hero, metrics: next } });
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </SectionCard>
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field
+          label="Headline Line 1"
+          value={data.hero.headlineLine1}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, headlineLine1: v } })
+          }
+        />
+        <Field
+          label="Headline Line 2 (Italic)"
+          value={data.hero.headlineLine2}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, headlineLine2: v } })
+          }
+        />
+      </div>
+      <TextArea
+        label="Hero Summary"
+        value={data.hero.summary}
+        onChange={(v) =>
+          onChange({ ...data, hero: { ...data.hero, summary: v } })
+        }
+      />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Field
+          label="Phone 1"
+          value={data.hero.phone1}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, phone1: v } })
+          }
+        />
+        <Field
+          label="Phone 2"
+          value={data.hero.phone2}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, phone2: v } })
+          }
+        />
+        <Field
+          label="Email"
+          type="email"
+          value={data.hero.email}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, email: v } })
+          }
+        />
+      </div>
+      <MediaUploadInput
+        label="Hero Background Image"
+        value={data.hero.image}
+        onChange={(v) =>
+          onChange({ ...data, hero: { ...data.hero, image: v } })
+        }
+      />
 
-      {/* HERITAGE CHAPTERS */}
-      <SectionCard
-        title="Heritage & Legacy Chapters"
-        description="Tabbed editorial spread showing KBP's timeline."
-        action={
-          <button
-            type="button"
+      <div className="space-y-3 border-t border-zinc-800/80 pt-4">
+        <div className="flex items-center justify-between">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+            Hero Ledger Metrics ({data.hero.metrics.length})
+          </p>
+          <AddButton
+            label="Add Metric"
+            variant="secondary"
             onClick={() =>
               onChange({
                 ...data,
-                chapters: [
-                  ...data.chapters,
-                  {
-                    src: "",
-                    alt: "",
-                    tab: "New",
-                    kicker: "",
-                    title: "New Chapter",
-                    copy: "",
-                    stat: "",
-                    statDesc: "",
-                  },
-                ],
+                hero: {
+                  ...data.hero,
+                  metrics: [...data.hero.metrics, { num: "00", label: "New Metric" }],
+                },
               })
             }
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs text-zinc-100 hover:bg-zinc-700"
+          />
+        </div>
+        {data.hero.metrics.map((m, idx) => (
+          <CollapsibleItem
+            key={idx}
+            badge={m.num}
+            title={m.label}
+            onMoveUp={
+              idx > 0
+                ? () =>
+                    onChange({
+                      ...data,
+                      hero: {
+                        ...data.hero,
+                        metrics: moveItem(data.hero.metrics, idx, idx - 1),
+                      },
+                    })
+                : undefined
+            }
+            onMoveDown={
+              idx < data.hero.metrics.length - 1
+                ? () =>
+                    onChange({
+                      ...data,
+                      hero: {
+                        ...data.hero,
+                        metrics: moveItem(data.hero.metrics, idx, idx + 1),
+                      },
+                    })
+                : undefined
+            }
+            onDelete={() =>
+              onChange({
+                ...data,
+                hero: {
+                  ...data.hero,
+                  metrics: data.hero.metrics.filter((_, i) => i !== idx),
+                },
+              })
+            }
           >
-            <Plus className="h-3.5 w-3.5" /> Add Chapter
-          </button>
-        }
-      >
-        <Field
-          label="Section Tag"
-          value={data.heritageTag}
-          onChange={(v) => onChange({ ...data, heritageTag: v })}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <Field
+                label="Number"
+                value={m.num}
+                onChange={(v) => {
+                  const next = [...data.hero.metrics];
+                  next[idx] = { ...m, num: v };
+                  onChange({ ...data, hero: { ...data.hero, metrics: next } });
+                }}
+              />
+              <div className="sm:col-span-2">
+                <Field
+                  label="Label"
+                  value={m.label}
+                  onChange={(v) => {
+                    const next = [...data.hero.metrics];
+                    next[idx] = { ...m, label: v };
+                    onChange({ ...data, hero: { ...data.hero, metrics: next } });
+                  }}
+                />
+              </div>
+            </div>
+          </CollapsibleItem>
+        ))}
+      </div>
+    </SectionCard>
+  );
+}
+
+export function AboutHeritageEditor({
+  data,
+  onChange,
+}: {
+  data: AboutPageCmsData;
+  onChange: (next: AboutPageCmsData) => void;
+}) {
+  const addChapter = () =>
+    onChange({
+      ...data,
+      chapters: [
+        ...data.chapters,
+        {
+          src: "",
+          alt: "",
+          tab: "New",
+          kicker: "",
+          title: "New Chapter",
+          copy: "",
+          stat: "",
+          statDesc: "",
+        },
+      ],
+    });
+
+  return (
+    <SectionCard
+      title="Heritage & Legacy Chapters"
+      description="Tabbed editorial timeline on /about."
+      action={<AddButton label="Add Chapter" onClick={addChapter} />}
+    >
+      <Field
+        label="Section Tag"
+        value={data.heritageTag}
+        onChange={(v) => onChange({ ...data, heritageTag: v })}
+      />
+      {data.chapters.length === 0 ? (
+        <EmptyState
+          title="No chapters yet"
+          description="Add a timeline chapter."
+          actionLabel="Add Chapter"
+          onAction={addChapter}
         />
+      ) : (
         <div className="space-y-3">
           {data.chapters.map((chap, idx) => (
             <CollapsibleItem
@@ -174,6 +248,30 @@ export function AboutPageEditor({
               title={chap.title}
               subtitle={chap.kicker}
               previewImage={chap.src}
+              defaultOpen={idx === 0}
+              onMoveUp={
+                idx > 0
+                  ? () =>
+                      onChange({
+                        ...data,
+                        chapters: moveItem(data.chapters, idx, idx - 1),
+                      })
+                  : undefined
+              }
+              onMoveDown={
+                idx < data.chapters.length - 1
+                  ? () =>
+                      onChange({
+                        ...data,
+                        chapters: moveItem(data.chapters, idx, idx + 1),
+                      })
+                  : undefined
+              }
+              onDuplicate={() => {
+                const next = [...data.chapters];
+                next.splice(idx + 1, 0, { ...chap, title: `${chap.title} (Copy)` });
+                onChange({ ...data, chapters: next });
+              }}
               onDelete={() =>
                 onChange({
                   ...data,
@@ -248,13 +346,57 @@ export function AboutPageEditor({
                   onChange({ ...data, chapters: next });
                 }}
               />
+              <Field
+                label="Image Alt Text"
+                value={chap.alt}
+                onChange={(v) => {
+                  const next = [...data.chapters];
+                  next[idx] = { ...chap, alt: v };
+                  onChange({ ...data, chapters: next });
+                }}
+              />
             </CollapsibleItem>
           ))}
         </div>
-      </SectionCard>
+      )}
+    </SectionCard>
+  );
+}
 
-      {/* FOUNDER */}
+export function AboutFounderEditor({
+  data,
+  onChange,
+}: {
+  data: AboutPageCmsData;
+  onChange: (next: AboutPageCmsData) => void;
+}) {
+  const pillars = data.founder.pillars || [];
+  const addPillar = () =>
+    onChange({
+      ...data,
+      founder: {
+        ...data.founder,
+        pillars: [
+          ...pillars,
+          {
+            num: String(pillars.length + 1).padStart(2, "0"),
+            title: "New Pillar",
+            detail: "",
+          },
+        ],
+      },
+    });
+
+  return (
+    <div className="space-y-6">
       <SectionCard title="Founder & Leadership Profile">
+        <Field
+          label="Section Tag"
+          value={data.founder.sectionTag}
+          onChange={(v) =>
+            onChange({ ...data, founder: { ...data.founder, sectionTag: v } })
+          }
+        />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Founder Name"
@@ -293,72 +435,212 @@ export function AboutPageEditor({
             onChange({ ...data, founder: { ...data.founder, image: v } })
           }
         />
-      </SectionCard>
-
-      {/* 7 CORE SECTORS */}
-      <SectionCard
-        title="7 Core Sectors Served"
-        description="Grid of sector cards on /about."
-        action={
-          <button
-            type="button"
-            onClick={() =>
-              onChange({
-                ...data,
-                sectorsSection: {
-                  ...data.sectorsSection,
-                  cards: [
-                    ...data.sectorsSection.cards,
-                    {
-                      id: `sector-${Date.now()}`,
-                      code: String(data.sectorsSection.cards.length + 1).padStart(2, "0"),
-                      name: "New Sector",
-                      image: "",
-                      alt: "",
-                      sector: "commercial",
-                    },
-                  ],
-                },
-              })
-            }
-            className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-zinc-950 hover:bg-zinc-200"
-          >
-            <Plus className="h-3.5 w-3.5" /> Add Sector Card
-          </button>
-        }
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
-            label="Section Tag"
-            value={data.sectorsSection.tag}
+            label="Caption Left"
+            value={data.founder.captionLeft}
             onChange={(v) =>
               onChange({
                 ...data,
-                sectorsSection: { ...data.sectorsSection, tag: v },
+                founder: { ...data.founder, captionLeft: v },
               })
             }
           />
           <Field
-            label="Heading"
-            value={data.sectorsSection.heading}
+            label="Caption Right"
+            value={data.founder.captionRight}
             onChange={(v) =>
               onChange({
                 ...data,
-                sectorsSection: { ...data.sectorsSection, heading: v },
-              })
-            }
-          />
-          <Field
-            label="Link CTA"
-            value={data.sectorsSection.ctaLabel}
-            onChange={(v) =>
-              onChange({
-                ...data,
-                sectorsSection: { ...data.sectorsSection, ctaLabel: v },
+                founder: { ...data.founder, captionRight: v },
               })
             }
           />
         </div>
+      </SectionCard>
+
+      <SectionCard
+        title="Core Operating Pillars"
+        description="Numbered ethos pillars directly below the founder profile."
+        action={<AddButton label="Add Pillar" onClick={addPillar} />}
+      >
+        <Field
+          label="Pillars Section Tag"
+          value={data.founder.pillarsTag}
+          onChange={(v) =>
+            onChange({ ...data, founder: { ...data.founder, pillarsTag: v } })
+          }
+        />
+        {pillars.length === 0 ? (
+          <EmptyState
+            title="No pillars yet"
+            description="Add an operating pillar."
+            actionLabel="Add Pillar"
+            onAction={addPillar}
+          />
+        ) : (
+          <div className="space-y-3">
+            {pillars.map((pillar, idx) => (
+              <CollapsibleItem
+                key={idx}
+                badge={pillar.num}
+                title={pillar.title}
+                subtitle={pillar.detail}
+                onMoveUp={
+                  idx > 0
+                    ? () =>
+                        onChange({
+                          ...data,
+                          founder: {
+                            ...data.founder,
+                            pillars: moveItem(pillars, idx, idx - 1),
+                          },
+                        })
+                    : undefined
+                }
+                onMoveDown={
+                  idx < pillars.length - 1
+                    ? () =>
+                        onChange({
+                          ...data,
+                          founder: {
+                            ...data.founder,
+                            pillars: moveItem(pillars, idx, idx + 1),
+                          },
+                        })
+                    : undefined
+                }
+                onDelete={() =>
+                  onChange({
+                    ...data,
+                    founder: {
+                      ...data.founder,
+                      pillars: pillars.filter((_, i) => i !== idx),
+                    },
+                  })
+                }
+              >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <Field
+                    label="Number"
+                    value={pillar.num}
+                    onChange={(v) => {
+                      const next = [...pillars];
+                      next[idx] = { ...pillar, num: v };
+                      onChange({
+                        ...data,
+                        founder: { ...data.founder, pillars: next },
+                      });
+                    }}
+                  />
+                  <div className="sm:col-span-2">
+                    <Field
+                      label="Title"
+                      value={pillar.title}
+                      onChange={(v) => {
+                        const next = [...pillars];
+                        next[idx] = { ...pillar, title: v };
+                        onChange({
+                          ...data,
+                          founder: { ...data.founder, pillars: next },
+                        });
+                      }}
+                    />
+                  </div>
+                </div>
+                <TextArea
+                  label="Detail"
+                  value={pillar.detail}
+                  onChange={(v) => {
+                    const next = [...pillars];
+                    next[idx] = { ...pillar, detail: v };
+                    onChange({
+                      ...data,
+                      founder: { ...data.founder, pillars: next },
+                    });
+                  }}
+                />
+              </CollapsibleItem>
+            ))}
+          </div>
+        )}
+      </SectionCard>
+    </div>
+  );
+}
+
+export function AboutSectorsEditor({
+  data,
+  onChange,
+}: {
+  data: AboutPageCmsData;
+  onChange: (next: AboutPageCmsData) => void;
+}) {
+  const addCard = () =>
+    onChange({
+      ...data,
+      sectorsSection: {
+        ...data.sectorsSection,
+        cards: [
+          ...data.sectorsSection.cards,
+          {
+            id: `sector-${Date.now()}`,
+            code: String(data.sectorsSection.cards.length + 1).padStart(2, "0"),
+            name: "New Sector",
+            image: "",
+            alt: "",
+            sector: "commercial",
+          },
+        ],
+      },
+    });
+
+  return (
+    <SectionCard
+      title="7 Core Sectors Served"
+      description="Grid of sector cards on /about."
+      action={<AddButton label="Add Sector Card" onClick={addCard} />}
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Field
+          label="Section Tag"
+          value={data.sectorsSection.tag}
+          onChange={(v) =>
+            onChange({
+              ...data,
+              sectorsSection: { ...data.sectorsSection, tag: v },
+            })
+          }
+        />
+        <Field
+          label="Heading"
+          value={data.sectorsSection.heading}
+          onChange={(v) =>
+            onChange({
+              ...data,
+              sectorsSection: { ...data.sectorsSection, heading: v },
+            })
+          }
+        />
+        <Field
+          label="Link CTA"
+          value={data.sectorsSection.ctaLabel}
+          onChange={(v) =>
+            onChange({
+              ...data,
+              sectorsSection: { ...data.sectorsSection, ctaLabel: v },
+            })
+          }
+        />
+      </div>
+      {data.sectorsSection.cards.length === 0 ? (
+        <EmptyState
+          title="No sector cards"
+          description="Add your first sector card."
+          actionLabel="Add Sector Card"
+          onAction={addCard}
+        />
+      ) : (
         <div className="space-y-3">
           {data.sectorsSection.cards.map((card, idx) => (
             <CollapsibleItem
@@ -391,6 +673,18 @@ export function AboutPageEditor({
                       })
                   : undefined
               }
+              onDuplicate={() => {
+                const next = [...data.sectorsSection.cards];
+                next.splice(idx + 1, 0, {
+                  ...card,
+                  id: `sector-${Date.now()}`,
+                  name: `${card.name} (Copy)`,
+                });
+                onChange({
+                  ...data,
+                  sectorsSection: { ...data.sectorsSection, cards: next },
+                });
+              }}
               onDelete={() =>
                 onChange({
                   ...data,
@@ -452,44 +746,237 @@ export function AboutPageEditor({
                   });
                 }}
               />
+              <Field
+                label="Image Alt Text"
+                value={card.alt}
+                onChange={(v) => {
+                  const next = [...data.sectorsSection.cards];
+                  next[idx] = { ...card, alt: v };
+                  onChange({
+                    ...data,
+                    sectorsSection: { ...data.sectorsSection, cards: next },
+                  });
+                }}
+              />
             </CollapsibleItem>
           ))}
         </div>
-      </SectionCard>
+      )}
+    </SectionCard>
+  );
+}
 
-      {/* TRUSTED BY LEADING COMPANIES */}
-      <SectionCard
-        title="Trusted By Leading Companies Section"
-        description="Header above the logo carousel. Edit logos in Home Page → Client Partnerships."
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field
-            label="Kicker"
-            value={data.trustedCompanies.kicker}
-            onChange={(v) =>
+export function AboutMethodologyEditor({
+  data,
+  onChange,
+}: {
+  data: AboutPageCmsData;
+  onChange: (next: AboutPageCmsData) => void;
+}) {
+  const stages = data.methodology.stages || [];
+  const addStage = () =>
+    onChange({
+      ...data,
+      methodology: {
+        ...data.methodology,
+        stages: [
+          ...stages,
+          {
+            num: String(stages.length + 1).padStart(2, "0"),
+            title: "New Stage",
+            copy: "",
+          },
+        ],
+      },
+    });
+
+  return (
+    <SectionCard
+      title="Six-Stage Delivery Methodology"
+      description="Governance protocol cards on /about."
+      action={<AddButton label="Add Stage" onClick={addStage} />}
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field
+          label="Section Tag"
+          value={data.methodology.tag}
+          onChange={(v) =>
+            onChange({
+              ...data,
+              methodology: { ...data.methodology, tag: v },
+            })
+          }
+        />
+        <Field
+          label="Heading"
+          value={data.methodology.heading}
+          onChange={(v) =>
+            onChange({
+              ...data,
+              methodology: { ...data.methodology, heading: v },
+            })
+          }
+        />
+      </div>
+      <TextArea
+        label="Intro Copy"
+        value={data.methodology.intro}
+        onChange={(v) =>
+          onChange({
+            ...data,
+            methodology: { ...data.methodology, intro: v },
+          })
+        }
+      />
+      <div className="space-y-3">
+        {stages.map((stage, idx) => (
+          <CollapsibleItem
+            key={idx}
+            badge={stage.num}
+            title={stage.title}
+            subtitle={stage.copy}
+            onMoveUp={
+              idx > 0
+                ? () =>
+                    onChange({
+                      ...data,
+                      methodology: {
+                        ...data.methodology,
+                        stages: moveItem(stages, idx, idx - 1),
+                      },
+                    })
+                : undefined
+            }
+            onMoveDown={
+              idx < stages.length - 1
+                ? () =>
+                    onChange({
+                      ...data,
+                      methodology: {
+                        ...data.methodology,
+                        stages: moveItem(stages, idx, idx + 1),
+                      },
+                    })
+                : undefined
+            }
+            onDelete={() =>
               onChange({
                 ...data,
-                trustedCompanies: { ...data.trustedCompanies, kicker: v },
+                methodology: {
+                  ...data.methodology,
+                  stages: stages.filter((_, i) => i !== idx),
+                },
               })
             }
-          />
-          <Field
-            label="Heading"
-            value={data.trustedCompanies.heading}
-            onChange={(v) =>
-              onChange({
-                ...data,
-                trustedCompanies: { ...data.trustedCompanies, heading: v },
-              })
-            }
-          />
-        </div>
-      </SectionCard>
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <Field
+                label="Stage Number"
+                value={stage.num}
+                onChange={(v) => {
+                  const next = [...stages];
+                  next[idx] = { ...stage, num: v };
+                  onChange({
+                    ...data,
+                    methodology: { ...data.methodology, stages: next },
+                  });
+                }}
+              />
+              <div className="sm:col-span-2">
+                <Field
+                  label="Stage Title"
+                  value={stage.title}
+                  onChange={(v) => {
+                    const next = [...stages];
+                    next[idx] = { ...stage, title: v };
+                    onChange({
+                      ...data,
+                      methodology: { ...data.methodology, stages: next },
+                    });
+                  }}
+                />
+              </div>
+            </div>
+            <TextArea
+              label="Description"
+              value={stage.copy}
+              onChange={(v) => {
+                const next = [...stages];
+                next[idx] = { ...stage, copy: v };
+                onChange({
+                  ...data,
+                  methodology: { ...data.methodology, stages: next },
+                });
+              }}
+            />
+          </CollapsibleItem>
+        ))}
+      </div>
+    </SectionCard>
+  );
+}
 
-      {/* IN-HOUSE MANUFACTURING */}
+export function AboutTrustedEditor({
+  data,
+  onChange,
+}: {
+  data: AboutPageCmsData;
+  onChange: (next: AboutPageCmsData) => void;
+}) {
+  return (
+    <SectionCard
+      title="Trusted By Leading Companies"
+      description="Header copy displayed above the infinite partner logo marquee on /about."
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field
+          label="Kicker"
+          value={data.trustedCompanies.kicker}
+          onChange={(v) =>
+            onChange({
+              ...data,
+              trustedCompanies: { ...data.trustedCompanies, kicker: v },
+            })
+          }
+        />
+        <Field
+          label="Heading"
+          value={data.trustedCompanies.heading}
+          onChange={(v) =>
+            onChange({
+              ...data,
+              trustedCompanies: { ...data.trustedCompanies, heading: v },
+            })
+          }
+        />
+      </div>
+      <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-4 text-xs text-zinc-400">
+        To add, edit, reorder, or delete the actual partner logos in the
+        marquee, go to{" "}
+        <Link
+          href="/admin/home/clients"
+          className="font-medium text-white underline underline-offset-4"
+        >
+          Home Page → Client Partnerships & Logos
+        </Link>
+        .
+      </div>
+    </SectionCard>
+  );
+}
+
+export function AboutManufacturingEditor({
+  data,
+  onChange,
+}: {
+  data: AboutPageCmsData;
+  onChange: (next: AboutPageCmsData) => void;
+}) {
+  return (
+    <div className="space-y-6">
       <SectionCard
-        title="In-House Manufacturing Section"
-        description="Factories copy, dual collage images, technical specs, and locations."
+        title="In-House Manufacturing & Factories"
+        description="Factories copy, dual collage images, technical specs, locations, and closing CTA."
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
@@ -555,33 +1042,56 @@ export function AboutPageEditor({
             }
           />
         </div>
+      </SectionCard>
 
-        <div className="space-y-3 pt-2">
-          <div className="flex items-center justify-between">
-            <label className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-              Factory Specifications ({data.manufacturing.specs.length})
-            </label>
-            <button
-              type="button"
-              onClick={() =>
-                onChange({
-                  ...data,
-                  manufacturing: {
-                    ...data.manufacturing,
-                    specs: [...data.manufacturing.specs, { key: "", val: "" }],
-                  },
-                })
-              }
-              className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-800 px-2 py-1 text-[11px] text-zinc-200 hover:bg-zinc-700"
-            >
-              <Plus className="h-3 w-3" /> Add Spec
-            </button>
-          </div>
+      <SectionCard
+        title={`Factory Specifications (${data.manufacturing.specs.length})`}
+        action={
+          <AddButton
+            label="Add Spec"
+            variant="secondary"
+            onClick={() =>
+              onChange({
+                ...data,
+                manufacturing: {
+                  ...data.manufacturing,
+                  specs: [...data.manufacturing.specs, { key: "", val: "" }],
+                },
+              })
+            }
+          />
+        }
+      >
+        <div className="space-y-3">
           {data.manufacturing.specs.map((spec, idx) => (
             <CollapsibleItem
               key={idx}
               title={spec.key || `Spec #${idx + 1}`}
               subtitle={spec.val}
+              onMoveUp={
+                idx > 0
+                  ? () =>
+                      onChange({
+                        ...data,
+                        manufacturing: {
+                          ...data.manufacturing,
+                          specs: moveItem(data.manufacturing.specs, idx, idx - 1),
+                        },
+                      })
+                  : undefined
+              }
+              onMoveDown={
+                idx < data.manufacturing.specs.length - 1
+                  ? () =>
+                      onChange({
+                        ...data,
+                        manufacturing: {
+                          ...data.manufacturing,
+                          specs: moveItem(data.manufacturing.specs, idx, idx + 1),
+                        },
+                      })
+                  : undefined
+              }
               onDelete={() =>
                 onChange({
                   ...data,
@@ -620,13 +1130,79 @@ export function AboutPageEditor({
             </CollapsibleItem>
           ))}
         </div>
+      </SectionCard>
 
-        <div className="space-y-3 pt-2">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-            Office & Factory Locations Directory
-          </p>
+      <SectionCard
+        title={`Office & Factory Locations (${data.manufacturing.locations.length})`}
+        action={
+          <AddButton
+            label="Add Location"
+            variant="secondary"
+            onClick={() =>
+              onChange({
+                ...data,
+                manufacturing: {
+                  ...data.manufacturing,
+                  locations: [
+                    ...data.manufacturing.locations,
+                    { title: "New Location", copy: "" },
+                  ],
+                },
+              })
+            }
+          />
+        }
+      >
+        <div className="space-y-3">
           {data.manufacturing.locations.map((loc, idx) => (
-            <CollapsibleItem key={idx} title={loc.title} subtitle={loc.copy}>
+            <CollapsibleItem
+              key={idx}
+              title={loc.title}
+              subtitle={loc.copy}
+              onMoveUp={
+                idx > 0
+                  ? () =>
+                      onChange({
+                        ...data,
+                        manufacturing: {
+                          ...data.manufacturing,
+                          locations: moveItem(
+                            data.manufacturing.locations,
+                            idx,
+                            idx - 1
+                          ),
+                        },
+                      })
+                  : undefined
+              }
+              onMoveDown={
+                idx < data.manufacturing.locations.length - 1
+                  ? () =>
+                      onChange({
+                        ...data,
+                        manufacturing: {
+                          ...data.manufacturing,
+                          locations: moveItem(
+                            data.manufacturing.locations,
+                            idx,
+                            idx + 1
+                          ),
+                        },
+                      })
+                  : undefined
+              }
+              onDelete={() =>
+                onChange({
+                  ...data,
+                  manufacturing: {
+                    ...data.manufacturing,
+                    locations: data.manufacturing.locations.filter(
+                      (_, i) => i !== idx
+                    ),
+                  },
+                })
+              }
+            >
               <Field
                 label="Location Title"
                 value={loc.title}
@@ -657,7 +1233,6 @@ export function AboutPageEditor({
         </div>
       </SectionCard>
 
-      {/* CLOSING BAND */}
       <SectionCard title="Closing Call-To-Action Band">
         <Field
           label="Headline"
@@ -687,6 +1262,26 @@ export function AboutPageEditor({
   );
 }
 
+export function AboutPageEditor({
+  data,
+  onChange,
+}: {
+  data: AboutPageCmsData;
+  onChange: (next: AboutPageCmsData) => void;
+}) {
+  return (
+    <div className="space-y-6">
+      <AboutHeroEditor data={data} onChange={onChange} />
+      <AboutHeritageEditor data={data} onChange={onChange} />
+      <AboutFounderEditor data={data} onChange={onChange} />
+      <AboutSectorsEditor data={data} onChange={onChange} />
+      <AboutMethodologyEditor data={data} onChange={onChange} />
+      <AboutTrustedEditor data={data} onChange={onChange} />
+      <AboutManufacturingEditor data={data} onChange={onChange} />
+    </div>
+  );
+}
+
 export function ProjectsPageEditor({
   data,
   onChange,
@@ -698,24 +1293,30 @@ export function ProjectsPageEditor({
     <div className="space-y-6">
       <SectionCard
         title="Projects Page Hero"
-        description="Hero text, background photo, and metrics on /projects. Manage individual projects under Home Page → Selected Projects."
+        description="Hero text, background photo, and metrics on /projects."
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Top Meta Left"
             value={data.hero.metaLeft}
-            onChange={(v) => onChange({ ...data, hero: { ...data.hero, metaLeft: v } })}
+            onChange={(v) =>
+              onChange({ ...data, hero: { ...data.hero, metaLeft: v } })
+            }
           />
           <Field
             label="Top Meta Right"
             value={data.hero.metaRight}
-            onChange={(v) => onChange({ ...data, hero: { ...data.hero, metaRight: v } })}
+            onChange={(v) =>
+              onChange({ ...data, hero: { ...data.hero, metaRight: v } })
+            }
           />
         </div>
         <Field
           label="Overline"
           value={data.hero.overline}
-          onChange={(v) => onChange({ ...data, hero: { ...data.hero, overline: v } })}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, overline: v } })
+          }
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Field
@@ -729,54 +1330,128 @@ export function ProjectsPageEditor({
             label="Line 2 (Italic)"
             value={data.hero.headlineLine2Italic}
             onChange={(v) =>
-              onChange({ ...data, hero: { ...data.hero, headlineLine2Italic: v } })
+              onChange({
+                ...data,
+                hero: { ...data.hero, headlineLine2Italic: v },
+              })
             }
           />
           <Field
             label="Line 2 (Plain)"
             value={data.hero.headlineLine2Plain}
             onChange={(v) =>
-              onChange({ ...data, hero: { ...data.hero, headlineLine2Plain: v } })
+              onChange({
+                ...data,
+                hero: { ...data.hero, headlineLine2Plain: v },
+              })
             }
           />
         </div>
         <TextArea
           label="Hero Summary"
           value={data.hero.summary}
-          onChange={(v) => onChange({ ...data, hero: { ...data.hero, summary: v } })}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, summary: v } })
+          }
         />
         <MediaUploadInput
           label="Hero Background Image"
           value={data.hero.image}
-          onChange={(v) => onChange({ ...data, hero: { ...data.hero, image: v } })}
+          onChange={(v) =>
+            onChange({ ...data, hero: { ...data.hero, image: v } })
+          }
         />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+        <div className="space-y-3 border-t border-zinc-800/80 pt-4">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+              Portfolio Highlight Metrics ({data.hero.metrics.length})
+            </p>
+            <AddButton
+              label="Add Metric"
+              variant="secondary"
+              onClick={() =>
+                onChange({
+                  ...data,
+                  hero: {
+                    ...data.hero,
+                    metrics: [
+                      ...data.hero.metrics,
+                      { num: "00", label: "New Metric" },
+                    ],
+                  },
+                })
+              }
+            />
+          </div>
           {data.hero.metrics.map((m, idx) => (
-            <div
+            <CollapsibleItem
               key={idx}
-              className="grid grid-cols-3 gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 p-3"
+              badge={m.num}
+              title={m.label}
+              onMoveUp={
+                idx > 0
+                  ? () =>
+                      onChange({
+                        ...data,
+                        hero: {
+                          ...data.hero,
+                          metrics: moveItem(data.hero.metrics, idx, idx - 1),
+                        },
+                      })
+                  : undefined
+              }
+              onMoveDown={
+                idx < data.hero.metrics.length - 1
+                  ? () =>
+                      onChange({
+                        ...data,
+                        hero: {
+                          ...data.hero,
+                          metrics: moveItem(data.hero.metrics, idx, idx + 1),
+                        },
+                      })
+                  : undefined
+              }
+              onDelete={() =>
+                onChange({
+                  ...data,
+                  hero: {
+                    ...data.hero,
+                    metrics: data.hero.metrics.filter((_, i) => i !== idx),
+                  },
+                })
+              }
             >
-              <Field
-                label="Number"
-                value={m.num}
-                onChange={(v) => {
-                  const next = [...data.hero.metrics];
-                  next[idx] = { ...m, num: v };
-                  onChange({ ...data, hero: { ...data.hero, metrics: next } });
-                }}
-              />
-              <div className="col-span-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <Field
-                  label="Label"
-                  value={m.label}
+                  label="Number"
+                  value={m.num}
                   onChange={(v) => {
                     const next = [...data.hero.metrics];
-                    next[idx] = { ...m, label: v };
-                    onChange({ ...data, hero: { ...data.hero, metrics: next } });
+                    next[idx] = { ...m, num: v };
+                    onChange({
+                      ...data,
+                      hero: { ...data.hero, metrics: next },
+                    });
                   }}
                 />
+                <div className="sm:col-span-2">
+                  <Field
+                    label="Label"
+                    value={m.label}
+                    onChange={(v) => {
+                      const next = [...data.hero.metrics];
+                      next[idx] = { ...m, label: v };
+                      onChange({
+                        ...data,
+                        hero: { ...data.hero, metrics: next },
+                      });
+                    }}
+                  />
+                </div>
               </div>
-            </div>
+            </CollapsibleItem>
           ))}
         </div>
       </SectionCard>
@@ -790,14 +1465,20 @@ export function ProjectsPageEditor({
             label="Tag"
             value={data.craftSection.tag}
             onChange={(v) =>
-              onChange({ ...data, craftSection: { ...data.craftSection, tag: v } })
+              onChange({
+                ...data,
+                craftSection: { ...data.craftSection, tag: v },
+              })
             }
           />
           <Field
             label="CTA Label"
             value={data.craftSection.ctaLabel}
             onChange={(v) =>
-              onChange({ ...data, craftSection: { ...data.craftSection, ctaLabel: v } })
+              onChange({
+                ...data,
+                craftSection: { ...data.craftSection, ctaLabel: v },
+              })
             }
           />
         </div>
@@ -805,14 +1486,20 @@ export function ProjectsPageEditor({
           label="Heading"
           value={data.craftSection.heading}
           onChange={(v) =>
-            onChange({ ...data, craftSection: { ...data.craftSection, heading: v } })
+            onChange({
+              ...data,
+              craftSection: { ...data.craftSection, heading: v },
+            })
           }
         />
         <TextArea
           label="Description"
           value={data.craftSection.copy}
           onChange={(v) =>
-            onChange({ ...data, craftSection: { ...data.craftSection, copy: v } })
+            onChange({
+              ...data,
+              craftSection: { ...data.craftSection, copy: v },
+            })
           }
         />
         <StringListEditor
@@ -833,14 +1520,20 @@ export function ProjectsPageEditor({
             label="Heading"
             value={data.closingBand.title}
             onChange={(v) =>
-              onChange({ ...data, closingBand: { ...data.closingBand, title: v } })
+              onChange({
+                ...data,
+                closingBand: { ...data.closingBand, title: v },
+              })
             }
           />
           <Field
             label="CTA Label"
             value={data.closingBand.ctaLabel}
             onChange={(v) =>
-              onChange({ ...data, closingBand: { ...data.closingBand, ctaLabel: v } })
+              onChange({
+                ...data,
+                closingBand: { ...data.closingBand, ctaLabel: v },
+              })
             }
           />
         </div>
@@ -891,13 +1584,25 @@ export function ContactPageEditor({
       />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field
-          label="Email"
+          label="Email Label"
+          value={data.emailLabel}
+          onChange={(v) => onChange({ ...data, emailLabel: v })}
+        />
+        <Field
+          label="Email Address"
           type="email"
           value={data.email}
           onChange={(v) => onChange({ ...data, email: v })}
         />
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field
-          label="Phone"
+          label="Phone Label"
+          value={data.phoneLabel}
+          onChange={(v) => onChange({ ...data, phoneLabel: v })}
+        />
+        <Field
+          label="Phone Number"
           value={data.phone}
           onChange={(v) => onChange({ ...data, phone: v })}
         />

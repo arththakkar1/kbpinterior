@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import type { BentoSpan, ProjectRecord } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import styles from "./ProjectDetail.module.css";
 
@@ -29,11 +30,23 @@ interface ProjectDetailClientProps {
 }
 
 export function ProjectDetailClient({
-  project,
-  prevProject,
-  nextProject,
+  project: initialProject,
+  prevProject: initialPrev,
+  nextProject: initialNext,
 }: ProjectDetailClientProps) {
+  const { cms } = useCms();
   const { openEnquiry, navigateToProject, isProjectTransitioning } = useHpad();
+
+  const liveIdx = cms.projects.findIndex((p) => p.slug === initialProject.slug);
+  const project = liveIdx >= 0 ? cms.projects[liveIdx] : initialProject;
+  const prevProject =
+    liveIdx >= 0
+      ? cms.projects[(liveIdx - 1 + cms.projects.length) % cms.projects.length]
+      : initialPrev;
+  const nextProject =
+    liveIdx >= 0
+      ? cms.projects[(liveIdx + 1) % cms.projects.length]
+      : initialNext;
   const rootRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const heroImgRef = useRef<HTMLImageElement | null>(null);

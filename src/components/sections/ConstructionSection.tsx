@@ -35,10 +35,19 @@ export function ConstructionBeforeAfter({
     }
 
     const pairs = Array.from(wrap.querySelectorAll<HTMLElement>(".ba-pair"));
+    if (pairs.length === 0) {
+      return () => {
+        cleanHeadReveal();
+        cleanWrapReveal();
+      };
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       wrap.classList.add("no-pin");
-      return;
+      return () => {
+        cleanHeadReveal();
+        cleanWrapReveal();
+      };
     }
 
     const mm = gsap.matchMedia();
@@ -116,7 +125,7 @@ export function ConstructionBeforeAfter({
       cleanWrapReveal();
       mm.revert();
     };
-  }, []);
+  }, [pairsData]);
 
   return (
     <section
@@ -136,7 +145,7 @@ export function ConstructionBeforeAfter({
         />
         <MaskedLines text={"Same four walls.\nCompletely different story."} />
         <p className="label rv">
-          <span className="nw">Eight integrated disciplines</span> &nbsp;/&nbsp;{" "}
+          <span className="nw">Six integrated disciplines</span> &nbsp;/&nbsp;{" "}
           <span className="nw">From site readiness to final handover</span>
         </p>
       </div>

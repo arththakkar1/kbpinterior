@@ -286,7 +286,7 @@ export function ProjectsPageClient() {
       craftScrollTriggerRef.current = null;
       ctx.revert();
     };
-  }, []);
+  }, [beforeAfterPairs]);
 
   // Reduced-motion tab switching fallback
   useEffect(() => {

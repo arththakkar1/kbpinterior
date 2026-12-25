@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { uploadMediaFile } from "@/lib/upload-media";
 import {
   ArrowDown,
   ArrowUp,
   ChevronDown,
   ChevronRight,
+  Copy,
   Music,
   Plus,
   Trash2,
@@ -26,18 +27,117 @@ export function SectionCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-5 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+    <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/45 p-5 shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset] sm:p-6">
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-100">{title}</h3>
+          <h3 className="text-sm font-semibold tracking-tight text-zinc-100">
+            {title}
+          </h3>
           {description ? (
-            <p className="mt-0.5 text-xs text-zinc-400">{description}</p>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+              {description}
+            </p>
           ) : null}
         </div>
         {action}
       </div>
       <div className="space-y-4">{children}</div>
     </div>
+  );
+}
+
+export function AddButton({
+  label,
+  onClick,
+  variant = "primary",
+}: {
+  label: string;
+  onClick: () => void;
+  variant?: "primary" | "secondary";
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={
+        variant === "primary"
+          ? "inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 active:scale-[0.98]"
+          : "inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/90 px-3 py-1.5 text-xs font-medium text-zinc-100 transition hover:bg-zinc-700 active:scale-[0.98]"
+      }
+    >
+      <Plus className="h-3.5 w-3.5" />
+      {label}
+    </button>
+  );
+}
+
+export function EmptyState({
+  title,
+  description,
+  actionLabel,
+  onAction,
+}: {
+  title: string;
+  description: string;
+  actionLabel?: string;
+  onAction?: () => void;
+}) {
+  return (
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 px-6 py-10 text-center">
+      <p className="text-sm font-medium text-zinc-300">{title}</p>
+      <p className="mt-1 max-w-sm text-xs text-zinc-500">{description}</p>
+      {actionLabel && onAction ? (
+        <div className="mt-4">
+          <AddButton label={actionLabel} onClick={onAction} variant="secondary" />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function ConfirmDeleteButton({
+  onConfirm,
+  label,
+}: {
+  onConfirm: () => void;
+  label?: string;
+}) {
+  const [confirming, setConfirming] = useState(false);
+
+  useEffect(() => {
+    if (!confirming) return;
+    const t = setTimeout(() => setConfirming(false), 3200);
+    return () => clearTimeout(t);
+  }, [confirming]);
+
+  if (confirming) {
+    return (
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setConfirming(false);
+          onConfirm();
+        }}
+        className="inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#ffffff] transition hover:bg-red-500"
+      >
+        Confirm
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        setConfirming(true);
+      }}
+      title={label || "Delete"}
+      className="inline-flex items-center gap-1 rounded-md p-1.5 text-zinc-400 transition hover:bg-red-500/15 hover:text-red-400"
+    >
+      <Trash2 className="h-3.5 w-3.5" />
+    </button>
   );
 }
 
@@ -48,6 +148,7 @@ export function CollapsibleItem({
   defaultOpen = false,
   onMoveUp,
   onMoveDown,
+  onDuplicate,
   onDelete,
   previewImage,
   children,
@@ -58,6 +159,7 @@ export function CollapsibleItem({
   defaultOpen?: boolean;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
+  onDuplicate?: () => void;
   onDelete?: () => void;
   previewImage?: string;
   children: ReactNode;
@@ -65,7 +167,13 @@ export function CollapsibleItem({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/60 transition-colors hover:border-zinc-700">
+    <div
+      className={`overflow-hidden rounded-xl border transition-colors ${
+        open
+          ? "border-zinc-700 bg-zinc-900/75"
+          : "border-zinc-800/90 bg-zinc-900/45 hover:border-zinc-700"
+      }`}
+    >
       <div className="flex items-center gap-3 px-4 py-3">
         <button
           type="button"
@@ -73,15 +181,15 @@ export function CollapsibleItem({
           className="flex min-w-0 flex-1 items-center gap-3 text-left"
         >
           {open ? (
-            <ChevronDown className="h-4 w-4 shrink-0 text-zinc-400" />
+            <ChevronDown className="h-4 w-4 shrink-0 text-zinc-300" />
           ) : (
-            <ChevronRight className="h-4 w-4 shrink-0 text-zinc-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-zinc-500" />
           )}
           {previewImage ? (
             <img
               src={previewImage}
               alt=""
-              className="h-9 w-12 shrink-0 rounded-md border border-zinc-800 bg-zinc-950 object-cover"
+              className="h-10 w-14 shrink-0 rounded-md border border-zinc-800 bg-zinc-950 object-cover"
             />
           ) : null}
           <div className="min-w-0 flex-1">
@@ -96,12 +204,12 @@ export function CollapsibleItem({
               </span>
             </div>
             {subtitle ? (
-              <p className="truncate text-xs text-zinc-400">{subtitle}</p>
+              <p className="mt-0.5 truncate text-xs text-zinc-400">{subtitle}</p>
             ) : null}
           </div>
         </button>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5">
           {onMoveUp ? (
             <button
               type="button"
@@ -122,21 +230,22 @@ export function CollapsibleItem({
               <ArrowDown className="h-3.5 w-3.5" />
             </button>
           ) : null}
-          {onDelete ? (
+          {onDuplicate ? (
             <button
               type="button"
-              onClick={onDelete}
-              title="Delete"
-              className="rounded-md p-1.5 text-zinc-400 transition hover:bg-red-500/15 hover:text-red-400"
+              onClick={onDuplicate}
+              title="Duplicate"
+              className="rounded-md p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Copy className="h-3.5 w-3.5" />
             </button>
           ) : null}
+          {onDelete ? <ConfirmDeleteButton onConfirm={onDelete} /> : null}
         </div>
       </div>
 
       {open ? (
-        <div className="space-y-4 border-t border-zinc-800/80 bg-zinc-950/40 p-4 sm:p-5">
+        <div className="space-y-4 border-t border-zinc-800/80 bg-zinc-950/50 p-4 sm:p-5">
           {children}
         </div>
       ) : null}
@@ -169,7 +278,7 @@ export function Field({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none ${
+        className={`w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 transition focus:border-zinc-500 focus:outline-none ${
           type === "color" ? "h-10 cursor-pointer p-1" : ""
         }`}
       />
@@ -197,7 +306,7 @@ export function SelectField({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none"
+        className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition focus:border-zinc-500 focus:outline-none"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -232,7 +341,7 @@ export function TextArea({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
+        className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 transition focus:border-zinc-500 focus:outline-none"
       />
     </div>
   );
@@ -258,14 +367,14 @@ export function StringListEditor({
         <button
           type="button"
           onClick={() => onChange([...items, ""])}
-          className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-1 text-[11px] font-medium text-zinc-200 hover:bg-zinc-700"
+          className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800/80 px-2.5 py-1 text-[11px] font-medium text-zinc-200 transition hover:bg-zinc-700"
         >
           <Plus className="h-3 w-3" /> Add
         </button>
       </div>
       <div className="space-y-2">
         {items.map((item, idx) => (
-          <div key={idx} className="flex items-center gap-2">
+          <div key={idx} className="flex items-center gap-1.5">
             <input
               type="text"
               value={item}
@@ -277,6 +386,26 @@ export function StringListEditor({
               }}
               className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none"
             />
+            {idx > 0 ? (
+              <button
+                type="button"
+                onClick={() => onChange(moveItem(items, idx, idx - 1))}
+                className="shrink-0 rounded-md p-1.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200"
+                title="Move up"
+              >
+                <ArrowUp className="h-3.5 w-3.5" />
+              </button>
+            ) : null}
+            {idx < items.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => onChange(moveItem(items, idx, idx + 1))}
+                className="shrink-0 rounded-md p-1.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200"
+                title="Move down"
+              >
+                <ArrowDown className="h-3.5 w-3.5" />
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={() => onChange(items.filter((_, i) => i !== idx))}
@@ -288,7 +417,9 @@ export function StringListEditor({
           </div>
         ))}
         {items.length === 0 ? (
-          <p className="text-xs italic text-zinc-500">No items yet.</p>
+          <p className="rounded-lg border border-dashed border-zinc-800 px-3 py-2.5 text-xs italic text-zinc-500">
+            No items yet. Click Add to create one.
+          </p>
         ) : null}
       </div>
     </div>
@@ -345,9 +476,11 @@ export function MediaUploadInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={
-            type === "audio" ? "/api/audio/..." : "/api/images/..."
+            type === "audio"
+              ? "https://... or /assets/audio/..."
+              : "https://... or /images/..."
           }
-          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
+          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
         />
         <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-medium text-zinc-100 transition hover:bg-zinc-700">
           {type === "audio" ? (
@@ -384,11 +517,13 @@ export function MediaUploadInput({
           </button>
         ) : null}
       </div>
-      {error ? <p className="text-xs text-red-400">{error}</p> : null}
+      {error ? (
+        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-300">
+          {error}
+        </p>
+      ) : null}
       {type === "image" && value ? (
-        <div
-          className={`mt-1 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 p-1 w-fit`}
-        >
+        <div className="mt-1 w-fit overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 p-1">
           <img
             src={value}
             alt={label}
