@@ -3,13 +3,15 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HERO_CONFIG } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { DrawingReveal } from "./DrawingReveal";
 import { HeroControls } from "./HeroControls";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
+  const { cms } = useCms();
+  const heroCopy = cms.home_hero;
   const heroRef = useRef<HTMLElement | null>(null);
   const mediaRef = useRef<HTMLDivElement | null>(null);
 
@@ -52,13 +54,13 @@ export function HeroSection() {
       <DrawingReveal heroRef={heroRef} mediaRef={mediaRef} />
 
       <h1 className="hero-words">
-        <span className="sr">{HERO_CONFIG.srHeading} </span>
-        <span className="hw hw-1">{HERO_CONFIG.line1}</span>{" "}
-        <span className="hw hw-2">{HERO_CONFIG.line2}</span>
+        <span className="sr">{heroCopy.srHeading} </span>
+        <span className="hw hw-1">{heroCopy.line1}</span>{" "}
+        <span className="hw hw-2">{heroCopy.line2}</span>
       </h1>
 
       <p className="hero-hint label" aria-hidden="true">
-        {HERO_CONFIG.touchHint}
+        {heroCopy.touchHint}
       </p>
 
       <HeroControls />

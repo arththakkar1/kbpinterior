@@ -2,33 +2,17 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FOOTER_LINKS } from "@/lib/site-data";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import styles from "./Footer.module.css";
-
-const SECTOR_LINKS = [
-  { label: "All Projects", href: "/projects#archive" },
-  { label: "Residential", href: "/projects?sector=residential#archive" },
-  { label: "Commercial", href: "/projects?sector=commercial#archive" },
-  { label: "Hospitality", href: "/projects?sector=hospitality#archive" },
-  { label: "Retail", href: "/projects?sector=retail#archive" },
-];
-
-const PRACTICE_LINKS = [
-  { label: "Turnkey Disciplines (01–06)", href: "/#turnkey-scope" },
-  { label: "Before & After Transformations", href: "/#construction" },
-  { label: "Leadership & Legacy (1971)", href: "/about#founder" },
-  { label: "Six-Stage Delivery Methodology", href: "/about#methodology" },
-  { label: "In-House Ahmedabad Factories", href: "/about#factories" },
-];
 
 export function Footer() {
   const pathname = usePathname();
   const router = useRouter();
   const { cms } = useCms();
   const fc = cms.footer_contact;
+  const nav = cms.site_navigation;
   const { openEnquiry, scrollToTarget, scrollToTop, showToast } = useHpad();
 
   const handleShare = () => {
@@ -90,8 +74,8 @@ export function Footer() {
           <div className={styles.brandCol}>
             <img
               className={styles.brandLogo}
-              src="/images/logos/kbp-red-white.png"
-              alt="KBP Interior"
+              src={nav.footerLogo || "/images/logos/kbp-red-white.png"}
+              alt={nav.brandText || "KBP Interior"}
               width={132}
               height={142}
             />
@@ -117,66 +101,10 @@ export function Footer() {
         {/* Multi-column Sitemap Grid */}
         <div className={styles.grid}>
           <div>
-            <h2 className={styles.colHeading}>01 · Navigation</h2>
+            <h2 className={styles.colHeading}>{nav.footerNavHeading || "01 · Navigation"}</h2>
             <ul className={styles.linkList}>
-              {FOOTER_LINKS.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className={styles.navLink}
-                    aria-label={item.label}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateRoute(item.href);
-                    }}
-                  >
-                    <RollText text={item.label} />
-                    <span className={styles.navArrow} aria-hidden="true">
-                      →
-                    </span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href="/#work"
-                  className={styles.navLink}
-                  aria-label="Selected Projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateRoute("/#work");
-                  }}
-                >
-                  <RollText text="Selected Projects" />
-                  <span className={styles.navArrow} aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/about#sectors"
-                  className={styles.navLink}
-                  aria-label="Core Sectors"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateRoute("/about#sectors");
-                  }}
-                >
-                  <RollText text="Core Sectors" />
-                  <span className={styles.navArrow} aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className={styles.colHeading}>02 · Sectors</h2>
-            <ul className={styles.linkList}>
-              {SECTOR_LINKS.map((item) => (
-                <li key={item.label}>
+              {(nav.footerLinks || []).map((item, idx) => (
+                <li key={`${item.label}-${idx}`}>
                   <a
                     href={item.href}
                     className={styles.navLink}
@@ -197,10 +125,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className={styles.colHeading}>03 · Capabilities</h2>
+            <h2 className={styles.colHeading}>{nav.footerSectorsHeading || "02 · Sectors"}</h2>
             <ul className={styles.linkList}>
-              {PRACTICE_LINKS.map((item) => (
-                <li key={item.label}>
+              {(nav.footerSectorLinks || []).map((item, idx) => (
+                <li key={`${item.label}-${idx}`}>
                   <a
                     href={item.href}
                     className={styles.navLink}
@@ -221,7 +149,35 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className={styles.colHeading}>04 · Office &amp; Workshops</h2>
+            <h2 className={styles.colHeading}>
+              {nav.footerCapabilitiesHeading || "03 · Capabilities"}
+            </h2>
+            <ul className={styles.linkList}>
+              {(nav.footerPracticeLinks || []).map((item, idx) => (
+                <li key={`${item.label}-${idx}`}>
+                  <a
+                    href={item.href}
+                    className={styles.navLink}
+                    aria-label={item.label}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateRoute(item.href);
+                    }}
+                  >
+                    <RollText text={item.label} />
+                    <span className={styles.navArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={styles.colHeading}>
+              {nav.footerOfficeHeading || "04 · Office & Workshops"}
+            </h2>
             <div className={styles.studioStack}>
               <p className={styles.studioLine}>{fc.address}</p>
               <p className={styles.studioLine}>{fc.workshopsLine}</p>
@@ -254,10 +210,10 @@ export function Footer() {
             <button
               className={styles.baseAction}
               type="button"
-              aria-label="Share"
+              aria-label={nav.footerShareLabel || "Share"}
               onClick={handleShare}
             >
-              <RollText text="Share" />
+              <RollText text={nav.footerShareLabel || "Share"} />
             </button>
             <a
               className={`${styles.baseAction} ${styles.topBtn}`}
@@ -267,7 +223,7 @@ export function Footer() {
                 scrollToTop(true);
               }}
             >
-              Back to top ↑
+              {nav.footerBackToTopLabel || "Back to top ↑"}
             </a>
             <Link
               className={styles.baseAction}
@@ -277,7 +233,7 @@ export function Footer() {
                 navigateRoute("/projects");
               }}
             >
-              KBP Interior Portfolio
+              {nav.footerPortfolioLabel || "KBP Interior Portfolio"}
             </Link>
           </div>
         </div>

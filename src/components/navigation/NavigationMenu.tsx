@@ -3,13 +3,17 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
-import { MENU_LINKS } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { useBackgroundAudio } from "@/components/providers/BackgroundAudioProvider";
 import { HopText } from "@/components/ui/HopText";
 import styles from "./NavigationMenu.module.css";
 
 export function NavigationMenu() {
+  const { cms } = useCms();
+  const nav = cms.site_navigation;
+  const menuLinks = nav.menuLinks || [];
+  const menuEmail = nav.menuEmail || cms.footer_contact.email;
   const pathname = usePathname();
   const router = useRouter();
   const {
@@ -118,7 +122,7 @@ export function NavigationMenu() {
   return (
     <div ref={menuRef} className="menu" id="menu" aria-hidden={!menuOpen}>
       <nav ref={navRef} className={styles.nav} aria-label="Menu">
-        {MENU_LINKS.map((item, idx) => {
+        {menuLinks.map((item, idx) => {
           const isExternal = item.href.startsWith("http");
           const isCurrent =
             item.href === "/"
@@ -195,8 +199,8 @@ export function NavigationMenu() {
       </nav>
 
       <div ref={footRef} className="menu-foot">
-        <a className="label" href="mailto:kbpinteriorprojects@gmail.com">
-          kbpinteriorprojects@gmail.com
+        <a className="label" href={`mailto:${menuEmail}`}>
+          {menuEmail}
         </a>
         <button
           className="label menu-sound"

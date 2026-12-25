@@ -229,7 +229,7 @@ export function DepartmentsSection() {
       aria-label="Departments"
     >
       <div ref={pinRef} className="hrun-pin">
-        <p className="label dch-kicker">Departments</p>
+        <p className="label dch-kicker">{cms.home_copy.departmentsKicker || "Departments"}</p>
         <div ref={trackRef} className="hrun-track">
           {departments.map((dept, index) => {
             const Icon =

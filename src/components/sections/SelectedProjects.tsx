@@ -25,12 +25,12 @@ export function SelectedProjects() {
         fx: p.fx,
         href: `/projects/${p.slug}`,
       }))}
-      label={`Selected Projects · 01 — ${String(items.length).padStart(2, "0")}`}
+      label={`${cms.home_copy.selectedProjectsPrefix || "Selected Projects · 01 —"} ${String(items.length).padStart(2, "0")}`}
       sectionId="work"
       chapter="work"
       bed="play"
-      ctaLabel="See all projects"
-      ctaHref="/projects"
+      ctaLabel={cms.home_copy.selectedProjectsCta || "See all projects"}
+      ctaHref={cms.home_copy.selectedProjectsHref || "/projects"}
       onItemSelect={(item) => {
         try {
           sessionStorage.setItem("kbp-project-return-target", "selected-projects");

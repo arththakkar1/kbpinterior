@@ -3,12 +3,17 @@ import {
   CLIENTS_HEADER,
   CLIENT_SECTORS,
   DEPARTMENTS,
+  FOOTER_LINKS,
+  HERO_CONFIG,
+  MENU_LINKS,
   PROJECTS_CATALOG,
   SELECTED_PROJECTS,
+  TURNKEY_DISCIPLINES,
   type BeforeAfterPair,
   type ClientSector,
   type DepartmentData,
   type FeaturedProject,
+  type NavItem,
   type ProjectRecord,
 } from "@/lib/site-data";
 import {
@@ -42,6 +47,123 @@ export interface HomeStatsCmsData {
   label: string;
   image: string;
   imageAlt: string;
+}
+
+export interface HomeHeroCmsData {
+  srHeading: string;
+  line1: string;
+  line2: string;
+  touchHint: string;
+  intro: string;
+  ctaLabel: string;
+  ctaHref: string;
+  caption: string;
+  scrollLabel: string;
+  enterButtonLabel: string;
+  enterSoundOn: string;
+  enterSoundOff: string;
+  enterSoundTap: string;
+  photo: string;
+  photoLg: string;
+  photo4k: string;
+  photoPortrait: string;
+  pencilColour: string;
+  pencilLines: string;
+  pencilColourSm: string;
+  pencilLinesSm: string;
+  svgDrawing: string;
+  alt: string;
+}
+
+export interface HomeCopyCmsData {
+  departmentsKicker: string;
+  selectedProjectsPrefix: string;
+  selectedProjectsCta: string;
+  selectedProjectsHref: string;
+  beforeAfterMark: string;
+  beforeAfterHeadline: string;
+  beforeAfterSubLeft: string;
+  beforeAfterSubRight: string;
+  beforeLabel: string;
+  afterLabel: string;
+}
+
+export interface HomeTransitionCmsData {
+  interludeImage: string;
+  interludeImageLg: string;
+  interludeAlt: string;
+  interludeObjectPosition: string;
+  interludeHeadline: string;
+  interludePrimaryCta: string;
+  interludeSecondaryCta: string;
+  interludeSecondaryHref: string;
+  fromLine: string;
+  fromMark: string;
+  toLine: string;
+  toSub: string;
+  toLinkLabel: string;
+  toLinkHref: string;
+  toMark: string;
+}
+
+export interface HomeTurnkeyDisciplineItem {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  items: string[];
+}
+
+export interface HomeTurnkeyCmsData {
+  kicker: string;
+  heading: string;
+  lead: string;
+  defaultStatus: string;
+  ctaLabel: string;
+  disciplines: HomeTurnkeyDisciplineItem[];
+}
+
+export interface HomeEnquiryCmsData {
+  image: string;
+  imageAlt: string;
+  headline: string;
+  ctaLabel: string;
+  caption: string;
+}
+
+export interface SiteSwitcherItem {
+  shortBrand: string;
+  label: string;
+  href: string;
+}
+
+export interface FooterLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface SiteNavigationCmsData {
+  brandText: string;
+  logoDark: string;
+  logoLight: string;
+  footerLogo: string;
+  headerCtaLabel: string;
+  siteSwitcher: SiteSwitcherItem[];
+  menuLinks: NavItem[];
+  menuEmail: string;
+  modalTitle: string;
+  modalCloseLabel: string;
+  modalFootText: string;
+  footerNavHeading: string;
+  footerSectorsHeading: string;
+  footerCapabilitiesHeading: string;
+  footerOfficeHeading: string;
+  footerLinks: NavItem[];
+  footerSectorLinks: FooterLinkItem[];
+  footerPracticeLinks: FooterLinkItem[];
+  footerShareLabel: string;
+  footerBackToTopLabel: string;
+  footerPortfolioLabel: string;
 }
 
 export interface ClientLogoItem {
@@ -261,12 +383,18 @@ export interface ModularKitchenCmsData {
 
 export interface CmsData {
   song: SongCmsData;
+  site_navigation: SiteNavigationCmsData;
+  home_hero: HomeHeroCmsData;
   home_stats: HomeStatsCmsData;
+  home_copy: HomeCopyCmsData;
   home_departments: DepartmentData[];
   home_selected_projects: FeaturedProject[];
-  projects: ProjectRecord[];
+  home_transition: HomeTransitionCmsData;
   home_before_after: BeforeAfterPair[];
+  home_turnkey: HomeTurnkeyCmsData;
   home_clients: HomeClientsCmsData;
+  home_enquiry: HomeEnquiryCmsData;
+  projects: ProjectRecord[];
   footer_contact: FooterContactCmsData;
   about_page: AboutPageCmsData;
   projects_page: ProjectsPageCmsData;
@@ -284,6 +412,73 @@ export const CMS_DEFAULTS: CmsData = {
     artist: "Arulo",
     volume: 0.18,
   },
+  site_navigation: {
+    brandText: "KBP Interior",
+    logoDark: "/images/logos/kbp-mark-dark.png",
+    logoLight: "/images/logos/kbp-mark-light.png",
+    footerLogo: "/images/logos/kbp-red-white.png",
+    headerCtaLabel: "Enquire",
+    siteSwitcher: [
+      { shortBrand: "KBP", label: "Website", href: "/" },
+      { shortBrand: "KBP", label: "Modular Kitchen", href: "/kbp-modular-kitchen" },
+    ],
+    menuLinks: MENU_LINKS,
+    menuEmail: "kbpinteriorprojects@gmail.com",
+    modalTitle: "Contact Us",
+    modalCloseLabel: "Close",
+    modalFootText: "kbpinteriorprojects@gmail.com / Shilaj Circle, Ahmedabad",
+    footerNavHeading: "01 · Navigation",
+    footerSectorsHeading: "02 · Sectors",
+    footerCapabilitiesHeading: "03 · Capabilities",
+    footerOfficeHeading: "04 · Office & Workshops",
+    footerLinks: [
+      ...FOOTER_LINKS,
+      { label: "Selected Projects", href: "/#work" },
+      { label: "Core Sectors", href: "/about#sectors" },
+    ],
+    footerSectorLinks: [
+      { label: "All Projects", href: "/projects#archive" },
+      { label: "Residential", href: "/projects?sector=residential#archive" },
+      { label: "Commercial", href: "/projects?sector=commercial#archive" },
+      { label: "Hospitality", href: "/projects?sector=hospitality#archive" },
+      { label: "Retail", href: "/projects?sector=retail#archive" },
+    ],
+    footerPracticeLinks: [
+      { label: "Turnkey Disciplines (01–06)", href: "/#turnkey-scope" },
+      { label: "Before & After Transformations", href: "/#construction" },
+      { label: "Leadership & Legacy (1971)", href: "/about#founder" },
+      { label: "Six-Stage Delivery Methodology", href: "/about#methodology" },
+      { label: "In-House Ahmedabad Factories", href: "/about#factories" },
+    ],
+    footerShareLabel: "Share",
+    footerBackToTopLabel: "Back to top ↑",
+    footerPortfolioLabel: "KBP Interior Portfolio",
+  },
+  home_hero: {
+    srHeading: HERO_CONFIG.srHeading,
+    line1: HERO_CONFIG.line1,
+    line2: HERO_CONFIG.line2,
+    touchHint: HERO_CONFIG.touchHint,
+    intro: HERO_CONFIG.intro,
+    ctaLabel: HERO_CONFIG.ctaLabel,
+    ctaHref: "/projects",
+    caption: HERO_CONFIG.caption,
+    scrollLabel: "Scroll",
+    enterButtonLabel: "Explore KBP",
+    enterSoundOn: "Sound on",
+    enterSoundOff: "Sound off",
+    enterSoundTap: "Enter with sound",
+    photo: HERO_CONFIG.photo,
+    photoLg: HERO_CONFIG.photoLg,
+    photo4k: HERO_CONFIG.photo4k,
+    photoPortrait: HERO_CONFIG.photoPortrait,
+    pencilColour: HERO_CONFIG.pencilColour,
+    pencilLines: HERO_CONFIG.pencilLines,
+    pencilColourSm: HERO_CONFIG.pencilColourSm,
+    pencilLinesSm: HERO_CONFIG.pencilLinesSm,
+    svgDrawing: HERO_CONFIG.svgDrawing,
+    alt: HERO_CONFIG.alt,
+  },
   home_stats: {
     number: "1.4",
     suffix: "M+",
@@ -293,10 +488,61 @@ export const CMS_DEFAULTS: CmsData = {
     imageAlt:
       "KBP Interior — turnkey studio and custom courtyard craftsmanship.",
   },
+  home_copy: {
+    departmentsKicker: "Departments",
+    selectedProjectsPrefix: "Selected Projects · 01 —",
+    selectedProjectsCta: "See all projects",
+    selectedProjectsHref: "/projects",
+    beforeAfterMark: "/images/logos/kbp-original.png",
+    beforeAfterHeadline: "Same four walls.\nCompletely different story.",
+    beforeAfterSubLeft: "Six integrated disciplines",
+    beforeAfterSubRight: "From site readiness to final handover",
+    beforeLabel: "On site",
+    afterLabel: "Handed over",
+  },
   home_departments: DEPARTMENTS,
   home_selected_projects: SELECTED_PROJECTS,
-  projects: PROJECTS_CATALOG,
+  home_transition: {
+    interludeImage: "/images/sections/interlude-lake-pavilion-1080.webp",
+    interludeImageLg: "/images/sections/interlude-lake-pavilion-1600.webp",
+    interludeAlt:
+      "Contemporary glass-walled pavilion at blue hour reflected in still water.",
+    interludeObjectPosition: "66% 50%",
+    interludeHeadline: "Executed on site. Built in our workshops.",
+    interludePrimaryCta: "Connect with us",
+    interludeSecondaryCta: "About KBP Interior",
+    interludeSecondaryHref: "/about",
+    fromLine: "From Planning",
+    fromMark: "/images/logos/kbp-red-white.png",
+    toLine: "To Final Handover",
+    toSub: "Turnkey interiors — from planning to final handover",
+    toLinkLabel: "Explore our work",
+    toLinkHref: "/projects",
+    toMark: "/images/logos/kbp-original.png",
+  },
   home_before_after: BEFORE_AFTER_PAIRS,
+  home_turnkey: {
+    kicker: "Turnkey Interior Scope · 01 — 06",
+    heading: "Six disciplines. Singular accountability.",
+    lead: "Every turnkey project unites design analysis and planning, civil works, MEP engineering, workshop fabrication, surface craft, hardware, and precision handover under one roof.",
+    defaultStatus: "Scope: Full Turnkey (01–06)",
+    ctaLabel: "Start a turnkey project",
+    disciplines: TURNKEY_DISCIPLINES.map((d) => ({
+      id: d.id,
+      number: d.number,
+      title: d.title,
+      summary: d.summary,
+      items: [...d.items],
+    })),
+  },
+  home_enquiry: {
+    image: "/images/sections/enquiry-garden-facade-1600.webp",
+    imageAlt: "KBP Interior studio pavilion and garden facade.",
+    headline: "Built with permanence.",
+    ctaLabel: "Start a project",
+    caption: "Build your next space",
+  },
+  projects: PROJECTS_CATALOG,
   home_clients: {
     header: {
       kicker: CLIENTS_HEADER.kicker,

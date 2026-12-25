@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRevealScope } from "@/lib/reveal";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import { MaskedLines } from "@/components/ui/MaskedLines";
@@ -13,6 +14,8 @@ import { ParallaxFrame } from "@/components/animations/ParallaxFrame";
 gsap.registerPlugin(ScrollTrigger);
 
 export function ConstructionTransition() {
+  const { cms } = useCms();
+  const t = cms.home_transition;
   const { openEnquiry } = useHpad();
   const interludeRef = useRef<HTMLElement | null>(null);
   const runRef = useRef<HTMLElement | null>(null);
@@ -140,40 +143,44 @@ export function ConstructionTransition() {
         data-theme="photo"
         data-studio="realty"
         data-bed="hpar"
-        aria-label="Executed on site. Built in our workshops."
+        aria-label={t.interludeHeadline}
       >
         <figure className="interlude-img">
           <ParallaxFrame speed={0.1}>
             <img
-              src="/images/sections/interlude-lake-pavilion-1080.webp"
-              srcSet="/images/sections/interlude-lake-pavilion-1080.webp 1080w, /images/sections/interlude-lake-pavilion-1600.webp 1600w"
+              src={t.interludeImage || "/images/sections/interlude-lake-pavilion-1080.webp"}
+              srcSet={
+                t.interludeImageLg && t.interludeImageLg !== t.interludeImage
+                  ? `${t.interludeImage} 1080w, ${t.interludeImageLg} 1600w`
+                  : undefined
+              }
               sizes="100vw"
               width={1080}
               height={720}
-              alt="Contemporary glass-walled pavilion at blue hour reflected in still water."
+              alt={t.interludeAlt}
               decoding="async"
               loading="lazy"
-              style={{ objectPosition: "66% 50%" }}
+              style={{ objectPosition: t.interludeObjectPosition || "66% 50%" }}
             />
           </ParallaxFrame>
         </figure>
         <div className="interlude-words wrap">
-          <MaskedLines text="Executed on site. Built in our workshops." />
+          <MaskedLines text={t.interludeHeadline} />
           <div className="interlude-actions rv">
             <button
               className="btn btn-fill"
               type="button"
-              aria-label="Book a visit"
+              aria-label={t.interludePrimaryCta}
               onClick={() => openEnquiry("visit", "studio")}
             >
-              <RollText text="Connect with us" />
+              <RollText text={t.interludePrimaryCta} />
             </button>
             <Link
               className="btn btn-line"
-              href="/about"
-              aria-label="About KBP Interior"
+              href={t.interludeSecondaryHref || "/about"}
+              aria-label={t.interludeSecondaryCta}
             >
-              <RollText text="About KBP Interior" />
+              <RollText text={t.interludeSecondaryCta} />
             </Link>
           </div>
         </div>
@@ -194,23 +201,17 @@ export function ConstructionTransition() {
               data-bed="hpar"
               aria-hidden="true"
             >
-              <p className="hp-line">
-                From Planning
-              </p>
+              <p className="hp-line">{t.fromLine}</p>
             </div>
             <div
               className="hpanel hp-to"
               data-theme="hpac"
               data-studio="construction"
             >
-              <p className="hp-line">
-                To Final Handover
-              </p>
-              <p className="hp-sub label">
-                Turnkey interiors — from planning to final handover
-              </p>
-              <Link className="hp-link label" href="/projects">
-                Explore our work
+              <p className="hp-line">{t.toLine}</p>
+              <p className="hp-sub label">{t.toSub}</p>
+              <Link className="hp-link label" href={t.toLinkHref || "/projects"}>
+                {t.toLinkLabel}
               </Link>
             </div>
           </div>
@@ -219,7 +220,7 @@ export function ConstructionTransition() {
             <div ref={mFromRef} className="hm hm-from">
               <img
                 className="hm-mark"
-                src="/images/logos/kbp-red-white.png"
+                src={t.fromMark || "/images/logos/kbp-red-white.png"}
                 alt=""
                 width={360}
                 height={386}
@@ -228,7 +229,7 @@ export function ConstructionTransition() {
             <div ref={mToRef} className="hm hm-to">
               <img
                 className="hm-mark"
-                src="/images/logos/kbp-original.png"
+                src={t.toMark || "/images/logos/kbp-original.png"}
                 alt=""
                 width={360}
                 height={386}

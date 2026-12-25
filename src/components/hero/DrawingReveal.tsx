@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { HERO_CONFIG } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 
 const VERT_SHADER = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 
@@ -77,6 +78,18 @@ interface DrawingRevealProps {
 }
 
 export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
+  const { cms } = useCms();
+  const h = cms.home_hero;
+  const photo = h.photo || HERO_CONFIG.photo;
+  const photoLg = h.photoLg || photo;
+  const photo4k = h.photo4k || photoLg;
+  const photoPortrait = h.photoPortrait || photo;
+  const pencilColour = h.pencilColour || HERO_CONFIG.pencilColour;
+  const pencilLines = h.pencilLines || HERO_CONFIG.pencilLines;
+  const pencilColourSm = h.pencilColourSm || pencilColour;
+  const pencilLinesSm = h.pencilLinesSm || pencilLines;
+  const svgDrawing = h.svgDrawing || HERO_CONFIG.svgDrawing;
+  const alt = h.alt || HERO_CONFIG.alt;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -249,12 +262,26 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
       if (disposed || !textures[unit]) return;
       ctx.activeTexture(ctx.TEXTURE0 + unit);
       ctx.bindTexture(ctx.TEXTURE_2D, textures[unit]);
-      ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGBA, ctx.RGBA, ctx.UNSIGNED_BYTE, img);
+      try {
+        ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGBA, ctx.RGBA, ctx.UNSIGNED_BYTE, img);
+      } catch {
+        gone = true;
+        hero.classList.remove("is-gl");
+        setHeroState("static");
+      }
     };
 
     const loadImg = (src: string) =>
       new Promise<HTMLImageElement>((resolve, reject) => {
         const im = new Image();
+        try {
+          const resolved = new URL(src, window.location.href);
+          if (resolved.origin !== window.location.origin) {
+            im.crossOrigin = "anonymous";
+          }
+        } catch {
+          // ignore invalid URL
+        }
         im.decoding = "async";
         im.onload = () => resolve(im);
         im.onerror = reject;
@@ -583,15 +610,15 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
     size();
 
     const big = cssW * Math.min(window.devicePixelRatio || 1, 2) > 1700;
-    const photoSrc = big ? HERO_CONFIG.photoLg : HERO_CONFIG.photo;
+    const photoSrc = big ? photoLg : photo;
     const photoP = loadImg(photoSrc).then((im) => {
       upload(0, im);
       S.hasPhoto = 1;
       wake();
     });
 
-    const colourSrc = cssW < 700 ? HERO_CONFIG.pencilColourSm : HERO_CONFIG.pencilColour;
-    const linesSrc = cssW < 700 ? HERO_CONFIG.pencilLinesSm : HERO_CONFIG.pencilLines;
+    const colourSrc = cssW < 700 ? pencilColourSm : pencilColour;
+    const linesSrc = cssW < 700 ? pencilLinesSm : pencilLines;
 
     Promise.all([loadImg(colourSrc), loadImg(linesSrc)])
       .then((ims) => {
@@ -664,25 +691,25 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
       window.removeEventListener("keydown", hurry);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [heroRef]);
+  }, [heroRef, photo, photoLg, pencilColour, pencilLines, pencilColourSm, pencilLinesSm]);
 
   return (
     <div ref={mediaRef} className="hero-media">
       <picture className="hero-still">
-        <source media="(orientation: portrait)" srcSet={HERO_CONFIG.photoPortrait} />
+        <source media="(orientation: portrait)" srcSet={photoPortrait} />
         <img
-          src={HERO_CONFIG.photo}
-          srcSet={`${HERO_CONFIG.photo} 1600w, ${HERO_CONFIG.photoLg} 2400w, ${HERO_CONFIG.photo4k} 3840w`}
+          src={photo}
+          srcSet={`${photo} 1600w, ${photoLg} 2400w, ${photo4k} 3840w`}
           sizes="100vw"
           width={1600}
           height={900}
-          alt={HERO_CONFIG.alt}
+          alt={alt}
           fetchPriority="high"
         />
       </picture>
       <img
         className="hero-svg-sketch"
-        src={HERO_CONFIG.svgDrawing}
+        src={svgDrawing}
         alt=""
         aria-hidden="true"
         width={1600}

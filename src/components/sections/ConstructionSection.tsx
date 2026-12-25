@@ -177,15 +177,21 @@ export function ConstructionBeforeAfter({
       <div ref={headRef} className="wrap hpac-head">
         <img
           className="hpac-mark"
-          src="/images/logos/kbp-original.png"
+          src={cms.home_copy.beforeAfterMark || "/images/logos/kbp-original.png"}
           alt="KBP Interior Construction"
           width={526}
           height={224}
         />
-        <MaskedLines text={"Same four walls.\nCompletely different story."} />
+        <MaskedLines
+          text={
+            cms.home_copy.beforeAfterHeadline ||
+            "Same four walls.\nCompletely different story."
+          }
+        />
         <p className="label rv">
-          <span className="nw">Six integrated disciplines</span> &nbsp;/&nbsp;{" "}
-          <span className="nw">From site readiness to final handover</span>
+          <span className="nw">{cms.home_copy.beforeAfterSubLeft}</span>{" "}
+          &nbsp;/&nbsp;{" "}
+          <span className="nw">{cms.home_copy.beforeAfterSubRight}</span>
         </p>
       </div>
 
@@ -211,7 +217,9 @@ export function ConstructionBeforeAfter({
                             loading="lazy"
                           />
                         ) : (
-                          <div className="ba-empty">On site</div>
+                          <div className="ba-empty">
+                            {cms.home_copy.beforeLabel || "On site"}
+                          </div>
                         )}
                       </div>
                       <div className="ba-after">
@@ -225,14 +233,20 @@ export function ConstructionBeforeAfter({
                             loading="lazy"
                           />
                         ) : (
-                          <div className="ba-empty">Handed over</div>
+                          <div className="ba-empty">
+                            {cms.home_copy.afterLabel || "Handed over"}
+                          </div>
                         )}
                       </div>
                       <i className="ba-edge" aria-hidden="true" />
                     </div>
                     <figcaption className="ba-cap label rv">
-                      <span className="ba-cap-before">On site</span>
-                      <span className="ba-cap-after">Handed over</span>
+                      <span className="ba-cap-before">
+                        {cms.home_copy.beforeLabel || "On site"}
+                      </span>
+                      <span className="ba-cap-after">
+                        {cms.home_copy.afterLabel || "Handed over"}
+                      </span>
                     </figcaption>
                   </figure>
                 ))}
@@ -240,8 +254,12 @@ export function ConstructionBeforeAfter({
             </div>
 
             <p ref={capsRef} className="ba-caps label">
-              <span className="ba-cap-before">On site</span>
-              <span className="ba-cap-after">Handed over</span>
+              <span className="ba-cap-before">
+                {cms.home_copy.beforeLabel || "On site"}
+              </span>
+              <span className="ba-cap-after">
+                {cms.home_copy.afterLabel || "Handed over"}
+              </span>
             </p>
           </div>
         </div>

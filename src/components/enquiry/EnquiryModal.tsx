@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export function EnquiryModal() {
+  const { cms } = useCms();
+  const nav = cms.site_navigation;
   const { enquiry, closeEnquiry } = useHpad();
   const [isOpenVisual, setIsOpenVisual] = useState(false);
   const [hiddenAttr, setHiddenAttr] = useState(true);
@@ -77,14 +80,14 @@ export function EnquiryModal() {
       <div className="sheet-panel" data-lenis-prevent="">
         <div className="sheet-top">
           <h2 className="label" id="sheet-title">
-            Contact Us
+            {nav.modalTitle || "Contact Us"}
           </h2>
           <button
             className="sheet-close label"
             type="button"
             onClick={closeEnquiry}
           >
-            Close
+            {nav.modalCloseLabel || "Close"}
           </button>
         </div>
 
@@ -94,7 +97,7 @@ export function EnquiryModal() {
         />
 
         <p className="sheet-foot label">
-          kbpinteriorprojects@gmail.com / Shilaj Circle, Ahmedabad
+          {nav.modalFootText || `${cms.footer_contact.email} / Shilaj Circle, Ahmedabad`}
         </p>
       </div>
     </div>

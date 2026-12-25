@@ -2,11 +2,15 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { useRevealScope } from "@/lib/reveal";
-import { TURNKEY_DISCIPLINES } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function TurnkeySection() {
+  const { cms } = useCms();
+  const turnkey = cms.home_turnkey;
+  const disciplines = turnkey.disciplines || [];
+  const totalStr = String(disciplines.length).padStart(2, "0");
   const { openEnquiry } = useHpad();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [selectedScopes, setSelectedScopes] = useState<string[]>([]);
@@ -32,13 +36,9 @@ export function TurnkeySection() {
     <div ref={rootRef} className="wrap hpac-foot" id="turnkey-scope">
       <div className="tk-split">
         <aside className="tk-aside rv">
-          <p className="label tk-kicker">Turnkey Interior Scope · 01 — 06</p>
-          <h3 className="tk-heading">Six disciplines. Singular accountability.</h3>
-          <p className="tk-lead">
-            Every turnkey project unites design analysis and planning, civil
-            works, MEP engineering, workshop fabrication, surface craft,
-            hardware, and precision handover under one roof.
-          </p>
+          <p className="label tk-kicker">{turnkey.kicker}</p>
+          <h3 className="tk-heading">{turnkey.heading}</h3>
+          <p className="tk-lead">{turnkey.lead}</p>
 
           <div className="tk-aside-foot">
             <div className="tk-brief-status label">
@@ -47,8 +47,8 @@ export function TurnkeySection() {
                   ? `${String(selectedScopes.length).padStart(
                       2,
                       "0"
-                    )} / 06 disciplines in brief`
-                  : "Scope: Full Turnkey (01–06)"}
+                    )} / ${totalStr} disciplines in brief`
+                  : turnkey.defaultStatus || `Scope: Full Turnkey (01–${totalStr})`}
               </span>
               {selectedScopes.length > 0 ? (
                 <button
@@ -64,21 +64,21 @@ export function TurnkeySection() {
             <button
               className="btn btn-fill"
               type="button"
-              aria-label="Start a turnkey project"
+              aria-label={turnkey.ctaLabel}
               onClick={handleEnquire}
             >
-              <RollText text="Start a turnkey project" />
+              <RollText text={turnkey.ctaLabel} />
             </button>
           </div>
         </aside>
 
         <ol className="tk-ledger" aria-label="Turnkey interior project stages">
-          {TURNKEY_DISCIPLINES.map((discipline, index) => {
+          {disciplines.map((discipline, index) => {
             const isSelected = selectedScopes.includes(discipline.title);
 
             return (
               <li
-                key={discipline.id}
+                key={`${discipline.id}-${index}`}
                 className={`tk-row rv ${isSelected ? "is-selected" : ""}`}
                 style={{ "--rvd": `${(index % 4) * 0.05}s` } as CSSProperties}
               >
@@ -106,8 +106,8 @@ export function TurnkeySection() {
                   <p className="tk-summary">{discipline.summary}</p>
 
                   <ul className="tk-specs">
-                    {discipline.items.map((item) => (
-                      <li key={item}>{item}</li>
+                    {(discipline.items || []).map((item, itemIdx) => (
+                      <li key={`${item}-${itemIdx}`}>{item}</li>
                     ))}
                   </ul>
                 </div>

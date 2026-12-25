@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { useBackgroundAudio } from "@/components/providers/BackgroundAudioProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function Header() {
+  const { cms } = useCms();
+  const nav = cms.site_navigation;
   const {
     menuOpen,
     setMenuOpen,
@@ -84,42 +87,36 @@ export function Header() {
           <span className="hd-kbp" aria-hidden="true">
             <img
               className="hd-kbp-img hd-kbp-dark"
-              src="/images/logos/kbp-mark-dark.png"
+              src={nav.logoDark || "/images/logos/kbp-mark-dark.png"}
               alt=""
               width={40}
               height={39}
             />
             <img
               className="hd-kbp-img hd-kbp-light"
-              src="/images/logos/kbp-mark-light.png"
+              src={nav.logoLight || "/images/logos/kbp-mark-light.png"}
               alt=""
               width={40}
               height={39}
             />
           </span>
           <span className="hd-brand-sep" aria-hidden="true" />
-          <span className="hd-brand-text">KBP Interior</span>
+          <span className="hd-brand-text">{nav.brandText || "KBP Interior"}</span>
         </a>
 
         <nav className="hd-drop" aria-label="KBP Interior sites">
-          <Link
-            href="/"
-            onClick={() => setDrop(false)}
-          >
-            <span className="hd-drop-brand" aria-hidden="true">
-              KBP
-            </span>
-            <span className="label">Website</span>
-          </Link>
-          <Link
-            href="/kbp-modular-kitchen"
-            onClick={() => setDrop(false)}
-          >
-            <span className="hd-drop-brand" aria-hidden="true">
-              KBP
-            </span>
-            <span className="label">Modular Kitchen</span>
-          </Link>
+          {(nav.siteSwitcher || []).map((item, idx) => (
+            <Link
+              key={`${item.href}-${idx}`}
+              href={item.href || "/"}
+              onClick={() => setDrop(false)}
+            >
+              <span className="hd-drop-brand" aria-hidden="true">
+                {item.shortBrand}
+              </span>
+              <span className="label">{item.label}</span>
+            </Link>
+          ))}
         </nav>
       </div>
 
@@ -143,7 +140,7 @@ export function Header() {
         <a
           className="hd-link"
           href="#enquire"
-          aria-label="Enquire"
+          aria-label={nav.headerCtaLabel || "Enquire"}
           onPointerEnter={() => setSymWave(true)}
           onPointerLeave={() => setSymWave(false)}
           onClick={(e) => {
@@ -151,7 +148,7 @@ export function Header() {
             openEnquiry("design");
           }}
         >
-          <RollText text="Enquire" />
+          <RollText text={nav.headerCtaLabel || "Enquire"} />
         </a>
 
         <button

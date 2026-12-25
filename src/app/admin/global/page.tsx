@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Music } from "lucide-react";
+import { FileText, Music, Navigation } from "lucide-react";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { HubPage } from "@/components/admin/HubPage";
 
@@ -9,9 +9,9 @@ export default function AdminGlobalHubPage() {
 
   return (
     <HubPage
-      eyebrow="Site-Wide Settings"
-      title="Global Audio & Footer"
-      description="Configure background soundtrack playback and shared footer contact details used across every page of the website."
+      eyebrow="Site-Wide Settings · 01 — 03"
+      title="Global Audio, Footer & Branding"
+      description="Configure background soundtrack playback, shared footer contact details, header logos, full-screen menu links, footer columns, and enquiry modal copy used across every page."
       liveHref="/"
       items={[
         {
@@ -31,6 +31,15 @@ export default function AdminGlobalHubPage() {
           icon: FileText,
           keys: ["footer_contact"],
           countLabel: sections.footer_contact.studioName,
+        },
+        {
+          href: "/admin/global/navigation",
+          num: "03",
+          title: "Header, Menu & Branding",
+          desc: `${sections.site_navigation.brandText} · Logos, menu items, enquiry modal & footer link columns`,
+          icon: Navigation,
+          keys: ["site_navigation"],
+          countLabel: `${sections.site_navigation.menuLinks.length} menu links`,
         },
       ]}
     />

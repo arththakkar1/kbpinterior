@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { useBackgroundAudio } from "@/components/providers/BackgroundAudioProvider";
-import { HERO_CONFIG } from "@/lib/site-data";
+import { useCms } from "@/components/providers/CmsProvider";
 import { RollText } from "@/components/ui/RollText";
 
 export function HeroControls() {
+  const { cms } = useCms();
+  const heroCopy = cms.home_hero;
   const { gated, enterOxygen, scrollToTarget } = useHpad();
   const { soundOn, userMuted, play } = useBackgroundAudio();
   const [isDue, setIsDue] = useState(false);
@@ -21,15 +23,15 @@ export function HeroControls() {
   return (
     <>
       <div className="hero-cap">
-        <p className="hero-intro">{HERO_CONFIG.intro}</p>
+        <p className="hero-intro">{heroCopy.intro}</p>
         <Link
           className="btn btn-fill hero-go"
-          href="/projects"
-          aria-label={HERO_CONFIG.ctaLabel}
+          href={heroCopy.ctaHref || "/projects"}
+          aria-label={heroCopy.ctaLabel}
         >
-          <RollText text={HERO_CONFIG.ctaLabel} />
+          <RollText text={heroCopy.ctaLabel} />
         </Link>
-        <p className="label">{HERO_CONFIG.caption}</p>
+        <p className="label">{heroCopy.caption}</p>
       </div>
 
       <a
@@ -42,7 +44,7 @@ export function HeroControls() {
         }}
       >
         <span className="hero-down-l label" aria-hidden="true">
-          Scroll
+          {heroCopy.scrollLabel || "Scroll"}
         </span>
         <i />
       </a>
@@ -63,10 +65,14 @@ export function HeroControls() {
               <i />
               <i />
             </span>
-            <span className="enter-l">Explore KBP</span>
+            <span className="enter-l">{heroCopy.enterButtonLabel || "Explore KBP"}</span>
           </button>
           <p className="enter-note label">
-            {soundOn ? "Sound on" : userMuted ? "Sound off" : "Enter with sound"}
+            {soundOn
+              ? heroCopy.enterSoundOn || "Sound on"
+              : userMuted
+                ? heroCopy.enterSoundOff || "Sound off"
+                : heroCopy.enterSoundTap || "Enter with sound"}
           </p>
         </div>
       ) : null}
