@@ -33,7 +33,11 @@ export async function PUT(request: Request) {
     }
 
     const body = (await request.json()) as { key?: string; data?: unknown };
-    if (!body.key || !(body.key in CMS_DEFAULTS) || body.data === undefined) {
+    if (
+      !body.key ||
+      !Object.prototype.hasOwnProperty.call(CMS_DEFAULTS, body.key) ||
+      body.data === undefined
+    ) {
       return NextResponse.json(
         { error: "Invalid section key or missing data" },
         { status: 400 }

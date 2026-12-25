@@ -229,11 +229,6 @@ export function InquiriesEditor() {
     label: string;
   }>({ label: "Before 30 days" });
 
-  useEffect(() => {
-    if (!deleteOpen) return;
-    setDeleteCutoff(computeDeleteCutoff(deleteScope, customBeforeDate));
-  }, [deleteOpen, deleteScope, customBeforeDate]);
-
   const deletePreviewCount = useMemo(() => {
     if (!deleteOpen) return 0;
     const base = deleteRespectFilters
@@ -413,11 +408,6 @@ export function InquiriesEditor() {
     label: string;
   }>({ label: "Last 30 Days" });
 
-  useEffect(() => {
-    if (!exportOpen) return;
-    setExportWindow(computeDateWindow(timePreset, customFrom, customTo));
-  }, [exportOpen, timePreset, customFrom, customTo]);
-
   const exportPreviewCount = useMemo(() => {
     if (!exportOpen) return 0;
     const base = applyPageFilters ? filtered : items;
@@ -532,7 +522,10 @@ export function InquiriesEditor() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setExportOpen(true)}
+              onClick={() => {
+                setExportWindow(computeDateWindow(timePreset, customFrom, customTo));
+                setExportOpen(true);
+              }}
               disabled={items.length === 0}
               className="admin-primary-btn inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-40"
             >
@@ -541,6 +534,7 @@ export function InquiriesEditor() {
             <button
               type="button"
               onClick={() => {
+                setDeleteCutoff(computeDeleteCutoff(deleteScope, customBeforeDate));
                 setDeleteConfirmText("");
                 setDeleteOpen(true);
               }}
@@ -913,7 +907,10 @@ export function InquiriesEditor() {
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => setTimePreset(opt.id)}
+                    onClick={() => {
+                      setTimePreset(opt.id);
+                      setExportWindow(computeDateWindow(opt.id, customFrom, customTo));
+                    }}
                     className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${
                       timePreset === opt.id
                         ? "admin-primary-btn border-white bg-white text-zinc-950"
@@ -938,7 +935,11 @@ export function InquiriesEditor() {
                       id="export-from-date"
                       type="date"
                       value={customFrom}
-                      onChange={(e) => setCustomFrom(e.target.value)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setCustomFrom(val);
+                        setExportWindow(computeDateWindow("custom", val, customTo));
+                      }}
                       className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 focus:border-zinc-500 focus:outline-none"
                     />
                   </div>
@@ -953,7 +954,11 @@ export function InquiriesEditor() {
                       id="export-to-date"
                       type="date"
                       value={customTo}
-                      onChange={(e) => setCustomTo(e.target.value)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setCustomTo(val);
+                        setExportWindow(computeDateWindow("custom", customFrom, val));
+                      }}
                       className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 focus:border-zinc-500 focus:outline-none"
                     />
                   </div>
@@ -1057,7 +1062,10 @@ export function InquiriesEditor() {
                     <button
                       key={opt.id}
                       type="button"
-                      onClick={() => setDeleteScope(opt.id)}
+                      onClick={() => {
+                        setDeleteScope(opt.id);
+                        setDeleteCutoff(computeDeleteCutoff(opt.id, customBeforeDate));
+                      }}
                       className={`rounded-xl border p-3 text-left transition ${
                         opt.id === "all" ? "sm:col-span-2" : ""
                       } ${
@@ -1087,7 +1095,11 @@ export function InquiriesEditor() {
                     id="bulk-delete-date"
                     type="date"
                     value={customBeforeDate}
-                    onChange={(e) => setCustomBeforeDate(e.target.value)}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setCustomBeforeDate(val);
+                      setDeleteCutoff(computeDeleteCutoff("beforeCustom", val));
+                    }}
                     className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 focus:border-zinc-500 focus:outline-none"
                   />
                 </div>

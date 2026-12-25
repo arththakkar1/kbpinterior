@@ -400,27 +400,41 @@ export async function listInquiriesFromPB(
     clauses.push(`status="${filters.status}"`);
   }
 
-  const params = new URLSearchParams({
-    perPage: "500",
-    sort: "-submittedAt",
-  });
-  if (clauses.length > 0) {
-    params.set("filter", clauses.join(" && "));
-  }
-
-  const res = await fetch(
-    `${PB_API_URL}/collections/inquiries/records?${params.toString()}`,
-    {
-      headers: { Authorization: token },
-      cache: "no-store",
+  const all: InquiryRecord[] = [];
+  let page = 1;
+  while (true) {
+    const params = new URLSearchParams({
+      perPage: "500",
+      page: String(page),
+      sort: "-submittedAt",
+    });
+    if (clauses.length > 0) {
+      params.set("filter", clauses.join(" && "));
     }
-  );
 
-  if (!res.ok) {
-    throw new Error(await res.text());
+    const res = await fetch(
+      `${PB_API_URL}/collections/inquiries/records?${params.toString()}`,
+      {
+        headers: { Authorization: token },
+        cache: "no-store",
+      }
+    );
+
+    if (!res.ok) {
+      throw new Error(await res.text());
+    }
+    const json = (await res.json()) as {
+      items?: InquiryRecord[];
+      totalPages?: number;
+    };
+    const items = json.items || [];
+    all.push(...items);
+    if (!json.totalPages || page >= json.totalPages || items.length === 0) {
+      break;
+    }
+    page += 1;
   }
-  const json = (await res.json()) as { items?: InquiryRecord[] };
-  return json.items || [];
+  return all;
 }
 
 export async function updateInquiryStatusInPB(

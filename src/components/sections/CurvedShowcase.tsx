@@ -313,6 +313,14 @@ export function CurvedShowcase({
         }
         const im = new Image();
         im.decoding = "async";
+        try {
+          const resolved = new URL(src, window.location.href);
+          if (resolved.origin !== window.location.origin) {
+            im.crossOrigin = "anonymous";
+          }
+        } catch {
+          // leave default for malformed/relative URLs
+        }
         im.onload = () => resolve(im);
         im.onerror = () => resolve(null);
         im.src = src;
@@ -414,9 +422,16 @@ export function CurvedShowcase({
           }
           x.restore();
         });
-        ctx.activeTexture(ctx.TEXTURE0);
-        ctx.bindTexture(ctx.TEXTURE_2D, tex);
-        ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGB, ctx.RGB, ctx.UNSIGNED_BYTE, c);
+        try {
+          ctx.activeTexture(ctx.TEXTURE0);
+          ctx.bindTexture(ctx.TEXTURE_2D, tex);
+          ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGB, ctx.RGB, ctx.UNSIGNED_BYTE, c);
+        } catch {
+          c.width = 0;
+          c.height = 0;
+          fallbackFlat();
+          return;
+        }
         c.width = 0;
         c.height = 0;
         state.ready = 1;

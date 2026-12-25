@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import {
   ADMIN_COOKIE_NAME,
   assembleChunksFromPB,
+  listMediaFromPB,
   saveChunkToPB,
   uploadMediaToPB,
   verifySuperuserToken,
@@ -12,8 +13,12 @@ const allowedTypes = new Set([
   "audio/mpeg",
   "audio/mp3",
   "audio/wav",
+  "audio/x-wav",
+  "audio/wave",
+  "audio/vnd.wave",
   "audio/ogg",
   "audio/mp4",
+  "audio/x-m4a",
   "audio/aac",
 ]);
 
@@ -21,8 +26,12 @@ const extensions: Record<string, string> = {
   "audio/mpeg": ".mp3",
   "audio/mp3": ".mp3",
   "audio/wav": ".wav",
+  "audio/x-wav": ".wav",
+  "audio/wave": ".wav",
+  "audio/vnd.wave": ".wav",
   "audio/ogg": ".ogg",
   "audio/mp4": ".m4a",
+  "audio/x-m4a": ".m4a",
   "audio/aac": ".aac",
 };
 
@@ -34,6 +43,24 @@ async function getAdminToken(): Promise<string | null> {
   if (!token) return null;
   const ok = await verifySuperuserToken(token);
   return ok ? token : null;
+}
+
+export async function GET() {
+  const token = await getAdminToken();
+  if (!token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const files = await listMediaFromPB("audio", token);
+    return NextResponse.json({ files });
+  } catch (error) {
+    console.error("Audio list error:", error);
+    return NextResponse.json(
+      { error: "Failed to list uploaded audio files" },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(request: Request) {

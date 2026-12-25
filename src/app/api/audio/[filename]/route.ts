@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
-import { readFile } from "fs/promises";
+import { cookies } from "next/headers";
+import { readFile, unlink } from "fs/promises";
 import path from "path";
-
+import {
+  ADMIN_COOKIE_NAME,
+  deleteMediaFromPB,
+  verifySuperuserToken,
+} from "@/lib/pb";
 
 const MIME_TYPES: Record<string, string> = {
   ".mp3": "audio/mpeg",
@@ -10,6 +15,10 @@ const MIME_TYPES: Record<string, string> = {
   ".m4a": "audio/mp4",
   ".aac": "audio/aac",
 };
+
+function getUploadDir() {
+  return process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
+}
 
 export async function GET(
   _request: Request,
@@ -22,9 +31,7 @@ export async function GET(
       return NextResponse.json({ error: "Invalid filename" }, { status: 400 });
     }
 
-    const uploadDirectory =
-      process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
-    const filePath = path.join(uploadDirectory, safeName);
+    const filePath = path.join(getUploadDir(), safeName);
     const data = await readFile(filePath);
     const ext = path.extname(safeName).toLowerCase();
     const contentType = MIME_TYPES[ext] || "audio/mpeg";
@@ -36,6 +43,38 @@ export async function GET(
         "Cache-Control": "public, max-age=31536000, immutable",
       },
     });
+  } catch {
+    return NextResponse.json({ error: "Audio not found" }, { status: 404 });
+  }
+}
+
+export async function DELETE(
+  _request: Request,
+  { params }: { params: Promise<{ filename: string }> }
+) {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
+  if (!token || !(await verifySuperuserToken(token))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const { filename } = await params;
+    const safeName = path.basename(filename);
+    if (!safeName || safeName !== filename) {
+      return NextResponse.json({ error: "Invalid identifier" }, { status: 400 });
+    }
+
+    // PocketBase record IDs have no extension
+    if (!safeName.includes(".")) {
+      const deleted = await deleteMediaFromPB(safeName, token);
+      if (deleted) return NextResponse.json({ ok: true });
+      return NextResponse.json({ error: "Audio not found" }, { status: 404 });
+    }
+
+    const filePath = path.join(getUploadDir(), safeName);
+    await unlink(filePath);
+    return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Audio not found" }, { status: 404 });
   }
