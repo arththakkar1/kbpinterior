@@ -754,11 +754,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
       {/* Sidebar */}
       <aside
+        data-lenis-prevent=""
         className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between border-r border-zinc-800/80 bg-zinc-950 p-4 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+        <div
+          data-lenis-prevent=""
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1"
+        >
           <div className="mb-5 flex items-center justify-between px-1.5 pt-1">
             <Link
               href="/admin"
