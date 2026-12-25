@@ -7,12 +7,12 @@ import { CustomCursor } from "@/components/interactive/CustomCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KBP Interior | Turnkey Architecture & Bespoke Interiors",
+  title: "KBP Interior Projects | Turnkey Architecture & Bespoke Interiors",
   description:
     "Established in 1971 in Ahmedabad. KBP Interior executes residences, corporate workplaces, hospitality venues, and retail flagships from approved plans to precision handover.",
   openGraph: {
     type: "website",
-    title: "KBP Interior | Turnkey Architecture & Bespoke Interiors",
+    title: "KBP Interior Projects | Turnkey Architecture & Bespoke Interiors",
     description:
       "Your approved plans. Built to endure. Over 1.4M sq. ft. of turnkey interiors delivered across India since 1971.",
     siteName: "KBP Interior",
