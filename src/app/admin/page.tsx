@@ -34,10 +34,10 @@ export default function AdminOverviewPage() {
   const allDirty = Array.from(dirtyKeys);
 
   const stats = [
-    { label: "New Inquiries", value: newInquiriesCount },
-    { label: "Departments", value: sections.home_departments.length },
-    { label: "Archive Projects", value: sections.projects.length },
-    { label: "Client Logos", value: sections.home_clients.logos.length },
+    { label: "New Inquiries", value: newInquiriesCount, href: "/admin/inquiries" },
+    { label: "Departments", value: sections.home_departments.length, href: "/admin/home/departments" },
+    { label: "Archive Projects", value: sections.projects.length, href: "/admin/projects/archive" },
+    { label: "Client Logos", value: sections.home_clients.logos.length, href: "/admin/home/clients" },
   ];
 
   const groups: { title: string; items: OverviewCard[] }[] = [
@@ -190,17 +190,21 @@ export default function AdminOverviewPage() {
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map((s) => (
-            <div
+            <Link
               key={s.label}
-              className="rounded-xl border border-zinc-800/80 bg-zinc-950/70 px-4 py-3"
+              href={s.href}
+              className="group rounded-xl border border-zinc-800/80 bg-zinc-950/70 px-4 py-3 transition hover:border-zinc-600"
             >
-              <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                {s.label}
-              </p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  {s.label}
+                </p>
+                <ArrowRight className="h-3 w-3 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-white" />
+              </div>
               <p className="mt-1 text-2xl font-semibold text-white">
                 {s.value}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

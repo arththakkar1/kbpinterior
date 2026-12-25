@@ -15,6 +15,7 @@ import {
   Phone,
   RefreshCw,
   Search,
+  Trash2,
   X,
 } from "lucide-react";
 import type {
@@ -54,6 +55,57 @@ const STATUS_BADGE: Record<InquiryStatus, string> = {
   contacted: "border-zinc-600 bg-zinc-800 text-zinc-200",
   closed: "border-emerald-500/40 bg-emerald-500/15 text-emerald-200",
 };
+
+type BulkDeleteScope =
+  | "before7d"
+  | "before30d"
+  | "before90d"
+  | "beforeCustom"
+  | "all";
+
+const BULK_DELETE_OPTIONS: { id: BulkDeleteScope; label: string; desc: string }[] = [
+  { id: "before7d", label: "Before 7 Days", desc: "Delete submissions older than 7 days" },
+  { id: "before30d", label: "Before 1 Month", desc: "Delete submissions older than 30 days" },
+  { id: "before90d", label: "Before 3 Months", desc: "Delete submissions older than 90 days" },
+  { id: "beforeCustom", label: "Before Custom Date", desc: "Delete submissions before a chosen date" },
+  { id: "all", label: "All Time", desc: "Permanently delete every matching submission" },
+];
+
+function computeDeleteCutoff(
+  scope: BulkDeleteScope,
+  customBeforeDate: string
+): { beforeIso?: string; label: string } {
+  if (scope === "all") return { label: "All Time" };
+  const now = new Date();
+  if (scope === "before7d") {
+    return {
+      beforeIso: new Date(now.getTime() - 7 * 86400_000).toISOString(),
+      label: "Before 7 days",
+    };
+  }
+  if (scope === "before30d") {
+    return {
+      beforeIso: new Date(now.getTime() - 30 * 86400_000).toISOString(),
+      label: "Before 30 days",
+    };
+  }
+  if (scope === "before90d") {
+    return {
+      beforeIso: new Date(now.getTime() - 90 * 86400_000).toISOString(),
+      label: "Before 90 days",
+    };
+  }
+  if (customBeforeDate) {
+    const [y, m, d] = customBeforeDate.split("-").map(Number);
+    if (y && m && d) {
+      return {
+        beforeIso: new Date(y, m - 1, d, 0, 0, 0, 0).toISOString(),
+        label: `Before ${customBeforeDate}`,
+      };
+    }
+  }
+  return { label: "Select date" };
+}
 
 type ExportFormat = "csv" | "xlsx";
 type TimeRangePreset =
@@ -154,7 +206,9 @@ export function InquiriesEditor() {
   const [formFilter, setFormFilter] = useState<"all" | InquiryFormType>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | InquiryStatus>("all");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const PAGE_SIZE = 25;
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportFormat, setExportFormat] = useState<ExportFormat>("xlsx");
@@ -163,6 +217,95 @@ export function InquiriesEditor() {
   const [customTo, setCustomTo] = useState("");
   const [applyPageFilters, setApplyPageFilters] = useState(true);
   const [exporting, setExporting] = useState(false);
+
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteScope, setDeleteScope] = useState<BulkDeleteScope>("before30d");
+  const [customBeforeDate, setCustomBeforeDate] = useState("");
+  const [deleteRespectFilters, setDeleteRespectFilters] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [deletingBulk, setDeletingBulk] = useState(false);
+  const [deleteCutoff, setDeleteCutoff] = useState<{
+    beforeIso?: string;
+    label: string;
+  }>({ label: "Before 30 days" });
+
+  useEffect(() => {
+    if (!deleteOpen) return;
+    setDeleteCutoff(computeDeleteCutoff(deleteScope, customBeforeDate));
+  }, [deleteOpen, deleteScope, customBeforeDate]);
+
+  const deletePreviewCount = useMemo(() => {
+    if (!deleteOpen) return 0;
+    const base = deleteRespectFilters
+      ? items.filter((item) => {
+          if (formFilter !== "all" && item.formType !== formFilter) return false;
+          if (statusFilter !== "all" && item.status !== statusFilter) return false;
+          return true;
+        })
+      : items;
+    if (deleteScope === "all") return base.length;
+    if (!deleteCutoff.beforeIso) return 0;
+    const cutoffMs = Date.parse(deleteCutoff.beforeIso);
+    return base.filter((item) => {
+      const t = Date.parse(item.submittedAt || "");
+      return !Number.isNaN(t) && t < cutoffMs;
+    }).length;
+  }, [
+    deleteOpen,
+    deleteRespectFilters,
+    deleteScope,
+    deleteCutoff,
+    items,
+    formFilter,
+    statusFilter,
+  ]);
+
+  const handleBulkDelete = async () => {
+    if (deleteScope === "beforeCustom" && !customBeforeDate) {
+      notify("Please select a cutoff date", true);
+      return;
+    }
+    if (deleteConfirmText.trim().toUpperCase() !== "DELETE") {
+      notify('Type "DELETE" to confirm bulk deletion', true);
+      return;
+    }
+
+    const activeCutoff = computeDeleteCutoff(deleteScope, customBeforeDate);
+    setDeletingBulk(true);
+    try {
+      const res = await fetch("/api/admin/inquiries/bulk", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          scope: deleteScope,
+          beforeIso: activeCutoff.beforeIso,
+          formType: deleteRespectFilters ? formFilter : "all",
+          status: deleteRespectFilters ? statusFilter : "all",
+        }),
+      });
+      const json = (await res.json()) as {
+        deletedCount?: number;
+        failedCount?: number;
+        error?: string;
+      };
+      if (!res.ok) throw new Error(json.error || "Bulk delete failed");
+
+      setDeleteOpen(false);
+      setDeleteConfirmText("");
+      setExpandedId(null);
+      setPage(1);
+      await loadInquiries();
+      notify(
+        `Deleted ${json.deletedCount ?? 0} submission${(json.deletedCount ?? 0) === 1 ? "" : "s"}${
+          json.failedCount ? ` (${json.failedCount} failed)` : ""
+        }`
+      );
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Bulk delete failed", true);
+    } finally {
+      setDeletingBulk(false);
+    }
+  };
 
   const loadInquiries = useCallback(async () => {
     setLoading(true);
@@ -220,6 +363,15 @@ export function InquiriesEditor() {
       return haystack.includes(q);
     });
   }, [items, formFilter, statusFilter, query]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [formFilter, statusFilter, query]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageStart = (safePage - 1) * PAGE_SIZE;
+  const paginatedItems = filtered.slice(pageStart, pageStart + PAGE_SIZE);
 
   const handleStatusChange = async (id: string, nextStatus: InquiryStatus) => {
     setUpdatingId(id);
@@ -342,26 +494,35 @@ export function InquiriesEditor() {
 
   return (
     <div className="space-y-6">
-      {/* Live Counters */}
+      {/* Live Clickable Status Counters */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: "Total", value: counts.total },
-          { label: "New", value: counts.new },
-          { label: "Contacted", value: counts.contacted },
-          { label: "Closed", value: counts.closed },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="admin-card-surface rounded-xl border border-zinc-800/80 bg-zinc-900/50 px-4 py-3.5"
-          >
-            <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-              {stat.label}
-            </p>
-            <p className="mt-1 text-2xl font-semibold text-white">
-              {stat.value}
-            </p>
-          </div>
-        ))}
+          { label: "Total", value: counts.total, status: "all" as const },
+          { label: "New", value: counts.new, status: "new" as const },
+          { label: "Contacted", value: counts.contacted, status: "contacted" as const },
+          { label: "Closed", value: counts.closed, status: "closed" as const },
+        ].map((stat) => {
+          const active = statusFilter === stat.status;
+          return (
+            <button
+              key={stat.label}
+              type="button"
+              onClick={() => setStatusFilter(stat.status)}
+              className={`admin-card-surface rounded-xl border px-4 py-3.5 text-left transition ${
+                active
+                  ? "border-amber-500/50 bg-zinc-900"
+                  : "border-zinc-800/80 bg-zinc-900/50 hover:border-zinc-600"
+              }`}
+            >
+              <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                {stat.label}
+              </p>
+              <p className="mt-1 text-2xl font-semibold text-white">
+                {stat.value}
+              </p>
+            </button>
+          );
+        })}
       </div>
 
       <SectionCard
@@ -376,6 +537,17 @@ export function InquiriesEditor() {
               className="admin-primary-btn inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-40"
             >
               <Download className="h-3.5 w-3.5" /> Export CSV / XLSX
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDeleteConfirmText("");
+                setDeleteOpen(true);
+              }}
+              disabled={items.length === 0}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-300 transition hover:bg-red-500/20 disabled:opacity-40"
+            >
+              <Trash2 className="h-3.5 w-3.5" /> Bulk Delete
             </button>
             <button
               type="button"
@@ -453,7 +625,7 @@ export function InquiriesEditor() {
           />
         ) : (
           <div className="space-y-3">
-            {filtered.map((item) => {
+            {paginatedItems.map((item) => {
               const isOpen = expandedId === item.id;
               const detailEntries = Object.entries(item.details || {}).filter(
                 ([, v]) =>
@@ -620,6 +792,35 @@ export function InquiriesEditor() {
                 </div>
               );
             })}
+
+            {filtered.length > PAGE_SIZE ? (
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 pt-4 text-xs">
+                <span className="font-mono text-[11px] text-zinc-400">
+                  Showing {pageStart + 1}–{Math.min(pageStart + PAGE_SIZE, filtered.length)} of {filtered.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    className="rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-300 transition hover:border-zinc-600 disabled:opacity-40"
+                  >
+                    Previous
+                  </button>
+                  <span className="font-mono text-[11px] text-zinc-400">
+                    Page {safePage} / {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    className="rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-300 transition hover:border-zinc-600 disabled:opacity-40"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            ) : null}
           </div>
         )}
       </SectionCard>
@@ -804,6 +1005,159 @@ export function InquiriesEditor() {
                     : `Download ${exportFormat.toUpperCase()}`}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Bulk Delete Modal */}
+      {deleteOpen ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+          onClick={() => !deletingBulk && setDeleteOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bulk-delete-title"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg space-y-5 rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3
+                  id="bulk-delete-title"
+                  className="text-base font-semibold text-white"
+                >
+                  Bulk Delete Submissions
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400">
+                  Permanently remove old or all form inquiries from PocketBase.
+                  This action cannot be undone.
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close delete modal"
+                onClick={() => !deletingBulk && setDeleteOpen(false)}
+                className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                Delete Range
+              </label>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {BULK_DELETE_OPTIONS.map((opt) => {
+                  const selected = deleteScope === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setDeleteScope(opt.id)}
+                      className={`rounded-xl border p-3 text-left transition ${
+                        opt.id === "all" ? "sm:col-span-2" : ""
+                      } ${
+                        selected
+                          ? "border-red-500/60 bg-red-500/10 text-red-200"
+                          : "border-zinc-800 bg-zinc-900/40 text-zinc-300 hover:border-zinc-600"
+                      }`}
+                    >
+                      <p className="text-xs font-semibold">{opt.label}</p>
+                      <p className="mt-0.5 text-[11px] opacity-75">
+                        {opt.desc}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {deleteScope === "beforeCustom" ? (
+                <div className="space-y-1 pt-1">
+                  <label
+                    htmlFor="bulk-delete-date"
+                    className="block text-[11px] text-zinc-400"
+                  >
+                    Delete all submissions before:
+                  </label>
+                  <input
+                    id="bulk-delete-date"
+                    type="date"
+                    value={customBeforeDate}
+                    onChange={(e) => setCustomBeforeDate(e.target.value)}
+                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 focus:border-zinc-500 focus:outline-none"
+                  />
+                </div>
+              ) : null}
+            </div>
+
+            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-xs">
+              <div>
+                <p className="font-medium text-zinc-200">
+                  Apply active Form Type &amp; Status filters
+                </p>
+                <p className="text-[11px] text-zinc-400">
+                  Only delete rows matching current Form ({formFilter}) &amp; Status ({statusFilter})
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={deleteRespectFilters}
+                onChange={(e) => setDeleteRespectFilters(e.target.checked)}
+                className="h-4 w-4 accent-red-500"
+              />
+            </label>
+
+            <div className="space-y-2 rounded-xl border border-red-500/30 bg-red-500/10 p-4">
+              <p className="text-xs font-medium text-red-200">
+                {deletePreviewCount} submission
+                {deletePreviewCount === 1 ? "" : "s"} ({deleteCutoff.label})
+                will be permanently deleted.
+              </p>
+              <label
+                htmlFor="bulk-delete-confirm"
+                className="block text-[11px] text-red-300"
+              >
+                Type <span className="font-mono font-bold">DELETE</span> to unlock:
+              </label>
+              <input
+                id="bulk-delete-confirm"
+                type="text"
+                autoComplete="off"
+                placeholder="Type DELETE"
+                value={deleteConfirmText}
+                onChange={(e) => setDeleteConfirmText(e.target.value)}
+                className="w-full rounded-lg border border-red-500/40 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-red-400 focus:outline-none"
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2 border-t border-zinc-800 pt-4">
+              <button
+                type="button"
+                onClick={() => setDeleteOpen(false)}
+                disabled={deletingBulk}
+                className="rounded-lg border border-zinc-800 px-3.5 py-2 text-xs text-zinc-300 hover:bg-zinc-900 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleBulkDelete()}
+                disabled={
+                  deletingBulk ||
+                  deletePreviewCount === 0 ||
+                  deleteConfirmText.trim().toUpperCase() !== "DELETE"
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-[#ffffff] transition hover:bg-red-500 disabled:opacity-40"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                {deletingBulk
+                  ? "Deleting..."
+                  : `Permanently Delete (${deletePreviewCount})`}
+              </button>
             </div>
           </div>
         </div>

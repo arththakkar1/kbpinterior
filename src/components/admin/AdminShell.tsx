@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ComponentType, type FormEvent, type ReactNode } from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
   BarChart3,
   BookOpen,
   Building2,
@@ -368,6 +370,67 @@ const ROUTE_META: Record<string, RouteMeta> = {
     breadcrumb: [{ label: "Admin", href: "/admin" }, { label: "Media Library" }],
     keys: [],
   },
+};
+
+const RELATED_LINKS: Record<string, { href: string; label: string }[]> = {
+  "/admin/global/footer": [
+    { href: "/admin/contact", label: "Contact Page Details" },
+    { href: "/admin/about/manufacturing", label: "Factory Locations" },
+    { href: "/admin/inquiries", label: "Form Inquiries" },
+  ],
+  "/admin/global/song": [
+    { href: "/admin/media", label: "Media Library" },
+  ],
+  "/admin/home/before-after": [
+    { href: "/admin/projects/hero", label: "Projects Page Before & After Copy" },
+  ],
+  "/admin/home/clients": [
+    { href: "/admin/about/trusted", label: "About Page Marquee Heading" },
+  ],
+  "/admin/home/selected-projects": [
+    { href: "/admin/projects/archive", label: "Full Projects Archive" },
+  ],
+  "/admin/about/trusted": [
+    { href: "/admin/home/clients", label: "Edit Partner Logos" },
+  ],
+  "/admin/about/manufacturing": [
+    { href: "/admin/global/footer", label: "Footer Workshop Line" },
+  ],
+  "/admin/about/sectors": [
+    { href: "/admin/projects/archive", label: "Projects Archive" },
+  ],
+  "/admin/projects/hero": [
+    { href: "/admin/projects/archive", label: "Projects Archive Catalog" },
+    { href: "/admin/home/before-after", label: "Before & After Pairs" },
+  ],
+  "/admin/projects/archive": [
+    { href: "/admin/home/selected-projects", label: "Home Featured Carousel" },
+    { href: "/admin/media", label: "Media Library" },
+  ],
+  "/admin/modular-kitchen/collections": [
+    { href: "/admin/modular-kitchen/services", label: "Catalogue & Services" },
+    { href: "/admin/media", label: "Media Library" },
+  ],
+  "/admin/modular-kitchen/services": [
+    { href: "/admin/modular-kitchen/collections", label: "Kitchen Collections" },
+  ],
+  "/admin/modular-kitchen/consultation": [
+    { href: "/admin/inquiries", label: "Kitchen Form Inquiries" },
+    { href: "/admin/global/footer", label: "Global Footer Contact" },
+  ],
+  "/admin/contact": [
+    { href: "/admin/inquiries", label: "Submitted Contact Forms" },
+    { href: "/admin/global/footer", label: "Shared Footer Contact" },
+  ],
+  "/admin/inquiries": [
+    { href: "/admin/contact", label: "Contact Page Settings" },
+    { href: "/admin/modular-kitchen/consultation", label: "Kitchen Consultation Copy" },
+  ],
+  "/admin/media": [
+    { href: "/admin/home/departments", label: "Departments" },
+    { href: "/admin/projects/archive", label: "Projects Archive" },
+    { href: "/admin/modular-kitchen/collections", label: "Kitchen Collections" },
+  ],
 };
 
 const NAV_GROUPS: NavGroup[] = [
@@ -747,6 +810,28 @@ export function AdminShell({ children }: { children: ReactNode }) {
     (meta.keys.length === 0 ||
       allDirtyKeys.some((k) => !meta.keys.includes(k)));
 
+  const activeGroup = NAV_GROUPS.find(
+    (g) => pathname === g.href || g.children.some((c) => pathname === c.href)
+  );
+  const activeChildIndex = activeGroup
+    ? activeGroup.children.findIndex((c) => pathname === c.href)
+    : -1;
+  const prevChild =
+    activeGroup && activeChildIndex > 0
+      ? activeGroup.children[activeChildIndex - 1]
+      : null;
+  const nextChild =
+    activeGroup &&
+    activeChildIndex >= 0 &&
+    activeChildIndex < activeGroup.children.length - 1
+      ? activeGroup.children[activeChildIndex + 1]
+      : null;
+  const relatedLinks = RELATED_LINKS[pathname] || [];
+  const isStandalonePage =
+    pathname === "/admin/contact" ||
+    pathname === "/admin/inquiries" ||
+    pathname === "/admin/media";
+
   return (
     <div
       className="admin-root flex min-h-screen bg-zinc-950 text-zinc-100"
@@ -1038,7 +1123,171 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">
+          {/* Quick-Jump Section Tabs inside any grouped page */}
+          {activeGroup ? (
+            <nav
+              aria-label={`${activeGroup.label} sections`}
+              className="mb-5 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <Link
+                href={activeGroup.href}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-medium transition ${
+                  pathname === activeGroup.href
+                    ? "admin-nav-active border-transparent bg-white text-zinc-950 shadow-sm"
+                    : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"
+                }`}
+              >
+                <activeGroup.icon className="h-3.5 w-3.5 opacity-80" />
+                Overview
+              </Link>
+              {activeGroup.children.map((child) => {
+                const isActive = pathname === child.href;
+                const isDirty = child.keys.some((k) => dirtyKeys.has(k));
+                return (
+                  <Link
+                    key={child.href}
+                    href={child.href}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-medium transition ${
+                      isActive
+                        ? "admin-nav-active border-transparent bg-white text-zinc-950 shadow-sm"
+                        : "border-zinc-800 text-zinc-300 hover:border-zinc-600 hover:text-white"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[10px] ${
+                        isActive ? "admin-nav-muted text-zinc-600" : "text-zinc-500"
+                      }`}
+                    >
+                      {child.num}
+                    </span>
+                    <span>{child.label}</span>
+                    {isDirty ? (
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          isActive ? "bg-amber-500" : "bg-amber-400"
+                        }`}
+                      />
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </nav>
+          ) : isStandalonePage ? (
+            <div className="mb-5 flex flex-wrap items-center gap-2">
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 px-3 py-1.5 text-[11.5px] font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to Overview
+              </Link>
+            </div>
+          ) : null}
+
+          {/* Related Cross-Section Links */}
+          {relatedLinks.length > 0 ? (
+            <div className="mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-3.5 py-2.5 text-xs">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                Related:
+              </span>
+              {relatedLinks.map((rel) => (
+                <Link
+                  key={rel.href}
+                  href={rel.href}
+                  className="inline-flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-950/70 px-2.5 py-1 text-[11px] font-medium text-zinc-200 transition hover:border-zinc-600 hover:text-white"
+                >
+                  {rel.label}
+                  <ArrowRight className="h-3 w-3 opacity-70" />
+                </Link>
+              ))}
+            </div>
+          ) : null}
+
           {children}
+
+          {/* Previous / Hub / Next Section Pager */}
+          {activeGroup && activeChildIndex >= 0 ? (
+            <nav
+              aria-label="Section navigation"
+              className="mt-8 grid grid-cols-1 gap-3 border-t border-zinc-800/80 pt-6 sm:grid-cols-3"
+            >
+              <div>
+                {prevChild ? (
+                  <Link
+                    href={prevChild.href}
+                    className="group flex h-full items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-left transition hover:border-zinc-600 hover:bg-zinc-900"
+                  >
+                    <ArrowLeft className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:-translate-x-0.5 group-hover:text-white" />
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                        Previous · {prevChild.num}
+                      </span>
+                      <span className="block truncate text-xs font-medium text-zinc-100">
+                        {prevChild.label}
+                      </span>
+                    </div>
+                  </Link>
+                ) : (
+                  <Link
+                    href={activeGroup.href}
+                    className="group flex h-full items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-left transition hover:border-zinc-600 hover:bg-zinc-900"
+                  >
+                    <ArrowLeft className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:-translate-x-0.5 group-hover:text-white" />
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                        Back to Hub
+                      </span>
+                      <span className="block truncate text-xs font-medium text-zinc-100">
+                        All {activeGroup.label}
+                      </span>
+                    </div>
+                  </Link>
+                )}
+              </div>
+
+              <Link
+                href={activeGroup.href}
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-zinc-800/80 px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-100"
+              >
+                <activeGroup.icon className="h-3.5 w-3.5" />
+                {activeGroup.label} Hub
+              </Link>
+
+              <div>
+                {nextChild ? (
+                  <Link
+                    href={nextChild.href}
+                    className="group flex h-full items-center justify-end gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-right transition hover:border-zinc-600 hover:bg-zinc-900"
+                  >
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                        Next · {nextChild.num}
+                      </span>
+                      <span className="block truncate text-xs font-medium text-zinc-100">
+                        {nextChild.label}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-white" />
+                  </Link>
+                ) : (
+                  <Link
+                    href="/admin"
+                    className="group flex h-full items-center justify-end gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-right transition hover:border-zinc-600 hover:bg-zinc-900"
+                  >
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                        Done with {activeGroup.label}
+                      </span>
+                      <span className="block truncate text-xs font-medium text-zinc-100">
+                        Dashboard Overview
+                      </span>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-white" />
+                  </Link>
+                )}
+              </div>
+            </nav>
+          ) : null}
         </main>
       </div>
 
