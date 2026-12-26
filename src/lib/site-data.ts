@@ -86,7 +86,7 @@ export interface ProjectGalleryPlate {
   src: string;
   alt: string;
   caption: string;
-  tag: "Architecture" | "Interiors" | "Millwork & Craft" | "Styling & MEP";
+  tag: "Civil & Shell" | "Interiors" | "Millwork & Craft" | "Styling & MEP";
   span: BentoSpan;
 }
 
@@ -189,39 +189,39 @@ export const HERO_CONFIG = {
   aspect: 16 / 9,
   water: [0, 0, 0, 0] as [number, number, number, number],
   origin: [0.5, 0.5] as [number, number],
-  alt: "KBP Interior symmetrical glass and steel architectural atrium with timber slat ceilings and executive workspaces.",
-  srHeading: "KBP Interior.",
-  line1: "Your approved plans.",
+  alt: "KBP Interior Projects symmetrical glass and steel atrium with timber slat ceilings and executive workspaces.",
+  srHeading: "KBP Interior Projects.",
+  line1: "Your issued drawings.",
   line2: "Built to endure.",
   touchHint: "Touch the photograph to reveal its linework",
   intro:
-    "Turnkey interior and exterior contracting from Ahmedabad since 1971 — executing architect-approved plans through in-house millwork and single-point handover.",
+    "Turnkey interior and exterior contracting from Ahmedabad since 1971 — executing finalized drawings through in-house joinery and single-point handover.",
   ctaLabel: "View projects",
-  caption: "KBP Interior, architectural atrium",
+  caption: "KBP Interior Projects, atrium execution",
 };
 
 export const DEPARTMENTS: DepartmentData[] = [
   {
     id: "space-planning",
     number: "01 / 06",
-    name: "Design Analysis & Planning",
+    name: "Pre-Execution Review & Scheduling",
     description:
-      "Site measurement, physical material sampling & project scheduling — executing directly from architect-approved plans.",
+      "Physical site checks, material sample boards, and phased trade scheduling — executing directly from client-issued drawings.",
     ctaLabel: "Explore scope",
     theme: "paper",
     paperColor: "#F4F9FD",
     bed: "dept-visions",
     image: "/images/departments/design-analysis-materials.webp",
     imageAlt:
-      "Curated architectural stone, timber veneer, textile swatches, and finish sample board.",
+      "Curated stone, timber veneer, textile swatches, and finish sample board.",
     imageWidth: 1344,
     imageHeight: 756,
-    enquireLabel: "Enquire about Design Analysis & Planning",
-    scopeTitle: "Design Analysis & Planning Deliverables",
+    enquireLabel: "Enquire about Pre-Execution Review",
+    scopeTitle: "Pre-Execution & Readiness Deliverables",
     scopeItems: [
-      "On-site laser measurement, level verification, and shell feasibility assessment",
-      "Physical sample boards across stone, timber, veneers, laminates, textiles, and hardware",
-      "Phased execution scheduling and multi-trade readiness coordination",
+      "On-site inspection, readiness check, and execution feasibility review",
+      "Physical sample boards featuring stone, timber, veneers, laminates, textiles, and hardware",
+      "Phased project scheduling and coordination across site trades",
     ],
     gallery: [
       {
@@ -256,14 +256,14 @@ export const DEPARTMENTS: DepartmentData[] = [
     bed: "dept-architecture",
     image: "/images/departments/civil-marble-hall.webp",
     imageAlt:
-      "Double-height interior hall with precision marble stone flooring, wall surfaces, and architectural stair.",
+      "Double-height interior hall with precision marble stone flooring, wall surfaces, and custom staircase.",
     imageWidth: 1080,
     imageHeight: 720,
     enquireLabel: "Enquire about Civil Works",
     scopeTitle: "Civil & Structural Modification Scope",
     scopeItems: [
       "Precision flooring installation across tiles, natural marble, and engineered or solid wood",
-      "Multi-level gypsum, grid, and architectural false ceilings",
+      "Multi-level gypsum, grid, and metal false ceilings",
       "Drywall partitions and acoustic-rated glass partition systems",
       "Structural wall cladding and specialized acoustic paneling",
     ],
@@ -282,7 +282,7 @@ export const DEPARTMENTS: DepartmentData[] = [
       },
       {
         src: "/images/projects/torrent-campus-facade.webp",
-        alt: "Finished architectural volumes with structural masonry and glazed facades.",
+        alt: "Finished built volumes with structural masonry and glazed facades.",
         width: 1080,
         height: 720,
       },
@@ -293,25 +293,25 @@ export const DEPARTMENTS: DepartmentData[] = [
     number: "03 / 06",
     name: "MEP (Mechanical, Electrical & Plumbing)",
     description:
-      "Concealed wiring, lighting installation, HVAC, fire-fighting sprinkler adjustments, networking cabling & plumbing lines.",
+      "Plumbing line installation, concealed electrical wiring, networking cabling, lighting installation, HVAC installation, sanitary fittings, and fire-fighting sprinkler adjustments.",
     ctaLabel: "Explore scope",
     theme: "paper",
     paperColor: "#EFF3E6",
     bed: "dept-interior",
     image: "/images/departments/mep-dining-hall.webp",
     imageAlt:
-      "Interior dining hall featuring architectural lighting, ceiling services integration, and stone flooring.",
+      "Interior dining hall featuring lighting, ceiling services integration, and stone flooring.",
     imageWidth: 1080,
     imageHeight: 720,
     enquireLabel: "Enquire about MEP",
     scopeTitle: "Mechanical, Electrical & Plumbing Systems",
     scopeItems: [
       "Concealed electrical wiring, distribution boards, and load balancing",
-      "Architectural, ambient, and task lighting installation",
+      "General, ambient, and task lighting installation",
       "HVAC (air conditioning, ducting, and fresh-air ventilation)",
       "Fire-fighting and sprinkler line adjustments plus safety compliance",
       "Structured networking, server, and data cabling",
-      "Complete hot/cold water supply and drainage plumbing lines",
+      "Complete hot/cold water supply, drainage plumbing lines, and sanitary fittings",
     ],
     gallery: [
       {
@@ -322,7 +322,7 @@ export const DEPARTMENTS: DepartmentData[] = [
       },
       {
         src: "/images/projects/house-of-verandahs-cover.webp",
-        alt: "Warm evening architectural and interior lighting scheme across rooms.",
+        alt: "Warm evening ambient and interior lighting scheme across rooms.",
         width: 1080,
         height: 810,
       },
@@ -339,7 +339,7 @@ export const DEPARTMENTS: DepartmentData[] = [
     number: "04 / 06",
     name: "Custom Carpentry & Workshop",
     description:
-      "Bespoke wardrobes, modular kitchens, architectural door hardware, built-in appliances & custom joinery — fabricated in our workshop and fitted on-site.",
+      "Bespoke wardrobes, modular kitchens, door hardware, built-in appliances & custom joinery — fabricated in our workshop and fitted on-site.",
     ctaLabel: "Explore scope",
     theme: "paper",
     paperColor: "#F3EEE7",
@@ -352,12 +352,12 @@ export const DEPARTMENTS: DepartmentData[] = [
     enquireLabel: "Enquire about Carpentry & Workshop",
     scopeTitle: "Workshop Fabrication, Hardware & On-Site Assembly",
     scopeItems: [
-      "Bespoke wardrobes and built-in storage fabricated to millimeter accuracy in our Ahmedabad workshops",
+      "Bespoke wardrobes and built-in storage fabricated to millimeter tolerances in our Ahmedabad workshops",
       "Modular kitchens with integrated cabinetry, built-in appliances, and internal organizers",
-      "Custom executive tables and architectural workshop counters",
+      "Custom executive tables and heavy-duty counters",
       "Fluted, veneered, and solid-timber wall paneling plus flush and solid-core doors",
-      "Architectural door hardware, concealed hinges, locks, and soft-close systems",
-      "Sanitary fittings, architectural signage, and final styling accessories",
+      "Door hardware, concealed hinges, locks, and soft-close systems",
+      "Site signage and final fixture installation",
     ],
     gallery: [
       {
@@ -396,9 +396,9 @@ export const DEPARTMENTS: DepartmentData[] = [
     imageWidth: 1080,
     imageHeight: 720,
     enquireLabel: "Enquire about Surface Finishes",
-    scopeTitle: "Architectural Surface Finishes",
+    scopeTitle: "Interior Surface Finishes",
     scopeItems: [
-      "Multi-coat architectural painting with dust-free surface preparation",
+      "Multi-coat interior painting with dust-free surface preparation",
       "PU, melamine, and natural oil timber polishing",
       "Matched natural veneer and high-pressure laminate cladding",
       "Artisan wallpaper and acoustic textile wallcoverings",
@@ -544,46 +544,43 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
 export const REALTY_WORLDS: RealtyWorld[] = [
   {
     id: "mf",
-    sectionId: "monkey-forest",
+    sectionId: "residential-showcase",
     theme: "mf",
-    name: "Monkey Forest",
-    line: "Sixty plots. One forest.",
-    ctaLabel: "Book a visit",
+    name: "Residential Turnkey",
+    line: "Precision fitouts delivered to schedule.",
+    ctaLabel: "Request a visit",
     exploreHref: "/projects",
     image: "/images/projects/garden-pavilion-aerial.webp",
-    imageAlt:
-      "The glass house on the lake at Monkey Forest from the air, forest all around.",
+    imageAlt: "Completed residential pavilion surrounded by greenery.",
     imageWidth: 1080,
     imageHeight: 720,
   },
   {
     id: "zen",
-    sectionId: "a-note-of-zen",
+    sectionId: "hospitality-showcase",
     theme: "zen",
-    name: "A Note of Zen",
-    line: "Honest, quiet, alive.",
-    ctaLabel: "Pre-book a visit",
+    name: "Hospitality Execution",
+    line: "Built for live operations.",
+    ctaLabel: "Request a visit",
     exploreHref: "/projects",
     image: "/images/projects/club-o7-water-venue.webp",
-    imageAlt:
-      "From above: the long water at A Note of Zen filled with flowers for a wedding, guests seated on both sides.",
+    imageAlt: "Open-air hospitality venue with finished stone paving and lighting.",
     imageWidth: 1080,
     imageHeight: 603,
   },
   {
     id: "mod",
-    sectionId: "museum-of-dreams",
+    sectionId: "commercial-showcase",
     theme: "mod",
-    name: "Museum of Dreams",
-    line: "Planted before it is built.",
-    ctaLabel: "Book a viewing",
+    name: "Commercial Spaces",
+    line: "Engineered in our workshops.",
+    ctaLabel: "Request a visit",
     exploreHref: "/projects",
     image: "/images/projects/elevated-pavilion-exterior.webp",
-    imageAlt:
-      "Concept preview: raised homes and a pool among palms at Museum of Dreams.",
+    imageAlt: "Completed commercial pavilion exterior.",
     imageWidth: 1080,
     imageHeight: 608,
-    tag: "Concept preview",
+    tag: "Completed work",
   },
 ];
 
@@ -616,12 +613,12 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
   {
     id: "space-planning",
     number: "01",
-    title: "Design Analysis & Planning",
+    title: "Pre-Execution Review & Scheduling",
     summary:
-      "Sampling and scheduling prepared directly from architect-approved plans before work begins.",
+      "Sampling, site readiness checks, and trade scheduling prepared directly from client-issued drawings before work begins.",
     items: [
-      "Site measurement & feasibility",
-      "Material & finish sampling",
+      "Site readiness & drawing check",
+      "Material & finish sample boards",
       "Project scheduling & phasing",
     ],
   },
@@ -647,11 +644,11 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
       "Concealed engineering infrastructure integrated cleanly behind finished ceilings, walls, and workshop joinery.",
     items: [
       "Electrical & concealed wiring",
-      "Architectural lighting installation",
+      "General, ambient & task lighting",
       "HVAC & ventilation",
       "Fire-fighting & sprinkler systems",
       "Data & structured cabling",
-      "Plumbing & drainage",
+      "Plumbing, drainage & sanitary fittings",
     ],
   },
   {
@@ -659,15 +656,14 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
     number: "04",
     title: "Custom Carpentry & Workshop",
     summary:
-      "Fabricated in our controlled Ahmedabad workshops with architectural hardware and integrated appliances, then dry-fitted cleanly on site.",
+      "Fabricated in our controlled Ahmedabad workshops with precision hardware and integrated appliances, then fitted cleanly on site.",
     items: [
       "Wardrobes & built-in storage",
       "Modular kitchens & appliances",
       "Custom counters",
       "Timber wall & ceiling joinery",
       "Flush & solid-core doors",
-      "Architectural door hardware",
-      "Sanitary, signage & styling",
+      "Door hardware & signage",
     ],
   },
   {
@@ -677,7 +673,7 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
     summary:
       "Layered paint, timber, veneer, and artisan wall treatments applied for enduring visual depth.",
     items: [
-      "Architectural painting",
+      "Interior painting",
       "Timber & PU polishing",
       "Veneer & laminate cladding",
       "Wallpaper & wallcoverings",
@@ -701,7 +697,7 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
 
 export const TURNKEY_SCOPES = [
   { value: "Full Turnkey Package", label: "Full Turnkey" },
-  { value: "Design Analysis & Planning", label: "Design & Planning" },
+  { value: "Pre-Execution Review & Scheduling", label: "Pre-Execution Review" },
   { value: "Civil & Structural Works", label: "Civil & Structural" },
   { value: "MEP (Mechanical, Electrical & Plumbing)", label: "MEP" },
   { value: "Custom Carpentry & Workshop", label: "Carpentry & Workshop" },
@@ -713,7 +709,7 @@ export const CLIENTS_HEADER = {
   kicker: "Trusted Partnerships",
   title: "Enduring Client Partnerships",
   subtitle:
-    "Built on repeat projects and direct referrals from India's foremost corporations, developers, institutions, and architectural practices.",
+    "Built on repeat projects and direct referrals from India's foremost corporations, developers, institutions, and project partners.",
 } as const;
 
 export const CLIENT_SECTORS: ClientSector[] = [
@@ -748,7 +744,7 @@ export const CLIENT_SECTORS: ClientSector[] = [
 ];
 
 export const DESIGN_SCOPES = [
-  { value: "Design Analysis & Planning", label: "Design & Planning" },
+  { value: "Pre-Execution Review & Scheduling", label: "Pre-Execution Review" },
   { value: "Civil & Structural Works", label: "Civil & Structural" },
   { value: "MEP (Mechanical, Electrical & Plumbing)", label: "MEP" },
   { value: "Custom Carpentry & Workshop", label: "Carpentry & Workshop" },
@@ -766,34 +762,11 @@ export const VISIT_PLACES: {
 }[] = [
   {
     value: "studio",
-    label: "Oxygen, the studio",
+    label: "KBP Interior Projects — Head Office",
     chipClass: "c-oxy",
-    name: "Oxygen, the studio",
+    name: "KBP Interior Projects — Head Office",
     email: "kbpinteriorprojects@gmail.com",
-  },
-  {
-    value: "mf",
-    label: "Monkey Forest",
-    chipClass: "c-mf",
-    name: "Monkey Forest",
-    email: "kbpinteriorprojects@gmail.com",
-    whatsapp: "919537418264",
-  },
-  {
-    value: "zen",
-    label: "A Note of Zen",
-    chipClass: "c-zen",
-    name: "A Note of Zen",
-    email: "kbpinteriorprojects@gmail.com",
-    whatsapp: "919537418264",
-  },
-  {
-    value: "mod",
-    label: "Museum of Dreams",
-    chipClass: "c-mod",
-    name: "Museum of Dreams",
-    email: "kbpinteriorprojects@gmail.com",
-    whatsapp: "919537418264",
+    whatsapp: "919898087683",
   },
 ];
 
@@ -866,7 +839,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/ks-verandah-cover.webp",
         alt: "K's Verandah planted courtyard pavilion at dusk",
         caption: "Plate 01 · Glazed pavilion opening into the planted court",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
@@ -880,7 +853,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/club-o7-court.webp",
         alt: "Colonnaded hospitality perimeter and stone threshold",
         caption: "Plate 03 · Perimeter colonnade and outdoor paving alignment",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
@@ -930,7 +903,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     summary:
       "Double-height corporate headquarters atrium, executive cabins, and acoustic boardrooms finished in monolithic stone.",
     brief:
-      "Executed across multi-floor corporate offices and executive suites with book-matched stone flooring, concealed sprinkler and HVAC diffusers, custom veneered boardrooms, and architectural stair detailing.",
+      "Executed across multi-floor corporate offices and executive suites with book-matched stone flooring, concealed sprinkler and HVAC diffusers, custom veneered boardrooms, and custom stair detailing.",
     disciplines: [
       "Design Analysis & Planning",
       "Civil & Structural Works",
@@ -944,14 +917,14 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/departments/civil-marble-hall.webp",
         alt: "Double-height marble headquarters foyer",
         caption: "Plate 01 · Main arrival hall with book-matched marble floor",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
         src: "/images/departments/handover-pavilion-dusk.webp",
         alt: "Glazed corporate volume illuminated at blue hour",
         caption: "Plate 02 · Evening illumination and curtain-wall integration",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
@@ -985,7 +958,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         src: "/images/projects/torrent-campus-facade.webp",
         alt: "Integrated corporate facade and landscape plaza",
-        caption: "Plate 07 · Executive forecourt stone work and architectural massing",
+        caption: "Plate 07 · Executive forecourt stone work and exterior masonry detailing",
         tag: "Interiors",
         span: "panorama",
       },
@@ -1008,7 +981,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     summary:
       "Luxury private villa uniting factory-milled Burmese teak ceilings, modular kitchens, custom wardrobes, and stone verandahs.",
     brief:
-      "Executed directly from architect-approved plans into factory-fabricated millwork, synchronized indirect cove lighting, motorized drapery pockets, and custom residential furniture across every living suite.",
+      "Executed directly from client-issued drawings into factory-fabricated joinery, synchronized indirect cove lighting, motorized drapery pockets, and custom residential furniture across every living suite.",
     disciplines: [
       "Civil & Structural Works",
       "Custom Carpentry & Millwork",
@@ -1021,7 +994,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/house-of-verandahs-cover.webp",
         alt: "House of Verandahs at dusk",
         caption: "Plate 01 · Illuminated deep verandahs opening onto the garden lawn",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
@@ -1063,7 +1036,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/sections/enquiry-garden-facade-1080.webp",
         alt: "Manicured garden facade viewed at twilight",
         caption: "Plate 07 · Integrated exterior lighting across landscape lawns",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "panorama",
       },
     ],
@@ -1080,7 +1053,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     year: "2024",
     delivery: "Civil, MEP & Millwork",
     coverImage: "/images/projects/torrent-campus-facade.webp",
-    coverAlt: "Long-span corporate architectural facade and stone plazas.",
+    coverAlt: "Long-span corporate facade and stone plazas.",
     aspect: "tall",
     summary:
       "Enterprise-scale corporate workspace delivering modular workstations, IT infrastructure, executive cabins, and mineral walls.",
@@ -1096,9 +1069,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     gallery: [
       {
         src: "/images/projects/torrent-campus-facade.webp",
-        alt: "Corporate campus architecture and masonry volumes",
+        alt: "Corporate campus facade and masonry volumes",
         caption: "Plate 01 · Integrated corporate shell and landscape approach",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
@@ -1126,12 +1099,12 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/elevated-pavilion-exterior.webp",
         alt: "Elevated timber deck overlooking campus landscape",
         caption: "Plate 05 · Outdoor break-out pavilion and structural steel deck",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
         src: "/images/departments/design-analysis-materials.webp",
-        alt: "Approved architectural veneer and stone palette",
+        alt: "Approved veneer and stone palette",
         caption: "Plate 06 · Signed-off material board across veneers and metals",
         tag: "Millwork & Craft",
         span: "square",
@@ -1139,7 +1112,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         src: "/images/projects/torrent-campus-structure.webp",
         alt: "Monolithic circulation gallery connecting corporate wings",
-        caption: "Plate 07 · Clean mineral corridors and architectural glazing",
+        caption: "Plate 07 · Clean mineral corridors and glazed partitions",
         tag: "Interiors",
         span: "panorama",
       },
@@ -1176,14 +1149,14 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/green-hills-cover.webp",
         alt: "Green Hills illuminated flagship showroom complex",
         caption: "Plate 01 · Dual-wing showroom pavilion across reflecting water",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
         src: "/images/projects/green-hills-aerial.webp",
         alt: "Aerial showroom circulation and roof geometry",
         caption: "Plate 02 · Site master-plan execution and structural roofing",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
@@ -1253,7 +1226,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/departments/finishes-vaulted-lounge.webp",
         alt: "Vaulted healthcare waiting hall",
         caption: "Plate 01 · Vaulted lounge with indirect grazing illumination",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
@@ -1266,7 +1239,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         src: "/images/departments/finishes-brass-detail.webp",
         alt: "Tactile brass fittings and textured mineral walls",
-        caption: "Plate 03 · Warm pigment walls and architectural hardware",
+        caption: "Plate 03 · Warm pigment walls and custom door hardware",
         tag: "Millwork & Craft",
         span: "wide",
       },
@@ -1295,7 +1268,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/club-o7-court.webp",
         alt: "Restorative interior-to-garden court promenade",
         caption: "Plate 07 · Restorative courtyard walkway for patients and families",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "panorama",
       },
     ],
@@ -1329,7 +1302,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/the-spring-fields-cover.webp",
         alt: "Spring Fields timber residence at twilight",
         caption: "Plate 01 · Warm interior glow behind timber screens",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
@@ -1371,7 +1344,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/sections/interlude-lake-pavilion-1080.webp",
         alt: "Estate garden glass house glowing over turf lawns",
         caption: "Plate 07 · Auxiliary garden conservatory and external deck",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "panorama",
       },
     ],
@@ -1393,7 +1366,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     summary:
       "Lakefront private bungalow and penthouse-grade residence uniting frameless glazing, custom kitchens, and monolithic stone.",
     brief:
-      "Executed full civil grading, waterproofing, architectural lighting layouts, modular kitchen appliances integration, and move-in-ready deep cleaning.",
+      "Executed full civil grading, waterproofing, lighting layouts, modular kitchen appliances integration, and move-in-ready deep cleaning.",
     disciplines: [
       "Design Analysis & Planning",
       "Civil & Structural Works",
@@ -1406,21 +1379,21 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/garden-pavilion-cover.webp",
         alt: "Garden Pavilion bungalow over still water",
         caption: "Plate 01 · Water-edge private bungalow at dusk",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
         src: "/images/sections/interlude-lake-pavilion-1080.webp",
         alt: "Glass lake pavilion surrounded by mature canopy",
         caption: "Plate 02 · Panoramic lakeside envelope and steel roof line",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
         src: "/images/projects/garden-pavilion-aerial.webp",
         alt: "Aerial composition across water and wooded perimeter",
         caption: "Plate 03 · Waterfront civil grading and landscape integration",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
@@ -1447,7 +1420,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         src: "/images/projects/elevated-pavilion-exterior.webp",
         alt: "Cantilevered deck overlooking private grove",
-        caption: "Plate 07 · Evening exterior lounge deck and architectural lighting",
+        caption: "Plate 07 · Evening exterior lounge deck and exterior lighting",
         tag: "Interiors",
         span: "panorama",
       },
@@ -1483,14 +1456,14 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/club-o7-water-venue.webp",
         alt: "Hospitality water court at twilight",
         caption: "Plate 01 · Central reflection court and hospitality promenade",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
         src: "/images/projects/club-o7-adobe-pond.webp",
         alt: "Textured masonry walls meeting still water court",
         caption: "Plate 02 · Hand-finished facade plaster and external stone deck",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
@@ -1560,14 +1533,14 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/club-o7-court.webp",
         alt: "Open-air party plot colonnade and illuminated lawn promenade",
         caption: "Plate 01 · Permanent colonnaded reception deck and lawn court",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
         src: "/images/projects/club-o7-water-venue.webp",
         alt: "Reflective water promenade set for evening ceremonies",
         caption: "Plate 02 · Central water spine and ceremonial seating terraces",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
@@ -1602,7 +1575,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/aman-party-plot-landscape.webp",
         alt: "Evening pathway beacons across open-air grounds",
         caption: "Plate 07 · Wayfinding bollards and heavy-duty event distribution",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "panorama",
       },
     ],
@@ -1624,7 +1597,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     summary:
       "Tactile brick-and-timber commercial offices integrating executive cabins, acoustic boardrooms, and networked IT workspaces.",
     brief:
-      "Executed custom exposed-brick wall cladding, executive wood paneling, acoustic partition cabins, networked conference infrastructure, and architectural signage.",
+      "Executed custom exposed-brick wall cladding, executive wood paneling, acoustic partition cabins, networked conference infrastructure, and site signage.",
     disciplines: [
       "Civil & Structural Works",
       "MEP (Mechanical, Electrical & Plumbing)",
@@ -1637,14 +1610,14 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/projects/rubamin-hq-cover.webp",
         alt: "Sunlit masonry corporate courtyard",
         caption: "Plate 01 · Tactile brick envelope and shaded threshold",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
         src: "/images/projects/rubamin-hq-brick-eave.webp",
         alt: "Detailed cantilevered brick and window reveal",
         caption: "Plate 02 · Structural masonry detailing and window frames",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "wide",
       },
       {
@@ -1715,7 +1688,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/departments/finishes-brass-detail.webp",
         alt: "Flagship boutique salon with warm terracotta plaster and brass fittings",
         caption: "Plate 01 · Flagship salon with artisan plaster and brass hardware",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "hero",
       },
       {
@@ -1757,7 +1730,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         src: "/images/departments/handover-pavilion-dusk.webp",
         alt: "Illuminated glazed street facade at dusk",
         caption: "Plate 07 · Streetfront glazed facade and warm retail glow",
-        tag: "Architecture",
+        tag: "Civil & Shell",
         span: "panorama",
       },
     ],

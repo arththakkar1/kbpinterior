@@ -161,13 +161,13 @@ export function DepartmentDrawer() {
                   src={dept.image}
                   width={dept.imageWidth}
                   height={dept.imageHeight}
-                  alt={`${dept.name} at KBP Interior`}
+                  alt={`${dept.name} at KBP Interior Projects`}
                   decoding="async"
                 />
               ) : null}
             </div>
             <div className="dv-head wrap">
-              <span className="label">{dept.number.split("/")[0].trim()} / KBP INTERIOR</span>
+              <span className="label">{dept.number.split("/")[0].trim()} / KBP INTERIOR PROJECTS</span>
               <h2 className="h2" id="dview-title">
                 {dept.name}
               </h2>

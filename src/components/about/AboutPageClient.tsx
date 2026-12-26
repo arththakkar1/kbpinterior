@@ -21,13 +21,13 @@ const LEDGER_METRICS = [
 const PRACTICE_CHAPTERS = [
   {
     src: "/images/departments/millwork-timber-living.webp",
-    alt: "Fine woodworking and custom architectural joinery craftsmanship in Ahmedabad",
+    alt: "Fine woodworking and custom joinery craftsmanship in Ahmedabad",
     tab: "1971",
     kicker: "01 · The Foundation",
     title: "Bespoke Carpentry & Joinery.",
-    copy: "KBP Interior Projects began in Ahmedabad as a workshop rooted in bespoke woodworking, architectural joinery, and precision furniture contracting. Grounded in hands-on discipline and material integrity, the practice became a trusted collaborator for discerning homeowners and architects.",
+    copy: "KBP Interior Projects began in Ahmedabad as a workshop rooted in bespoke woodworking, custom joinery, and precision furniture contracting. Grounded in hands-on discipline and material integrity, the practice became a trusted collaborator for discerning homeowners and project teams.",
     stat: "55+ Yrs",
-    statDesc: "Architectural woodworking & joinery heritage since 1971",
+    statDesc: "Woodworking & joinery heritage since 1971",
   },
   {
     src: "/images/departments/design-analysis-materials.webp",
@@ -56,7 +56,7 @@ const LEADERSHIP_PILLARS = [
     num: "01",
     title: "Direct Factory Craft",
     detail:
-      "In-house fabrication across our Shilaj and Gota facilities paired with direct procurement preserves architectural material grades while eliminating unnecessary intermediaries.",
+      "In-house fabrication across our Shilaj and Gota facilities paired with direct procurement preserves specified material grades while eliminating unnecessary intermediaries.",
   },
   {
     num: "02",
@@ -75,13 +75,13 @@ const LEADERSHIP_PILLARS = [
 const DELIVERY_STAGES = [
   {
     num: "01",
-    title: "Design Analysis & Planning",
-    copy: "Architectural scope review, material specifications, and phased execution planning aligned with approved drawings.",
+    title: "Drawing & Scope Review",
+    copy: "Scope review against client-issued drawings, material specifications, and phased execution planning.",
   },
   {
     num: "02",
     title: "Site Coordination & Submittals",
-    copy: "Reviewing architect-issued plans, aligning MEP rough-in points, and preparing factory production specs prior to cutting.",
+    copy: "Reviewing client-issued plans, aligning MEP rough-in points, and preparing factory production specs prior to cutting.",
   },
   {
     num: "03",

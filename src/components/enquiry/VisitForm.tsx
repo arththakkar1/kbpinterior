@@ -98,7 +98,7 @@ export function VisitForm({
           `Guests: ${guests || "2"}`,
         ];
         if (about) lines.push(`About: ${about}`);
-        lines.push("", `Name: ${trimmedName}`, `Phone: ${trimmedPhone}`, "", "Sent from the KBP Interior website");
+        lines.push("", `Name: ${trimmedName}`, `Phone: ${trimmedPhone}`, "", "Sent from the KBP Interior Projects website");
         window.open(
           `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`,
           "_blank",
@@ -153,9 +153,9 @@ export function VisitForm({
 
       {place === "studio" ? (
         <p className="visit-note label" style={{ display: "block" }}>
-          Design Saturdays: the studio opens every Saturday, at Oxygen, Telav.{" "}
+          Studio Visits: Monday — Saturday, 10:00 AM to 7:00 PM at Swati Clover, Shilaj Circle, Ahmedabad.{" "}
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Oxygen%2C%20Sanand-Sanathal%20Highway%2C%20Telav%2C%20Ahmedabad%20382210"
+            href="https://www.google.com/maps/search/?api=1&query=Swati%20Clover%2C%20Shilaj%20Circle%2C%20Thaltej%2C%20Ahmedabad%20380058"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -242,28 +242,16 @@ export function VisitForm({
 
       <div className="form-send">
         {place !== "studio" ? (
-          <>
-            <button
-              className="btn btn-fill"
-              type="submit"
-              disabled={submitting}
-              data-via="whatsapp"
-              data-to="919537418264"
-              aria-label="WhatsApp KBP Interior"
-            >
-              <RollText text={submitting ? "Saving..." : "WhatsApp KBP"} />
-            </button>
-            <button
-              className="btn btn-fill"
-              type="submit"
-              disabled={submitting}
-              data-via="whatsapp"
-              data-to="917984611030"
-              aria-label="WhatsApp Nirav"
-            >
-              <RollText text={submitting ? "Saving..." : "WhatsApp Nirav"} />
-            </button>
-          </>
+          <button
+            className="btn btn-fill"
+            type="submit"
+            disabled={submitting}
+            data-via="whatsapp"
+            data-to="919898087683"
+            aria-label="WhatsApp KBP Interior Projects"
+          >
+            <RollText text={submitting ? "Saving..." : "WhatsApp KBP"} />
+          </button>
         ) : null}
 
         <button

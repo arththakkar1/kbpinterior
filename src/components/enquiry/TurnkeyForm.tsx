@@ -213,7 +213,7 @@ export function TurnkeyForm({
 
       <div className="tf-section">
         <div className="tf-head-row">
-          <span className="label tf-label">02 / Estimated Outlay</span>
+          <span className="label tf-label">02 / Project Scale</span>
           <span className="label tf-count">{budget}</span>
         </div>
         <fieldset className="tf-scale">
@@ -321,7 +321,7 @@ export function TurnkeyForm({
 
           <label className="field field-wide">
             <span className="label">
-              Area, architect &amp; timeline <i className="opt">optional</i>
+              Area, drawings &amp; timeline <i className="opt">optional</i>
             </span>
             <textarea
               name="notes"

@@ -78,7 +78,7 @@ export function Header() {
         <a
           className="hd-brand"
           href="#top"
-          aria-label="KBP Interior, back to the top"
+          aria-label="KBP Interior Projects, back to the top"
           onClick={(e) => {
             e.preventDefault();
             scrollToTop();
@@ -101,10 +101,10 @@ export function Header() {
             />
           </span>
           <span className="hd-brand-sep" aria-hidden="true" />
-          <span className="hd-brand-text">{nav.brandText || "KBP Interior"}</span>
+          <span className="hd-brand-text">{nav.brandText || "KBP Interior Projects"}</span>
         </a>
 
-        <nav className="hd-drop" aria-label="KBP Interior sites">
+        <nav className="hd-drop" aria-label="KBP Interior Projects sites">
           {(nav.siteSwitcher || []).map((item, idx) => (
             <Link
               key={`${item.href}-${idx}`}

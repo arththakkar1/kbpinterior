@@ -292,7 +292,7 @@ export function ProjectDetailClient({
                 href: fromSelectedProjects ? "/" : "/projects",
                 title: fromSelectedProjects ? "Selected Projects" : "Built Portfolio Archive",
                 code: fromSelectedProjects ? "01 — 06" : "KBP · 1971",
-                subtitle: fromSelectedProjects ? "KBP Interior" : "All Projects",
+                subtitle: fromSelectedProjects ? "KBP Interior Projects" : "All Projects",
                 coverImage: project.coverImage,
                 direction: "back",
                 useHistoryBack: true,

@@ -81,7 +81,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
           </a>
 
           <nav
-            aria-label="KBP Interior sites"
+            aria-label="KBP Interior Projects sites"
             className={cn(
               "absolute -left-3 top-[calc(100%+6px)] grid min-w-[248px] gap-0.5 rounded-2xl border p-2 shadow-[0_14px_40px_rgba(18,18,20,0.16)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               scrolled

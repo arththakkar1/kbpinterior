@@ -37,6 +37,7 @@ import {
   Navigation,
   Palette,
   Phone,
+  RefreshCw,
   RotateCcw,
   Save,
   ShieldCheck,
@@ -747,6 +748,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     authenticated,
     dirtyKeys,
     saving,
+    clearingCache,
     toast,
     theme,
     newInquiriesCount,
@@ -755,6 +757,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     logout,
     saveKeys,
     resetKeys,
+    clearCache,
   } = useAdmin();
 
   const [email, setEmail] = useState("");
@@ -956,7 +959,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               className="block"
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-                KBP Interior
+                KBP Interior Projects
               </p>
               <h2 className="text-base font-semibold tracking-tight text-white">
                 CMS Studio
@@ -1116,6 +1119,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
               Save All ({allDirtyKeys.length})
             </button>
           ) : null}
+          <button
+            type="button"
+            onClick={() => void clearCache()}
+            disabled={clearingCache}
+            title="Clear the 1-hour server cache and refresh live data everywhere"
+            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-xs text-zinc-200 transition hover:bg-zinc-800 disabled:opacity-50"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${clearingCache ? "animate-spin" : ""}`}
+            />
+            {clearingCache ? "Refreshing Cache..." : "Refresh Live Cache"}
+          </button>
           <a
             href={meta.liveHref || "/"}
             target="_blank"

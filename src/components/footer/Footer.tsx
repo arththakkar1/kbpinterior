@@ -18,7 +18,7 @@ export function Footer() {
   const handleShare = () => {
     const shareData = {
       title: document.title,
-      text: "KBP Interior. Your approved plans. Built to endure.",
+      text: "KBP Interior Projects. Your issued drawings. Built to endure.",
       url: window.location.href.split("#")[0],
     };
     if (navigator.share) {
@@ -75,7 +75,7 @@ export function Footer() {
             <img
               className={styles.brandLogo}
               src={nav.footerLogo || "/images/logos/kbp-red-white.png"}
-              alt={nav.brandText || "KBP Interior"}
+              alt={nav.brandText || "KBP Interior Projects"}
               width={132}
               height={142}
             />
@@ -233,7 +233,7 @@ export function Footer() {
                 navigateRoute("/projects");
               }}
             >
-              {nav.footerPortfolioLabel || "KBP Interior Portfolio"}
+              {nav.footerPortfolioLabel || "KBP Interior Projects Portfolio"}
             </Link>
           </div>
         </div>

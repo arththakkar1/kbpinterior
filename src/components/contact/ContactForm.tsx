@@ -120,7 +120,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
             name="phone"
             type="tel"
             required
-            placeholder="+91 98250 00000"
+            placeholder="+91 98980 87683"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className={styles.input}

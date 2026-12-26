@@ -175,7 +175,7 @@ export async function GET(request: Request) {
 
     // Build styled Excel (.xlsx) workbook with native Excel Table + Summary sheet
     const wb = new ExcelJS.Workbook();
-    wb.creator = "KBP Interior CMS";
+    wb.creator = "KBP Interior Projects CMS";
     wb.created = new Date();
 
     const ws = wb.addWorksheet("Inquiries", {

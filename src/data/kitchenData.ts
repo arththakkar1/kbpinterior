@@ -121,10 +121,10 @@ export const KITCHEN_NAV_LINKS: KitchenNavLink[] = [
 ];
 
 export const KITCHEN_HERO = {
-  eyebrow: "KBP MODULAR KITCHENS · ARCHITECTURAL DIVISION",
+  eyebrow: "KBP MODULAR KITCHENS · FACTORY DIVISION",
   code: "SYS / 2026 — EST. 1971",
   headlineLine1: "Monolithic precision",
-  headlineLine2: "for culinary architecture.",
+  headlineLine2: "for modern kitchens.",
   subcopy:
     "Factory-engineered modular kitchens, sintered stone volumes, and silent hardware calibrated to the millimeter for modern residences.",
   ctaLabel: "Explore Collections",
@@ -134,8 +134,8 @@ export const KITCHEN_HERO = {
 };
 
 export const PHILOSOPHY_INTRO = {
-  kicker: "01 · DESIGN PHILOSOPHY",
-  heading: "Built like architecture. Calibrated for daily ritual.",
+  kicker: "01 · BUILD PHILOSOPHY",
+  heading: "Built for daily operations. Calibrated in our factories.",
   body: "Rooted in five decades of bespoke woodworking in Ahmedabad and the disciplined geometry of European kitchen systems, we fabricate every modular kitchen to eliminate visual clutter in favor of shadow gaps, continuous grain, and effortless ergonomics.",
 };
 
@@ -144,7 +144,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     id: "pure",
     code: "PH-01 / PURE",
     label: "Pure",
-    headline: "Zero-handle planes with architectural shadow reveals.",
+    headline: "Zero-handle planes with precision shadow reveals.",
     summary:
       "Unbroken vertical veneers and micro-beveled lacquer doors glide along concealed integrated profiles, dissolving cabinetry into the room envelope.",
     traits: [
@@ -182,7 +182,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     label: "Monolith",
     headline: "Sculptural stone blocks anchored directly to the floor.",
     summary:
-      "Miter-folded stone islands meet floor-to-ceiling smoked oak columns, treating the culinary centerpiece as a permanent architectural sculpture.",
+      "Miter-folded stone islands meet floor-to-ceiling smoked oak columns, treating the kitchen centerpiece as a permanent sculptural block.",
     traits: [
       "Book-matched 45° mitered stone apron facades",
       "Cantilevered island seating with warm concealed cove LEDs",
@@ -192,7 +192,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     worktopProfile: "60 mm Miter-Built Block",
     revealGap: "Zero-Plinth Floor Anchor",
     image: "/images/modular-kitchens/island/island-kitchen-02.webp",
-    alt: "Monolithic island block with architectural stone grain and recessed ambient backlighting.",
+    alt: "Monolithic island block with honed stone grain and recessed ambient backlighting.",
   },
   {
     id: "classic",
@@ -202,7 +202,7 @@ export const PHILOSOPHY_TABS: PhilosophyTab[] = [
     summary:
       "Slender shaker stiles in dead-flat satin lacquer or solid oak paired with heavy-duty damped runners and honed marble splashbacks.",
     traits: [
-      "Slim architectural shaker frame proportions",
+      "Slim framed shaker proportions",
       "Brushed solid brass hardware with Calacatta stone veining",
       "Custom spice, cutlery & plate pegged solid-oak inserts",
     ],
@@ -352,7 +352,7 @@ export const KITCHEN_COLLECTIONS: KitchenSystem[] = [
       "Aluminum / Fluted Glass",
     ],
     image: "/images/modular-kitchens/u-shape/u-shape-kitchen-01.webp",
-    alt: "Corte U-Shape symmetrical architectural kitchen with central window sink and marble splashback.",
+    alt: "Corte U-Shape symmetrical modular kitchen with central window sink and marble splashback.",
     gallery: makeGallery("u-shape"),
   },
   {
@@ -397,7 +397,7 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     id: "matte-lacquer",
     code: "MAT-01 · LACQUER",
     name: "Matte Lacquer",
-    category: "Polyurethane Architecture",
+    category: "Polyurethane Lacquer System",
     finishHex: "#D8D4CC",
     secondaryHex: "#B5AFA4",
     grainNote: "Velvet 5-gloss micro-textured mineral finish",
@@ -420,7 +420,7 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     category: "Quarter-Sawn Natural Timber",
     finishHex: "#6A503B",
     secondaryHex: "#443224",
-    grainNote: "Book-matched architectural cathedral & straight grain",
+    grainNote: "Book-matched cathedral & straight timber grain",
     origin: "European White Oak · Vacuum-Pressed",
     thickness: "19.5 mm Dead-Flat Matt",
     resistance: {
@@ -431,13 +431,13 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     careNote:
       "Clean along grain direction with dry or lightly misted cotton cloth; keep direct steam vented.",
     image: "/images/modular-kitchens/island/island-kitchen-03.webp",
-    alt: "Quarter-sawn smoked oak tall columns framing an architectural kitchen elevation.",
+    alt: "Quarter-sawn smoked oak tall columns framing a modular kitchen elevation.",
   },
   {
     id: "sintered-stone",
     code: "MAT-03 · STONE",
     name: "Sintered Stone / Laminam",
-    category: "Architectural Porcelain Slab",
+    category: "Porcelain Sintered Slab",
     finishHex: "#32312F",
     secondaryHex: "#575551",
     grainNote: "Deep mineral Basalto & honed travertine profiles",
@@ -460,9 +460,9 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
     category: "Nano-Tech Supermatte",
     finishHex: "#24272B",
     secondaryHex: "#15171A",
-    grainNote: "Soft-touch anti-reflective architectural slate & forest tones",
+    grainNote: "Soft-touch anti-reflective matte slate & forest tones",
     origin: "Arpa Industriale · Electron-Beam Cured",
-    thickness: "19 mm Laser Edgeband",
+    thickness: "19 mm Seamless Edgeband",
     resistance: {
       scratch: "Thermal Micro-Scratch Healing",
       heat: "Dry Heat Up to 180 °C",
@@ -499,9 +499,9 @@ export const KITCHEN_SERVICES: KitchenServiceItem[] = [
   {
     id: "spatial-planning",
     code: "SRV-01 · READINESS",
-    title: "Site Measurement & MEP Coordination",
+    title: "Site Verification & MEP Coordination",
     summary:
-      "Laser site measurement, appliance niche verification, and exact electrical, gas, and plumbing rough-in coordination from approved layouts.",
+      "Manual site check against drawings, appliance niche verification, and exact electrical, gas, and plumbing rough-in coordination from finalized layouts.",
     deliverable: "Site Readiness & Rough-In Verification",
   },
   {
@@ -541,7 +541,7 @@ export const KITCHEN_SERVICES: KitchenServiceItem[] = [
     code: "SRV-06 · HANDOVER",
     title: "Clean Installation & Calibration",
     summary:
-      "Dry-fitted factory modules assembled on site by in-house technicians with laser-leveled plinths, millimeter door alignment, and full functional testing.",
+      "Factory-milled modules assembled on site by in-house technicians with spirit-level calibrated plinths, millimeter door alignment, and full functional testing.",
     deliverable: "Single-Point Turnkey Handover",
   },
 ];
@@ -586,7 +586,7 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
     size: "18.4 MB",
     updated: "Rev. 04 · 2026",
     summaryNotes: [
-      "Architectural specifications for all 5 modular layout typologies",
+      "Factory specifications for all 5 modular layout typologies",
       "Hardware, lighting & concealed pocket-door integration options",
       "Veneer, lacquer, Fenix, and sintered stone material index",
     ],
@@ -622,17 +622,15 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
 ];
 
 export const CONSULTATION_INFO = {
-  kicker: "06 · PRIVATE CONSULTATION",
+  kicker: "06 · PROJECT INQUIRY",
   heading: "Build a modular kitchen tailored to your floor plan.",
   subcopy:
-    "Visit the KBP Modular Kitchens Studio in Ahmedabad or share your approved layout and dimensions for a detailed quotation.",
+    "Visit the KBP Modular Kitchens Studio in Ahmedabad or share your finalized layout for a direct scope and feasibility review.",
   showroomName: "KBP Modular Kitchens Studio",
   address:
     "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
   hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
-  // TODO: Replace dummy placeholder with verified business phone number
-  phone: "+91 98250 00000",
-  // TODO: Migrate to a custom domain email (e.g., info@ or projects@kbpinterior.com)
+  phone: "+91 98980 87683",
   email: "kbpinteriorprojects@gmail.com",
   projectTypes: [
     "New Residence / Villa",

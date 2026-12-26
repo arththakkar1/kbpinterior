@@ -13,6 +13,27 @@ import {
   type CmsData,
   type CmsSectionKey,
 } from "@/lib/cms-defaults";
+import {
+  CMS_UPDATE_CHANNEL,
+  CMS_UPDATE_STORAGE_KEY,
+} from "@/components/providers/CmsProvider";
+
+function broadcastCmsUpdate() {
+  try {
+    window.localStorage.setItem(CMS_UPDATE_STORAGE_KEY, String(Date.now()));
+  } catch {
+    // Ignore storage errors
+  }
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      const ch = new BroadcastChannel(CMS_UPDATE_CHANNEL);
+      ch.postMessage({ updatedAt: Date.now() });
+      ch.close();
+    }
+  } catch {
+    // Ignore BroadcastChannel errors
+  }
+}
 
 export type AdminTheme = "dark" | "light";
 
@@ -21,6 +42,7 @@ interface AdminContextValue {
   sections: CmsData;
   dirtyKeys: Set<CmsSectionKey>;
   saving: boolean;
+  clearingCache: boolean;
   toast: { msg: string; error?: boolean } | null;
   theme: AdminTheme;
   newInquiriesCount: number;
@@ -31,6 +53,7 @@ interface AdminContextValue {
   updateKey: <K extends CmsSectionKey>(key: K, next: CmsData[K]) => void;
   saveKeys: (keys: CmsSectionKey[]) => Promise<void>;
   resetKeys: (keys: CmsSectionKey[]) => void;
+  clearCache: () => Promise<void>;
   notify: (msg: string, error?: boolean) => void;
 }
 
@@ -49,6 +72,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [sections, setSections] = useState<CmsData>(CMS_DEFAULTS);
   const [dirtyKeys, setDirtyKeys] = useState<Set<CmsSectionKey>>(new Set());
   const [saving, setSaving] = useState(false);
+  const [clearingCache, setClearingCache] = useState(false);
   const [toast, setToast] = useState<{ msg: string; error?: boolean } | null>(
     null
   );
@@ -168,7 +192,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           keys.forEach((k) => s.delete(k));
           return s;
         });
-        notify("Changes saved live to PocketBase");
+        broadcastCmsUpdate();
+        notify("Changes saved & cache refreshed everywhere");
       } catch (err) {
         notify(err instanceof Error ? err.message : "Save failed", true);
       } finally {
@@ -200,10 +225,27 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         keys.forEach((k) => s.add(k));
         return s;
       });
-      notify("Defaults loaded — click Save Changes to publish");
+      notify("Defaults loaded — click Save Changes to publish & refresh cache");
     },
     [notify]
   );
+
+  const clearCache = useCallback(async () => {
+    setClearingCache(true);
+    try {
+      const res = await fetch("/api/admin/revalidate", { method: "POST" });
+      if (!res.ok) {
+        const j = (await res.json()) as { error?: string };
+        throw new Error(j.error || "Failed to refresh live cache");
+      }
+      broadcastCmsUpdate();
+      notify("Cache cleared — fresh data live everywhere");
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Cache clear failed", true);
+    } finally {
+      setClearingCache(false);
+    }
+  }, [notify]);
 
   return (
     <AdminContext.Provider
@@ -212,6 +254,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         sections,
         dirtyKeys,
         saving,
+        clearingCache,
         toast,
         theme,
         newInquiriesCount,
@@ -222,6 +265,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         updateKey,
         saveKeys,
         resetKeys,
+        clearCache,
         notify,
       }}
     >

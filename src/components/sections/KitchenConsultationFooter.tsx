@@ -202,7 +202,7 @@ export function KitchenConsultationFooter({
                         id="kitchen-contact"
                         type="text"
                         required
-                        placeholder="+91 98250 00000 or email"
+                        placeholder="+91 98980 87683 or email"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
@@ -287,7 +287,7 @@ export function KitchenConsultationFooter({
               KBP Modular Kitchens
             </p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-              Architectural Millwork Division · Est. 1971 · Ahmedabad
+              Factory Joinery Division · Est. 1971 · Ahmedabad
             </p>
           </div>
 

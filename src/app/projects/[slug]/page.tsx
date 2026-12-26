@@ -25,12 +25,12 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found | KBP Interior",
+      title: "Project Not Found | KBP Interior Projects",
     };
   }
 
   return {
-    title: `${project.title} (${project.code}) | KBP Interior`,
+    title: `${project.title} (${project.code}) | KBP Interior Projects`,
     description: project.summary,
   };
 }

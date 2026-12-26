@@ -413,7 +413,7 @@ export const CMS_DEFAULTS: CmsData = {
     volume: 0.18,
   },
   site_navigation: {
-    brandText: "KBP Interior",
+    brandText: "KBP Interior Projects",
     logoDark: "/images/logos/kbp-mark-dark.png",
     logoLight: "/images/logos/kbp-mark-light.png",
     footerLogo: "/images/logos/kbp-red-white.png",
@@ -452,7 +452,7 @@ export const CMS_DEFAULTS: CmsData = {
     ],
     footerShareLabel: "Share",
     footerBackToTopLabel: "Back to top ↑",
-    footerPortfolioLabel: "KBP Interior Portfolio",
+    footerPortfolioLabel: "KBP Interior Projects Portfolio",
   },
   home_hero: {
     srHeading: HERO_CONFIG.srHeading,
@@ -486,7 +486,7 @@ export const CMS_DEFAULTS: CmsData = {
       "Sq. ft. of turnkey interiors delivered since 1971 · Ahmedabad & Pan-India",
     image: "/images/sections/stats-courtyard-banner-hd.webp",
     imageAlt:
-      "KBP Interior — turnkey studio and custom courtyard craftsmanship.",
+      "KBP Interior Projects — turnkey studio and custom courtyard craftsmanship.",
   },
   home_copy: {
     departmentsKicker: "Departments",
@@ -510,7 +510,7 @@ export const CMS_DEFAULTS: CmsData = {
     interludeObjectPosition: "66% 50%",
     interludeHeadline: "Executed on site. Built in our workshops.",
     interludePrimaryCta: "Connect with us",
-    interludeSecondaryCta: "About KBP Interior",
+    interludeSecondaryCta: "About KBP Interior Projects",
     interludeSecondaryHref: "/about",
     fromLine: "From Planning",
     fromMark: "/images/logos/kbp-red-white.png",
@@ -524,7 +524,7 @@ export const CMS_DEFAULTS: CmsData = {
   home_turnkey: {
     kicker: "Turnkey Interior Scope · 01 — 06",
     heading: "Six disciplines. Singular accountability.",
-    lead: "Every turnkey project unites design analysis and planning, civil works, MEP engineering, workshop fabrication, surface craft, hardware, and precision handover under one roof.",
+    lead: "Every turnkey project unites pre-execution review, civil works, MEP engineering, workshop fabrication, surface craft, hardware, and precision handover under one roof.",
     defaultStatus: "Scope: Full Turnkey (01–06)",
     ctaLabel: "Start a turnkey project",
     disciplines: TURNKEY_DISCIPLINES.map((d) => ({
@@ -537,7 +537,7 @@ export const CMS_DEFAULTS: CmsData = {
   },
   home_enquiry: {
     image: "/images/sections/enquiry-garden-facade-1600.webp",
-    imageAlt: "KBP Interior studio pavilion and garden facade.",
+    imageAlt: "KBP Interior Projects studio pavilion and garden facade.",
     headline: "Built with permanence.",
     ctaLabel: "Start a project",
     caption: "Build your next space",
@@ -565,14 +565,14 @@ export const CMS_DEFAULTS: CmsData = {
   },
   footer_contact: {
     brandKicker: "KBP Interior Projects · Est. 1971 · Ahmedabad & India",
-    tagline: "Your approved plans. Built to endure.",
+    tagline: "Your issued drawings. Built to endure.",
     ctaLabel: "Request a Project Review",
-    studioName: "Oxygen, the studio",
+    studioName: "KBP Interior Projects — Head Office",
     address:
       "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
     workshopsLine:
       "Manufacturing Units: Shilaj Flagship Workshop & Gota Meldi Estate",
-    phone: "+91 98250 00000",
+    phone: "+91 98980 87683",
     email: "kbpinteriorprojects@gmail.com",
     hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
     instagramUrl: "https://www.instagram.com/kbpinteriorprojects/",
@@ -602,13 +602,13 @@ export const CMS_DEFAULTS: CmsData = {
     chapters: [
       {
         src: "/images/departments/millwork-timber-living.webp",
-        alt: "Fine woodworking and custom architectural joinery craftsmanship in Ahmedabad",
+        alt: "Fine woodworking and custom joinery craftsmanship in Ahmedabad",
         tab: "1971",
         kicker: "01 · The Foundation",
         title: "Bespoke Carpentry & Joinery.",
-        copy: "KBP Interior Projects began in Ahmedabad as a workshop rooted in bespoke woodworking, architectural joinery, and precision furniture contracting. Grounded in hands-on discipline and material integrity, the practice became a trusted collaborator for discerning homeowners and architects.",
+        copy: "KBP Interior Projects began in Ahmedabad as a workshop rooted in bespoke woodworking, custom joinery, and precision furniture contracting. Grounded in hands-on discipline and material integrity, the practice became a trusted collaborator for discerning homeowners and project teams.",
         stat: "55+ Yrs",
-        statDesc: "Architectural woodworking & joinery heritage since 1971",
+        statDesc: "Woodworking & joinery heritage since 1971",
       },
       {
         src: "/images/departments/design-analysis-materials.webp",
@@ -640,7 +640,7 @@ export const CMS_DEFAULTS: CmsData = {
         "A vision is only a promise; true craft is proven at the joint, the tolerance, and the day the client walks in on schedule.",
       image: "/images/projects/rubamin-hq-cover.webp",
       imageAlt:
-        "Architectural craftsmanship and studio execution under Jigneshbhai K. Panchal",
+        "Precision craftsmanship and studio execution under Jigneshbhai K. Panchal",
       captionLeft: "Jigneshbhai K. Panchal",
       captionRight: "Shilaj Workshop · Ahmedabad",
       pillarsTag: "Core Operating Pillars",
@@ -649,7 +649,7 @@ export const CMS_DEFAULTS: CmsData = {
           num: "01",
           title: "Direct Factory Craft",
           detail:
-            "In-house fabrication across our Shilaj and Gota facilities paired with direct procurement preserves architectural material grades while eliminating unnecessary intermediaries.",
+            "In-house fabrication across our Shilaj and Gota facilities paired with direct procurement preserves specified material grades while eliminating unnecessary intermediaries.",
         },
         {
           num: "02",
@@ -732,17 +732,17 @@ export const CMS_DEFAULTS: CmsData = {
       tag: "Delivery Methodology",
       heading: "Six stages to handover.",
       intro:
-        "Every turnkey project follows a disciplined six-stage governance protocol from initial design analysis and planning to ready-to-occupy handover.",
+        "Every turnkey project follows a disciplined six-stage governance protocol from drawing verification to ready-to-occupy handover.",
       stages: [
         {
           num: "01",
-          title: "Design Analysis & Planning",
-          copy: "Architectural scope review, material specifications, and phased execution planning aligned with approved drawings.",
+          title: "Drawing & Scope Review",
+          copy: "Scope review against client-issued drawings, material specifications, and phased execution planning.",
         },
         {
           num: "02",
           title: "Site Coordination & Submittals",
-          copy: "Reviewing architect-issued plans, aligning MEP rough-in points, and preparing factory production specs prior to cutting.",
+          copy: "Reviewing client-issued plans, aligning MEP rough-in points, and preparing factory production specs prior to cutting.",
         },
         {
           num: "03",
@@ -778,7 +778,7 @@ export const CMS_DEFAULTS: CmsData = {
       paragraph2:
         "Equipped with imported edge-banders, calibrated panel saws, and centralized dust-extracted finishing bays, every wardrobe, acoustic wall panel, and bespoke fixture is dry-fitted before dispatch.",
       imageMain: "/images/departments/mep-dining-hall.webp",
-      imageMainAlt: "KBP Shilaj flagship architectural woodworking facility",
+      imageMainAlt: "KBP Shilaj flagship woodworking facility",
       imageInset: "/images/departments/millwork-bedroom-joinery.webp",
       imageInsetAlt: "Precision workshop finishing and turnkey installation",
       specs: [
@@ -806,7 +806,7 @@ export const CMS_DEFAULTS: CmsData = {
         },
         {
           title: "KBP Modular Kitchens",
-          copy: "Architectural Kitchen Systems & Bespoke Workshop Studio · Shilaj Circle, Ahmedabad",
+          copy: "Factory Kitchen Systems & Bespoke Workshop Studio · Shilaj Circle, Ahmedabad",
         },
         {
           title: "Manufacturing Units",
@@ -814,19 +814,19 @@ export const CMS_DEFAULTS: CmsData = {
         },
         {
           title: "Direct Inquiries",
-          copy: "kbpinteriorprojects@gmail.com · +91 98250 00000 · Monday to Saturday, 10:00 AM — 7:00 PM",
+          copy: "kbpinteriorprojects@gmail.com · +91 98980 87683 · Monday to Saturday, 10:00 AM — 7:00 PM",
         },
       ],
     },
     closing: {
       title: "Let's shape your next enduring space.",
       ctaLabel: "Start a Turnkey Brief ↗",
-      phone: "+91 98250 00000",
+      phone: "+91 98980 87683",
     },
   },
   projects_page: {
     hero: {
-      metaLeft: "KBP Interior · Turnkey Portfolio",
+      metaLeft: "KBP Interior Projects · Turnkey Portfolio",
       metaRight: "Ahmedabad & Pan-India · Since 1971",
       overline: "Selected Projects",
       headlineLine1: "Spaces Shaped",
@@ -844,8 +844,8 @@ export const CMS_DEFAULTS: CmsData = {
     },
     craftSection: {
       tag: "Before & After",
-      heading: "From bare slab to lived-in architecture.",
-      copy: "Scroll through KBP site studies — tracing bare masonry, concealed MEP infrastructure, and bespoke workshop joinery as they resolve into completed architecture.",
+      heading: "From bare slab to lived-in interiors.",
+      copy: "Scroll through KBP site studies — tracing bare masonry, concealed MEP infrastructure, and bespoke workshop joinery as they resolve into completed interiors.",
       ctaLabel: "Request a Project Review ↗",
       wiperLabels: [
         "Hall · Marble & Plaster",
@@ -868,7 +868,7 @@ export const CMS_DEFAULTS: CmsData = {
     emailLabel: "Email",
     email: "kbpinteriorprojects@gmail.com",
     phoneLabel: "Phone",
-    phone: "+91 98250 00000",
+    phone: "+91 98980 87683",
     hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
   },
   modular_kitchen_page: {
@@ -876,7 +876,7 @@ export const CMS_DEFAULTS: CmsData = {
     philosophyIntro: PHILOSOPHY_INTRO,
     philosophyTabs: PHILOSOPHY_TABS,
     collectionsTag: "02 · SIGNATURE KITCHEN SYSTEMS",
-    collectionsHeading: "Architectural typologies for every plan.",
+    collectionsHeading: "Modular typologies for every plan.",
     collections: KITCHEN_COLLECTIONS,
     materialsTag: "03 · MATERIALS & FINISHES",
     materialsHeading: "Tactile permanence across every surface.",
@@ -886,12 +886,12 @@ export const CMS_DEFAULTS: CmsData = {
     servicesTag: "04 · MODULAR KITCHEN SERVICES",
     servicesHeading: "Single-point fabrication from plan to installation.",
     servicesLead:
-      "Every kitchen we build is measured by laser, precision-milled in our Shilaj and Gota facilities, and fitted on site with clean factory joinery.",
+      "Every kitchen we build is verified manually on site against your drawings, precision-milled in our Shilaj and Gota facilities, and fitted with clean factory joinery.",
     services: KITCHEN_SERVICES,
     catalogueTag: "KITCHEN STYLES WE BUILD",
     catalogueHeading: "Browse the modular kitchen typologies we manufacture.",
     downloadsTag: "05 · TRADE & SPECIFICATIONS",
-    downloadsHeading: "Technical documentation for architects & clients.",
+    downloadsHeading: "Technical documentation for project teams & clients.",
     downloadsLead:
       "Download verified specification sheets, material maintenance protocols, and pre-installation MEP schedules.",
     downloads: TRADE_DOWNLOADS,

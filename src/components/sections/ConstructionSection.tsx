@@ -178,7 +178,7 @@ export function ConstructionBeforeAfter({
         <img
           className="hpac-mark"
           src={cms.home_copy.beforeAfterMark || "/images/logos/kbp-original.png"}
-          alt="KBP Interior Construction"
+          alt="KBP Interior Projects Construction"
           width={526}
           height={224}
         />

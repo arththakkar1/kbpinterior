@@ -7,6 +7,7 @@ import {
   verifySuperuserToken,
 } from "@/lib/pb";
 import { CMS_DEFAULTS, mergeCmsWithDefaults } from "@/lib/cms-defaults";
+import { invalidateCmsCache } from "@/lib/cms-cache";
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -45,7 +46,8 @@ export async function PUT(request: Request) {
     }
 
     const saved = await upsertSiteSection(body.key, body.data, token);
-    return NextResponse.json({ ok: true, record: saved });
+    invalidateCmsCache();
+    return NextResponse.json({ ok: true, record: saved, revalidated: true });
   } catch (error) {
     console.error("Save CMS section failed:", error);
     return NextResponse.json(

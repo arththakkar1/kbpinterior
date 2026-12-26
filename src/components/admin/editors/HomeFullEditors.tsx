@@ -761,7 +761,7 @@ export function SiteNavigationEditor({
 
       <SectionCard
         title="Header Brand Dropdown Switcher"
-        description="Links displayed when hovering the top-left KBP Interior logo."
+        description="Links displayed when hovering the top-left KBP Interior Projects logo."
         action={
           <AddButton
             label="Add Switcher Item"

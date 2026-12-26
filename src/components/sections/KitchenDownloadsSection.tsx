@@ -22,13 +22,13 @@ export function KitchenDownloadsSection() {
       "",
       doc.subtitle,
       "",
-      "Included Architectural Specifications:",
+      "Included Factory Specifications:",
       ...doc.summaryNotes.map((n, idx) => `0${idx + 1}. ${n}`),
       "",
       "Showroom & Trade Desk:",
       "KBP Modular Kitchens Studio",
       "Office 103, Swati Clover, Shilaj Circle, Ahmedabad - 380058",
-      "kbpinteriorprojects@gmail.com | +91 98250 00000",
+      "kbpinteriorprojects@gmail.com | +91 98980 87683",
     ].join("\n");
 
     try {

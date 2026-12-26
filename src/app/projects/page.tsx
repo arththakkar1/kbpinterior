@@ -6,9 +6,9 @@ import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { ProjectsPageClient } from "@/components/projects/ProjectsPageClient";
 
 export const metadata: Metadata = {
-  title: "Projects | KBP Interior — Built Archive & Turnkey Monograph",
+  title: "Projects | KBP Interior Projects — Built Archive & Turnkey Monograph",
   description:
-    "Explore KBP Interior's completed projects across Residential, Commercial, Hospitality, and Retail — executed from approved plans through precision handover.",
+    "Explore KBP Interior Projects' completed projects across Residential, Commercial, Hospitality, and Retail — executed from issued drawings through precision handover.",
 };
 
 export default function ProjectsPage() {

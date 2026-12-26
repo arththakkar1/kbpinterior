@@ -51,7 +51,7 @@ const ICON_OPTIONS: { value: DepartmentId; label: string }[] = [
 ];
 
 const PLATE_TAG_OPTIONS: { value: ProjectGalleryPlate["tag"]; label: string }[] = [
-  { value: "Architecture", label: "Architecture" },
+  { value: "Civil & Shell", label: "Civil & Shell" },
   { value: "Interiors", label: "Interiors" },
   { value: "Millwork & Craft", label: "Millwork & Craft" },
   { value: "Styling & MEP", label: "Styling & MEP" },
@@ -814,7 +814,7 @@ export function ProjectsCatalogEditor({
                             src: "",
                             alt: "",
                             caption: `Plate ${pNum}`,
-                            tag: "Architecture",
+                            tag: "Civil & Shell",
                             span: "wide",
                           },
                         ],

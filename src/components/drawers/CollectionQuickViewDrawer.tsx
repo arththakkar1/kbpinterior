@@ -180,7 +180,7 @@ export function CollectionQuickViewDrawer({
               {/* Technical Parameters */}
               <div className="border-t border-neutral-200 pt-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E6E6B]">
-                  Architectural Specifications
+                  Factory Specifications
                 </p>
                 <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="border border-neutral-200 bg-white p-4">

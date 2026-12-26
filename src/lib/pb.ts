@@ -118,6 +118,23 @@ export async function fetchAllSiteContent(): Promise<Record<string, unknown>> {
   }
 }
 
+export async function fetchAllSiteContentForCache(): Promise<
+  Record<string, unknown>
+> {
+  const res = await fetch(
+    `${PB_API_URL}/collections/site_content/records?perPage=200`
+  );
+  if (!res.ok) {
+    throw new Error(`PocketBase site_content fetch failed: ${res.status}`);
+  }
+  const json = (await res.json()) as { items?: SiteContentRecord[] };
+  const map: Record<string, unknown> = {};
+  for (const item of json.items || []) {
+    map[item.key] = item.data;
+  }
+  return map;
+}
+
 export async function fetchSiteSection<T>(
   key: string,
   fallback: T

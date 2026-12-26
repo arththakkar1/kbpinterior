@@ -93,7 +93,7 @@ export function CustomCursor() {
         return setMode("link", "", dark);
       }
       if (el.closest("section[data-hero]") && H.getAttribute("data-hero") === "ready") {
-        return setMode("lens", "Approved plans", true);
+        return setMode("lens", "Issued drawings", true);
       }
       setMode("", "", dark);
     };

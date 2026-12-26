@@ -1,12 +1,24 @@
 import { NextResponse } from "next/server";
-import { fetchAllSiteContent } from "@/lib/pb";
 import { mergeCmsWithDefaults } from "@/lib/cms-defaults";
+import { CMS_CACHE_TTL_SECONDS, getCachedCmsData } from "@/lib/cms-cache";
 
 export async function GET() {
-  const remote = await fetchAllSiteContent();
-  return NextResponse.json(mergeCmsWithDefaults(remote), {
-    headers: {
-      "Cache-Control": "no-store, max-age=0",
-    },
-  });
+  try {
+    const data = await getCachedCmsData();
+    return NextResponse.json(data, {
+      headers: {
+        // Server caches for 1 hour (purged instantly on admin save/reset/clear);
+        // browsers revalidate with the server so updates show up immediately everywhere.
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "X-CMS-Cache-TTL": String(CMS_CACHE_TTL_SECONDS),
+      },
+    });
+  } catch (error) {
+    console.error("Failed to load cached CMS content:", error);
+    return NextResponse.json(mergeCmsWithDefaults({}), {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    });
+  }
 }

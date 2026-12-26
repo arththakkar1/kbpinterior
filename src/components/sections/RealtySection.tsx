@@ -149,7 +149,7 @@ export function RealtySection() {
             <p className="hp-line">
               KBP <span>Realty</span>
             </p>
-            <p className="hp-sub label">Land, conceived with architectural restraint</p>
+            <p className="hp-sub label">Turnkey spaces built with precision</p>
             <Link className="hp-link label" href="/projects">
               Explore Portfolio
             </Link>
@@ -190,21 +190,21 @@ export function RealtySection() {
                       <svg
                         className="mf-emblem"
                         role="img"
-                        aria-label="Monkey Forest emblem"
+                        aria-label="KBP Interior Projects emblem"
                       >
                         <use href="#m-mf" />
                       </svg>
                       <svg
                         className="mf-word"
                         role="img"
-                        aria-label="monkey forest"
+                        aria-label="KBP Interior Projects"
                       >
                         <use href="#m-mf-word" />
                       </svg>
                     </>
                   ) : null}
                   {world.id === "zen" ? (
-                    <svg className="zen-word" role="img" aria-label="A Note of Zen">
+                    <svg className="zen-word" role="img" aria-label="KBP Hospitality">
                       <use href="#m-zen" />
                     </svg>
                   ) : null}
@@ -212,7 +212,7 @@ export function RealtySection() {
                     <svg
                       className="mod-lockup"
                       role="img"
-                      aria-label="Museum of Dreams"
+                      aria-label="KBP Commercial"
                     >
                       <use href="#m-mod" />
                     </svg>

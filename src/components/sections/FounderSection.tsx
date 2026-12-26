@@ -66,7 +66,7 @@ export function FounderSection() {
           sizes="100vw"
           width={2752}
           height={1536}
-          alt={stats.imageAlt || "KBP Interior — turnkey studio and custom courtyard craftsmanship."}
+          alt={stats.imageAlt || "KBP Interior Projects — turnkey studio and custom courtyard craftsmanship."}
           decoding="async"
           loading="lazy"
         />
