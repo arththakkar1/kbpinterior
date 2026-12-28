@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
 import { uploadMediaFile } from "@/lib/upload-media";
 import type { LocationLinkItem } from "@/lib/cms-defaults";
 import {
@@ -511,6 +511,22 @@ export function LocationsListEditor({
   );
 }
 
+let uploadCommitChain: Promise<void> = Promise.resolve();
+
+function enqueueUploadCommit(commit: () => void): Promise<void> {
+  const run = uploadCommitChain.then(
+    () =>
+      new Promise<void>((resolve) => {
+        commit();
+        // Wait briefly for React to commit and flush sibling onChangeRef effects
+        // before another concurrent upload writes into the same section object.
+        setTimeout(resolve, 60);
+      })
+  );
+  uploadCommitChain = run.catch(() => {});
+  return run;
+}
+
 export function MediaUploadInput({
   label,
   value,
@@ -530,6 +546,11 @@ export function MediaUploadInput({
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
+  const onChangeRef = useRef(onChange);
+
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
 
   const uploadSingleFile = async (file: File) => {
     const isValid =
@@ -551,7 +572,7 @@ export function MediaUploadInput({
 
     try {
       const json = await uploadMediaFile(file, type, setProgress);
-      onChange(json.url);
+      await enqueueUploadCommit(() => onChangeRef.current(json.url));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
