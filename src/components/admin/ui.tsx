@@ -9,12 +9,14 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
+  Crop,
   Music,
   Plus,
   Trash2,
   Upload,
   X,
 } from "lucide-react";
+import { ImageCropModal } from "./ImageCropModal";
 
 export function SectionCard({
   title,
@@ -546,6 +548,7 @@ export function MediaUploadInput({
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
+  const [cropOpen, setCropOpen] = useState(false);
   const onChangeRef = useRef(onChange);
 
   useEffect(() => {
@@ -670,6 +673,18 @@ export function MediaUploadInput({
             className="hidden"
           />
         </label>
+        {type === "image" && value ? (
+          <button
+            type="button"
+            disabled={uploading}
+            onClick={() => setCropOpen(true)}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-100 transition hover:bg-zinc-800 disabled:opacity-50"
+            title="Crop photo"
+          >
+            <Crop className="h-3.5 w-3.5" />
+            Crop
+          </button>
+        ) : null}
         {value ? (
           <button
             type="button"
@@ -697,6 +712,16 @@ export function MediaUploadInput({
       ) : null}
       {type === "audio" && value ? (
         <audio controls src={value} className="mt-1 h-9 w-full max-w-md" />
+      ) : null}
+      {cropOpen && type === "image" && value ? (
+        <ImageCropModal
+          src={value}
+          label={label}
+          onClose={() => setCropOpen(false)}
+          onCropped={async (uploadedUrl) => {
+            await enqueueUploadCommit(() => onChangeRef.current(uploadedUrl));
+          }}
+        />
       ) : null}
     </div>
   );

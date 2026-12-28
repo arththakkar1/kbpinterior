@@ -478,7 +478,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     "name": "Palodia Farmhouse",
     "code": "KBP-101",
     "href": "/projects/palodia-farmhouse",
-    "image": "/images/projects/palodia-farmhouse/12.webp",
+    "image": "/images/projects/palodia-farmhouse/12.jpg",
     "alt": "Teak-slat ceiling lounge opening through timber-framed glazing onto a courtyard pool.",
     "width": 1067,
     "height": 1600,
@@ -489,7 +489,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     "name": "Zaveri Corporate House",
     "code": "KBP-201",
     "href": "/projects/zaveri-corporate-house",
-    "image": "/images/projects/zaveri-corporate-house/01.webp",
+    "image": "/images/projects/zaveri-corporate-house/01.jpg",
     "alt": "Symmetrical marble corporate lobby with timber-slat soffit, planters, and reflective water feature.",
     "width": 1280,
     "height": 960,
@@ -500,7 +500,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     "name": "Eastin Hotels",
     "code": "KBP-301",
     "href": "/projects/eastin-hotels",
-    "image": "/images/projects/eastin-hotels/05.webp",
+    "image": "/images/projects/eastin-hotels/05.jpg",
     "alt": "Hotel lobby with gold coffered ceiling chandeliers, custom reception counter, and upholstered lounge seating.",
     "width": 1600,
     "height": 1067,
@@ -511,7 +511,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     "name": "Xylus Showroom",
     "code": "KBP-401",
     "href": "/projects/xylus-showroom",
-    "image": "/images/projects/xylus-showroom/01.webp",
+    "image": "/images/projects/xylus-showroom/01.jpg",
     "alt": "Ergonomic seating showroom featuring sculpted wave ceilings, backlit display panels, and warm timber flooring.",
     "width": 1600,
     "height": 1067,
@@ -522,7 +522,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     "name": "70-2 Residence",
     "code": "KBP-102",
     "href": "/projects/residence-70-2",
-    "image": "/images/projects/residence-70-2/01.webp",
+    "image": "/images/projects/residence-70-2/01.jpg",
     "alt": "Open living and dining space with tufted navy seating, statement ceiling lighting, and circular wall art.",
     "width": 1600,
     "height": 1077,
@@ -533,7 +533,7 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     "name": "Swati Trinity",
     "code": "KBP-202",
     "href": "/projects/swati-trinity",
-    "image": "/images/projects/swati-trinity/02.webp",
+    "image": "/images/projects/swati-trinity/02.jpg",
     "alt": "Open-plan corporate workspace with terrazzo flooring, terracotta workstation dividers, and linear LED lighting.",
     "width": 1600,
     "height": 747,
@@ -825,7 +825,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Full Turnkey Scope",
     "year": "2025",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/palodia-farmhouse/12.webp",
+    "coverImage": "/images/projects/palodia-farmhouse/12.jpg",
     "coverAlt": "Teak-slat ceiling lounge opening through timber-framed glazing onto a courtyard pool.",
     "aspect": "wide",
     "summary": "Private farmhouse uniting timber-slat ceilings, monolithic stone flooring, fluted wall paneling, and indoor-outdoor courtyard glazing.",
@@ -840,84 +840,84 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/palodia-farmhouse/12.webp",
+        "src": "/images/projects/palodia-farmhouse/12.jpg",
         "alt": "Teak-slat ceiling lounge opening through timber-framed glazing onto a courtyard pool.",
         "caption": "Plate 01 · Palodia Farmhouse — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/01.webp",
+        "src": "/images/projects/palodia-farmhouse/01.jpg",
         "alt": "Palodia Farmhouse — residential interior view 02",
         "caption": "Plate 02 · Palodia Farmhouse — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/02.webp",
+        "src": "/images/projects/palodia-farmhouse/02.jpg",
         "alt": "Palodia Farmhouse — residential interior view 03",
         "caption": "Plate 03 · Palodia Farmhouse — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/03.webp",
+        "src": "/images/projects/palodia-farmhouse/03.jpg",
         "alt": "Palodia Farmhouse — residential interior view 04",
         "caption": "Plate 04 · Palodia Farmhouse — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/04.webp",
+        "src": "/images/projects/palodia-farmhouse/04.jpg",
         "alt": "Palodia Farmhouse — residential interior view 05",
         "caption": "Plate 05 · Palodia Farmhouse — Residential interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/05.webp",
+        "src": "/images/projects/palodia-farmhouse/05.jpg",
         "alt": "Palodia Farmhouse — residential interior view 06",
         "caption": "Plate 06 · Palodia Farmhouse — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/06.webp",
+        "src": "/images/projects/palodia-farmhouse/06.jpg",
         "alt": "Palodia Farmhouse — residential interior view 07",
         "caption": "Plate 07 · Palodia Farmhouse — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/07.webp",
+        "src": "/images/projects/palodia-farmhouse/07.jpg",
         "alt": "Palodia Farmhouse — residential interior view 08",
         "caption": "Plate 08 · Palodia Farmhouse — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/08.webp",
+        "src": "/images/projects/palodia-farmhouse/08.jpg",
         "alt": "Palodia Farmhouse — residential interior view 09",
         "caption": "Plate 09 · Palodia Farmhouse — Residential interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/09.webp",
+        "src": "/images/projects/palodia-farmhouse/09.jpg",
         "alt": "Palodia Farmhouse — residential interior view 10",
         "caption": "Plate 10 · Palodia Farmhouse — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/10.webp",
+        "src": "/images/projects/palodia-farmhouse/10.jpg",
         "alt": "Palodia Farmhouse — residential interior view 11",
         "caption": "Plate 11 · Palodia Farmhouse — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/palodia-farmhouse/11.webp",
+        "src": "/images/projects/palodia-farmhouse/11.jpg",
         "alt": "Palodia Farmhouse — residential interior view 12",
         "caption": "Plate 12 · Palodia Farmhouse — Residential interior detail",
         "tag": "Civil & Shell",
@@ -936,7 +936,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Full Turnkey Scope",
     "year": "2026",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/zaveri-corporate-house/01.webp",
+    "coverImage": "/images/projects/zaveri-corporate-house/01.jpg",
     "coverAlt": "Symmetrical marble corporate lobby with timber-slat soffit, planters, and reflective water feature.",
     "aspect": "wide",
     "summary": "Multi-level corporate headquarters combining marble arrival lobbies, panoramic glass boardrooms, custom workstations, and timber-slat ceilings.",
@@ -951,77 +951,77 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/zaveri-corporate-house/01.webp",
+        "src": "/images/projects/zaveri-corporate-house/01.jpg",
         "alt": "Symmetrical marble corporate lobby with timber-slat soffit, planters, and reflective water feature.",
         "caption": "Plate 01 · Zaveri Corporate House — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/02.webp",
+        "src": "/images/projects/zaveri-corporate-house/02.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 02",
         "caption": "Plate 02 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/04.webp",
+        "src": "/images/projects/zaveri-corporate-house/04.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 03",
         "caption": "Plate 03 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/05.webp",
+        "src": "/images/projects/zaveri-corporate-house/05.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 04",
         "caption": "Plate 04 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/06.webp",
+        "src": "/images/projects/zaveri-corporate-house/06.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 05",
         "caption": "Plate 05 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/08.webp",
+        "src": "/images/projects/zaveri-corporate-house/08.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 06",
         "caption": "Plate 06 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/09.webp",
+        "src": "/images/projects/zaveri-corporate-house/09.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 07",
         "caption": "Plate 07 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/10.webp",
+        "src": "/images/projects/zaveri-corporate-house/10.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 08",
         "caption": "Plate 08 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/11.webp",
+        "src": "/images/projects/zaveri-corporate-house/11.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 09",
         "caption": "Plate 09 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/13.webp",
+        "src": "/images/projects/zaveri-corporate-house/13.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 10",
         "caption": "Plate 10 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/14.webp",
+        "src": "/images/projects/zaveri-corporate-house/14.jpg",
         "alt": "Zaveri Corporate House — commercial interior view 11",
         "caption": "Plate 11 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Styling & MEP",
@@ -1040,7 +1040,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Hospitality Fitout",
     "year": "2014",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/eastin-hotels/05.webp",
+    "coverImage": "/images/projects/eastin-hotels/05.jpg",
     "coverAlt": "Hotel lobby with gold coffered ceiling chandeliers, custom reception counter, and upholstered lounge seating.",
     "aspect": "wide",
     "summary": "Full-service hotel interiors encompassing the arrival lobby, dining hall, guest corridors, and executive suites with warm timber and stone finishes.",
@@ -1055,56 +1055,56 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/eastin-hotels/05.webp",
+        "src": "/images/projects/eastin-hotels/05.jpg",
         "alt": "Hotel lobby with gold coffered ceiling chandeliers, custom reception counter, and upholstered lounge seating.",
         "caption": "Plate 01 · Eastin Hotels — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/eastin-hotels/01.webp",
+        "src": "/images/projects/eastin-hotels/01.jpg",
         "alt": "Eastin Hotels — hospitality interior view 02",
         "caption": "Plate 02 · Eastin Hotels — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/eastin-hotels/02.webp",
+        "src": "/images/projects/eastin-hotels/02.jpg",
         "alt": "Eastin Hotels — hospitality interior view 03",
         "caption": "Plate 03 · Eastin Hotels — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/eastin-hotels/03.webp",
+        "src": "/images/projects/eastin-hotels/03.jpg",
         "alt": "Eastin Hotels — hospitality interior view 04",
         "caption": "Plate 04 · Eastin Hotels — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/eastin-hotels/04.webp",
+        "src": "/images/projects/eastin-hotels/04.jpg",
         "alt": "Eastin Hotels — hospitality interior view 05",
         "caption": "Plate 05 · Eastin Hotels — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/eastin-hotels/06.webp",
+        "src": "/images/projects/eastin-hotels/06.jpg",
         "alt": "Eastin Hotels — hospitality interior view 06",
         "caption": "Plate 06 · Eastin Hotels — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/eastin-hotels/07.webp",
+        "src": "/images/projects/eastin-hotels/07.jpg",
         "alt": "Eastin Hotels — hospitality interior view 07",
         "caption": "Plate 07 · Eastin Hotels — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/eastin-hotels/08.webp",
+        "src": "/images/projects/eastin-hotels/08.jpg",
         "alt": "Eastin Hotels — hospitality interior view 08",
         "caption": "Plate 08 · Eastin Hotels — Hospitality interior detail",
         "tag": "Civil & Shell",
@@ -1123,7 +1123,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Showroom Fitout",
     "year": "2025",
     "delivery": "Turnkey Retail (01–06)",
-    "coverImage": "/images/projects/xylus-showroom/01.webp",
+    "coverImage": "/images/projects/xylus-showroom/01.jpg",
     "coverAlt": "Ergonomic seating showroom featuring sculpted wave ceilings, backlit display panels, and warm timber flooring.",
     "aspect": "wide",
     "summary": "Modern ergonomic seating showroom featuring sculpted ceiling waves, backlit product plinths, open grid soffits, and tailored consultation bays.",
@@ -1138,70 +1138,70 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/xylus-showroom/01.webp",
+        "src": "/images/projects/xylus-showroom/01.jpg",
         "alt": "Ergonomic seating showroom featuring sculpted wave ceilings, backlit display panels, and warm timber flooring.",
         "caption": "Plate 01 · Xylus Showroom — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/xylus-showroom/02.webp",
+        "src": "/images/projects/xylus-showroom/02.jpg",
         "alt": "Xylus Showroom — retail interior view 02",
         "caption": "Plate 02 · Xylus Showroom — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/xylus-showroom/03.webp",
+        "src": "/images/projects/xylus-showroom/03.jpg",
         "alt": "Xylus Showroom — retail interior view 03",
         "caption": "Plate 03 · Xylus Showroom — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/xylus-showroom/04.webp",
+        "src": "/images/projects/xylus-showroom/04.jpg",
         "alt": "Xylus Showroom — retail interior view 04",
         "caption": "Plate 04 · Xylus Showroom — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/xylus-showroom/05.webp",
+        "src": "/images/projects/xylus-showroom/05.jpg",
         "alt": "Xylus Showroom — retail interior view 05",
         "caption": "Plate 05 · Xylus Showroom — Retail interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/xylus-showroom/06.webp",
+        "src": "/images/projects/xylus-showroom/06.jpg",
         "alt": "Xylus Showroom — retail interior view 06",
         "caption": "Plate 06 · Xylus Showroom — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/xylus-showroom/07.webp",
+        "src": "/images/projects/xylus-showroom/07.jpg",
         "alt": "Xylus Showroom — retail interior view 07",
         "caption": "Plate 07 · Xylus Showroom — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/xylus-showroom/08.webp",
+        "src": "/images/projects/xylus-showroom/08.jpg",
         "alt": "Xylus Showroom — retail interior view 08",
         "caption": "Plate 08 · Xylus Showroom — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/xylus-showroom/09.webp",
+        "src": "/images/projects/xylus-showroom/09.jpg",
         "alt": "Xylus Showroom — retail interior view 09",
         "caption": "Plate 09 · Xylus Showroom — Retail interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/xylus-showroom/10.webp",
+        "src": "/images/projects/xylus-showroom/10.jpg",
         "alt": "Xylus Showroom — retail interior view 10",
         "caption": "Plate 10 · Xylus Showroom — Retail interior detail",
         "tag": "Millwork & Craft",
@@ -1220,7 +1220,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Full Turnkey Scope",
     "year": "2025",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/residence-70-2/01.webp",
+    "coverImage": "/images/projects/residence-70-2/01.jpg",
     "coverAlt": "Open living and dining space with tufted navy seating, statement ceiling lighting, and circular wall art.",
     "aspect": "wide",
     "summary": "Contemporary residence pairing seamless grey flooring, bespoke timber study joinery, fluted paneling, and layered ambient lighting.",
@@ -1235,77 +1235,77 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/residence-70-2/01.webp",
+        "src": "/images/projects/residence-70-2/01.jpg",
         "alt": "Open living and dining space with tufted navy seating, statement ceiling lighting, and circular wall art.",
         "caption": "Plate 01 · 70-2 Residence — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/residence-70-2/02.webp",
+        "src": "/images/projects/residence-70-2/02.jpg",
         "alt": "70-2 Residence — residential interior view 02",
         "caption": "Plate 02 · 70-2 Residence — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/residence-70-2/03.webp",
+        "src": "/images/projects/residence-70-2/03.jpg",
         "alt": "70-2 Residence — residential interior view 03",
         "caption": "Plate 03 · 70-2 Residence — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/residence-70-2/04.webp",
+        "src": "/images/projects/residence-70-2/04.jpg",
         "alt": "70-2 Residence — residential interior view 04",
         "caption": "Plate 04 · 70-2 Residence — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/residence-70-2/05.webp",
+        "src": "/images/projects/residence-70-2/05.jpg",
         "alt": "70-2 Residence — residential interior view 05",
         "caption": "Plate 05 · 70-2 Residence — Residential interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/residence-70-2/06.webp",
+        "src": "/images/projects/residence-70-2/06.jpg",
         "alt": "70-2 Residence — residential interior view 06",
         "caption": "Plate 06 · 70-2 Residence — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/residence-70-2/07.webp",
+        "src": "/images/projects/residence-70-2/07.jpg",
         "alt": "70-2 Residence — residential interior view 07",
         "caption": "Plate 07 · 70-2 Residence — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/residence-70-2/08.webp",
+        "src": "/images/projects/residence-70-2/08.jpg",
         "alt": "70-2 Residence — residential interior view 08",
         "caption": "Plate 08 · 70-2 Residence — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
-        "src": "/images/projects/residence-70-2/09.webp",
+        "src": "/images/projects/residence-70-2/09.jpg",
         "alt": "70-2 Residence — residential interior view 09",
         "caption": "Plate 09 · 70-2 Residence — Residential interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/residence-70-2/10.webp",
+        "src": "/images/projects/residence-70-2/10.jpg",
         "alt": "70-2 Residence — residential interior view 10",
         "caption": "Plate 10 · 70-2 Residence — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/residence-70-2/11.webp",
+        "src": "/images/projects/residence-70-2/11.jpg",
         "alt": "70-2 Residence — residential interior view 11",
         "caption": "Plate 11 · 70-2 Residence — Residential interior detail",
         "tag": "Styling & MEP",
@@ -1324,7 +1324,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Corporate Fitout",
     "year": "2024",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/swati-trinity/02.webp",
+    "coverImage": "/images/projects/swati-trinity/02.jpg",
     "coverAlt": "Open-plan corporate workspace with terrazzo flooring, terracotta workstation dividers, and linear LED lighting.",
     "aspect": "wide",
     "summary": "Corporate workspace pairing exposed concrete-tone walls, terrazzo floors, custom workstation pods, glass cabins, and geometric ceiling grids.",
@@ -1339,91 +1339,91 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/swati-trinity/02.webp",
+        "src": "/images/projects/swati-trinity/02.jpg",
         "alt": "Open-plan corporate workspace with terrazzo flooring, terracotta workstation dividers, and linear LED lighting.",
         "caption": "Plate 01 · Swati Trinity — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/swati-trinity/01.webp",
+        "src": "/images/projects/swati-trinity/01.jpg",
         "alt": "Swati Trinity — commercial interior view 02",
         "caption": "Plate 02 · Swati Trinity — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/03.webp",
+        "src": "/images/projects/swati-trinity/03.jpg",
         "alt": "Swati Trinity — commercial interior view 03",
         "caption": "Plate 03 · Swati Trinity — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/swati-trinity/04.webp",
+        "src": "/images/projects/swati-trinity/04.jpg",
         "alt": "Swati Trinity — commercial interior view 04",
         "caption": "Plate 04 · Swati Trinity — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/05.webp",
+        "src": "/images/projects/swati-trinity/05.jpg",
         "alt": "Swati Trinity — commercial interior view 05",
         "caption": "Plate 05 · Swati Trinity — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/06.webp",
+        "src": "/images/projects/swati-trinity/06.jpg",
         "alt": "Swati Trinity — commercial interior view 06",
         "caption": "Plate 06 · Swati Trinity — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/07.webp",
+        "src": "/images/projects/swati-trinity/07.jpg",
         "alt": "Swati Trinity — commercial interior view 07",
         "caption": "Plate 07 · Swati Trinity — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/swati-trinity/08.webp",
+        "src": "/images/projects/swati-trinity/08.jpg",
         "alt": "Swati Trinity — commercial interior view 08",
         "caption": "Plate 08 · Swati Trinity — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/09.webp",
+        "src": "/images/projects/swati-trinity/09.jpg",
         "alt": "Swati Trinity — commercial interior view 09",
         "caption": "Plate 09 · Swati Trinity — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/10.webp",
+        "src": "/images/projects/swati-trinity/10.jpg",
         "alt": "Swati Trinity — commercial interior view 10",
         "caption": "Plate 10 · Swati Trinity — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/11.webp",
+        "src": "/images/projects/swati-trinity/11.jpg",
         "alt": "Swati Trinity — commercial interior view 11",
         "caption": "Plate 11 · Swati Trinity — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "tall"
       },
       {
-        "src": "/images/projects/swati-trinity/12.webp",
+        "src": "/images/projects/swati-trinity/12.jpg",
         "alt": "Swati Trinity — commercial interior view 12",
         "caption": "Plate 12 · Swati Trinity — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/swati-trinity/13.webp",
+        "src": "/images/projects/swati-trinity/13.jpg",
         "alt": "Swati Trinity — commercial interior view 13",
         "caption": "Plate 13 · Swati Trinity — Commercial interior detail",
         "tag": "Interiors",
@@ -1442,7 +1442,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Luxury Residence",
     "year": "2025",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/skydeck-seasons/01.webp",
+    "coverImage": "/images/projects/skydeck-seasons/01.jpg",
     "coverAlt": "Living lounge with fluted vertical timber paneling, curved grey sofa, track ceiling lights, and full-height sheer drapery.",
     "aspect": "tall",
     "summary": "High-rise residence crafted with fluted vertical timber cladding, micro-cement ceilings, curved lounge seating, and backlit marble vanity zones.",
@@ -1457,98 +1457,98 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/skydeck-seasons/01.webp",
+        "src": "/images/projects/skydeck-seasons/01.jpg",
         "alt": "Living lounge with fluted vertical timber paneling, curved grey sofa, track ceiling lights, and full-height sheer drapery.",
         "caption": "Plate 01 · Skydeck Seasons — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/skydeck-seasons/02.webp",
+        "src": "/images/projects/skydeck-seasons/02.jpg",
         "alt": "Skydeck Seasons — residential interior view 02",
         "caption": "Plate 02 · Skydeck Seasons — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/skydeck-seasons/03.webp",
+        "src": "/images/projects/skydeck-seasons/03.jpg",
         "alt": "Skydeck Seasons — residential interior view 03",
         "caption": "Plate 03 · Skydeck Seasons — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/04.webp",
+        "src": "/images/projects/skydeck-seasons/04.jpg",
         "alt": "Skydeck Seasons — residential interior view 04",
         "caption": "Plate 04 · Skydeck Seasons — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/05.webp",
+        "src": "/images/projects/skydeck-seasons/05.jpg",
         "alt": "Skydeck Seasons — residential interior view 05",
         "caption": "Plate 05 · Skydeck Seasons — Residential interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/skydeck-seasons/06.webp",
+        "src": "/images/projects/skydeck-seasons/06.jpg",
         "alt": "Skydeck Seasons — residential interior view 06",
         "caption": "Plate 06 · Skydeck Seasons — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/07.webp",
+        "src": "/images/projects/skydeck-seasons/07.jpg",
         "alt": "Skydeck Seasons — residential interior view 07",
         "caption": "Plate 07 · Skydeck Seasons — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/08.webp",
+        "src": "/images/projects/skydeck-seasons/08.jpg",
         "alt": "Skydeck Seasons — residential interior view 08",
         "caption": "Plate 08 · Skydeck Seasons — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
-        "src": "/images/projects/skydeck-seasons/09.webp",
+        "src": "/images/projects/skydeck-seasons/09.jpg",
         "alt": "Skydeck Seasons — residential interior view 09",
         "caption": "Plate 09 · Skydeck Seasons — Residential interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/10.webp",
+        "src": "/images/projects/skydeck-seasons/10.jpg",
         "alt": "Skydeck Seasons — residential interior view 10",
         "caption": "Plate 10 · Skydeck Seasons — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/11.webp",
+        "src": "/images/projects/skydeck-seasons/11.jpg",
         "alt": "Skydeck Seasons — residential interior view 11",
         "caption": "Plate 11 · Skydeck Seasons — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "tall"
       },
       {
-        "src": "/images/projects/skydeck-seasons/12.webp",
+        "src": "/images/projects/skydeck-seasons/12.jpg",
         "alt": "Skydeck Seasons — residential interior view 12",
         "caption": "Plate 12 · Skydeck Seasons — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/13.webp",
+        "src": "/images/projects/skydeck-seasons/13.jpg",
         "alt": "Skydeck Seasons — residential interior view 13",
         "caption": "Plate 13 · Skydeck Seasons — Residential interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/skydeck-seasons/14.webp",
+        "src": "/images/projects/skydeck-seasons/14.jpg",
         "alt": "Skydeck Seasons — residential interior view 14",
         "caption": "Plate 14 · Skydeck Seasons — Residential interior detail",
         "tag": "Millwork & Craft",
@@ -1567,7 +1567,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Clubhouse & Venues",
     "year": "2024",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/club-o7/02.webp",
+    "coverImage": "/images/projects/club-o7/02.jpg",
     "coverAlt": "Glazed clubhouse pavilion illuminated at dusk across a manicured lawn.",
     "aspect": "wide",
     "summary": "Expansive clubhouse and hospitality complex encompassing dining pavilions, lounges, fitness interiors, timber walkways, and arrival gates.",
@@ -1582,119 +1582,119 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/club-o7/02.webp",
+        "src": "/images/projects/club-o7/02.jpg",
         "alt": "Glazed clubhouse pavilion illuminated at dusk across a manicured lawn.",
         "caption": "Plate 01 · Club O7 — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/club-o7/01.webp",
+        "src": "/images/projects/club-o7/01.jpg",
         "alt": "Club O7 — hospitality interior view 02",
         "caption": "Plate 02 · Club O7 — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/03.webp",
+        "src": "/images/projects/club-o7/03.jpg",
         "alt": "Club O7 — hospitality interior view 03",
         "caption": "Plate 03 · Club O7 — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/club-o7/04.webp",
+        "src": "/images/projects/club-o7/04.jpg",
         "alt": "Club O7 — hospitality interior view 04",
         "caption": "Plate 04 · Club O7 — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/05.webp",
+        "src": "/images/projects/club-o7/05.jpg",
         "alt": "Club O7 — hospitality interior view 05",
         "caption": "Plate 05 · Club O7 — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/06.webp",
+        "src": "/images/projects/club-o7/06.jpg",
         "alt": "Club O7 — hospitality interior view 06",
         "caption": "Plate 06 · Club O7 — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/07.webp",
+        "src": "/images/projects/club-o7/07.jpg",
         "alt": "Club O7 — hospitality interior view 07",
         "caption": "Plate 07 · Club O7 — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/club-o7/08.webp",
+        "src": "/images/projects/club-o7/08.jpg",
         "alt": "Club O7 — hospitality interior view 08",
         "caption": "Plate 08 · Club O7 — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/09.webp",
+        "src": "/images/projects/club-o7/09.jpg",
         "alt": "Club O7 — hospitality interior view 09",
         "caption": "Plate 09 · Club O7 — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/10.webp",
+        "src": "/images/projects/club-o7/10.jpg",
         "alt": "Club O7 — hospitality interior view 10",
         "caption": "Plate 10 · Club O7 — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/11.webp",
+        "src": "/images/projects/club-o7/11.jpg",
         "alt": "Club O7 — hospitality interior view 11",
         "caption": "Plate 11 · Club O7 — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/club-o7/12.webp",
+        "src": "/images/projects/club-o7/12.jpg",
         "alt": "Club O7 — hospitality interior view 12",
         "caption": "Plate 12 · Club O7 — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/13.webp",
+        "src": "/images/projects/club-o7/13.jpg",
         "alt": "Club O7 — hospitality interior view 13",
         "caption": "Plate 13 · Club O7 — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/14.webp",
+        "src": "/images/projects/club-o7/14.jpg",
         "alt": "Club O7 — hospitality interior view 14",
         "caption": "Plate 14 · Club O7 — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/15.webp",
+        "src": "/images/projects/club-o7/15.jpg",
         "alt": "Club O7 — hospitality interior view 15",
         "caption": "Plate 15 · Club O7 — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/club-o7/16.webp",
+        "src": "/images/projects/club-o7/16.jpg",
         "alt": "Club O7 — hospitality interior view 16",
         "caption": "Plate 16 · Club O7 — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/club-o7/17.webp",
+        "src": "/images/projects/club-o7/17.jpg",
         "alt": "Club O7 — hospitality interior view 17",
         "caption": "Plate 17 · Club O7 — Hospitality interior detail",
         "tag": "Interiors",
@@ -1713,7 +1713,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Full Turnkey Scope",
     "year": "2017",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/ab-mehta-residence/01.webp",
+    "coverImage": "/images/projects/ab-mehta-residence/01.jpg",
     "coverAlt": "Layered living and dining hall with textured grey stone walls, dark marble coffee table, and warm lighting.",
     "aspect": "wide",
     "summary": "Tailored residence featuring horizontal stone-clad walls, solid-wood doors, bespoke study shelving, and patterned flooring transitions.",
@@ -1728,42 +1728,42 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/ab-mehta-residence/01.webp",
+        "src": "/images/projects/ab-mehta-residence/01.jpg",
         "alt": "Layered living and dining hall with textured grey stone walls, dark marble coffee table, and warm lighting.",
         "caption": "Plate 01 · AB Mehta Residence — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/ab-mehta-residence/02.webp",
+        "src": "/images/projects/ab-mehta-residence/02.jpg",
         "alt": "AB Mehta Residence — residential interior view 02",
         "caption": "Plate 02 · AB Mehta Residence — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ab-mehta-residence/03.webp",
+        "src": "/images/projects/ab-mehta-residence/03.jpg",
         "alt": "AB Mehta Residence — residential interior view 03",
         "caption": "Plate 03 · AB Mehta Residence — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/ab-mehta-residence/04.webp",
+        "src": "/images/projects/ab-mehta-residence/04.jpg",
         "alt": "AB Mehta Residence — residential interior view 04",
         "caption": "Plate 04 · AB Mehta Residence — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ab-mehta-residence/05.webp",
+        "src": "/images/projects/ab-mehta-residence/05.jpg",
         "alt": "AB Mehta Residence — residential interior view 05",
         "caption": "Plate 05 · AB Mehta Residence — Residential interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ab-mehta-residence/06.webp",
+        "src": "/images/projects/ab-mehta-residence/06.jpg",
         "alt": "AB Mehta Residence — residential interior view 06",
         "caption": "Plate 06 · AB Mehta Residence — Residential interior detail",
         "tag": "Millwork & Craft",
@@ -1782,7 +1782,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Dessert Bar & Cafe",
     "year": "2026",
     "delivery": "Turnkey Retail (01–06)",
-    "coverImage": "/images/projects/huber-and-holly/06.webp",
+    "coverImage": "/images/projects/huber-and-holly/06.jpg",
     "coverAlt": "Boutique ice cream cafe interior with metal divider screens, globe pendant lamps, and arched street windows.",
     "aspect": "wide",
     "summary": "Flagship dessert cafe uniting branded counter joinery, vertical steel screens, warm globe pendants, and high-traffic stone flooring.",
@@ -1797,105 +1797,105 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/huber-and-holly/06.webp",
+        "src": "/images/projects/huber-and-holly/06.jpg",
         "alt": "Boutique ice cream cafe interior with metal divider screens, globe pendant lamps, and arched street windows.",
         "caption": "Plate 01 · Huber & Holly — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/huber-and-holly/01.webp",
+        "src": "/images/projects/huber-and-holly/01.jpg",
         "alt": "Huber & Holly — hospitality interior view 02",
         "caption": "Plate 02 · Huber & Holly — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/huber-and-holly/02.webp",
+        "src": "/images/projects/huber-and-holly/02.jpg",
         "alt": "Huber & Holly — hospitality interior view 03",
         "caption": "Plate 03 · Huber & Holly — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/huber-and-holly/03.webp",
+        "src": "/images/projects/huber-and-holly/03.jpg",
         "alt": "Huber & Holly — hospitality interior view 04",
         "caption": "Plate 04 · Huber & Holly — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/huber-and-holly/04.webp",
+        "src": "/images/projects/huber-and-holly/04.jpg",
         "alt": "Huber & Holly — hospitality interior view 05",
         "caption": "Plate 05 · Huber & Holly — Hospitality interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/huber-and-holly/05.webp",
+        "src": "/images/projects/huber-and-holly/05.jpg",
         "alt": "Huber & Holly — hospitality interior view 06",
         "caption": "Plate 06 · Huber & Holly — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/huber-and-holly/07.webp",
+        "src": "/images/projects/huber-and-holly/07.jpg",
         "alt": "Huber & Holly — hospitality interior view 07",
         "caption": "Plate 07 · Huber & Holly — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/huber-and-holly/08.webp",
+        "src": "/images/projects/huber-and-holly/08.jpg",
         "alt": "Huber & Holly — hospitality interior view 08",
         "caption": "Plate 08 · Huber & Holly — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/huber-and-holly/09.webp",
+        "src": "/images/projects/huber-and-holly/09.jpg",
         "alt": "Huber & Holly — hospitality interior view 09",
         "caption": "Plate 09 · Huber & Holly — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/huber-and-holly/10.webp",
+        "src": "/images/projects/huber-and-holly/10.jpg",
         "alt": "Huber & Holly — hospitality interior view 10",
         "caption": "Plate 10 · Huber & Holly — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/huber-and-holly/11.webp",
+        "src": "/images/projects/huber-and-holly/11.jpg",
         "alt": "Huber & Holly — hospitality interior view 11",
         "caption": "Plate 11 · Huber & Holly — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/huber-and-holly/12.webp",
+        "src": "/images/projects/huber-and-holly/12.jpg",
         "alt": "Huber & Holly — hospitality interior view 12",
         "caption": "Plate 12 · Huber & Holly — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/huber-and-holly/13.webp",
+        "src": "/images/projects/huber-and-holly/13.jpg",
         "alt": "Huber & Holly — hospitality interior view 13",
         "caption": "Plate 13 · Huber & Holly — Hospitality interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/huber-and-holly/14.webp",
+        "src": "/images/projects/huber-and-holly/14.jpg",
         "alt": "Huber & Holly — hospitality interior view 14",
         "caption": "Plate 14 · Huber & Holly — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/huber-and-holly/15.webp",
+        "src": "/images/projects/huber-and-holly/15.jpg",
         "alt": "Huber & Holly — hospitality interior view 15",
         "caption": "Plate 15 · Huber & Holly — Hospitality interior detail",
         "tag": "Styling & MEP",
@@ -1914,7 +1914,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Flagship Boutique",
     "year": "2025",
     "delivery": "Turnkey Retail (01–06)",
-    "coverImage": "/images/projects/amama-jewellers/07.webp",
+    "coverImage": "/images/projects/amama-jewellers/07.jpg",
     "coverAlt": "Luxury jewellery boutique with warm beige niches, custom curved display pedestals, and brass showcase framing.",
     "aspect": "tall",
     "summary": "Boutique jewellery showroom built with arched plaster niches, brass-framed display vitrines, sculpted pedestals, and warm showcase lighting.",
@@ -1929,84 +1929,84 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/amama-jewellers/07.webp",
+        "src": "/images/projects/amama-jewellers/07.jpg",
         "alt": "Luxury jewellery boutique with warm beige niches, custom curved display pedestals, and brass showcase framing.",
         "caption": "Plate 01 · AMAMA Jewellers — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/amama-jewellers/01.webp",
+        "src": "/images/projects/amama-jewellers/01.jpg",
         "alt": "AMAMA Jewellers — retail interior view 02",
         "caption": "Plate 02 · AMAMA Jewellers — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/amama-jewellers/02.webp",
+        "src": "/images/projects/amama-jewellers/02.jpg",
         "alt": "AMAMA Jewellers — retail interior view 03",
         "caption": "Plate 03 · AMAMA Jewellers — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/amama-jewellers/03.webp",
+        "src": "/images/projects/amama-jewellers/03.jpg",
         "alt": "AMAMA Jewellers — retail interior view 04",
         "caption": "Plate 04 · AMAMA Jewellers — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/amama-jewellers/04.webp",
+        "src": "/images/projects/amama-jewellers/04.jpg",
         "alt": "AMAMA Jewellers — retail interior view 05",
         "caption": "Plate 05 · AMAMA Jewellers — Retail interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/amama-jewellers/05.webp",
+        "src": "/images/projects/amama-jewellers/05.jpg",
         "alt": "AMAMA Jewellers — retail interior view 06",
         "caption": "Plate 06 · AMAMA Jewellers — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/amama-jewellers/06.webp",
+        "src": "/images/projects/amama-jewellers/06.jpg",
         "alt": "AMAMA Jewellers — retail interior view 07",
         "caption": "Plate 07 · AMAMA Jewellers — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/amama-jewellers/08.webp",
+        "src": "/images/projects/amama-jewellers/08.jpg",
         "alt": "AMAMA Jewellers — retail interior view 08",
         "caption": "Plate 08 · AMAMA Jewellers — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/amama-jewellers/09.webp",
+        "src": "/images/projects/amama-jewellers/09.jpg",
         "alt": "AMAMA Jewellers — retail interior view 09",
         "caption": "Plate 09 · AMAMA Jewellers — Retail interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/amama-jewellers/10.webp",
+        "src": "/images/projects/amama-jewellers/10.jpg",
         "alt": "AMAMA Jewellers — retail interior view 10",
         "caption": "Plate 10 · AMAMA Jewellers — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/amama-jewellers/11.webp",
+        "src": "/images/projects/amama-jewellers/11.jpg",
         "alt": "AMAMA Jewellers — retail interior view 11",
         "caption": "Plate 11 · AMAMA Jewellers — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "tall"
       },
       {
-        "src": "/images/projects/amama-jewellers/12.webp",
+        "src": "/images/projects/amama-jewellers/12.jpg",
         "alt": "AMAMA Jewellers — retail interior view 12",
         "caption": "Plate 12 · AMAMA Jewellers — Retail interior detail",
         "tag": "Civil & Shell",
@@ -2025,7 +2025,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Executive Office",
     "year": "2024",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/torral-office/06.webp",
+    "coverImage": "/images/projects/torral-office/06.jpg",
     "coverAlt": "Executive office suite with slatted timber ceiling, framed glass partitions, and bespoke lounge furniture.",
     "aspect": "wide",
     "summary": "Executive commercial office combining fluted walnut paneling, black-framed acoustic glazing, slatted ceilings, and tailored executive desks.",
@@ -2040,91 +2040,91 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/torral-office/06.webp",
+        "src": "/images/projects/torral-office/06.jpg",
         "alt": "Executive office suite with slatted timber ceiling, framed glass partitions, and bespoke lounge furniture.",
         "caption": "Plate 01 · Torral Office — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/torral-office/01.webp",
+        "src": "/images/projects/torral-office/01.jpg",
         "alt": "Torral Office — commercial interior view 02",
         "caption": "Plate 02 · Torral Office — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/torral-office/02.webp",
+        "src": "/images/projects/torral-office/02.jpg",
         "alt": "Torral Office — commercial interior view 03",
         "caption": "Plate 03 · Torral Office — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/torral-office/03.webp",
+        "src": "/images/projects/torral-office/03.jpg",
         "alt": "Torral Office — commercial interior view 04",
         "caption": "Plate 04 · Torral Office — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/torral-office/04.webp",
+        "src": "/images/projects/torral-office/04.jpg",
         "alt": "Torral Office — commercial interior view 05",
         "caption": "Plate 05 · Torral Office — Commercial interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/torral-office/05.webp",
+        "src": "/images/projects/torral-office/05.jpg",
         "alt": "Torral Office — commercial interior view 06",
         "caption": "Plate 06 · Torral Office — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/torral-office/07.webp",
+        "src": "/images/projects/torral-office/07.jpg",
         "alt": "Torral Office — commercial interior view 07",
         "caption": "Plate 07 · Torral Office — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/torral-office/08.webp",
+        "src": "/images/projects/torral-office/08.jpg",
         "alt": "Torral Office — commercial interior view 08",
         "caption": "Plate 08 · Torral Office — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/torral-office/09.webp",
+        "src": "/images/projects/torral-office/09.jpg",
         "alt": "Torral Office — commercial interior view 09",
         "caption": "Plate 09 · Torral Office — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/torral-office/10.webp",
+        "src": "/images/projects/torral-office/10.jpg",
         "alt": "Torral Office — commercial interior view 10",
         "caption": "Plate 10 · Torral Office — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/torral-office/11.webp",
+        "src": "/images/projects/torral-office/11.jpg",
         "alt": "Torral Office — commercial interior view 11",
         "caption": "Plate 11 · Torral Office — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "tall"
       },
       {
-        "src": "/images/projects/torral-office/12.webp",
+        "src": "/images/projects/torral-office/12.jpg",
         "alt": "Torral Office — commercial interior view 12",
         "caption": "Plate 12 · Torral Office — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/torral-office/13.webp",
+        "src": "/images/projects/torral-office/13.jpg",
         "alt": "Torral Office — commercial interior view 13",
         "caption": "Plate 13 · Torral Office — Commercial interior detail",
         "tag": "Interiors",
@@ -2143,7 +2143,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Custom Residence",
     "year": "2017",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/anil-jain-residence/01.webp",
+    "coverImage": "/images/projects/anil-jain-residence/01.jpg",
     "coverAlt": "Curved timber-clad lounge and custom staircase illuminated by warm indirect lighting.",
     "aspect": "wide",
     "summary": "Custom residence highlighted by curved brick-and-timber feature walls, handcrafted staircases, warm wooden kitchens, and serene suites.",
@@ -2158,42 +2158,42 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/anil-jain-residence/01.webp",
+        "src": "/images/projects/anil-jain-residence/01.jpg",
         "alt": "Curved timber-clad lounge and custom staircase illuminated by warm indirect lighting.",
         "caption": "Plate 01 · Anil Jain Residence — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/anil-jain-residence/02.webp",
+        "src": "/images/projects/anil-jain-residence/02.jpg",
         "alt": "Anil Jain Residence — residential interior view 02",
         "caption": "Plate 02 · Anil Jain Residence — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/anil-jain-residence/03.webp",
+        "src": "/images/projects/anil-jain-residence/03.jpg",
         "alt": "Anil Jain Residence — residential interior view 03",
         "caption": "Plate 03 · Anil Jain Residence — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/anil-jain-residence/04.webp",
+        "src": "/images/projects/anil-jain-residence/04.jpg",
         "alt": "Anil Jain Residence — residential interior view 04",
         "caption": "Plate 04 · Anil Jain Residence — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/anil-jain-residence/05.webp",
+        "src": "/images/projects/anil-jain-residence/05.jpg",
         "alt": "Anil Jain Residence — residential interior view 05",
         "caption": "Plate 05 · Anil Jain Residence — Residential interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/anil-jain-residence/06.webp",
+        "src": "/images/projects/anil-jain-residence/06.jpg",
         "alt": "Anil Jain Residence — residential interior view 06",
         "caption": "Plate 06 · Anil Jain Residence — Residential interior detail",
         "tag": "Millwork & Craft",
@@ -2212,7 +2212,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Bathware Showroom",
     "year": "2026",
     "delivery": "Turnkey Retail (01–06)",
-    "coverImage": "/images/projects/artivo-gallery/07.webp",
+    "coverImage": "/images/projects/artivo-gallery/07.jpg",
     "coverAlt": "Contemporary bathware showroom displaying wall-mounted fittings on warm timber panels with recessed lighting.",
     "aspect": "wide",
     "summary": "Multi-bay bathware and sanitary showroom integrating working plumbing wall displays, warm timber mock-ups, and clean tile backdrops.",
@@ -2227,98 +2227,98 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/artivo-gallery/07.webp",
+        "src": "/images/projects/artivo-gallery/07.jpg",
         "alt": "Contemporary bathware showroom displaying wall-mounted fittings on warm timber panels with recessed lighting.",
         "caption": "Plate 01 · Artivo Gallery — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/artivo-gallery/01.webp",
+        "src": "/images/projects/artivo-gallery/01.jpg",
         "alt": "Artivo Gallery — retail interior view 02",
         "caption": "Plate 02 · Artivo Gallery — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/artivo-gallery/02.webp",
+        "src": "/images/projects/artivo-gallery/02.jpg",
         "alt": "Artivo Gallery — retail interior view 03",
         "caption": "Plate 03 · Artivo Gallery — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/artivo-gallery/03.webp",
+        "src": "/images/projects/artivo-gallery/03.jpg",
         "alt": "Artivo Gallery — retail interior view 04",
         "caption": "Plate 04 · Artivo Gallery — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/artivo-gallery/04.webp",
+        "src": "/images/projects/artivo-gallery/04.jpg",
         "alt": "Artivo Gallery — retail interior view 05",
         "caption": "Plate 05 · Artivo Gallery — Retail interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/artivo-gallery/05.webp",
+        "src": "/images/projects/artivo-gallery/05.jpg",
         "alt": "Artivo Gallery — retail interior view 06",
         "caption": "Plate 06 · Artivo Gallery — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/artivo-gallery/06.webp",
+        "src": "/images/projects/artivo-gallery/06.jpg",
         "alt": "Artivo Gallery — retail interior view 07",
         "caption": "Plate 07 · Artivo Gallery — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/artivo-gallery/08.webp",
+        "src": "/images/projects/artivo-gallery/08.jpg",
         "alt": "Artivo Gallery — retail interior view 08",
         "caption": "Plate 08 · Artivo Gallery — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
-        "src": "/images/projects/artivo-gallery/09.webp",
+        "src": "/images/projects/artivo-gallery/09.jpg",
         "alt": "Artivo Gallery — retail interior view 09",
         "caption": "Plate 09 · Artivo Gallery — Retail interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/artivo-gallery/10.webp",
+        "src": "/images/projects/artivo-gallery/10.jpg",
         "alt": "Artivo Gallery — retail interior view 10",
         "caption": "Plate 10 · Artivo Gallery — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/artivo-gallery/11.webp",
+        "src": "/images/projects/artivo-gallery/11.jpg",
         "alt": "Artivo Gallery — retail interior view 11",
         "caption": "Plate 11 · Artivo Gallery — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "tall"
       },
       {
-        "src": "/images/projects/artivo-gallery/12.webp",
+        "src": "/images/projects/artivo-gallery/12.jpg",
         "alt": "Artivo Gallery — retail interior view 12",
         "caption": "Plate 12 · Artivo Gallery — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/artivo-gallery/13.webp",
+        "src": "/images/projects/artivo-gallery/13.jpg",
         "alt": "Artivo Gallery — retail interior view 13",
         "caption": "Plate 13 · Artivo Gallery — Retail interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/artivo-gallery/14.webp",
+        "src": "/images/projects/artivo-gallery/14.jpg",
         "alt": "Artivo Gallery — retail interior view 14",
         "caption": "Plate 14 · Artivo Gallery — Retail interior detail",
         "tag": "Millwork & Craft",
@@ -2337,7 +2337,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Cafe & Bakery",
     "year": "2026",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/gaya-cafe/05.webp",
+    "coverImage": "/images/projects/gaya-cafe/05.jpg",
     "coverAlt": "Bright artisan cafe counter with glass pastry display, arched wall trims, and warm wooden seating.",
     "aspect": "wide",
     "summary": "Warm neighborhood cafe and bakery built with arched brass wall trims, tiled back-bar walls, illuminated pastry counters, and custom banquette seating.",
@@ -2352,98 +2352,98 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/gaya-cafe/05.webp",
+        "src": "/images/projects/gaya-cafe/05.jpg",
         "alt": "Bright artisan cafe counter with glass pastry display, arched wall trims, and warm wooden seating.",
         "caption": "Plate 01 · Gaya Cafe — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/gaya-cafe/01.webp",
+        "src": "/images/projects/gaya-cafe/01.jpg",
         "alt": "Gaya Cafe — hospitality interior view 02",
         "caption": "Plate 02 · Gaya Cafe — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/gaya-cafe/02.webp",
+        "src": "/images/projects/gaya-cafe/02.jpg",
         "alt": "Gaya Cafe — hospitality interior view 03",
         "caption": "Plate 03 · Gaya Cafe — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/gaya-cafe/03.webp",
+        "src": "/images/projects/gaya-cafe/03.jpg",
         "alt": "Gaya Cafe — hospitality interior view 04",
         "caption": "Plate 04 · Gaya Cafe — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/gaya-cafe/04.webp",
+        "src": "/images/projects/gaya-cafe/04.jpg",
         "alt": "Gaya Cafe — hospitality interior view 05",
         "caption": "Plate 05 · Gaya Cafe — Hospitality interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/gaya-cafe/06.webp",
+        "src": "/images/projects/gaya-cafe/06.jpg",
         "alt": "Gaya Cafe — hospitality interior view 06",
         "caption": "Plate 06 · Gaya Cafe — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/gaya-cafe/07.webp",
+        "src": "/images/projects/gaya-cafe/07.jpg",
         "alt": "Gaya Cafe — hospitality interior view 07",
         "caption": "Plate 07 · Gaya Cafe — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/gaya-cafe/08.webp",
+        "src": "/images/projects/gaya-cafe/08.jpg",
         "alt": "Gaya Cafe — hospitality interior view 08",
         "caption": "Plate 08 · Gaya Cafe — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
-        "src": "/images/projects/gaya-cafe/09.webp",
+        "src": "/images/projects/gaya-cafe/09.jpg",
         "alt": "Gaya Cafe — hospitality interior view 09",
         "caption": "Plate 09 · Gaya Cafe — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/gaya-cafe/10.webp",
+        "src": "/images/projects/gaya-cafe/10.jpg",
         "alt": "Gaya Cafe — hospitality interior view 10",
         "caption": "Plate 10 · Gaya Cafe — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/gaya-cafe/11.webp",
+        "src": "/images/projects/gaya-cafe/11.jpg",
         "alt": "Gaya Cafe — hospitality interior view 11",
         "caption": "Plate 11 · Gaya Cafe — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/gaya-cafe/12.webp",
+        "src": "/images/projects/gaya-cafe/12.jpg",
         "alt": "Gaya Cafe — hospitality interior view 12",
         "caption": "Plate 12 · Gaya Cafe — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/gaya-cafe/13.webp",
+        "src": "/images/projects/gaya-cafe/13.jpg",
         "alt": "Gaya Cafe — hospitality interior view 13",
         "caption": "Plate 13 · Gaya Cafe — Hospitality interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/gaya-cafe/14.webp",
+        "src": "/images/projects/gaya-cafe/14.jpg",
         "alt": "Gaya Cafe — hospitality interior view 14",
         "caption": "Plate 14 · Gaya Cafe — Hospitality interior detail",
         "tag": "Millwork & Craft",
@@ -2462,7 +2462,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Corporate Campus",
     "year": "2017",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/dahej-torrent/04.webp",
+    "coverImage": "/images/projects/dahej-torrent/04.jpg",
     "coverAlt": "Daylit executive floor overlooking water with custom wooden workstations and full-height glazing.",
     "aspect": "wide",
     "summary": "Corporate facility interiors encompassing open workstations, executive conference rooms, auditorium seating halls, and waterfront glazed cabins.",
@@ -2477,105 +2477,105 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/dahej-torrent/04.webp",
+        "src": "/images/projects/dahej-torrent/04.jpg",
         "alt": "Daylit executive floor overlooking water with custom wooden workstations and full-height glazing.",
         "caption": "Plate 01 · Dahej Torrent — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/dahej-torrent/01.webp",
+        "src": "/images/projects/dahej-torrent/01.jpg",
         "alt": "Dahej Torrent — commercial interior view 02",
         "caption": "Plate 02 · Dahej Torrent — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/02.webp",
+        "src": "/images/projects/dahej-torrent/02.jpg",
         "alt": "Dahej Torrent — commercial interior view 03",
         "caption": "Plate 03 · Dahej Torrent — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/dahej-torrent/03.webp",
+        "src": "/images/projects/dahej-torrent/03.jpg",
         "alt": "Dahej Torrent — commercial interior view 04",
         "caption": "Plate 04 · Dahej Torrent — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/05.webp",
+        "src": "/images/projects/dahej-torrent/05.jpg",
         "alt": "Dahej Torrent — commercial interior view 05",
         "caption": "Plate 05 · Dahej Torrent — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/06.webp",
+        "src": "/images/projects/dahej-torrent/06.jpg",
         "alt": "Dahej Torrent — commercial interior view 06",
         "caption": "Plate 06 · Dahej Torrent — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/07.webp",
+        "src": "/images/projects/dahej-torrent/07.jpg",
         "alt": "Dahej Torrent — commercial interior view 07",
         "caption": "Plate 07 · Dahej Torrent — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/dahej-torrent/08.webp",
+        "src": "/images/projects/dahej-torrent/08.jpg",
         "alt": "Dahej Torrent — commercial interior view 08",
         "caption": "Plate 08 · Dahej Torrent — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/09.webp",
+        "src": "/images/projects/dahej-torrent/09.jpg",
         "alt": "Dahej Torrent — commercial interior view 09",
         "caption": "Plate 09 · Dahej Torrent — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/10.webp",
+        "src": "/images/projects/dahej-torrent/10.jpg",
         "alt": "Dahej Torrent — commercial interior view 10",
         "caption": "Plate 10 · Dahej Torrent — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/11.webp",
+        "src": "/images/projects/dahej-torrent/11.jpg",
         "alt": "Dahej Torrent — commercial interior view 11",
         "caption": "Plate 11 · Dahej Torrent — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/dahej-torrent/12.webp",
+        "src": "/images/projects/dahej-torrent/12.jpg",
         "alt": "Dahej Torrent — commercial interior view 12",
         "caption": "Plate 12 · Dahej Torrent — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/13.webp",
+        "src": "/images/projects/dahej-torrent/13.jpg",
         "alt": "Dahej Torrent — commercial interior view 13",
         "caption": "Plate 13 · Dahej Torrent — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/14.webp",
+        "src": "/images/projects/dahej-torrent/14.jpg",
         "alt": "Dahej Torrent — commercial interior view 14",
         "caption": "Plate 14 · Dahej Torrent — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/dahej-torrent/15.webp",
+        "src": "/images/projects/dahej-torrent/15.jpg",
         "alt": "Dahej Torrent — commercial interior view 15",
         "caption": "Plate 15 · Dahej Torrent — Commercial interior detail",
         "tag": "Styling & MEP",
@@ -2594,7 +2594,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Restaurant Fitout",
     "year": "2024",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/havmor-motera/07.webp",
+    "coverImage": "/images/projects/havmor-motera/07.jpg",
     "coverAlt": "Restaurant interior featuring slatted timber ceilings, black steel-framed wooden partitions, and decorative wheel motifs.",
     "aspect": "tall",
     "summary": "Full-service dining interior featuring custom steel-and-timber divider frames, slatted wood soffits, patterned stone floors, and warm dining lighting.",
@@ -2609,77 +2609,77 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/havmor-motera/07.webp",
+        "src": "/images/projects/havmor-motera/07.jpg",
         "alt": "Restaurant interior featuring slatted timber ceilings, black steel-framed wooden partitions, and decorative wheel motifs.",
         "caption": "Plate 01 · Havmor Motera — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/havmor-motera/01.webp",
+        "src": "/images/projects/havmor-motera/01.jpg",
         "alt": "Havmor Motera — hospitality interior view 02",
         "caption": "Plate 02 · Havmor Motera — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/havmor-motera/02.webp",
+        "src": "/images/projects/havmor-motera/02.jpg",
         "alt": "Havmor Motera — hospitality interior view 03",
         "caption": "Plate 03 · Havmor Motera — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/havmor-motera/03.webp",
+        "src": "/images/projects/havmor-motera/03.jpg",
         "alt": "Havmor Motera — hospitality interior view 04",
         "caption": "Plate 04 · Havmor Motera — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/havmor-motera/04.webp",
+        "src": "/images/projects/havmor-motera/04.jpg",
         "alt": "Havmor Motera — hospitality interior view 05",
         "caption": "Plate 05 · Havmor Motera — Hospitality interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/havmor-motera/05.webp",
+        "src": "/images/projects/havmor-motera/05.jpg",
         "alt": "Havmor Motera — hospitality interior view 06",
         "caption": "Plate 06 · Havmor Motera — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/havmor-motera/06.webp",
+        "src": "/images/projects/havmor-motera/06.jpg",
         "alt": "Havmor Motera — hospitality interior view 07",
         "caption": "Plate 07 · Havmor Motera — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/havmor-motera/08.webp",
+        "src": "/images/projects/havmor-motera/08.jpg",
         "alt": "Havmor Motera — hospitality interior view 08",
         "caption": "Plate 08 · Havmor Motera — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
-        "src": "/images/projects/havmor-motera/09.webp",
+        "src": "/images/projects/havmor-motera/09.jpg",
         "alt": "Havmor Motera — hospitality interior view 09",
         "caption": "Plate 09 · Havmor Motera — Hospitality interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/havmor-motera/10.webp",
+        "src": "/images/projects/havmor-motera/10.jpg",
         "alt": "Havmor Motera — hospitality interior view 10",
         "caption": "Plate 10 · Havmor Motera — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/havmor-motera/11.webp",
+        "src": "/images/projects/havmor-motera/11.jpg",
         "alt": "Havmor Motera — hospitality interior view 11",
         "caption": "Plate 11 · Havmor Motera — Hospitality interior detail",
         "tag": "Styling & MEP",
@@ -2698,7 +2698,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Showroom Fitout",
     "year": "2024",
     "delivery": "Turnkey Retail (01–06)",
-    "coverImage": "/images/projects/chandulal-showroom/02.webp",
+    "coverImage": "/images/projects/chandulal-showroom/02.jpg",
     "coverAlt": "Retail bathware showroom with dark ceiling bays, circular mirror installations, and illuminated fixture displays.",
     "aspect": "wide",
     "summary": "Dedicated bathware and sanitary showroom featuring backlit circular mirrors, modular fixture display bays, and high-contrast ceiling treatments.",
@@ -2713,42 +2713,42 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/chandulal-showroom/02.webp",
+        "src": "/images/projects/chandulal-showroom/02.jpg",
         "alt": "Retail bathware showroom with dark ceiling bays, circular mirror installations, and illuminated fixture displays.",
         "caption": "Plate 01 · Chandulal & Sons — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/chandulal-showroom/01.webp",
+        "src": "/images/projects/chandulal-showroom/01.jpg",
         "alt": "Chandulal & Sons — retail interior view 02",
         "caption": "Plate 02 · Chandulal & Sons — Retail interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/chandulal-showroom/03.webp",
+        "src": "/images/projects/chandulal-showroom/03.jpg",
         "alt": "Chandulal & Sons — retail interior view 03",
         "caption": "Plate 03 · Chandulal & Sons — Retail interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/chandulal-showroom/04.webp",
+        "src": "/images/projects/chandulal-showroom/04.jpg",
         "alt": "Chandulal & Sons — retail interior view 04",
         "caption": "Plate 04 · Chandulal & Sons — Retail interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/chandulal-showroom/05.webp",
+        "src": "/images/projects/chandulal-showroom/05.jpg",
         "alt": "Chandulal & Sons — retail interior view 05",
         "caption": "Plate 05 · Chandulal & Sons — Retail interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/chandulal-showroom/06.webp",
+        "src": "/images/projects/chandulal-showroom/06.jpg",
         "alt": "Chandulal & Sons — retail interior view 06",
         "caption": "Plate 06 · Chandulal & Sons — Retail interior detail",
         "tag": "Millwork & Craft",
@@ -2767,7 +2767,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Healthcare & Office",
     "year": "2024",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/nimmya-ahmedabad/01.webp",
+    "coverImage": "/images/projects/nimmya-ahmedabad/01.jpg",
     "coverAlt": "Sunlit healthcare waiting lounge with modular upholstered seating, timber ceiling accents, and wide windows.",
     "aspect": "wide",
     "summary": "Modern healthcare and administrative facility uniting sunlit waiting lounges, consultation suites, clinical procedure rooms, and wood-slat ceilings.",
@@ -2782,84 +2782,84 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/nimmya-ahmedabad/01.webp",
+        "src": "/images/projects/nimmya-ahmedabad/01.jpg",
         "alt": "Sunlit healthcare waiting lounge with modular upholstered seating, timber ceiling accents, and wide windows.",
         "caption": "Plate 01 · Nimmya — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/02.webp",
+        "src": "/images/projects/nimmya-ahmedabad/02.jpg",
         "alt": "Nimmya — commercial interior view 02",
         "caption": "Plate 02 · Nimmya — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/03.webp",
+        "src": "/images/projects/nimmya-ahmedabad/03.jpg",
         "alt": "Nimmya — commercial interior view 03",
         "caption": "Plate 03 · Nimmya — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/04.webp",
+        "src": "/images/projects/nimmya-ahmedabad/04.jpg",
         "alt": "Nimmya — commercial interior view 04",
         "caption": "Plate 04 · Nimmya — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/05.webp",
+        "src": "/images/projects/nimmya-ahmedabad/05.jpg",
         "alt": "Nimmya — commercial interior view 05",
         "caption": "Plate 05 · Nimmya — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/06.webp",
+        "src": "/images/projects/nimmya-ahmedabad/06.jpg",
         "alt": "Nimmya — commercial interior view 06",
         "caption": "Plate 06 · Nimmya — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/07.webp",
+        "src": "/images/projects/nimmya-ahmedabad/07.jpg",
         "alt": "Nimmya — commercial interior view 07",
         "caption": "Plate 07 · Nimmya — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/08.webp",
+        "src": "/images/projects/nimmya-ahmedabad/08.jpg",
         "alt": "Nimmya — commercial interior view 08",
         "caption": "Plate 08 · Nimmya — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/09.webp",
+        "src": "/images/projects/nimmya-ahmedabad/09.jpg",
         "alt": "Nimmya — commercial interior view 09",
         "caption": "Plate 09 · Nimmya — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/10.webp",
+        "src": "/images/projects/nimmya-ahmedabad/10.jpg",
         "alt": "Nimmya — commercial interior view 10",
         "caption": "Plate 10 · Nimmya — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/11.webp",
+        "src": "/images/projects/nimmya-ahmedabad/11.jpg",
         "alt": "Nimmya — commercial interior view 11",
         "caption": "Plate 11 · Nimmya — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/nimmya-ahmedabad/12.webp",
+        "src": "/images/projects/nimmya-ahmedabad/12.jpg",
         "alt": "Nimmya — commercial interior view 12",
         "caption": "Plate 12 · Nimmya — Commercial interior detail",
         "tag": "Civil & Shell",
@@ -2878,7 +2878,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Residential Fitout",
     "year": "2022",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/olive-greens/07.webp",
+    "coverImage": "/images/projects/olive-greens/07.jpg",
     "coverAlt": "Compact study desk and custom veneer cabinetry framed beside slatted window blinds.",
     "aspect": "tall",
     "summary": "Refined urban residence featuring warm walnut cabinetry, custom bedroom headboards, floating stone-top bars, and tailored soft seating.",
@@ -2893,70 +2893,70 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/olive-greens/07.webp",
+        "src": "/images/projects/olive-greens/07.jpg",
         "alt": "Compact study desk and custom veneer cabinetry framed beside slatted window blinds.",
         "caption": "Plate 01 · Olive Greens — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/olive-greens/01.webp",
+        "src": "/images/projects/olive-greens/01.jpg",
         "alt": "Olive Greens — residential interior view 02",
         "caption": "Plate 02 · Olive Greens — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
-        "src": "/images/projects/olive-greens/02.webp",
+        "src": "/images/projects/olive-greens/02.jpg",
         "alt": "Olive Greens — residential interior view 03",
         "caption": "Plate 03 · Olive Greens — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/olive-greens/03.webp",
+        "src": "/images/projects/olive-greens/03.jpg",
         "alt": "Olive Greens — residential interior view 04",
         "caption": "Plate 04 · Olive Greens — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
-        "src": "/images/projects/olive-greens/04.webp",
+        "src": "/images/projects/olive-greens/04.jpg",
         "alt": "Olive Greens — residential interior view 05",
         "caption": "Plate 05 · Olive Greens — Residential interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/olive-greens/05.webp",
+        "src": "/images/projects/olive-greens/05.jpg",
         "alt": "Olive Greens — residential interior view 06",
         "caption": "Plate 06 · Olive Greens — Residential interior detail",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
-        "src": "/images/projects/olive-greens/06.webp",
+        "src": "/images/projects/olive-greens/06.jpg",
         "alt": "Olive Greens — residential interior view 07",
         "caption": "Plate 07 · Olive Greens — Residential interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/olive-greens/08.webp",
+        "src": "/images/projects/olive-greens/08.jpg",
         "alt": "Olive Greens — residential interior view 08",
         "caption": "Plate 08 · Olive Greens — Residential interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/olive-greens/09.webp",
+        "src": "/images/projects/olive-greens/09.jpg",
         "alt": "Olive Greens — residential interior view 09",
         "caption": "Plate 09 · Olive Greens — Residential interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/olive-greens/10.webp",
+        "src": "/images/projects/olive-greens/10.jpg",
         "alt": "Olive Greens — residential interior view 10",
         "caption": "Plate 10 · Olive Greens — Residential interior detail",
         "tag": "Millwork & Craft",
@@ -2975,7 +2975,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Restaurant Fitout",
     "year": "2016",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/ankur-havmor/03.webp",
+    "coverImage": "/images/projects/ankur-havmor/03.jpg",
     "coverAlt": "Spacious restaurant dining hall with warm timber wall panels, pendant lighting, and upholstered dining chairs.",
     "aspect": "wide",
     "summary": "High-capacity dining restaurant uniting textured wall panels, metal-and-glass mezzanine screens, custom banquettes, and warm overhead lighting.",
@@ -2990,98 +2990,98 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/ankur-havmor/03.webp",
+        "src": "/images/projects/ankur-havmor/03.jpg",
         "alt": "Spacious restaurant dining hall with warm timber wall panels, pendant lighting, and upholstered dining chairs.",
         "caption": "Plate 01 · Ankur Havmor — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/ankur-havmor/01.webp",
+        "src": "/images/projects/ankur-havmor/01.jpg",
         "alt": "Ankur Havmor — hospitality interior view 02",
         "caption": "Plate 02 · Ankur Havmor — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/02.webp",
+        "src": "/images/projects/ankur-havmor/02.jpg",
         "alt": "Ankur Havmor — hospitality interior view 03",
         "caption": "Plate 03 · Ankur Havmor — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/ankur-havmor/04.webp",
+        "src": "/images/projects/ankur-havmor/04.jpg",
         "alt": "Ankur Havmor — hospitality interior view 04",
         "caption": "Plate 04 · Ankur Havmor — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/05.webp",
+        "src": "/images/projects/ankur-havmor/05.jpg",
         "alt": "Ankur Havmor — hospitality interior view 05",
         "caption": "Plate 05 · Ankur Havmor — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/06.webp",
+        "src": "/images/projects/ankur-havmor/06.jpg",
         "alt": "Ankur Havmor — hospitality interior view 06",
         "caption": "Plate 06 · Ankur Havmor — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/07.webp",
+        "src": "/images/projects/ankur-havmor/07.jpg",
         "alt": "Ankur Havmor — hospitality interior view 07",
         "caption": "Plate 07 · Ankur Havmor — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/ankur-havmor/08.webp",
+        "src": "/images/projects/ankur-havmor/08.jpg",
         "alt": "Ankur Havmor — hospitality interior view 08",
         "caption": "Plate 08 · Ankur Havmor — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/09.webp",
+        "src": "/images/projects/ankur-havmor/09.jpg",
         "alt": "Ankur Havmor — hospitality interior view 09",
         "caption": "Plate 09 · Ankur Havmor — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/10.webp",
+        "src": "/images/projects/ankur-havmor/10.jpg",
         "alt": "Ankur Havmor — hospitality interior view 10",
         "caption": "Plate 10 · Ankur Havmor — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/11.webp",
+        "src": "/images/projects/ankur-havmor/11.jpg",
         "alt": "Ankur Havmor — hospitality interior view 11",
         "caption": "Plate 11 · Ankur Havmor — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/ankur-havmor/12.webp",
+        "src": "/images/projects/ankur-havmor/12.jpg",
         "alt": "Ankur Havmor — hospitality interior view 12",
         "caption": "Plate 12 · Ankur Havmor — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/13.webp",
+        "src": "/images/projects/ankur-havmor/13.jpg",
         "alt": "Ankur Havmor — hospitality interior view 13",
         "caption": "Plate 13 · Ankur Havmor — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/ankur-havmor/14.webp",
+        "src": "/images/projects/ankur-havmor/14.jpg",
         "alt": "Ankur Havmor — hospitality interior view 14",
         "caption": "Plate 14 · Ankur Havmor — Hospitality interior detail",
         "tag": "Millwork & Craft",
@@ -3100,7 +3100,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Open-Air Venue",
     "year": "2013",
     "delivery": "Civil, MEP & Landscape",
-    "coverImage": "/images/projects/aman-party-plot/01.webp",
+    "coverImage": "/images/projects/aman-party-plot/01.jpg",
     "coverAlt": "Monumental illuminated entrance gateway opening onto a paved colonnade and open lawn at twilight.",
     "aspect": "wide",
     "summary": "Open-air event venue featuring a monumental gateway portal, colonnaded walkways, decorative CNC-cut backlit screens, and lawn lighting.",
@@ -3115,35 +3115,35 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/aman-party-plot/01.webp",
+        "src": "/images/projects/aman-party-plot/01.jpg",
         "alt": "Monumental illuminated entrance gateway opening onto a paved colonnade and open lawn at twilight.",
         "caption": "Plate 01 · Aman Party Plot — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/aman-party-plot/02.webp",
+        "src": "/images/projects/aman-party-plot/02.jpg",
         "alt": "Aman Party Plot — hospitality interior view 02",
         "caption": "Plate 02 · Aman Party Plot — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/aman-party-plot/03.webp",
+        "src": "/images/projects/aman-party-plot/03.jpg",
         "alt": "Aman Party Plot — hospitality interior view 03",
         "caption": "Plate 03 · Aman Party Plot — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/aman-party-plot/04.webp",
+        "src": "/images/projects/aman-party-plot/04.jpg",
         "alt": "Aman Party Plot — hospitality interior view 04",
         "caption": "Plate 04 · Aman Party Plot — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/aman-party-plot/05.webp",
+        "src": "/images/projects/aman-party-plot/05.jpg",
         "alt": "Aman Party Plot — hospitality interior view 05",
         "caption": "Plate 05 · Aman Party Plot — Hospitality interior detail",
         "tag": "Interiors",
@@ -3162,7 +3162,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Commercial Office",
     "year": "2016",
     "delivery": "Civil, MEP & Workstations",
-    "coverImage": "/images/projects/corporate-workspace/01.webp",
+    "coverImage": "/images/projects/corporate-workspace/01.jpg",
     "coverAlt": "Industrial-style commercial floor with exposed ceiling services, glass partitions, and concrete-finish workstation bays.",
     "aspect": "wide",
     "summary": "Industrial-modern office floor pairing exposed painted ceiling services, concrete-finish workstation partitions, glass enclosures, and pop-color storage.",
@@ -3177,112 +3177,112 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/corporate-workspace/01.webp",
+        "src": "/images/projects/corporate-workspace/01.jpg",
         "alt": "Industrial-style commercial floor with exposed ceiling services, glass partitions, and concrete-finish workstation bays.",
         "caption": "Plate 01 · Corporate Workspace — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/corporate-workspace/02.webp",
+        "src": "/images/projects/corporate-workspace/02.jpg",
         "alt": "Corporate Workspace — commercial interior view 02",
         "caption": "Plate 02 · Corporate Workspace — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/corporate-workspace/03.webp",
+        "src": "/images/projects/corporate-workspace/03.jpg",
         "alt": "Corporate Workspace — commercial interior view 03",
         "caption": "Plate 03 · Corporate Workspace — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/corporate-workspace/04.webp",
+        "src": "/images/projects/corporate-workspace/04.jpg",
         "alt": "Corporate Workspace — commercial interior view 04",
         "caption": "Plate 04 · Corporate Workspace — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/corporate-workspace/05.webp",
+        "src": "/images/projects/corporate-workspace/05.jpg",
         "alt": "Corporate Workspace — commercial interior view 05",
         "caption": "Plate 05 · Corporate Workspace — Commercial interior detail",
         "tag": "Interiors",
         "span": "tall"
       },
       {
-        "src": "/images/projects/corporate-workspace/06.webp",
+        "src": "/images/projects/corporate-workspace/06.jpg",
         "alt": "Corporate Workspace — commercial interior view 06",
         "caption": "Plate 06 · Corporate Workspace — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/corporate-workspace/07.webp",
+        "src": "/images/projects/corporate-workspace/07.jpg",
         "alt": "Corporate Workspace — commercial interior view 07",
         "caption": "Plate 07 · Corporate Workspace — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/corporate-workspace/08.webp",
+        "src": "/images/projects/corporate-workspace/08.jpg",
         "alt": "Corporate Workspace — commercial interior view 08",
         "caption": "Plate 08 · Corporate Workspace — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
-        "src": "/images/projects/corporate-workspace/09.webp",
+        "src": "/images/projects/corporate-workspace/09.jpg",
         "alt": "Corporate Workspace — commercial interior view 09",
         "caption": "Plate 09 · Corporate Workspace — Commercial interior detail",
         "tag": "Interiors",
         "span": "square"
       },
       {
-        "src": "/images/projects/corporate-workspace/10.webp",
+        "src": "/images/projects/corporate-workspace/10.jpg",
         "alt": "Corporate Workspace — commercial interior view 10",
         "caption": "Plate 10 · Corporate Workspace — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/corporate-workspace/11.webp",
+        "src": "/images/projects/corporate-workspace/11.jpg",
         "alt": "Corporate Workspace — commercial interior view 11",
         "caption": "Plate 11 · Corporate Workspace — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/corporate-workspace/12.webp",
+        "src": "/images/projects/corporate-workspace/12.jpg",
         "alt": "Corporate Workspace — commercial interior view 12",
         "caption": "Plate 12 · Corporate Workspace — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/corporate-workspace/13.webp",
+        "src": "/images/projects/corporate-workspace/13.jpg",
         "alt": "Corporate Workspace — commercial interior view 13",
         "caption": "Plate 13 · Corporate Workspace — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/corporate-workspace/14.webp",
+        "src": "/images/projects/corporate-workspace/14.jpg",
         "alt": "Corporate Workspace — commercial interior view 14",
         "caption": "Plate 14 · Corporate Workspace — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/corporate-workspace/15.webp",
+        "src": "/images/projects/corporate-workspace/15.jpg",
         "alt": "Corporate Workspace — commercial interior view 15",
         "caption": "Plate 15 · Corporate Workspace — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/corporate-workspace/16.webp",
+        "src": "/images/projects/corporate-workspace/16.jpg",
         "alt": "Corporate Workspace — commercial interior view 16",
         "caption": "Plate 16 · Corporate Workspace — Commercial interior detail",
         "tag": "Civil & Shell",
@@ -3301,7 +3301,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Nightlife & Lounge",
     "year": "2022",
     "delivery": "Full Turnkey (01–06)",
-    "coverImage": "/images/projects/lounge-bar/01.webp",
+    "coverImage": "/images/projects/lounge-bar/01.jpg",
     "coverAlt": "Mood-lit lounge seating alcove with perforated wall panels, circular ottomans, and concealed perimeter LEDs.",
     "aspect": "wide",
     "summary": "Atmospheric lounge and bar featuring perforated backlit wall panels, illuminated DJ console frontage, custom banquette seating, and dynamic lighting.",
@@ -3316,49 +3316,49 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/lounge-bar/01.webp",
+        "src": "/images/projects/lounge-bar/01.jpg",
         "alt": "Mood-lit lounge seating alcove with perforated wall panels, circular ottomans, and concealed perimeter LEDs.",
         "caption": "Plate 01 · Lounge & Bar — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/lounge-bar/02.webp",
+        "src": "/images/projects/lounge-bar/02.jpg",
         "alt": "Lounge & Bar — hospitality interior view 02",
         "caption": "Plate 02 · Lounge & Bar — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/lounge-bar/03.webp",
+        "src": "/images/projects/lounge-bar/03.jpg",
         "alt": "Lounge & Bar — hospitality interior view 03",
         "caption": "Plate 03 · Lounge & Bar — Hospitality interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/lounge-bar/04.webp",
+        "src": "/images/projects/lounge-bar/04.jpg",
         "alt": "Lounge & Bar — hospitality interior view 04",
         "caption": "Plate 04 · Lounge & Bar — Hospitality interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/lounge-bar/05.webp",
+        "src": "/images/projects/lounge-bar/05.jpg",
         "alt": "Lounge & Bar — hospitality interior view 05",
         "caption": "Plate 05 · Lounge & Bar — Hospitality interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/lounge-bar/06.webp",
+        "src": "/images/projects/lounge-bar/06.jpg",
         "alt": "Lounge & Bar — hospitality interior view 06",
         "caption": "Plate 06 · Lounge & Bar — Hospitality interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/lounge-bar/07.webp",
+        "src": "/images/projects/lounge-bar/07.jpg",
         "alt": "Lounge & Bar — hospitality interior view 07",
         "caption": "Plate 07 · Lounge & Bar — Hospitality interior detail",
         "tag": "Styling & MEP",
@@ -3377,7 +3377,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "area": "Studio Showroom",
     "year": "2024",
     "delivery": "Turnkey Retail (01–06)",
-    "coverImage": "/images/projects/the-wicker-studio/01.webp",
+    "coverImage": "/images/projects/the-wicker-studio/01.jpg",
     "coverAlt": "Studio showroom featuring steel-mesh display frames, warm feature brick walls, and woven lounge seating.",
     "aspect": "wide",
     "summary": "Creative outdoor-furniture studio combining exposed brick accent walls, black steel display cages, colorful feature panels, and track lighting.",
@@ -3392,42 +3392,42 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ],
     "gallery": [
       {
-        "src": "/images/projects/the-wicker-studio/01.webp",
+        "src": "/images/projects/the-wicker-studio/01.jpg",
         "alt": "Studio showroom featuring steel-mesh display frames, warm feature brick walls, and woven lounge seating.",
         "caption": "Plate 01 · The Wicker Studio — Primary view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
-        "src": "/images/projects/the-wicker-studio/02.webp",
+        "src": "/images/projects/the-wicker-studio/02.jpg",
         "alt": "The Wicker Studio — commercial interior view 02",
         "caption": "Plate 02 · The Wicker Studio — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/the-wicker-studio/03.webp",
+        "src": "/images/projects/the-wicker-studio/03.jpg",
         "alt": "The Wicker Studio — commercial interior view 03",
         "caption": "Plate 03 · The Wicker Studio — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/the-wicker-studio/04.webp",
+        "src": "/images/projects/the-wicker-studio/04.jpg",
         "alt": "The Wicker Studio — commercial interior view 04",
         "caption": "Plate 04 · The Wicker Studio — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/the-wicker-studio/05.webp",
+        "src": "/images/projects/the-wicker-studio/05.jpg",
         "alt": "The Wicker Studio — commercial interior view 05",
         "caption": "Plate 05 · The Wicker Studio — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/the-wicker-studio/06.webp",
+        "src": "/images/projects/the-wicker-studio/06.jpg",
         "alt": "The Wicker Studio — commercial interior view 06",
         "caption": "Plate 06 · The Wicker Studio — Commercial interior detail",
         "tag": "Millwork & Craft",
