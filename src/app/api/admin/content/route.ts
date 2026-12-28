@@ -8,6 +8,34 @@ import {
 } from "@/lib/pb";
 import { CMS_DEFAULTS, mergeCmsWithDefaults } from "@/lib/cms-defaults";
 import { invalidateCmsCache } from "@/lib/cms-cache";
+import { slugifyProjectTitle } from "@/lib/slug";
+
+function normalizeProjectsPayload(data: unknown): unknown {
+  if (!Array.isArray(data)) return data;
+  const seen = new Set<string>();
+  return data.map((entry, idx) => {
+    if (!entry || typeof entry !== "object") return entry;
+    const rec = entry as Record<string, unknown>;
+    const rawSlug = typeof rec.slug === "string" ? rec.slug : "";
+    const rawTitle = typeof rec.title === "string" ? rec.title : "";
+    const base =
+      slugifyProjectTitle(rawSlug) ||
+      slugifyProjectTitle(rawTitle) ||
+      `project-${idx + 1}`;
+    let candidate = base;
+    let suffix = 2;
+    while (seen.has(candidate)) {
+      candidate = `${base}-${suffix}`;
+      suffix += 1;
+    }
+    seen.add(candidate);
+    return {
+      ...rec,
+      slug: candidate,
+      title: rawTitle ? rawTitle.trim() : rec.title,
+    };
+  });
+}
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -45,7 +73,11 @@ export async function PUT(request: Request) {
       );
     }
 
-    const saved = await upsertSiteSection(body.key, body.data, token);
+    const payload =
+      body.key === "projects"
+        ? normalizeProjectsPayload(body.data)
+        : body.data;
+    const saved = await upsertSiteSection(body.key, payload, token);
     invalidateCmsCache();
     return NextResponse.json({ ok: true, record: saved, revalidated: true });
   } catch (error) {

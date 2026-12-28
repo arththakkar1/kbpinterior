@@ -1,15 +1,25 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Header } from "@/components/navigation/Header";
 import { NavigationMenu } from "@/components/navigation/NavigationMenu";
 import { Footer } from "@/components/footer/Footer";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { ProjectDetailClient } from "@/components/projects/ProjectDetailClient";
 import styles from "@/components/projects/ProjectDetail.module.css";
+import { getCachedCmsData } from "@/lib/cms-cache";
 import { PROJECTS_CATALOG } from "@/lib/site-data";
+import { findProjectIndexBySlug, slugifyProjectTitle } from "@/lib/slug";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  try {
+    const cms = await getCachedCmsData();
+    if (cms.projects.length > 0) {
+      return cms.projects.map((project) => ({ slug: project.slug }));
+    }
+  } catch {
+    // Fall back to static seed slugs if CMS is unreachable at build time
+  }
   return PROJECTS_CATALOG.map((project) => ({
     slug: project.slug,
   }));
@@ -21,7 +31,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = PROJECTS_CATALOG.find((item) => item.slug === slug);
+  const cms = await getCachedCmsData();
+  const idx = findProjectIndexBySlug(cms.projects, slug);
+  const project = idx >= 0 ? cms.projects[idx] : undefined;
 
   if (!project) {
     return {
@@ -30,7 +42,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} (${project.code}) | KBP Interior Projects`,
+    title: `${project.title} | KBP Interior Projects`,
     description: project.summary,
   };
 }
@@ -49,16 +61,24 @@ async function ProjectDetailContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const idx = PROJECTS_CATALOG.findIndex((item) => item.slug === slug);
+  const cms = await getCachedCmsData();
+  const catalog = cms.projects;
+  const idx = findProjectIndexBySlug(catalog, slug);
 
   if (idx === -1) {
     notFound();
   }
 
-  const project = PROJECTS_CATALOG[idx];
+  const project = catalog[idx];
+  if (
+    slug !== project.slug &&
+    slugifyProjectTitle(project.slug) === project.slug
+  ) {
+    permanentRedirect(`/projects/${project.slug}`);
+  }
   const prevProject =
-    PROJECTS_CATALOG[(idx - 1 + PROJECTS_CATALOG.length) % PROJECTS_CATALOG.length];
-  const nextProject = PROJECTS_CATALOG[(idx + 1) % PROJECTS_CATALOG.length];
+    catalog[(idx - 1 + catalog.length) % catalog.length];
+  const nextProject = catalog[(idx + 1) % catalog.length];
 
   return (
     <ProjectDetailClient

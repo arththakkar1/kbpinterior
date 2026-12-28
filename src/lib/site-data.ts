@@ -965,93 +965,65 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/03.webp",
+        "src": "/images/projects/zaveri-corporate-house/04.webp",
         "alt": "Zaveri Corporate House — commercial interior view 03",
         "caption": "Plate 03 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/04.webp",
+        "src": "/images/projects/zaveri-corporate-house/05.webp",
         "alt": "Zaveri Corporate House — commercial interior view 04",
         "caption": "Plate 04 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/05.webp",
+        "src": "/images/projects/zaveri-corporate-house/06.webp",
         "alt": "Zaveri Corporate House — commercial interior view 05",
         "caption": "Plate 05 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Interiors",
-        "span": "tall"
+        "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/06.webp",
+        "src": "/images/projects/zaveri-corporate-house/08.webp",
         "alt": "Zaveri Corporate House — commercial interior view 06",
         "caption": "Plate 06 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/07.webp",
+        "src": "/images/projects/zaveri-corporate-house/09.webp",
         "alt": "Zaveri Corporate House — commercial interior view 07",
         "caption": "Plate 07 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/08.webp",
+        "src": "/images/projects/zaveri-corporate-house/10.webp",
         "alt": "Zaveri Corporate House — commercial interior view 08",
         "caption": "Plate 08 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/09.webp",
+        "src": "/images/projects/zaveri-corporate-house/11.webp",
         "alt": "Zaveri Corporate House — commercial interior view 09",
         "caption": "Plate 09 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Interiors",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/10.webp",
+        "src": "/images/projects/zaveri-corporate-house/13.webp",
         "alt": "Zaveri Corporate House — commercial interior view 10",
         "caption": "Plate 10 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
-        "src": "/images/projects/zaveri-corporate-house/11.webp",
+        "src": "/images/projects/zaveri-corporate-house/14.webp",
         "alt": "Zaveri Corporate House — commercial interior view 11",
         "caption": "Plate 11 · Zaveri Corporate House — Commercial interior detail",
-        "tag": "Styling & MEP",
-        "span": "square"
-      },
-      {
-        "src": "/images/projects/zaveri-corporate-house/12.webp",
-        "alt": "Zaveri Corporate House — commercial interior view 12",
-        "caption": "Plate 12 · Zaveri Corporate House — Commercial interior detail",
-        "tag": "Civil & Shell",
-        "span": "wide"
-      },
-      {
-        "src": "/images/projects/zaveri-corporate-house/13.webp",
-        "alt": "Zaveri Corporate House — commercial interior view 13",
-        "caption": "Plate 13 · Zaveri Corporate House — Commercial interior detail",
-        "tag": "Interiors",
-        "span": "wide"
-      },
-      {
-        "src": "/images/projects/zaveri-corporate-house/14.webp",
-        "alt": "Zaveri Corporate House — commercial interior view 14",
-        "caption": "Plate 14 · Zaveri Corporate House — Commercial interior detail",
-        "tag": "Millwork & Craft",
-        "span": "wide"
-      },
-      {
-        "src": "/images/projects/zaveri-corporate-house/15.webp",
-        "alt": "Zaveri Corporate House — commercial interior view 15",
-        "caption": "Plate 15 · Zaveri Corporate House — Commercial interior detail",
         "tag": "Styling & MEP",
         "span": "panorama"
       }

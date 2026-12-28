@@ -17,7 +17,7 @@ export function SelectedProjects() {
       items={items.map((p) => ({
         id: p.slug,
         name: p.name,
-        code: p.code,
+        code: "",
         image: p.image,
         alt: p.alt,
         width: p.width,

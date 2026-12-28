@@ -388,13 +388,20 @@ export function CurvedShowcase({
           const codeOffset = Math.round(CW * 0.082);
 
           if (x.measureText(titleText).width <= maxTextW) {
-            x.fillStyle = "rgba(245, 242, 236, 0.72)";
-            x.font = `500 ${Math.round(CW * 0.024)}px "PP Fragment Sans", sans-serif`;
-            x.fillText(entry.code, cxMid, cyMid - codeOffset, maxTextW);
+            if (entry.code) {
+              x.fillStyle = "rgba(245, 242, 236, 0.72)";
+              x.font = `500 ${Math.round(CW * 0.024)}px "PP Fragment Sans", sans-serif`;
+              x.fillText(entry.code, cxMid, cyMid - codeOffset, maxTextW);
+            }
 
             x.fillStyle = "rgba(245, 242, 236, 0.96)";
             x.font = `400 ${titleSize}px "PP Fragment Sans", sans-serif`;
-            x.fillText(titleText, cxMid, cyMid + Math.round(CW * 0.012), maxTextW);
+            x.fillText(
+              titleText,
+              cxMid,
+              entry.code ? cyMid + Math.round(CW * 0.012) : cyMid,
+              maxTextW
+            );
           } else {
             const words = titleText.split(/\s+/);
             let splitIdx = Math.ceil(words.length / 2);
@@ -411,14 +418,26 @@ export function CurvedShowcase({
             const line1 = words.slice(0, splitIdx).join(" ");
             const line2 = words.slice(splitIdx).join(" ");
 
-            x.fillStyle = "rgba(245, 242, 236, 0.72)";
-            x.font = `500 ${Math.round(CW * 0.024)}px "PP Fragment Sans", sans-serif`;
-            x.fillText(entry.code, cxMid, cyMid - Math.round(CW * 0.105), maxTextW);
+            if (entry.code) {
+              x.fillStyle = "rgba(245, 242, 236, 0.72)";
+              x.font = `500 ${Math.round(CW * 0.024)}px "PP Fragment Sans", sans-serif`;
+              x.fillText(entry.code, cxMid, cyMid - Math.round(CW * 0.105), maxTextW);
+            }
 
             x.fillStyle = "rgba(245, 242, 236, 0.96)";
             x.font = `400 ${titleSize}px "PP Fragment Sans", sans-serif`;
-            x.fillText(line1, cxMid, cyMid - Math.round(CW * 0.018), maxTextW);
-            x.fillText(line2, cxMid, cyMid + Math.round(CW * 0.052), maxTextW);
+            x.fillText(
+              line1,
+              cxMid,
+              entry.code ? cyMid - Math.round(CW * 0.018) : cyMid - Math.round(CW * 0.036),
+              maxTextW
+            );
+            x.fillText(
+              line2,
+              cxMid,
+              entry.code ? cyMid + Math.round(CW * 0.052) : cyMid + Math.round(CW * 0.034),
+              maxTextW
+            );
           }
           x.restore();
         });
@@ -579,7 +598,7 @@ export function CurvedShowcase({
                         : undefined
                   }
                 onFocus={() => {
-                  setPillText(`${item.name}  ${item.code}`);
+                  setPillText(item.code ? `${item.name}  ${item.code}` : item.name);
                   const st = stRef.current;
                   if (!st) return;
                   const y = Math.round(
@@ -606,7 +625,7 @@ export function CurvedShowcase({
                   />
                 ) : null}
                 <span className="curve-name">{item.name}</span>
-                <span className="curve-code">{item.code}</span>
+                {item.code ? <span className="curve-code">{item.code}</span> : null}
                 </a>
               </li>
             );

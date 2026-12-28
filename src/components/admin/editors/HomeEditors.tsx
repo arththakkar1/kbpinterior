@@ -16,6 +16,7 @@ import type {
   HomeClientsCmsData,
   HomeStatsCmsData,
 } from "@/lib/cms-defaults";
+import { slugifyProjectTitle } from "@/lib/slug";
 import {
   AddButton,
   CollapsibleItem,
@@ -58,11 +59,11 @@ const PLATE_TAG_OPTIONS: { value: ProjectGalleryPlate["tag"]; label: string }[] 
 ];
 
 const BENTO_SPAN_OPTIONS: { value: BentoSpan; label: string }[] = [
-  { value: "hero", label: "Hero (Full Lead)" },
-  { value: "wide", label: "Wide" },
-  { value: "tall", label: "Tall" },
-  { value: "square", label: "Square" },
-  { value: "panorama", label: "Panorama" },
+  { value: "hero", label: "Hero (Full Width · 16:9)" },
+  { value: "wide", label: "Wide (Half Width · 16:9)" },
+  { value: "tall", label: "Alt (Half Width · 16:9)" },
+  { value: "square", label: "Square (Half Width · 16:9)" },
+  { value: "panorama", label: "Panorama (Full Width · 16:9)" },
 ];
 
 export function HomeStatsEditor({
@@ -461,7 +462,7 @@ export function FeaturedProjectsOnlyEditor({
           </option>
           {availableToAdd.map((c) => (
             <option key={c.slug} value={c.slug}>
-              {c.code} · {c.title} ({c.sectorLabel})
+              {c.title} ({c.sectorLabel})
             </option>
           ))}
         </select>
@@ -486,8 +487,8 @@ export function FeaturedProjectsOnlyEditor({
 
             return (
               <CollapsibleItem
-                key={`${item.slug}-${idx}`}
-                badge={matched?.code || item.code}
+                key={idx}
+                badge={matched?.sectorLabel}
                 title={matched?.title || item.name}
                 subtitle={
                   matched
@@ -536,7 +537,7 @@ export function FeaturedProjectsOnlyEditor({
                           value={c.slug}
                           disabled={otherSlugs.has(c.slug)}
                         >
-                          {c.code} · {c.title} ({c.sectorLabel})
+                          {c.title} ({c.sectorLabel})
                           {otherSlugs.has(c.slug) ? " — already selected" : ""}
                         </option>
                       ))}
@@ -555,8 +556,7 @@ export function FeaturedProjectsOnlyEditor({
                           {matched.title}
                         </p>
                         <p className="font-mono text-[11px] text-zinc-400">
-                          {matched.code} · {matched.sectorLabel} ·{" "}
-                          {matched.location}
+                          {matched.sectorLabel} · {matched.location}
                         </p>
                         <p className="text-[11px] text-zinc-500">
                           Cover photo, title, and link sync automatically from
@@ -575,18 +575,38 @@ export function FeaturedProjectsOnlyEditor({
   );
 }
 
+function makeUniqueSlug(
+  value: string,
+  catalog: ProjectRecord[],
+  currentIndex: number
+): string {
+  const base = slugifyProjectTitle(value);
+  if (!base) return "";
+  const taken = new Set(
+    catalog
+      .filter((_, i) => i !== currentIndex)
+      .map((item) => item.slug.trim().toLowerCase())
+  );
+  if (!taken.has(base)) return base;
+  let suffix = 2;
+  while (taken.has(`${base}-${suffix}`)) suffix += 1;
+  return `${base}-${suffix}`;
+}
+
 export function ProjectsCatalogEditor({
   catalog,
   onChangeCatalog,
+  onRenameProject,
 }: {
   catalog: ProjectRecord[];
   onChangeCatalog: (next: ProjectRecord[]) => void;
+  onRenameProject?: (oldSlug: string, updated: ProjectRecord) => void;
 }) {
   const addProject = () =>
     onChangeCatalog([
       {
         slug: `project-${Date.now()}`,
-        code: `KBP-${Math.floor(100 + Math.random() * 900)}`,
+        code: "",
         title: "New Project",
         sectorId: "residential",
         sectorCode: "RES",
@@ -623,10 +643,10 @@ export function ProjectsCatalogEditor({
         <div className="space-y-3">
           {catalog.map((proj, idx) => (
             <CollapsibleItem
-              key={`${proj.slug}-${idx}`}
-              badge={proj.code}
+              key={idx}
+              badge={proj.sectorLabel}
               title={proj.title}
-              subtitle={`${proj.sectorLabel} · ${proj.location} · ${proj.year} · ${(proj.gallery || []).length} plates`}
+              subtitle={`${proj.location} · ${proj.year} · ${(proj.gallery || []).length} plates`}
               previewImage={proj.coverImage}
               onMoveUp={
                 idx > 0
@@ -653,34 +673,56 @@ export function ProjectsCatalogEditor({
                 onChangeCatalog(catalog.filter((_, i) => i !== idx))
               }
             >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   label="Project Title"
                   value={proj.title}
                   onChange={(v) => {
+                    const oldSlug = proj.slug;
+                    const nextSlug =
+                      makeUniqueSlug(v, catalog, idx) || proj.slug;
+                    const updated: ProjectRecord = {
+                      ...proj,
+                      title: v,
+                      slug: nextSlug,
+                    };
                     const next = [...catalog];
-                    next[idx] = { ...proj, title: v };
+                    next[idx] = updated;
                     onChangeCatalog(next);
+                    if (
+                      oldSlug !== nextSlug ||
+                      proj.title !== v
+                    ) {
+                      onRenameProject?.(oldSlug, updated);
+                    }
                   }}
                 />
-                <Field
-                  label="Slug"
-                  value={proj.slug}
-                  onChange={(v) => {
-                    const next = [...catalog];
-                    next[idx] = { ...proj, slug: v };
-                    onChangeCatalog(next);
-                  }}
-                />
-                <Field
-                  label="Code"
-                  value={proj.code}
-                  onChange={(v) => {
-                    const next = [...catalog];
-                    next[idx] = { ...proj, code: v };
-                    onChangeCatalog(next);
-                  }}
-                />
+                <div className="space-y-1">
+                  <Field
+                    label="Project URL Slug (auto-updates from title)"
+                    value={proj.slug}
+                    onChange={(v) => {
+                      const oldSlug = proj.slug;
+                      const sanitized = v
+                        .toLowerCase()
+                        .replace(/[^a-z0-9-]+/g, "-")
+                        .replace(/^-+/, "");
+                      const updated: ProjectRecord = {
+                        ...proj,
+                        slug: sanitized,
+                      };
+                      const next = [...catalog];
+                      next[idx] = updated;
+                      onChangeCatalog(next);
+                      if (sanitized && oldSlug !== sanitized) {
+                        onRenameProject?.(oldSlug, updated);
+                      }
+                    }}
+                  />
+                  <p className="font-mono text-[11px] text-zinc-400">
+                    Link: <span className="text-zinc-200">/projects/{proj.slug || "project"}</span>
+                  </p>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -973,6 +1015,23 @@ export function SelectedProjectsEditor({
       <ProjectsCatalogEditor
         catalog={catalog}
         onChangeCatalog={onChangeCatalog}
+        onRenameProject={(oldSlug, updated) => {
+          if (!selected.some((item) => item.slug === oldSlug)) return;
+          onChangeSelected(
+            selected.map((item) =>
+              item.slug === oldSlug
+                ? {
+                    ...item,
+                    slug: updated.slug,
+                    name: updated.title,
+                    href: `/projects/${updated.slug}`,
+                    image: updated.coverImage || item.image,
+                    alt: updated.coverAlt || updated.title,
+                  }
+                : item
+            )
+          );
+        }}
       />
     </div>
   );

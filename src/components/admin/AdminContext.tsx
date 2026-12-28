@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -51,6 +52,9 @@ interface AdminContextValue {
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   updateKey: <K extends CmsSectionKey>(key: K, next: CmsData[K]) => void;
+  updateMany: (
+    updater: (prev: CmsData) => Partial<CmsData>
+  ) => void;
   saveKeys: (keys: CmsSectionKey[]) => Promise<void>;
   resetKeys: (keys: CmsSectionKey[]) => void;
   clearCache: () => Promise<void>;
@@ -70,6 +74,7 @@ export function useAdmin(): AdminContextValue {
 export function AdminProvider({ children }: { children: ReactNode }) {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [sections, setSections] = useState<CmsData>(CMS_DEFAULTS);
+  const sectionsRef = useRef<CmsData>(CMS_DEFAULTS);
   const [dirtyKeys, setDirtyKeys] = useState<Set<CmsSectionKey>>(new Set());
   const [saving, setSaving] = useState(false);
   const [clearingCache, setClearingCache] = useState(false);
@@ -121,7 +126,9 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         sections: CmsData;
       };
       setAuthenticated(true);
-      setSections(json.sections || CMS_DEFAULTS);
+      const loaded = json.sections || CMS_DEFAULTS;
+      sectionsRef.current = loaded;
+      setSections(loaded);
       setDirtyKeys(new Set());
       fetch("/api/admin/inquiries?status=new", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
@@ -161,7 +168,9 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const updateKey = useCallback(
     <K extends CmsSectionKey>(key: K, next: CmsData[K]) => {
-      setSections((prev) => ({ ...prev, [key]: next }));
+      const updated = { ...sectionsRef.current, [key]: next };
+      sectionsRef.current = updated;
+      setSections(updated);
       setDirtyKeys((prev) => {
         const s = new Set(prev);
         s.add(key);
@@ -171,12 +180,37 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const updateMany = useCallback(
+    (updater: (prev: CmsData) => Partial<CmsData>) => {
+      const patch = updater(sectionsRef.current);
+      const keys = Object.keys(patch) as CmsSectionKey[];
+      if (keys.length === 0) return;
+      const updated = { ...sectionsRef.current, ...patch };
+      sectionsRef.current = updated;
+      setSections(updated);
+      setDirtyKeys((prev) => {
+        const s = new Set(prev);
+        keys.forEach((k) => s.add(k));
+        return s;
+      });
+    },
+    []
+  );
+
   const saveKeys = useCallback(
     async (keys: CmsSectionKey[]) => {
       if (keys.length === 0) return;
+      const effectiveKeys = [...keys];
+      if (
+        effectiveKeys.includes("projects") &&
+        dirtyKeys.has("home_selected_projects") &&
+        !effectiveKeys.includes("home_selected_projects")
+      ) {
+        effectiveKeys.push("home_selected_projects");
+      }
       setSaving(true);
       try {
-        for (const k of keys) {
+        for (const k of effectiveKeys) {
           const res = await fetch("/api/admin/content", {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -189,7 +223,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         }
         setDirtyKeys((prev) => {
           const s = new Set(prev);
-          keys.forEach((k) => s.delete(k));
+          effectiveKeys.forEach((k) => s.delete(k));
           return s;
         });
         broadcastCmsUpdate();
@@ -200,7 +234,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         setSaving(false);
       }
     },
-    [sections, notify]
+    [sections, dirtyKeys, notify]
   );
 
   const resetKeys = useCallback(
@@ -213,13 +247,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       ) {
         return;
       }
-      setSections((prev) => {
-        const next = { ...prev } as Record<string, unknown>;
-        for (const k of keys) {
-          next[k] = CMS_DEFAULTS[k];
-        }
-        return next as unknown as CmsData;
-      });
+      const next = { ...sectionsRef.current } as Record<string, unknown>;
+      for (const k of keys) {
+        next[k] = CMS_DEFAULTS[k];
+      }
+      sectionsRef.current = next as unknown as CmsData;
+      setSections(sectionsRef.current);
       setDirtyKeys((prev) => {
         const s = new Set(prev);
         keys.forEach((k) => s.add(k));
@@ -263,6 +296,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         login,
         logout,
         updateKey,
+        updateMany,
         saveKeys,
         resetKeys,
         clearCache,

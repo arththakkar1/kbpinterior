@@ -310,7 +310,7 @@ export function ProjectDetailClient({
           </button>
 
           <span className={styles.heroCrumb}>
-            {project.code} · {project.sectorLabel}
+            {project.sectorLabel}
           </span>
         </div>
 

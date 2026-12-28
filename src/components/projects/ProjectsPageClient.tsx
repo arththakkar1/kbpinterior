@@ -6,8 +6,6 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  BEFORE_AFTER_PAIRS,
-  PROJECTS_CATALOG,
   type ProjectRecord,
   type ProjectSectorId,
 } from "@/lib/site-data";
@@ -43,13 +41,8 @@ const HERO_METRICS = [
 
 function getUnifiedSpanClass(total: number, idx: number): string {
   const isLastOdd = total % 2 === 1 && idx === total - 1;
-  if (isLastOdd) return "md:col-span-3";
-  const pairIdx = Math.floor(idx / 2);
-  const isPairSecond = idx % 2 === 1;
-  if (pairIdx % 2 === 0) {
-    return isPairSecond ? "col-span-1" : "md:col-span-2";
-  }
-  return isPairSecond ? "md:col-span-2" : "col-span-1";
+  if (isLastOdd) return "md:col-span-2 aspect-[16/9]";
+  return "col-span-1 aspect-[16/9]";
 }
 
 export function ProjectsPageClient() {
@@ -98,11 +91,11 @@ export function ProjectsPageClient() {
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, "");
     if (!hash) return;
-    const match = PROJECTS_CATALOG.find((p) => p.slug === hash);
+    const match = projectsCatalog.find((p) => p.slug === hash);
     if (match) {
       router.replace(`/projects/${match.slug}`);
     }
-  }, [router]);
+  }, [router, projectsCatalog]);
 
   // GSAP Hero & ScrollTrigger reveals
   useEffect(() => {
@@ -508,7 +501,7 @@ export function ProjectsPageClient() {
         <div className={styles.layoutGridWrap}>
           <div key={sectorFilter} className={styles.layoutGridSurface}>
             <LayoutGrid
-              className="p-0 max-w-none h-auto auto-rows-[clamp(245px,33svh,350px)]"
+              className="p-0 max-w-none h-auto md:grid-cols-2"
               cards={filteredProjects.map((project, idx) => ({
                 id: idx + 1,
                 className: getUnifiedSpanClass(filteredProjects.length, idx),
@@ -516,7 +509,7 @@ export function ProjectsPageClient() {
                 overlay: (
                   <div className={styles.plateOverlay}>
                     <span className={styles.plateOverlayMeta}>
-                      {project.code} · {project.location}
+                      {project.location}
                     </span>
                     <div className={styles.plateOverlayRow}>
                       <span className={styles.plateOverlayTitle}>
@@ -531,7 +524,7 @@ export function ProjectsPageClient() {
                 content: (
                   <div>
                     <p className={styles.layoutGridKicker}>
-                      {project.code} · {project.sectorLabel} · {project.location}
+                      {project.sectorLabel} · {project.location}
                     </p>
                     <p className="font-bold md:text-4xl text-xl text-white">
                       {project.title}
