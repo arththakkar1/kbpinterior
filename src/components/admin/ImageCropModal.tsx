@@ -329,7 +329,7 @@ export function ImageCropModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
+      className="admin-crop-modal fixed inset-0 z-[185] flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`Crop ${label}`}
@@ -510,9 +510,9 @@ export function ImageCropModal({
             >
               {saving
                 ? progress > 0
-                  ? `Uploading Crop ${progress}%...`
-                  : "Applying Crop..."
-                : "Apply & Upload Crop"}
+                  ? `Saving Crop ${progress}%...`
+                  : "Saving to Database..."
+                : "Apply & Save Crop"}
             </button>
           </div>
         </div>

@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { ImageCropModal } from "./ImageCropModal";
+import { useAdmin } from "./AdminContext";
 
 export function SectionCard({
   title,
@@ -544,6 +545,7 @@ export function MediaUploadInput({
   type?: "image" | "audio";
   compact?: boolean;
 }) {
+  const { saveDirtyKeys } = useAdmin();
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
@@ -720,6 +722,10 @@ export function MediaUploadInput({
           onClose={() => setCropOpen(false)}
           onCropped={async (uploadedUrl) => {
             await enqueueUploadCommit(() => onChangeRef.current(uploadedUrl));
+            await saveDirtyKeys({
+              successMsg: "Cropped image saved to database & cache refreshed",
+              throwOnError: true,
+            });
           }}
         />
       ) : null}

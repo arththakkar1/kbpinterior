@@ -821,18 +821,22 @@ export function ProjectsCatalogEditor({
                 label="Cover Image"
                 value={proj.coverImage}
                 onChange={(v) => {
+                  const updated: ProjectRecord = { ...proj, coverImage: v };
                   const next = [...catalog];
-                  next[idx] = { ...proj, coverImage: v };
+                  next[idx] = updated;
                   onChangeCatalog(next);
+                  onRenameProject?.(proj.slug, updated);
                 }}
               />
               <Field
                 label="Cover Alt Text"
                 value={proj.coverAlt}
                 onChange={(v) => {
+                  const updated: ProjectRecord = { ...proj, coverAlt: v };
                   const next = [...catalog];
-                  next[idx] = { ...proj, coverAlt: v };
+                  next[idx] = updated;
                   onChangeCatalog(next);
+                  onRenameProject?.(proj.slug, updated);
                 }}
               />
 

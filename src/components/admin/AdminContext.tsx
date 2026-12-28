@@ -55,7 +55,8 @@ interface AdminContextValue {
   updateMany: (
     updater: (prev: CmsData) => Partial<CmsData>
   ) => void;
-  saveKeys: (keys: CmsSectionKey[]) => Promise<void>;
+  saveKeys: (keys: CmsSectionKey[], opts?: { successMsg?: string; throwOnError?: boolean }) => Promise<void>;
+  saveDirtyKeys: (opts?: { successMsg?: string; throwOnError?: boolean }) => Promise<void>;
   resetKeys: (keys: CmsSectionKey[]) => void;
   clearCache: () => Promise<void>;
   notify: (msg: string, error?: boolean) => void;
@@ -76,6 +77,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [sections, setSections] = useState<CmsData>(CMS_DEFAULTS);
   const sectionsRef = useRef<CmsData>(CMS_DEFAULTS);
   const [dirtyKeys, setDirtyKeys] = useState<Set<CmsSectionKey>>(new Set());
+  const dirtyKeysRef = useRef<Set<CmsSectionKey>>(new Set());
   const [saving, setSaving] = useState(false);
   const [clearingCache, setClearingCache] = useState(false);
   const [toast, setToast] = useState<{ msg: string; error?: boolean } | null>(
@@ -129,6 +131,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       const loaded = json.sections || CMS_DEFAULTS;
       sectionsRef.current = loaded;
       setSections(loaded);
+      dirtyKeysRef.current = new Set();
       setDirtyKeys(new Set());
       fetch("/api/admin/inquiries?status=new", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
@@ -162,6 +165,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     await fetch("/api/admin/logout", { method: "POST" });
     setAuthenticated(false);
+    dirtyKeysRef.current = new Set();
     setDirtyKeys(new Set());
     setNewInquiriesCount(0);
   }, []);
@@ -171,11 +175,10 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       const updated = { ...sectionsRef.current, [key]: next };
       sectionsRef.current = updated;
       setSections(updated);
-      setDirtyKeys((prev) => {
-        const s = new Set(prev);
-        s.add(key);
-        return s;
-      });
+      const nextDirty = new Set(dirtyKeysRef.current);
+      nextDirty.add(key);
+      dirtyKeysRef.current = nextDirty;
+      setDirtyKeys(nextDirty);
     },
     []
   );
@@ -188,22 +191,24 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       const updated = { ...sectionsRef.current, ...patch };
       sectionsRef.current = updated;
       setSections(updated);
-      setDirtyKeys((prev) => {
-        const s = new Set(prev);
-        keys.forEach((k) => s.add(k));
-        return s;
-      });
+      const nextDirty = new Set(dirtyKeysRef.current);
+      keys.forEach((k) => nextDirty.add(k));
+      dirtyKeysRef.current = nextDirty;
+      setDirtyKeys(nextDirty);
     },
     []
   );
 
   const saveKeys = useCallback(
-    async (keys: CmsSectionKey[]) => {
+    async (
+      keys: CmsSectionKey[],
+      opts?: { successMsg?: string; throwOnError?: boolean }
+    ) => {
       if (keys.length === 0) return;
-      const effectiveKeys = [...keys];
+      const effectiveKeys = [...new Set(keys)];
       if (
         effectiveKeys.includes("projects") &&
-        dirtyKeys.has("home_selected_projects") &&
+        dirtyKeysRef.current.has("home_selected_projects") &&
         !effectiveKeys.includes("home_selected_projects")
       ) {
         effectiveKeys.push("home_selected_projects");
@@ -214,27 +219,37 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           const res = await fetch("/api/admin/content", {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ key: k, data: sections[k] }),
+            body: JSON.stringify({ key: k, data: sectionsRef.current[k] }),
           });
           if (!res.ok) {
             const j = (await res.json()) as { error?: string };
             throw new Error(j.error || `Failed to save ${k}`);
           }
         }
-        setDirtyKeys((prev) => {
-          const s = new Set(prev);
-          effectiveKeys.forEach((k) => s.delete(k));
-          return s;
-        });
+        const nextDirty = new Set(dirtyKeysRef.current);
+        effectiveKeys.forEach((k) => nextDirty.delete(k));
+        dirtyKeysRef.current = nextDirty;
+        setDirtyKeys(nextDirty);
         broadcastCmsUpdate();
-        notify("Changes saved & cache refreshed everywhere");
+        notify(opts?.successMsg || "Changes saved & cache refreshed everywhere");
       } catch (err) {
-        notify(err instanceof Error ? err.message : "Save failed", true);
+        const msg = err instanceof Error ? err.message : "Save failed";
+        notify(msg, true);
+        if (opts?.throwOnError) throw err;
       } finally {
         setSaving(false);
       }
     },
-    [sections, dirtyKeys, notify]
+    [notify]
+  );
+
+  const saveDirtyKeys = useCallback(
+    async (opts?: { successMsg?: string; throwOnError?: boolean }) => {
+      const keys = Array.from(dirtyKeysRef.current);
+      if (keys.length === 0) return;
+      await saveKeys(keys, opts);
+    },
+    [saveKeys]
   );
 
   const resetKeys = useCallback(
@@ -253,11 +268,10 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       }
       sectionsRef.current = next as unknown as CmsData;
       setSections(sectionsRef.current);
-      setDirtyKeys((prev) => {
-        const s = new Set(prev);
-        keys.forEach((k) => s.add(k));
-        return s;
-      });
+      const nextDirty = new Set(dirtyKeysRef.current);
+      keys.forEach((k) => nextDirty.add(k));
+      dirtyKeysRef.current = nextDirty;
+      setDirtyKeys(nextDirty);
       notify("Defaults loaded — click Save Changes to publish & refresh cache");
     },
     [notify]
@@ -298,6 +312,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         updateKey,
         updateMany,
         saveKeys,
+        saveDirtyKeys,
         resetKeys,
         clearCache,
         notify,

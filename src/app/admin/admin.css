@@ -134,3 +134,33 @@ body:has(.admin-root[data-admin-theme="light"]) .cur[data-mode="view"] .cur-labe
 .admin-root[data-admin-theme="light"] textarea::placeholder {
   color: #a1a1aa;
 }
+
+/* Restore crisp native arrow, move, and resize cursors over the Crop Modal */
+html.has-cur body:has(.admin-crop-modal) .cur,
+html.has-cur body:has(.admin-crop-modal) .tap-ring {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+html.has-cur .admin-crop-modal,
+html.has-cur .admin-crop-modal * {
+  cursor: default !important;
+}
+html.has-cur .admin-crop-modal button,
+html.has-cur .admin-crop-modal select,
+html.has-cur .admin-crop-modal label {
+  cursor: pointer !important;
+}
+html.has-cur .admin-crop-modal button:disabled,
+html.has-cur .admin-crop-modal select:disabled {
+  cursor: not-allowed !important;
+}
+html.has-cur .admin-crop-modal .cursor-move {
+  cursor: move !important;
+}
+html.has-cur .admin-crop-modal .cursor-nwse-resize {
+  cursor: nwse-resize !important;
+}
+html.has-cur .admin-crop-modal .cursor-nesw-resize {
+  cursor: nesw-resize !important;
+}
