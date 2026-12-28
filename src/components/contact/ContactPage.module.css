@@ -100,6 +100,30 @@
   border-bottom-color: var(--ice);
 }
 
+.metaMapLink {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ice);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(245, 242, 236, 0.25);
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 4px;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.metaMapLink:hover {
+  border-bottom-color: var(--ice);
+  color: #ffffff;
+}
+
+.metaMapIcon {
+  flex-shrink: 0;
+  margin-top: 4px;
+  opacity: 0.78;
+}
+
 /* Form Card */
 .formPanel {
   background: var(--obsidian-soft);

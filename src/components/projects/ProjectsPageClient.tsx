@@ -29,9 +29,9 @@ const SECTOR_TABS: { id: "all" | ProjectSectorId; label: string }[] = [
 ];
 
 const WIPER_LABELS = [
-  "Hall · Marble & Plaster",
-  "Salon · Timber & Drapery",
-  "Suite · Bespoke Millwork",
+  "Living · Glass & Stone",
+  "Office · Timber & Marble",
+  "Showroom · Ceiling & Display",
 ];
 
 const HERO_METRICS = [

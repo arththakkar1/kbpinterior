@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type DragEvent } from "react";
 import { Check, Copy, RefreshCw, Upload } from "lucide-react";
 import type { FooterContactCmsData, SongCmsData } from "@/lib/cms-defaults";
 import { uploadMediaFile } from "@/lib/upload-media";
@@ -8,6 +8,7 @@ import { useAdmin } from "../AdminContext";
 import {
   ConfirmDeleteButton,
   Field,
+  LocationsListEditor,
   MediaUploadInput,
   SectionCard,
   TextArea,
@@ -129,15 +130,29 @@ export function FooterContactEditor({
           onChange={(v) => onChange({ ...data, studioName: v })}
         />
         <TextArea
-          label="Office Address"
+          label="Office Address (Fallback)"
           value={data.address || ""}
           onChange={(v) => onChange({ ...data, address: v })}
         />
         <Field
-          label="Manufacturing Units Line"
+          label="Office Google Maps URL (Fallback)"
+          type="url"
+          placeholder="https://maps.google.com/..."
+          value={data.addressMapUrl || ""}
+          onChange={(v) => onChange({ ...data, addressMapUrl: v })}
+        />
+        <Field
+          label="Manufacturing Units Line (Fallback)"
           value={data.workshopsLine || ""}
           onChange={(v) => onChange({ ...data, workshopsLine: v })}
         />
+        <div className="border-t border-zinc-800/80 pt-4">
+          <LocationsListEditor
+            title="Footer Locations & Map Links"
+            items={data.locations || []}
+            onChange={(locations) => onChange({ ...data, locations })}
+          />
+        </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Phone Number"
@@ -158,26 +173,66 @@ export function FooterContactEditor({
         />
       </SectionCard>
 
-      <SectionCard title="Social & Copyright">
+      <SectionCard
+        title="Social Media Icons & Copyright"
+        description="Leave any URL blank to hide its icon in the footer."
+      >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Instagram URL"
             type="url"
+            placeholder="https://www.instagram.com/..."
             value={data.instagramUrl || ""}
             onChange={(v) => onChange({ ...data, instagramUrl: v })}
           />
           <Field
             label="LinkedIn URL"
             type="url"
+            placeholder="https://www.linkedin.com/..."
             value={data.linkedinUrl || ""}
             onChange={(v) => onChange({ ...data, linkedinUrl: v })}
           />
+          <Field
+            label="Facebook URL"
+            type="url"
+            placeholder="https://www.facebook.com/..."
+            value={data.facebookUrl || ""}
+            onChange={(v) => onChange({ ...data, facebookUrl: v })}
+          />
+          <Field
+            label="YouTube URL"
+            type="url"
+            placeholder="https://www.youtube.com/..."
+            value={data.youtubeUrl || ""}
+            onChange={(v) => onChange({ ...data, youtubeUrl: v })}
+          />
+          <Field
+            label="X (Twitter) URL"
+            type="url"
+            placeholder="https://x.com/..."
+            value={data.xUrl || ""}
+            onChange={(v) => onChange({ ...data, xUrl: v })}
+          />
+          <Field
+            label="Pinterest URL"
+            type="url"
+            placeholder="https://www.pinterest.com/..."
+            value={data.pinterestUrl || ""}
+            onChange={(v) => onChange({ ...data, pinterestUrl: v })}
+          />
+          <Field
+            label="WhatsApp URL"
+            type="url"
+            placeholder="https://wa.me/919898087682"
+            value={data.whatsappUrl || ""}
+            onChange={(v) => onChange({ ...data, whatsappUrl: v })}
+          />
+          <Field
+            label="Copyright Text"
+            value={data.copyright || ""}
+            onChange={(v) => onChange({ ...data, copyright: v })}
+          />
         </div>
-        <Field
-          label="Copyright Text"
-          value={data.copyright || ""}
-          onChange={(v) => onChange({ ...data, copyright: v })}
-        />
       </SectionCard>
     </div>
   );
@@ -201,6 +256,8 @@ export function MediaLibraryEditor({
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadLabel, setUploadLabel] = useState("");
+  const [dragging, setDragging] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
 
   const loadFiles = async () => {
@@ -222,22 +279,67 @@ export function MediaLibraryEditor({
     void loadFiles();
   }, [authenticated]);
 
-  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const uploadFiles = async (fileList: File[]) => {
+    const images = fileList.filter((f) => f.type.startsWith("image/"));
+    if (images.length === 0) {
+      onNotify("Please select or drop image files (JPG, PNG, WEBP, GIF, SVG)", true);
+      return;
+    }
     setUploading(true);
     setUploadProgress(0);
+    let uploadedCount = 0;
     try {
-      await uploadMediaFile(file, "image", setUploadProgress);
-      onNotify("Image uploaded to PocketBase storage");
+      for (let i = 0; i < images.length; i++) {
+        const file = images[i];
+        setUploadLabel(
+          images.length > 1 ? `${i + 1}/${images.length}` : ""
+        );
+        await uploadMediaFile(file, "image", setUploadProgress);
+        uploadedCount++;
+      }
+      onNotify(
+        uploadedCount > 1
+          ? `Uploaded ${uploadedCount} images to PocketBase storage`
+          : "Image uploaded to PocketBase storage"
+      );
       await loadFiles();
     } catch (err) {
       onNotify(err instanceof Error ? err.message : "Upload failed", true);
+      if (uploadedCount > 0) await loadFiles();
     } finally {
       setUploading(false);
       setUploadProgress(0);
-      e.target.value = "";
+      setUploadLabel("");
     }
+  };
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const picked = e.target.files ? Array.from(e.target.files) : [];
+    e.target.value = "";
+    if (picked.length > 0) await uploadFiles(picked);
+  };
+
+  const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!uploading) setDragging(true);
+  };
+
+  const handleDragLeave = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setDragging(false);
+    }
+  };
+
+  const handleDrop = async (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragging(false);
+    if (uploading) return;
+    const dropped = e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+    if (dropped.length > 0) await uploadFiles(dropped);
   };
 
   const handleDelete = async (file: MediaFile) => {
@@ -280,11 +382,12 @@ export function MediaLibraryEditor({
             <Upload className="h-3.5 w-3.5" />
             {uploading
               ? uploadProgress > 0
-                ? `Uploading ${uploadProgress}%...`
+                ? `Uploading ${uploadLabel ? `${uploadLabel} ` : ""}(${uploadProgress}%)...`
                 : "Uploading..."
-              : "Upload Image"}
+              : "Upload Images"}
             <input
               type="file"
+              multiple
               accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
               onChange={handleUpload}
               disabled={uploading}
@@ -294,6 +397,29 @@ export function MediaLibraryEditor({
         </div>
       }
     >
+      <div
+        onDragEnter={handleDragOver}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={(e) => void handleDrop(e)}
+        className={`flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-7 text-center transition ${
+          dragging
+            ? "border-zinc-300 bg-zinc-800/60"
+            : "border-zinc-700/80 bg-zinc-950/40"
+        }`}
+      >
+        <Upload className="h-5 w-5 text-zinc-400" />
+        <p className="mt-2 text-xs font-medium text-zinc-200">
+          {uploading
+            ? `Uploading ${uploadLabel ? `${uploadLabel} ` : ""}${uploadProgress > 0 ? `(${uploadProgress}%)` : ""}...`
+            : dragging
+              ? "Drop photos here to upload"
+              : "Drag & drop one or more photos here"}
+        </p>
+        <p className="mt-1 text-[11px] text-zinc-500">
+          Supports JPG, PNG, WEBP, GIF, and SVG — uploads directly to PocketBase
+        </p>
+      </div>
       {loading ? (
         <p className="py-10 text-center text-xs text-zinc-400">
           Loading uploaded media...

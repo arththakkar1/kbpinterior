@@ -183,18 +183,32 @@ export interface HomeClientsCmsData {
   logos: ClientLogoItem[];
 }
 
+export interface LocationLinkItem {
+  id: string;
+  label: string;
+  address: string;
+  mapUrl: string;
+}
+
 export interface FooterContactCmsData {
   brandKicker: string;
   tagline: string;
   ctaLabel: string;
   studioName: string;
   address: string;
+  addressMapUrl?: string;
   workshopsLine: string;
+  locations?: LocationLinkItem[];
   phone: string;
   email: string;
   hours: string;
   instagramUrl: string;
   linkedinUrl: string;
+  facebookUrl?: string;
+  youtubeUrl?: string;
+  xUrl?: string;
+  pinterestUrl?: string;
+  whatsappUrl?: string;
   copyright: string;
 }
 
@@ -339,6 +353,8 @@ export interface ContactPageCmsData {
   lead: string;
   officeLabel: string;
   address: string;
+  addressMapUrl?: string;
+  locations?: LocationLinkItem[];
   emailLabel: string;
   email: string;
   phoneLabel: string;
@@ -569,14 +585,45 @@ export const CMS_DEFAULTS: CmsData = {
     ctaLabel: "Request a Project Review",
     studioName: "KBP Interior Projects — Head Office",
     address:
-      "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
+      "GF-24, The Orchid Shopping Mall, Nr. Thaltej Metro Station, Ahmedabad-380054",
+    addressMapUrl:
+      "https://www.google.com/maps/search/?api=1&query=The%20Orchid%20Shopping%20Mall%2C%20Thaltej%20Metro%20Station%2C%20Ahmedabad%20380054",
     workshopsLine:
       "Manufacturing Units: Shilaj Flagship Workshop & Gota Meldi Estate",
-    phone: "+91 98980 87683",
+    locations: [
+      {
+        id: "head-office",
+        label: "Head Office",
+        address:
+          "GF-24, The Orchid Shopping Mall, Nr. Thaltej Metro Station, Ahmedabad-380054",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=The%20Orchid%20Shopping%20Mall%2C%20Thaltej%20Metro%20Station%2C%20Ahmedabad%20380054",
+      },
+      {
+        id: "shilaj-workshop",
+        label: "Shilaj Flagship Workshop",
+        address: "Shilaj, Ahmedabad, Gujarat",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=Shilaj%2C%20Ahmedabad%2C%20Gujarat",
+      },
+      {
+        id: "gota-unit",
+        label: "Gota Meldi Estate Unit",
+        address: "Gota Meldi Estate, Ahmedabad, Gujarat",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=Gota%20Meldi%20Estate%2C%20Ahmedabad%2C%20Gujarat",
+      },
+    ],
+    phone: "+91 98980 87682",
     email: "kbpinteriorprojects@gmail.com",
-    hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
+    hours: "Monday — Saturday · 10:00 AM to 9:00 PM IST",
     instagramUrl: "https://www.instagram.com/kbpinteriorprojects/",
     linkedinUrl: "https://www.linkedin.com/",
+    facebookUrl: "",
+    youtubeUrl: "",
+    xUrl: "",
+    pinterestUrl: "",
+    whatsappUrl: "https://wa.me/919898087682",
     copyright: "© 2026 KBP Interior Projects",
   },
   about_page: {
@@ -848,9 +895,9 @@ export const CMS_DEFAULTS: CmsData = {
       copy: "Scroll through KBP site studies — tracing bare masonry, concealed MEP infrastructure, and bespoke workshop joinery as they resolve into completed interiors.",
       ctaLabel: "Request a Project Review ↗",
       wiperLabels: [
-        "Hall · Marble & Plaster",
-        "Salon · Timber & Drapery",
-        "Suite · Bespoke Joinery",
+        "Living · Glass & Stone",
+        "Office · Timber & Marble",
+        "Showroom · Ceiling & Display",
       ],
     },
     closingBand: {
@@ -864,12 +911,38 @@ export const CMS_DEFAULTS: CmsData = {
     lead: "Share your project brief and sector below. A senior director from our project team will respond directly.",
     officeLabel: "Office",
     address:
-      "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
+      "GF-24, The Orchid Shopping Mall, Nr. Thaltej Metro Station, Ahmedabad-380054",
+    addressMapUrl:
+      "https://www.google.com/maps/search/?api=1&query=The%20Orchid%20Shopping%20Mall%2C%20Thaltej%20Metro%20Station%2C%20Ahmedabad%20380054",
+    locations: [
+      {
+        id: "head-office",
+        label: "Head Office",
+        address:
+          "GF-24, The Orchid Shopping Mall, Nr. Thaltej Metro Station, Ahmedabad-380054",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=The%20Orchid%20Shopping%20Mall%2C%20Thaltej%20Metro%20Station%2C%20Ahmedabad%20380054",
+      },
+      {
+        id: "shilaj-workshop",
+        label: "Shilaj Flagship Workshop",
+        address: "Shilaj, Ahmedabad, Gujarat",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=Shilaj%2C%20Ahmedabad%2C%20Gujarat",
+      },
+      {
+        id: "gota-unit",
+        label: "Gota Meldi Estate Unit",
+        address: "Gota Meldi Estate, Ahmedabad, Gujarat",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=Gota%20Meldi%20Estate%2C%20Ahmedabad%2C%20Gujarat",
+      },
+    ],
     emailLabel: "Email",
     email: "kbpinteriorprojects@gmail.com",
     phoneLabel: "Phone",
-    phone: "+91 98980 87683",
-    hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
+    phone: "+91 98980 87682",
+    hours: "Monday — Saturday · 10:00 AM to 9:00 PM IST",
   },
   modular_kitchen_page: {
     hero: KITCHEN_HERO,

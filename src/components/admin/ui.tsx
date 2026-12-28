@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
 import { uploadMediaFile } from "@/lib/upload-media";
+import type { LocationLinkItem } from "@/lib/cms-defaults";
 import {
   ArrowDown,
   ArrowUp,
@@ -426,6 +427,90 @@ export function StringListEditor({
   );
 }
 
+export function LocationsListEditor({
+  title = "Locations & Google Maps Links",
+  items,
+  onChange,
+}: {
+  title?: string;
+  items: LocationLinkItem[];
+  onChange: (next: LocationLinkItem[]) => void;
+}) {
+  const addLocation = () => {
+    onChange([
+      ...items,
+      {
+        id: `loc-${Date.now()}`,
+        label: "New Location",
+        address: "",
+        mapUrl: "",
+      },
+    ]);
+  };
+
+  const updateAt = (idx: number, patch: Partial<LocationLinkItem>) => {
+    const next = [...items];
+    next[idx] = { ...next[idx], ...patch };
+    onChange(next);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+          {title} ({items.length})
+        </label>
+        <AddButton label="Add Location" variant="secondary" onClick={addLocation} />
+      </div>
+      {items.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-zinc-800 px-3 py-3 text-xs italic text-zinc-500">
+          No locations added yet. Click Add Location to add an office, workshop, or showroom link.
+        </p>
+      ) : (
+        <div className="space-y-2.5">
+          {items.map((loc, idx) => (
+            <CollapsibleItem
+              key={loc.id || idx}
+              badge={`0${idx + 1}`}
+              title={loc.label || "Untitled Location"}
+              subtitle={loc.address || loc.mapUrl || "Click to edit address & map link"}
+              onMoveUp={idx > 0 ? () => onChange(moveItem(items, idx, idx - 1)) : undefined}
+              onMoveDown={
+                idx < items.length - 1
+                  ? () => onChange(moveItem(items, idx, idx + 1))
+                  : undefined
+              }
+              onDelete={() => onChange(items.filter((_, i) => i !== idx))}
+            >
+              <Field
+                label="Location Label"
+                placeholder="e.g. Head Office, Shilaj Workshop"
+                value={loc.label}
+                onChange={(v) => updateAt(idx, { label: v })}
+              />
+              <TextArea
+                label="Address"
+                rows={2}
+                placeholder="Full street address"
+                value={loc.address}
+                onChange={(v) => updateAt(idx, { address: v })}
+              />
+              <Field
+                label="Google Maps / Location URL"
+                type="url"
+                placeholder="https://maps.google.com/..."
+                hint="Leave blank to auto-generate a Google Maps search link from the address."
+                value={loc.mapUrl}
+                onChange={(v) => updateAt(idx, { mapUrl: v })}
+              />
+            </CollapsibleItem>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function MediaUploadInput({
   label,
   value,
@@ -444,10 +529,21 @@ export function MediaUploadInput({
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
+  const [dragging, setDragging] = useState(false);
 
-  const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const uploadSingleFile = async (file: File) => {
+    const isValid =
+      type === "audio"
+        ? file.type.startsWith("audio/")
+        : file.type.startsWith("image/");
+    if (!isValid) {
+      setError(
+        type === "audio"
+          ? "Please drop an audio file (MP3, WAV, OGG, M4A)."
+          : "Please drop an image file (JPG, PNG, WEBP, GIF, SVG)."
+      );
+      return;
+    }
 
     setUploading(true);
     setProgress(0);
@@ -461,15 +557,62 @@ export function MediaUploadInput({
     } finally {
       setUploading(false);
       setProgress(0);
-      e.target.value = "";
     }
   };
 
+  const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    await uploadSingleFile(file);
+    e.target.value = "";
+  };
+
+  const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!uploading) setDragging(true);
+  };
+
+  const handleDragLeave = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setDragging(false);
+    }
+  };
+
+  const handleDrop = async (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragging(false);
+    if (uploading) return;
+    const file = e.dataTransfer.files?.[0];
+    if (!file) return;
+    await uploadSingleFile(file);
+  };
+
   return (
-    <div className="space-y-2">
-      <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-        {label}
-      </label>
+    <div
+      className={`space-y-2 rounded-xl border border-dashed p-3 transition ${
+        dragging
+          ? "border-zinc-300 bg-zinc-800/60"
+          : "border-zinc-800/90 bg-zinc-950/30"
+      }`}
+      onDragEnter={handleDragOver}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={(e) => void handleDrop(e)}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+          {label}
+        </label>
+        <span className="font-mono text-[10px] text-zinc-500">
+          {dragging
+            ? `Drop ${type} to upload`
+            : `Drag & drop ${type} here or click upload`}
+        </span>
+      </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <input
           type="text"

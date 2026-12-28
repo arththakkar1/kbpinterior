@@ -38,6 +38,7 @@ yarn-error.log*
 *.zip
 /MODULAR KITCHENS/
 /projects-photos/
+/before-after-photos/
 
 # typescript
 *.tsbuildinfo

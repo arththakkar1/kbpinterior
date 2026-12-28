@@ -11,6 +11,7 @@ import {
   CollapsibleItem,
   EmptyState,
   Field,
+  LocationsListEditor,
   MediaUploadInput,
   moveItem,
   SectionCard,
@@ -1577,11 +1578,25 @@ export function ContactPageEditor({
         onChange={(v) => onChange({ ...data, officeLabel: v })}
       />
       <TextArea
-        label="Office Address"
+        label="Office Address (Fallback)"
         rows={2}
         value={data.address}
         onChange={(v) => onChange({ ...data, address: v })}
       />
+      <Field
+        label="Office Google Maps URL (Fallback)"
+        type="url"
+        placeholder="https://maps.google.com/..."
+        value={data.addressMapUrl || ""}
+        onChange={(v) => onChange({ ...data, addressMapUrl: v })}
+      />
+      <div className="border-t border-zinc-800/80 pt-4">
+        <LocationsListEditor
+          title="Contact Page Locations & Map Links"
+          items={data.locations || []}
+          onChange={(locations) => onChange({ ...data, locations })}
+        />
+      </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field
           label="Email Label"

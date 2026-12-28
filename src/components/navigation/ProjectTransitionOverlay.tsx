@@ -37,12 +37,24 @@ interface ProjectTransitionOverlayProps {
   onFinishTransition: (id: number) => void;
 }
 
-export function ProjectTransitionOverlay({
+export function ProjectTransitionOverlay(props: ProjectTransitionOverlayProps) {
+  if (!props.transition) return null;
+  return (
+    <ProjectTransitionOverlayInner
+      {...props}
+      transition={props.transition}
+    />
+  );
+}
+
+function ProjectTransitionOverlayInner({
   transition,
   onStartNavigate,
   onExpandReady,
   onFinishTransition,
-}: ProjectTransitionOverlayProps) {
+}: Omit<ProjectTransitionOverlayProps, "transition"> & {
+  transition: ActiveProjectTransition;
+}) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -225,11 +237,9 @@ export function ProjectTransitionOverlay({
     },
     {
       scope: rootRef,
-      dependencies: [transition?.id, transition?.phase],
+      dependencies: [transition.id, transition.phase],
     }
   );
-
-  if (!transition) return null;
 
   return (
     <div

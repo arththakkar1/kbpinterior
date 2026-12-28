@@ -52,6 +52,7 @@ export function ProjectDetailClient({
   const heroImgRef = useRef<HTMLImageElement | null>(null);
   const heroWrapRef = useRef<HTMLDivElement | null>(null);
   const bentoGridRef = useRef<HTMLDivElement | null>(null);
+  const scopeBandRef = useRef<HTMLElement | null>(null);
   const lightboxRef = useRef<HTMLDivElement | null>(null);
   const lightboxImgRef = useRef<HTMLImageElement | null>(null);
   const hasPlayedIntroRef = useRef<string | null>(null);
@@ -158,35 +159,39 @@ export function ProjectDetailClient({
             );
           }
 
-          gsap.from("[data-bento-card]", {
-            y: 38,
-            scale: 0.96,
-            autoAlpha: 0,
-            clipPath: "inset(8% 0% 0% 0%)",
-            duration: 0.85,
-            stagger: { amount: 0.42, from: "start" },
-            ease: "power3.out",
-            clearProps: "transform,clipPath,opacity,visibility",
-            scrollTrigger: {
-              trigger: bentoGridRef.current,
-              start: "top 86%",
-              once: true,
-            },
-          });
+          if (bentoGridRef.current) {
+            gsap.from("[data-bento-card]", {
+              y: 38,
+              scale: 0.96,
+              autoAlpha: 0,
+              clipPath: "inset(8% 0% 0% 0%)",
+              duration: 0.85,
+              stagger: { amount: 0.42, from: "start" },
+              ease: "power3.out",
+              clearProps: "transform,clipPath,opacity,visibility",
+              scrollTrigger: {
+                trigger: bentoGridRef.current,
+                start: "top 86%",
+                once: true,
+              },
+            });
+          }
 
-          gsap.from("[data-scope-reveal]", {
-            y: 22,
-            autoAlpha: 0,
-            duration: 0.7,
-            stagger: 0.06,
-            ease: "power3.out",
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: "[data-scope-band]",
-              start: "top 84%",
-              once: true,
-            },
-          });
+          if (scopeBandRef.current) {
+            gsap.from("[data-scope-reveal]", {
+              y: 22,
+              autoAlpha: 0,
+              duration: 0.7,
+              stagger: 0.06,
+              ease: "power3.out",
+              clearProps: "transform,opacity,visibility",
+              scrollTrigger: {
+                trigger: scopeBandRef.current,
+                start: "top 84%",
+                once: true,
+              },
+            });
+          }
 
           (document.fonts?.ready ?? Promise.resolve()).then(() => {
             ScrollTrigger.refresh();
@@ -383,6 +388,7 @@ export function ProjectDetailClient({
 
       {/* 3. EXECUTION BRIEF & TURNKEY DELIVERABLES */}
       <section
+        ref={scopeBandRef}
         className={styles.scopeSection}
         data-theme="night"
         data-studio="design"

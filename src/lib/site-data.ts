@@ -269,16 +269,16 @@ export const DEPARTMENTS: DepartmentData[] = [
     ],
     gallery: [
       {
-        src: "/images/before-after/hall-before.webp",
-        alt: "Bare structural hall on site with newly laid marble flooring.",
-        width: 960,
-        height: 1280,
+        src: "/images/before-after/living-before.webp",
+        alt: "Bare structural living room shell with grey cement plaster and exposed ceiling conduits.",
+        width: 1080,
+        height: 1440,
       },
       {
-        src: "/images/before-after/salon-before.webp",
-        alt: "Interior room in civil plaster stage with framed window openings and stone floor.",
-        width: 960,
-        height: 1280,
+        src: "/images/before-after/office-before.webp",
+        alt: "Unfinished commercial cabin shell with bare concrete column, perforated facade screen, and raw floor screed.",
+        width: 1080,
+        height: 1440,
       },
       {
         src: "/images/projects/torrent-campus-facade.webp",
@@ -373,10 +373,10 @@ export const DEPARTMENTS: DepartmentData[] = [
         height: 756,
       },
       {
-        src: "/images/before-after/suite-after.webp",
-        alt: "Finished bedroom millwork with timber wall paneling and lit bedside niche.",
+        src: "/images/before-after/office-after.webp",
+        alt: "Finished executive office with timber-veneer ceiling, sculpted pendant light, marble floor, and custom desk.",
         width: 1080,
-        height: 1920,
+        height: 1440,
       },
     ],
   },
@@ -412,10 +412,10 @@ export const DEPARTMENTS: DepartmentData[] = [
         height: 756,
       },
       {
-        src: "/images/before-after/hall-after.webp",
-        alt: "Deep rich pigment wall finish framing a sculptural lighting focal point.",
+        src: "/images/before-after/showroom-after.webp",
+        alt: "Finished showroom with curved gypsum ceiling, open-grid baffles, backlit display pods, and timber flooring.",
         width: 1080,
-        height: 1920,
+        height: 1440,
       },
       {
         src: "/images/departments/finishes-brass-detail.webp",
@@ -587,25 +587,30 @@ export const REALTY_WORLDS: RealtyWorld[] = [
 export const BEFORE_AFTER_PAIRS: BeforeAfterPair[] = [
   {
     id: "ba1",
-    beforeSrc: "/images/before-after/hall-before.webp",
-    beforeAlt: "A hall on site: bare walls, the marble floor just laid.",
-    afterSrc: "/images/before-after/hall-after.webp",
+    beforeSrc: "/images/before-after/living-before.webp",
+    beforeAlt:
+      "70-2 Residence bare shell: unfinished grey plaster walls, exposed ceiling conduits, raw doorway opening, and dusty concrete screed.",
+    afterSrc: "/images/before-after/living-after.webp",
     afterAlt:
-      "The same kind of hall handed over: a deep blue wall, a lit sculpture, the door.",
+      "70-2 Residence handed over: fluted glass sliding door, tufted sectional sofa, patterned red rug, recessed spotlights, and finished ceiling.",
   },
   {
     id: "ba2",
-    beforeSrc: "/images/before-after/salon-before.webp",
-    beforeAlt: "A room on site: plaster, a window, marble underfoot.",
-    afterSrc: "/images/before-after/salon-after.webp",
-    afterAlt: "A living room handed over: glass to the garden, sofas on a rug.",
+    beforeSrc: "/images/before-after/office-before.webp",
+    beforeAlt:
+      "Zaveri Corporate House bare shell: raw concrete column, perforated screen window, exposed RCC ceiling with HVAC stubs, and unfinished blockwork.",
+    afterSrc: "/images/before-after/office-after.webp",
+    afterAlt:
+      "Zaveri Corporate House handed over: timber-veneer ceiling, sculptural globe pendant, marble flooring, custom executive desk, and lounge seating.",
   },
   {
     id: "ba3",
-    beforeSrc: "/images/before-after/suite-before.webp",
-    beforeAlt: "An empty room on site, the window framed in raw plaster.",
-    afterSrc: "/images/before-after/suite-after.webp",
-    afterAlt: "A bedroom handed over: timber, a lit niche, a rug.",
+    beforeSrc: "/images/before-after/showroom-before.webp",
+    beforeAlt:
+      "Xylus Showroom bare shell: open raw concrete corridor with sprinkler lines, exposed conduits, plastered side walls, and cement screed floor.",
+    afterSrc: "/images/before-after/showroom-after.webp",
+    afterAlt:
+      "Xylus Showroom handed over: curved drop ceiling with black open-grid baffles, backlit display booths, ergonomic seating, and timber-plank flooring.",
   },
 ];
 

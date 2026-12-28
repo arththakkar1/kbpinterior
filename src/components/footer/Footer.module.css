@@ -167,6 +167,77 @@
   gap: 14px;
 }
 
+.locationList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.locationLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: rgba(245, 242, 236, 0.78);
+  transition: color 0.25s;
+}
+
+.locationLink:hover {
+  color: #ffffff;
+}
+
+.locationLabelRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f5f2ec;
+}
+
+.locationAddr {
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: rgba(245, 242, 236, 0.7);
+  transition: color 0.25s;
+}
+
+.locationLink:hover .locationAddr {
+  color: rgba(245, 242, 236, 0.96);
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 242, 236, 0.45);
+  text-underline-offset: 3px;
+}
+
+.socialRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 236, 0.22);
+  color: rgba(245, 242, 236, 0.82);
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s,
+    transform 0.25s;
+}
+
+.socialBtn:hover {
+  border-color: #f5f2ec;
+  background: rgba(245, 242, 236, 0.1);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
 .studioLine {
   font-size: 0.9rem;
   line-height: 1.55;

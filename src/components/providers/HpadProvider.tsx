@@ -166,7 +166,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     H.classList.remove("gated");
     H.classList.add("entered");
     if (lenisRef.current) lenisRef.current.start();
-    ScrollTrigger.refresh();
     const restoreY = pendingRestoreScrollRef.current;
     if (restoreY !== null) {
       pendingRestoreScrollRef.current = null;
@@ -174,8 +173,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         lenisRef.current.scrollTo(restoreY, { immediate: true, force: true });
       }
       window.scrollTo(0, restoreY);
-      ScrollTrigger.refresh();
     }
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
   }, []);
 
   const updateUrlParam = useCallback((key: string, val: string) => {
@@ -409,7 +410,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     if (!s.menuOpen && !s.enquiryOpen && !s.deptOpen && !s.gated) {
       lenisRef.current?.start();
     }
-    ScrollTrigger.refresh();
     const restoreY = pendingRestoreScrollRef.current;
     if (restoreY !== null) {
       pendingRestoreScrollRef.current = null;
@@ -417,8 +417,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         lenisRef.current.scrollTo(restoreY, { immediate: true, force: true });
       }
       window.scrollTo(0, restoreY);
-      ScrollTrigger.refresh();
     }
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
   }, []);
 
   useEffect(() => {

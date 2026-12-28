@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { useRevealScope } from "@/lib/reveal";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
@@ -13,23 +13,11 @@ export function TurnkeySection() {
   const totalStr = String(disciplines.length).padStart(2, "0");
   const { openEnquiry } = useHpad();
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [selectedScopes, setSelectedScopes] = useState<string[]>([]);
 
   useRevealScope(rootRef);
 
-  const toggleScope = (title: string) => {
-    setSelectedScopes((prev) =>
-      prev.includes(title)
-        ? prev.filter((item) => item !== title)
-        : [...prev, title]
-    );
-  };
-
   const handleEnquire = () => {
-    const scopeParam = selectedScopes.length
-      ? selectedScopes.join(", ")
-      : "Full Turnkey Package";
-    openEnquiry("turnkey", "studio", scopeParam);
+    openEnquiry("turnkey", "studio", "Full Turnkey Package");
   };
 
   return (
@@ -43,22 +31,8 @@ export function TurnkeySection() {
           <div className="tk-aside-foot">
             <div className="tk-brief-status label">
               <span>
-                {selectedScopes.length > 0
-                  ? `${String(selectedScopes.length).padStart(
-                      2,
-                      "0"
-                    )} / ${totalStr} disciplines in brief`
-                  : turnkey.defaultStatus || `Scope: Full Turnkey (01–${totalStr})`}
+                {turnkey.defaultStatus || `Scope: Full Turnkey (01–${totalStr})`}
               </span>
-              {selectedScopes.length > 0 ? (
-                <button
-                  type="button"
-                  className="tk-reset"
-                  onClick={() => setSelectedScopes([])}
-                >
-                  Reset
-                </button>
-              ) : null}
             </div>
 
             <button
@@ -73,47 +47,31 @@ export function TurnkeySection() {
         </aside>
 
         <ol className="tk-ledger" aria-label="Turnkey interior project stages">
-          {disciplines.map((discipline, index) => {
-            const isSelected = selectedScopes.includes(discipline.title);
+          {disciplines.map((discipline, index) => (
+            <li
+              key={`${discipline.id}-${index}`}
+              className="tk-row rv"
+              style={{ "--rvd": `${(index % 4) * 0.05}s` } as CSSProperties}
+            >
+              <span className="tk-index" aria-hidden="true">
+                {discipline.number}
+              </span>
 
-            return (
-              <li
-                key={`${discipline.id}-${index}`}
-                className={`tk-row rv ${isSelected ? "is-selected" : ""}`}
-                style={{ "--rvd": `${(index % 4) * 0.05}s` } as CSSProperties}
-              >
-                <span className="tk-index" aria-hidden="true">
-                  {discipline.number}
-                </span>
-
-                <div className="tk-body">
-                  <div className="tk-row-head">
-                    <h4 className="tk-title">{discipline.title}</h4>
-                    <button
-                      type="button"
-                      className="tk-toggle label"
-                      aria-pressed={isSelected}
-                      aria-label={`${
-                        isSelected ? "Remove" : "Include"
-                      } ${discipline.title} in turnkey brief`}
-                      onClick={() => toggleScope(discipline.title)}
-                    >
-                      <span className="tk-square" aria-hidden="true" />
-                      <span>{isSelected ? "Included" : "Include"}</span>
-                    </button>
-                  </div>
-
-                  <p className="tk-summary">{discipline.summary}</p>
-
-                  <ul className="tk-specs">
-                    {(discipline.items || []).map((item, itemIdx) => (
-                      <li key={`${item}-${itemIdx}`}>{item}</li>
-                    ))}
-                  </ul>
+              <div className="tk-body">
+                <div className="tk-row-head">
+                  <h4 className="tk-title">{discipline.title}</h4>
                 </div>
-              </li>
-            );
-          })}
+
+                <p className="tk-summary">{discipline.summary}</p>
+
+                <ul className="tk-specs">
+                  {(discipline.items || []).map((item, itemIdx) => (
+                    <li key={`${item}-${itemIdx}`}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
     </div>
