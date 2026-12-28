@@ -409,153 +409,166 @@ export function FeaturedProjectsOnlyEditor({
   onChangeSelected: (next: FeaturedProject[]) => void;
   catalog: ProjectRecord[];
 }) {
-  const addFeatured = () =>
-    onChangeSelected([
-      ...selected,
-      {
-        slug: `project-${Date.now()}`,
-        name: "New Featured Project",
-        code: `KBP-${Math.floor(100 + Math.random() * 900)}`,
-        href: "/projects",
-        image: "",
-        alt: "",
-        width: 1080,
-        height: 720,
-        fx: 0.5,
-      },
-    ]);
+  const selectedSlugs = new Set(selected.map((item) => item.slug));
+  const availableToAdd = catalog.filter((c) => !selectedSlugs.has(c.slug));
+
+  const toFeatured = (p: ProjectRecord): FeaturedProject => ({
+    slug: p.slug,
+    name: p.title,
+    code: p.code,
+    href: `/projects/${p.slug}`,
+    image: p.coverImage,
+    alt: p.coverAlt || p.title,
+    width: 1080,
+    height: 720,
+    fx: 0.5,
+  });
+
+  const addFromCatalog = (slug: string) => {
+    const p = catalog.find((c) => c.slug === slug);
+    if (!p || selectedSlugs.has(p.slug)) return;
+    onChangeSelected([...selected, toFeatured(p)]);
+  };
 
   return (
     <SectionCard
       title="Home Page Selected Projects Carousel"
-      description="Featured cards shown on the curved showcase on the Home Page."
-      action={<AddButton label="Add Featured Card" onClick={addFeatured} />}
+      description="Choose featured cards strictly from your Projects Archive. Reorder with the arrows or remove any card."
     >
-      {catalog.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 p-3">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-            Quick-add from Archive:
-          </span>
-          <select
-            defaultValue=""
-            onChange={(e) => {
-              const p = catalog.find((c) => c.slug === e.target.value);
-              if (!p) return;
-              onChangeSelected([
-                ...selected,
-                {
-                  slug: p.slug,
-                  name: p.title,
-                  code: p.code,
-                  href: `/projects/${p.slug}`,
-                  image: p.coverImage,
-                  alt: p.coverAlt || p.title,
-                  width: 1080,
-                  height: 720,
-                  fx: 0.5,
-                },
-              ]);
-              e.target.value = "";
-            }}
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none"
-          >
-            <option value="">Choose a catalog project...</option>
-            {catalog.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.code} · {c.title}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : null}
+      <div className="flex flex-col gap-2 rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 sm:flex-row sm:items-center">
+        <label
+          htmlFor="selected-project-add"
+          className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-zinc-400"
+        >
+          Add Project:
+        </label>
+        <select
+          id="selected-project-add"
+          value=""
+          disabled={availableToAdd.length === 0}
+          onChange={(e) => {
+            if (!e.target.value) return;
+            addFromCatalog(e.target.value);
+          }}
+          className="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-100 focus:border-zinc-500 focus:outline-none disabled:opacity-50"
+        >
+          <option value="">
+            {catalog.length === 0
+              ? "No projects in archive yet..."
+              : availableToAdd.length === 0
+                ? "All archive projects are already selected"
+                : `Select a project to add (${availableToAdd.length} available)...`}
+          </option>
+          {availableToAdd.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.code} · {c.title} ({c.sectorLabel})
+            </option>
+          ))}
+        </select>
+      </div>
 
       {selected.length === 0 ? (
         <EmptyState
-          title="No featured projects"
-          description="Add a featured card or pick one from the archive catalog."
-          actionLabel="Add Featured Card"
-          onAction={addFeatured}
+          title="No featured projects selected"
+          description={
+            catalog.length === 0
+              ? "Create projects in the Archive Catalog first, then choose them here."
+              : "Use the Add Project dropdown above to pick projects from your archive."
+          }
         />
       ) : (
         <div className="space-y-3">
-          {selected.map((item, idx) => (
-            <CollapsibleItem
-              key={`${item.slug}-${idx}`}
-              badge={item.code}
-              title={item.name}
-              subtitle={`/projects/${item.slug}`}
-              previewImage={item.image}
-              onMoveUp={
-                idx > 0
-                  ? () => onChangeSelected(moveItem(selected, idx, idx - 1))
-                  : undefined
-              }
-              onMoveDown={
-                idx < selected.length - 1
-                  ? () => onChangeSelected(moveItem(selected, idx, idx + 1))
-                  : undefined
-              }
-              onDuplicate={() => {
-                const next = [...selected];
-                next.splice(idx + 1, 0, {
-                  ...item,
-                  name: `${item.name} (Copy)`,
-                });
-                onChangeSelected(next);
-              }}
-              onDelete={() =>
-                onChangeSelected(selected.filter((_, i) => i !== idx))
-              }
-            >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <Field
-                  label="Project Name"
-                  value={item.name}
-                  onChange={(v) => {
-                    const next = [...selected];
-                    next[idx] = { ...item, name: v };
-                    onChangeSelected(next);
-                  }}
-                />
-                <Field
-                  label="Project Code"
-                  value={item.code}
-                  onChange={(v) => {
-                    const next = [...selected];
-                    next[idx] = { ...item, code: v };
-                    onChangeSelected(next);
-                  }}
-                />
-                <Field
-                  label="Slug (links to /projects/[slug])"
-                  value={item.slug}
-                  onChange={(v) => {
-                    const next = [...selected];
-                    next[idx] = { ...item, slug: v, href: `/projects/${v}` };
-                    onChangeSelected(next);
-                  }}
-                />
-              </div>
-              <MediaUploadInput
-                label="Card Image"
-                value={item.image}
-                onChange={(v) => {
-                  const next = [...selected];
-                  next[idx] = { ...item, image: v };
-                  onChangeSelected(next);
-                }}
-              />
-              <Field
-                label="Alt Text"
-                value={item.alt}
-                onChange={(v) => {
-                  const next = [...selected];
-                  next[idx] = { ...item, alt: v };
-                  onChangeSelected(next);
-                }}
-              />
-            </CollapsibleItem>
-          ))}
+          {selected.map((item, idx) => {
+            const matched = catalog.find((c) => c.slug === item.slug);
+            const otherSlugs = new Set(
+              selected.filter((_, i) => i !== idx).map((s) => s.slug)
+            );
+
+            return (
+              <CollapsibleItem
+                key={`${item.slug}-${idx}`}
+                badge={matched?.code || item.code}
+                title={matched?.title || item.name}
+                subtitle={
+                  matched
+                    ? `${matched.sectorLabel} · /projects/${matched.slug}`
+                    : `Missing from archive · /projects/${item.slug}`
+                }
+                previewImage={matched?.coverImage || item.image}
+                onMoveUp={
+                  idx > 0
+                    ? () => onChangeSelected(moveItem(selected, idx, idx - 1))
+                    : undefined
+                }
+                onMoveDown={
+                  idx < selected.length - 1
+                    ? () => onChangeSelected(moveItem(selected, idx, idx + 1))
+                    : undefined
+                }
+                onDelete={() =>
+                  onChangeSelected(selected.filter((_, i) => i !== idx))
+                }
+              >
+                <div className="space-y-3">
+                  <div className="space-y-1.5">
+                    <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                      Project (from Archive only)
+                    </label>
+                    <select
+                      value={matched ? matched.slug : ""}
+                      onChange={(e) => {
+                        const p = catalog.find((c) => c.slug === e.target.value);
+                        if (!p) return;
+                        const next = [...selected];
+                        next[idx] = { ...toFeatured(p), fx: item.fx ?? 0.5 };
+                        onChangeSelected(next);
+                      }}
+                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none"
+                    >
+                      {!matched ? (
+                        <option value="" disabled>
+                          Select a project from archive...
+                        </option>
+                      ) : null}
+                      {catalog.map((c) => (
+                        <option
+                          key={c.slug}
+                          value={c.slug}
+                          disabled={otherSlugs.has(c.slug)}
+                        >
+                          {c.code} · {c.title} ({c.sectorLabel})
+                          {otherSlugs.has(c.slug) ? " — already selected" : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {matched ? (
+                    <div className="flex flex-wrap items-center gap-4 rounded-lg border border-zinc-800/80 bg-zinc-950/50 p-3 text-xs text-zinc-300">
+                      <img
+                        src={matched.coverImage}
+                        alt={matched.coverAlt || matched.title}
+                        className="h-16 w-24 rounded-md border border-zinc-800 object-cover"
+                      />
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <p className="font-medium text-zinc-100">
+                          {matched.title}
+                        </p>
+                        <p className="font-mono text-[11px] text-zinc-400">
+                          {matched.code} · {matched.sectorLabel} ·{" "}
+                          {matched.location}
+                        </p>
+                        <p className="text-[11px] text-zinc-500">
+                          Cover photo, title, and link sync automatically from
+                          the Projects Archive.
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              </CollapsibleItem>
+            );
+          })}
         </div>
       )}
     </SectionCard>
