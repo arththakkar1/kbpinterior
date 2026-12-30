@@ -4,14 +4,41 @@ import Image from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { AboutLeaderProfile } from "@/lib/cms-defaults";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { InfiniteLogoCarousel } from "@/components/sections/InfiniteLogoCarousel";
 import styles from "./AboutPage.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
+const leadershipSans = Inter({
+  subsets: ["latin"],
+  variable: "--font-leadership-sans",
+  weight: ["400", "500", "600"],
+});
+
+const leadershipDisplay = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-leadership-display",
+  weight: ["500", "600", "700"],
+});
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(useGSAP, ScrollTrigger);
+}
+
+function getInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .map((part) => part.replace(/[^A-Za-z]/g, ""))
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((part) => part[0].toUpperCase())
+    .join(".");
+}
 
 const LEDGER_METRICS = [
   { num: "1971.", label: "55+ years in custom carpentry" },
@@ -187,95 +214,543 @@ const FACTORY_SPECS = [
 
 export function AboutPageClient() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const legacyStRef = useRef<ScrollTrigger | null>(null);
+  const legacyIdxRef = useRef(0);
+  const leadershipGenRef = useRef(0);
   const [activeChapter, setActiveChapter] = useState(0);
+  const [activeGen, setActiveGen] = useState(0);
   const { openEnquiry } = useHpad();
   const { cms } = useCms();
   const about = cms.about_page;
   const { founder } = about;
   const chapters = about.chapters.length > 0 ? about.chapters : PRACTICE_CHAPTERS;
   const safeChapter = Math.min(activeChapter, chapters.length - 1);
+  const leaders: AboutLeaderProfile[] =
+    founder.leaders && founder.leaders.length > 0
+      ? founder.leaders
+      : (founder.successors || []).map((name) => ({
+          name,
+          role: founder.successorRole || "Second generation",
+          bio: "",
+          image: "",
+          imageAlt: `Portrait of ${name}`,
+        }));
+  const leadershipActs = [
+    {
+      key: "founder",
+      sectionTag: founder.sectionTag,
+      role: founder.role,
+      railLabel: "1971 · Founder",
+      name: founder.name,
+      bio: founder.bio,
+      image: founder.image,
+      imageAlt: founder.imageAlt || `Portrait of ${founder.name}`,
+      captionLeft: founder.captionLeft || founder.name,
+      captionRight: founder.captionRight || founder.role,
+      isFounder: true,
+    },
+    ...leaders.map((leader, idx) => ({
+      key: `leader-${idx}-${leader.name}`,
+      sectionTag: founder.sectionTag,
+      role: leader.role || founder.successorRole || "Second generation",
+      railLabel: leader.role || founder.successorRole || "Second generation",
+      name: leader.name,
+      bio: leader.bio || founder.successorBio,
+      image: leader.image,
+      imageAlt: leader.imageAlt || `Portrait of ${leader.name}`,
+      captionLeft: leader.name,
+      captionRight: leader.role || founder.successorRole || "Second generation",
+      isFounder: false,
+    })),
+  ];
+  const safeActiveGen = Math.min(activeGen, leadershipActs.length - 1);
 
+  const jumpToChapter = (idx: number) => {
+    const st = legacyStRef.current;
+    if (!st) {
+      setActiveChapter(idx);
+      return;
+    }
+    const progress =
+      chapters.length <= 1 ? 0 : (idx + 0.5) / chapters.length;
+    const targetY = st.start + (st.end - st.start) * progress;
+    const lenis = (
+      window as unknown as {
+        __lenis?: { scrollTo: (y: number, opts?: { duration?: number }) => void };
+      }
+    ).__lenis;
+    if (lenis) lenis.scrollTo(targetY, { duration: 0.9 });
+    else window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          desktop: "(min-width: 961px) and (prefers-reduced-motion: no-preference)",
+          mobile: "(max-width: 960px) and (prefers-reduced-motion: no-preference)",
+        },
+        (ctx) => {
+          const isDesktop = Boolean(ctx.conditions?.desktop);
+
+          // 1. Hero entrance timeline
+          const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+          tl.fromTo(
+            "[data-hero-bg]",
+            { scale: isDesktop ? 1.07 : 1.04 },
+            { scale: 1, duration: 1.15 }
+          )
+            .from(
+              "[data-hero-meta]",
+              { opacity: 0, y: 12, duration: 0.5, clearProps: "opacity,transform" },
+              "-=0.88"
+            )
+            .from(
+              "[data-mask-line]",
+              {
+                opacity: 0,
+                y: isDesktop ? 28 : 16,
+                duration: 0.72,
+                stagger: 0.09,
+                clearProps: "opacity,transform",
+              },
+              "-=0.72"
+            )
+            .from(
+              "[data-hero-copy]",
+              { opacity: 0, y: 16, duration: 0.55, clearProps: "opacity,transform" },
+              "-=0.5"
+            )
+            .from(
+              "[data-ledger-item]",
+              {
+                opacity: 0,
+                y: 14,
+                duration: 0.5,
+                stagger: 0.06,
+                clearProps: "opacity,transform",
+              },
+              "-=0.4"
+            );
+
+          // Hero scroll parallax (desktop smooth scrub)
+          if (isDesktop) {
+            gsap.to("[data-hero-bg]", {
+              yPercent: 14,
+              scale: 1.05,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "[data-hero-section]",
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            });
+            gsap.to("[data-hero-center]", {
+              yPercent: -8,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "[data-hero-section]",
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            });
+          }
+
+          // 2. PINNED Heritage / Legacy timeline (stops and steps through 1971 → 2015 → Today)
+          if (isDesktop && chapters.length > 1) {
+            const legacyTl = gsap.timeline({ defaults: { ease: "none" } });
+            legacyTl.fromTo(
+              "[data-legacy-progress]",
+              { scaleX: 0 },
+              { scaleX: 1, duration: 1, ease: "none" },
+              0
+            );
+            legacyTl.fromTo(
+              "[data-legacy-media-inner]",
+              { scale: 1.08 },
+              { scale: 1, duration: 1, ease: "none" },
+              0
+            );
+
+            const legacySt = ScrollTrigger.create({
+              trigger: "[data-legacy-section]",
+              start: "top top",
+              end: () =>
+                `+=${Math.round(
+                  window.innerHeight * Math.max(1.8, (chapters.length - 1) * 1.15)
+                )}`,
+              pin: true,
+              scrub: 0.6,
+              animation: legacyTl,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const idx = Math.min(
+                  chapters.length - 1,
+                  Math.floor(self.progress * chapters.length)
+                );
+                if (idx !== legacyIdxRef.current) {
+                  legacyIdxRef.current = idx;
+                  setActiveChapter(idx);
+                }
+              },
+            });
+            legacyStRef.current = legacySt;
+          } else {
+            gsap.from("[data-legacy-content] > *", {
+              opacity: 0,
+              y: 22,
+              duration: 0.65,
+              stagger: 0.09,
+              ease: "power3.out",
+              clearProps: "opacity,transform",
+              scrollTrigger: {
+                trigger: "[data-legacy-section]",
+                start: "top 82%",
+                once: true,
+              },
+            });
+          }
+
+          // 3. PINNED Leadership Showcase — identical 2-column format for Banshi → Rahul → Kishor
+          if (isDesktop) {
+            const actEls = gsap.utils.toArray<HTMLElement>(
+              "[data-leadership-act]",
+              rootRef.current
+            );
+            const totalActs = actEls.length;
+
+            if (totalActs > 0) {
+              actEls.forEach((actEl, idx) => {
+                gsap.set(actEl, {
+                  autoAlpha: idx === 0 ? 1 : 0,
+                  filter: idx === 0 ? "blur(0px)" : "blur(18px)",
+                  scale: idx === 0 ? 1 : 1.02,
+                  y: 0,
+                });
+              });
+              gsap.set("[data-leadership-progress]", { scaleX: 0 });
+
+              const leadTl = gsap.timeline({ defaults: { ease: "power2.out" } });
+
+              // Progress rail tracks the entire multi-leader pinned sequence
+              leadTl.to(
+                "[data-leadership-progress]",
+                { scaleX: 1, duration: totalActs, ease: "none" },
+                0
+              );
+
+              actEls.forEach((actEl, idx) => {
+                const media = actEl.querySelector<HTMLElement>("[data-act-media]");
+                if (idx > 0) {
+                  leadTl.to(
+                    actEl,
+                    {
+                      autoAlpha: 1,
+                      filter: "blur(0px)",
+                      scale: 1,
+                      duration: 0.32,
+                      ease: "power2.out",
+                    },
+                    idx - 0.16
+                  );
+                }
+
+                // Gentle lens settle while this leader's slide holds in focus
+                if (media) {
+                  leadTl.fromTo(
+                    media,
+                    { scale: 1.05 },
+                    { scale: 1, duration: 0.72, ease: "power1.out" },
+                    idx
+                  );
+                }
+
+                // Blur out cleanly in place (no vertical slide) before the next leader focuses in
+                if (idx < totalActs - 1) {
+                  leadTl.to(
+                    actEl,
+                    {
+                      autoAlpha: 0,
+                      filter: "blur(18px)",
+                      scale: 0.985,
+                      duration: 0.24,
+                      ease: "power2.inOut",
+                    },
+                    idx + 0.72
+                  );
+                }
+              });
+
+              ScrollTrigger.create({
+                trigger: "[data-leadership-pin]",
+                start: "top top",
+                end: () => `+=${Math.round(window.innerHeight * totalActs * 1.15)}`,
+                pin: true,
+                scrub: 0.65,
+                animation: leadTl,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                  const nextGen = Math.min(
+                    totalActs - 1,
+                    Math.floor(self.progress * totalActs)
+                  );
+                  if (nextGen !== leadershipGenRef.current) {
+                    leadershipGenRef.current = nextGen;
+                    setActiveGen(nextGen);
+                  }
+                },
+              });
+            }
+          } else {
+            // Mobile & tablet: clean vertical stack in the same format with gentle reveals
+            gsap.utils
+              .toArray<HTMLElement>("[data-leadership-act]", rootRef.current)
+              .forEach((actEl) => {
+                const items = actEl.querySelectorAll("[data-founder-item]");
+                if (!items.length) return;
+                gsap.from(items, {
+                  opacity: 0,
+                  y: 22,
+                  duration: 0.65,
+                  stagger: 0.1,
+                  ease: "power3.out",
+                  clearProps: "opacity,transform",
+                  scrollTrigger: {
+                    trigger: actEl,
+                    start: "top 84%",
+                    once: true,
+                  },
+                });
+              });
+          }
+
+          // 4. How we work pillars + animated hairline rules
+          gsap.from("[data-pillar-rule]", {
+            scaleX: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: "power2.inOut",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: "[data-pillars-block]",
+              start: "top 84%",
+              once: true,
+            },
+          });
+
+          gsap.from("[data-pillar-item]", {
+            opacity: 0,
+            y: 18,
+            duration: 0.58,
+            stagger: 0.09,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-pillars-block]",
+              start: "top 84%",
+              once: true,
+            },
+          });
+
+          // 5. 7 Core Sectors Served
+          gsap.from("[data-sectors-head]", {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-sectors-section]",
+              start: "top 84%",
+              once: true,
+            },
+          });
+
+          gsap.from("[data-sector-card]", {
+            opacity: 0,
+            y: 28,
+            duration: 0.65,
+            stagger: { amount: 0.42, from: "start" },
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-sectors-grid]",
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          if (isDesktop) {
+            gsap.utils
+              .toArray<HTMLElement>("[data-sector-img]", rootRef.current)
+              .forEach((img) => {
+                gsap.fromTo(
+                  img,
+                  { yPercent: -4, scale: 1.09 },
+                  {
+                    yPercent: 4,
+                    scale: 1.09,
+                    ease: "none",
+                    scrollTrigger: {
+                      trigger: img.parentElement,
+                      start: "top bottom",
+                      end: "bottom top",
+                      scrub: true,
+                    },
+                  }
+                );
+              });
+          }
+
+          // 6. Six-step project process
+          gsap.from("[data-methodology-head]", {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-methodology-section]",
+              start: "top 84%",
+              once: true,
+            },
+          });
+
+          gsap.from("[data-stage-cell]", {
+            opacity: 0,
+            y: 24,
+            duration: 0.6,
+            stagger: { amount: 0.36, from: "start" },
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-stages-grid]",
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          // 7. Two Ahmedabad Factories — dual-speed parallax collage + ledger rows
+          gsap.from("[data-factories-copy]", {
+            opacity: 0,
+            y: 24,
+            duration: 0.68,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-factories-section]",
+              start: "top 82%",
+              once: true,
+            },
+          });
+
+          gsap.from("[data-spec-row]", {
+            opacity: 0,
+            x: isDesktop ? -16 : 0,
+            y: isDesktop ? 0 : 12,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "power2.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-spec-ledger]",
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          if (isDesktop) {
+            gsap.fromTo(
+              "[data-collage-main]",
+              { y: 26 },
+              {
+                y: -26,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: "[data-collage-wrap]",
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              }
+            );
+            gsap.fromTo(
+              "[data-collage-inset]",
+              { y: 54 },
+              {
+                y: -44,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: "[data-collage-wrap]",
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              }
+            );
+          }
+
+          gsap.from("[data-location-col]", {
+            opacity: 0,
+            y: 18,
+            duration: 0.55,
+            stagger: 0.07,
+            ease: "power2.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-locations-grid]",
+              start: "top 88%",
+              once: true,
+            },
+          });
+
+          gsap.from("[data-closing-band]", {
+            opacity: 0,
+            y: 22,
+            duration: 0.68,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "[data-closing-band]",
+              start: "top 90%",
+              once: true,
+            },
+          });
+
+          return () => {
+            legacyStRef.current = null;
+            legacyIdxRef.current = 0;
+            leadershipGenRef.current = 0;
+          };
+        }
+      );
+
+      return () => mm.revert();
+    },
+    { scope: rootRef }
+  );
+
+  // Recalculate trigger positions once fonts settle or dynamic CMS chapters/leaders load
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
-    if (reduced || isMobile) return;
-
-    const ctx = gsap.context(() => {
-      // 1. Clean Hero Entrance (no sluggish blur filters below the fold)
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.fromTo(
-        "[data-hero-bg]",
-        { scale: 1.04 },
-        { scale: 1, duration: 1.1 }
-      )
-        .from(
-          "[data-hero-meta]",
-          { opacity: 0, y: 12, duration: 0.5 },
-          "-=0.85"
-        )
-        .from(
-          "[data-mask-line]",
-          { opacity: 0, y: 18, duration: 0.7, stagger: 0.08 },
-          "-=0.7"
-        )
-        .from(
-          "[data-hero-copy]",
-          { opacity: 0, y: 14, duration: 0.55 },
-          "-=0.5"
-        )
-        .from(
-          "[data-ledger-item]",
-          { opacity: 0, y: 12, duration: 0.5, stagger: 0.05 },
-          "-=0.4"
-        );
-
-      // 2. Crisp light reveals (clearProps ensures dynamically added items stay visible)
-      gsap.from("[data-founder-item]", {
-        opacity: 0,
-        y: 16,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: "power2.out",
-        clearProps: "opacity,transform",
-        scrollTrigger: { trigger: "[data-founder-section]", start: "top 90%", once: true },
-      });
-
-      gsap.from("[data-pillar-item]", {
-        opacity: 0,
-        y: 14,
-        duration: 0.45,
-        stagger: 0.07,
-        ease: "power2.out",
-        clearProps: "opacity,transform",
-        scrollTrigger: { trigger: "[data-pillars-block]", start: "top 90%", once: true },
-      });
-
-      gsap.from("[data-stage-cell]", {
-        opacity: 0,
-        y: 14,
-        duration: 0.45,
-        stagger: 0.05,
-        ease: "power2.out",
-        clearProps: "opacity,transform",
-        scrollTrigger: { trigger: "[data-methodology-section]", start: "top 90%", once: true },
-      });
-
-      gsap.from("[data-collage-main], [data-collage-inset], [data-factories-copy]", {
-        opacity: 0,
-        y: 16,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power2.out",
-        clearProps: "opacity,transform",
-        scrollTrigger: { trigger: "[data-factories-section]", start: "top 90%", once: true },
-      });
-    }, root);
-
-    return () => ctx.revert();
-  }, []);
+    let active = true;
+    const refresh = () => {
+      if (!active) return;
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
+    const id = requestAnimationFrame(refresh);
+    document.fonts?.ready?.then(refresh);
+    return () => {
+      active = false;
+      cancelAnimationFrame(id);
+    };
+  }, [chapters.length, leaders.length]);
 
   return (
     <div ref={rootRef} className={styles.page}>
@@ -308,7 +783,7 @@ export function AboutPageClient() {
           </div>
         </div>
 
-        <div className={styles.heroCenter}>
+        <div className={styles.heroCenter} data-hero-center="">
           <div>
             <span className={styles.heroOverline}>
               <span className={styles.heroOverlineMark} aria-hidden="true" />
@@ -365,22 +840,24 @@ export function AboutPageClient() {
         data-studio="design"
         data-legacy-section=""
       >
-        <div className={styles.legacyMediaCol}>
-          {chapters.map((chap, idx) =>
-            chap.src ? (
-              <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
-                key={`${chap.tab}-${idx}`}
-                src={chap.src}
-                alt={chap.alt}
-                className={styles.legacyLayer}
-                data-active={idx === safeChapter}
-                loading="lazy"
-              />
-            ) : null
-          )}
+        <div className={styles.legacyMediaCol} data-legacy-media="">
+          <div className={styles.legacyMediaScale} data-legacy-media-inner="">
+            {chapters.map((chap, idx) =>
+              chap.src ? (
+                <Image width={1600} height={1067} sizes="(max-width: 960px) 100vw, 50vw"
+                  key={`${chap.tab}-${idx}`}
+                  src={chap.src}
+                  alt={chap.alt}
+                  className={styles.legacyLayer}
+                  data-active={idx === safeChapter}
+                  loading="lazy"
+                />
+              ) : null
+            )}
+          </div>
         </div>
 
-        <div className={styles.legacyContentCol}>
+        <div className={styles.legacyContentCol} data-legacy-content="">
           <div className={styles.legacyHeaderRow}>
             <span className={styles.chapterTag}>{about.heritageTag}</span>
             <div className={styles.legacyTabs} role="tablist" aria-label="Legacy chapters">
@@ -392,12 +869,17 @@ export function AboutPageClient() {
                   aria-selected={idx === safeChapter}
                   className={styles.legacyTabBtn}
                   data-active={idx === safeChapter}
-                  onClick={() => setActiveChapter(idx)}
+                  onClick={() => jumpToChapter(idx)}
                 >
                   {chap.tab}
                 </button>
               ))}
             </div>
+            <div
+              className={styles.legacyProgress}
+              data-legacy-progress=""
+              aria-hidden="true"
+            />
           </div>
 
           <div className={styles.legacyStageBody}>
@@ -440,58 +922,104 @@ export function AboutPageClient() {
         data-founder-section=""
         aria-labelledby="leadership-heading"
       >
-        <div className={styles.founderGrid}>
-          <div className={styles.founderContent} data-founder-item="">
-            <h2 className={styles.leadershipHeading} id="leadership-heading">
-              {founder.sectionTag}
-            </h2>
-            <div className={styles.generation}>
-              <p className={styles.founderRole}>{founder.role}</p>
-              <h3 className={styles.founderName}>{founder.name}</h3>
-              <p className={styles.founderBio}>{founder.bio}</p>
-            </div>
-            <div className={styles.generation}>
-              <p className={styles.founderRole}>{founder.successorRole}</p>
-              <h3 className={styles.founderName}>
-                {founder.successors[0]}{" "}
-                <span className={styles.ampersand}>&amp;</span>{" "}
-                <span className={styles.secondName}>{founder.successors[1]}</span>
-              </h3>
-              <p className={styles.founderBio}>{founder.successorBio}</p>
-            </div>
-          </div>
-          {founder.image && (
-            <figure className={styles.workshop} data-founder-item="">
-              <div className={styles.workshopFrame}>
-                <Image
-                  fill
-                  sizes="(max-width: 960px) 100vw, 44vw"
-                  src={founder.image}
-                  alt={founder.imageAlt}
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className={styles.founderCaption}>
-                <span>{founder.captionLeft}</span>
-                <span>{founder.captionRight}</span>
-              </figcaption>
-            </figure>
-          )}
-        </div>
+        <div
+          className={`${styles.leadershipPin} ${leadershipSans.variable} ${leadershipDisplay.variable}`}
+          data-leadership-pin=""
+        >
+          {leadershipActs.map((person, idx) => (
+            <div
+              key={person.key}
+              className={styles.leadershipAct}
+              data-leadership-act={String(idx + 1)}
+            >
+              <div className={styles.founderGrid}>
+                <figure className={styles.workshop} data-founder-item="">
+                  <div className={styles.workshopFrame}>
+                    {person.image ? (
+                      <Image
+                        fill
+                        sizes="(max-width: 960px) 100vw, 44vw"
+                        src={person.image}
+                        alt={person.imageAlt}
+                        className={styles.leaderPhoto}
+                        data-act-media=""
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div
+                        className={styles.leaderPlaceholder}
+                        role="img"
+                        aria-label={person.imageAlt}
+                        data-act-media=""
+                      >
+                        <span className={styles.leaderMonogram} aria-hidden="true">
+                          {getInitials(person.name)}
+                        </span>
+                        <span className={styles.leaderPlaceholderLabel}>
+                          Portrait forthcoming
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className={styles.founderCaption}>
+                    <span>{person.captionLeft}</span>
+                    {person.captionRight ? <span>{person.captionRight}</span> : null}
+                  </figcaption>
+                </figure>
 
-        <div className={styles.pillarsBlock} data-pillars-block="">
-          <h2 className={styles.leadershipHeading}>{founder.pillarsTag}</h2>
-          <div className={styles.pillarRule} />
-          {(founder.pillars || LEADERSHIP_PILLARS).map((pillar, idx) => (
-            <div key={`${pillar.title}-${idx}`}>
-              <div className={styles.pillarItem} data-pillar-item="">
-                <span className={styles.pillarIndex}>{pillar.num}</span>
-                <h3 className={styles.pillarTitle}>{pillar.title}</h3>
-                <p className={styles.pillarDetail}>{pillar.detail}</p>
+                <div className={styles.founderContent} data-founder-item="">
+                  <h2
+                    className={styles.leadershipHeading}
+                    id={person.isFounder ? "leadership-heading" : undefined}
+                  >
+                    {person.sectionTag}
+                  </h2>
+                  <div className={styles.generation}>
+                    <p className={styles.founderRole}>{person.role}</p>
+                    <h3 className={styles.founderName}>{person.name}</h3>
+                    {person.bio ? (
+                      <p className={styles.founderBio}>{person.bio}</p>
+                    ) : null}
+                  </div>
+                </div>
               </div>
-              <div className={styles.pillarRule} />
             </div>
           ))}
+
+          <div className={styles.leadershipRail} aria-hidden="true">
+            <span className={styles.leadershipRailLabel}>
+              {leadershipActs[safeActiveGen]?.railLabel}
+              {" · "}
+              {leadershipActs[safeActiveGen]?.name}
+            </span>
+            <div className={styles.leadershipRailTrack}>
+              <div
+                className={styles.leadershipRailFill}
+                data-leadership-progress=""
+              />
+            </div>
+            <span className={styles.leadershipRailCount}>
+              {String(safeActiveGen + 1).padStart(2, "0")} /{" "}
+              {String(leadershipActs.length).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.pillarsWrap}>
+          <div className={styles.pillarsBlock} data-pillars-block="">
+            <h2 className={styles.leadershipHeading}>{founder.pillarsTag}</h2>
+            <div className={styles.pillarRule} data-pillar-rule="" />
+            {(founder.pillars || LEADERSHIP_PILLARS).map((pillar, idx) => (
+              <div key={`${pillar.title}-${idx}`}>
+                <div className={styles.pillarItem} data-pillar-item="">
+                  <span className={styles.pillarIndex}>{pillar.num}</span>
+                  <h3 className={styles.pillarTitle}>{pillar.title}</h3>
+                  <p className={styles.pillarDetail}>{pillar.detail}</p>
+                </div>
+                <div className={styles.pillarRule} data-pillar-rule="" />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -502,9 +1030,10 @@ export function AboutPageClient() {
         data-theme="night"
         data-studio="design"
         data-chapter="sectors"
+        data-sectors-section=""
         aria-labelledby="sectors-heading"
       >
-        <div className={styles.sectorsHead}>
+        <div className={styles.sectorsHead} data-sectors-head="">
           <div>
             <span className={styles.chapterTag}>{about.sectorsSection.tag}</span>
             <h2 id="sectors-heading" className={styles.sectorsHeading}>
@@ -516,18 +1045,20 @@ export function AboutPageClient() {
           </Link>
         </div>
 
-        <div className={styles.sectorsGrid}>
+        <div className={styles.sectorsGrid} data-sectors-grid="">
           {(about.sectorsSection.cards || SECTOR_CARDS).map((card, idx) => (
             <Link
               key={`${card.id}-${idx}`}
               href={`/projects?sector=${card.sector}#archive`}
               className={styles.sectorCard}
+              data-sector-card=""
             >
               {card.image ? (
                 <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                   src={card.image}
                   alt={card.alt}
                   className={styles.sectorCardImg}
+                  data-sector-img=""
                   loading="lazy"
                   decoding="async"
                 />
@@ -550,7 +1081,7 @@ export function AboutPageClient() {
         data-studio="design"
         data-methodology-section=""
       >
-        <div className={styles.methodologyHead}>
+        <div className={styles.methodologyHead} data-methodology-head="">
           <div>
             <span className={styles.chapterTag}>{about.methodology.tag}</span>
             <h2 className={styles.pillarsHeading}>{about.methodology.heading}</h2>
@@ -558,7 +1089,7 @@ export function AboutPageClient() {
           <p className={styles.methodologyIntro}>{about.methodology.intro}</p>
         </div>
 
-        <div className={styles.stagesGrid}>
+        <div className={styles.stagesGrid} data-stages-grid="">
           {(about.methodology.stages || DELIVERY_STAGES).map((stage, idx) => (
             <article
               key={`${stage.num}-${idx}`}
@@ -585,7 +1116,7 @@ export function AboutPageClient() {
         data-factories-section=""
       >
         <div className={styles.factoriesGrid}>
-          <div className={styles.collageWrap}>
+          <div className={styles.collageWrap} data-collage-wrap="">
             <figure className={styles.collageMain} data-collage-main="">
               <Image sizes="(max-width: 767px) 100vw, 50vw"
                 src={about.manufacturing.imageMain}
@@ -612,9 +1143,9 @@ export function AboutPageClient() {
             <p className={styles.factoriesCopy}>{about.manufacturing.paragraph1}</p>
             <p className={styles.factoriesCopy}>{about.manufacturing.paragraph2}</p>
 
-            <div className={styles.specLedger}>
+            <div className={styles.specLedger} data-spec-ledger="">
               {(about.manufacturing.specs || FACTORY_SPECS).map((spec, idx) => (
-                <div key={`${spec.key}-${idx}`} className={styles.specRow}>
+                <div key={`${spec.key}-${idx}`} className={styles.specRow} data-spec-row="">
                   <span className={styles.specKey}>{spec.key}</span>
                   <span className={styles.specVal}>{spec.val}</span>
                 </div>
@@ -623,16 +1154,16 @@ export function AboutPageClient() {
           </div>
         </div>
 
-        <div className={styles.locationsGrid} aria-label="Offices and factory addresses">
+        <div className={styles.locationsGrid} data-locations-grid="" aria-label="Offices and factory addresses">
           {about.manufacturing.locations.map((loc, idx) => (
-            <div key={`${loc.title}-${idx}`} className={styles.locationCol}>
+            <div key={`${loc.title}-${idx}`} className={styles.locationCol} data-location-col="">
               <h3 className={styles.locationTitle}>{loc.title}</h3>
               <p className={styles.locationCopy}>{loc.copy}</p>
             </div>
           ))}
         </div>
 
-        <div className={styles.closingBand}>
+        <div className={styles.closingBand} data-closing-band="">
           <h2 className={styles.closingTitle}>{about.closing.title}</h2>
           <div className={styles.heroActionRow}>
             <button

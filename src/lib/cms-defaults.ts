@@ -234,6 +234,14 @@ export interface AboutPillarItem {
   detail: string;
 }
 
+export interface AboutLeaderProfile {
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+  imageAlt: string;
+}
+
 export interface AboutSectorCardItem {
   id: string;
   code: string;
@@ -282,6 +290,7 @@ export interface AboutPageCmsData {
     successors: [string, string];
     successorRole: string;
     successorBio: string;
+    leaders: AboutLeaderProfile[];
     image: string;
     imageAlt: string;
     captionLeft: string;
@@ -692,10 +701,26 @@ export const CMS_DEFAULTS: CmsData = {
       successors: ["Rahul B. Pawar", "Kishor B. Pawar"],
       successorRole: "Second generation",
       successorBio: "His sons, Rahul and Kishor, took over the family business. Today they lead KBP Interior Projects, bringing the craft of their father’s workshop to interiors across India. Their teams make the joinery in Shilaj and Gota and oversee each project through installation and handover.",
-      image: "/images/departments/workshop-joinery-studio.webp",
-      imageAlt: "Timber panels, clamps and cabinet frames on sunlit joinery benches",
-      captionLeft: "Custom joinery",
-      captionRight: "Ahmedabad, Gujarat",
+      leaders: [
+        {
+          name: "Rahul B. Pawar",
+          role: "Second generation",
+          bio: "",
+          image: "",
+          imageAlt: "Portrait of Rahul B. Pawar",
+        },
+        {
+          name: "Kishor B. Pawar",
+          role: "Second generation",
+          bio: "",
+          image: "",
+          imageAlt: "Portrait of Kishor B. Pawar",
+        },
+      ],
+      image: "",
+      imageAlt: "Portrait of Banshi P. Pawar",
+      captionLeft: "Banshi P. Pawar",
+      captionRight: "Founder · 1971",
       pillarsTag: "How we work",
       pillars: [
         {

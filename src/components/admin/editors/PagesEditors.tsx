@@ -390,7 +390,10 @@ export function AboutFounderEditor({
 
   return (
     <div className="space-y-6">
-      <SectionCard title="Founder & Leadership Profile">
+      <SectionCard
+        title="Founder & Leadership Profile"
+        description="Edit Banshi P. Pawar's profile, portrait photo (add, update, crop, or delete), and captions."
+      >
         <Field
           label="Section Tag"
           value={data.founder.sectionTag}
@@ -398,31 +401,78 @@ export function AboutFounderEditor({
             onChange({ ...data, founder: { ...data.founder, sectionTag: v } })
           }
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field
-            label="Founder Name"
-            value={data.founder.name}
+        <CollapsibleItem
+          badge="01"
+          title={data.founder.name || "Founder"}
+          subtitle={data.founder.role}
+          previewImage={data.founder.image}
+          defaultOpen
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Field
+              label="Founder Name"
+              value={data.founder.name}
+              onChange={(v) =>
+                onChange({ ...data, founder: { ...data.founder, name: v } })
+              }
+            />
+            <Field
+              label="Role / Title"
+              value={data.founder.role}
+              onChange={(v) =>
+                onChange({ ...data, founder: { ...data.founder, role: v } })
+              }
+            />
+          </div>
+          <TextArea
+            label="Biography"
+            value={data.founder.bio}
             onChange={(v) =>
-              onChange({ ...data, founder: { ...data.founder, name: v } })
+              onChange({ ...data, founder: { ...data.founder, bio: v } })
+            }
+          />
+          <MediaUploadInput
+            label={`${data.founder.name || "Founder"} Photo`}
+            value={data.founder.image}
+            onChange={(v) =>
+              onChange({ ...data, founder: { ...data.founder, image: v } })
             }
           />
           <Field
-            label="Role / Title"
-            value={data.founder.role}
-            onChange={(v) =>
-              onChange({ ...data, founder: { ...data.founder, role: v } })
+            label="Image Alt Text"
+            value={data.founder.imageAlt}
+            onChange={(imageAlt) =>
+              onChange({ ...data, founder: { ...data.founder, imageAlt } })
             }
           />
-        </div>
-        <TextArea
-          label="Biography"
-          value={data.founder.bio}
-          onChange={(v) =>
-            onChange({ ...data, founder: { ...data.founder, bio: v } })
-          }
-        />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Field
+              label="Caption Left"
+              value={data.founder.captionLeft}
+              onChange={(v) =>
+                onChange({
+                  ...data,
+                  founder: { ...data.founder, captionLeft: v },
+                })
+              }
+            />
+            <Field
+              label="Caption Right"
+              value={data.founder.captionRight}
+              onChange={(v) =>
+                onChange({
+                  ...data,
+                  founder: { ...data.founder, captionRight: v },
+                })
+              }
+            />
+          </div>
+        </CollapsibleItem>
       </SectionCard>
-      <SectionCard title="Second generation">
+      <SectionCard
+        title="Second generation (individual profiles & photos)"
+        description="Separate slides and photo upload slots (add, update, crop, or delete) for Rahul B. Pawar and Kishor B. Pawar."
+      >
         <Field
           label="Generation heading"
           value={data.founder.successorRole}
@@ -430,20 +480,6 @@ export function AboutFounderEditor({
             onChange({ ...data, founder: { ...data.founder, successorRole } })
           }
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {data.founder.successors.map((name, index) => (
-            <Field
-              key={index}
-              label={`Successor ${index + 1}`}
-              value={name}
-              onChange={(value) => {
-                const successors: [string, string] = [...data.founder.successors];
-                successors[index] = value;
-                onChange({ ...data, founder: { ...data.founder, successors } });
-              }}
-            />
-          ))}
-        </div>
         <TextArea
           label="Succession and current leadership"
           value={data.founder.successorBio}
@@ -451,43 +487,69 @@ export function AboutFounderEditor({
             onChange({ ...data, founder: { ...data.founder, successorBio } })
           }
         />
-      </SectionCard>
-      <SectionCard title="Leadership photograph">
-        <Field
-          label="Image description"
-          value={data.founder.imageAlt}
-          onChange={(imageAlt) =>
-            onChange({ ...data, founder: { ...data.founder, imageAlt } })
-          }
-        />
-        <MediaUploadInput
-          label="Workshop or family photograph"
-          value={data.founder.image}
-          onChange={(v) =>
-            onChange({ ...data, founder: { ...data.founder, image: v } })
-          }
-        />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field
-            label="Caption Left"
-            value={data.founder.captionLeft}
-            onChange={(v) =>
+        <div className="space-y-3 border-t border-zinc-800/80 pt-4">
+          {(data.founder.leaders && data.founder.leaders.length > 0
+            ? data.founder.leaders
+            : (data.founder.successors || []).map((name) => ({
+                name,
+                role: data.founder.successorRole || "Second generation",
+                bio: "",
+                image: "",
+                imageAlt: `Portrait of ${name}`,
+              }))
+          ).map((leader, idx, allLeaders) => {
+            const updateLeader = (patch: Partial<typeof leader>) => {
+              const next = allLeaders.map((item, i) =>
+                i === idx ? { ...item, ...patch } : item
+              );
+              const successors: [string, string] = [
+                next[0]?.name ?? data.founder.successors[0],
+                next[1]?.name ?? data.founder.successors[1],
+              ];
               onChange({
                 ...data,
-                founder: { ...data.founder, captionLeft: v },
-              })
-            }
-          />
-          <Field
-            label="Caption Right"
-            value={data.founder.captionRight}
-            onChange={(v) =>
-              onChange({
-                ...data,
-                founder: { ...data.founder, captionRight: v },
-              })
-            }
-          />
+                founder: { ...data.founder, leaders: next, successors },
+              });
+            };
+            return (
+              <CollapsibleItem
+                key={idx}
+                badge={String(idx + 2).padStart(2, "0")}
+                title={leader.name || `Leader ${idx + 1}`}
+                subtitle={leader.role}
+                previewImage={leader.image}
+                defaultOpen
+              >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field
+                    label="Full Name"
+                    value={leader.name}
+                    onChange={(v) => updateLeader({ name: v })}
+                  />
+                  <Field
+                    label="Role / Label"
+                    value={leader.role}
+                    onChange={(v) => updateLeader({ role: v })}
+                  />
+                </div>
+                <TextArea
+                  label="Individual Bio (optional)"
+                  value={leader.bio}
+                  onChange={(v) => updateLeader({ bio: v })}
+                />
+                <MediaUploadInput
+                  label={`${leader.name || `Leader ${idx + 1}`} Photo`}
+                  value={leader.image}
+                  onChange={(v) => updateLeader({ image: v })}
+                />
+                <Field
+                  label="Image Alt Text"
+                  value={leader.imageAlt}
+                  onChange={(v) => updateLeader({ imageAlt: v })}
+                />
+              </CollapsibleItem>
+            );
+          })}
         </div>
       </SectionCard>
 

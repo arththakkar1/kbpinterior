@@ -262,6 +262,8 @@
 .legacy {
   position: relative;
   min-height: 540px;
+  height: 100svh;
+  overflow: hidden;
   background: var(--limestone);
   color: var(--ink);
   display: grid;
@@ -270,10 +272,17 @@
 
 .legacyMediaCol {
   position: relative;
+  height: 100%;
   min-height: 520px;
   width: 100%;
   overflow: hidden;
   background: #23211e;
+}
+
+.legacyMediaScale {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
 }
 
 .legacyLayer {
@@ -283,15 +292,11 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.02);
-  transition:
-    opacity 0.45s var(--ease),
-    transform 0.65s var(--ease);
+  transition: opacity 0.45s var(--ease);
 }
 
 .legacyLayer[data-active="true"] {
   opacity: 1;
-  transform: scale(1);
 }
 
 .legacyContentCol {
@@ -305,12 +310,25 @@
 }
 
 .legacyHeaderRow {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--hair-light);
+}
+
+.legacyProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--kbp-red);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 .chapterTag {
@@ -452,19 +470,85 @@
   flex-shrink: 0;
 }
 
-/* ------------------------------------------------------------------ 3. FOUNDER & LEADERSHIP (DARK EDITORIAL SPREAD) */
+/* ------------------------------------------------------------------ 3. FOUNDER & LEADERSHIP (PINNED 2-GENERATION SHOWCASE) */
 .founderSection {
   position: relative;
   background: var(--obsidian);
   color: var(--ice);
-  padding: clamp(64px, 8vh, 108px) var(--gut);
+  padding: 0;
+}
+
+.leadershipPin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+.leadershipAct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--hd-h) + clamp(16px, 2.5vh, 28px)) var(--gut) clamp(48px, 6.5vh, 68px);
+  overflow: hidden;
+  will-change: opacity, filter, transform;
+}
+
+.leadershipRail {
+  position: absolute;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: clamp(18px, 2.6vh, 28px);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.leadershipRailLabel {
+  font-family: var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.72);
+  white-space: nowrap;
+}
+
+.leadershipRailTrack {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--hair-dark);
+  overflow: hidden;
+}
+
+.leadershipRailFill {
+  position: absolute;
+  inset: 0;
+  background: var(--kbp-red);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.leadershipRailCount {
+  font-family: var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--kbp-red);
+  white-space: nowrap;
 }
 
 .founderGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(36px, 6vw, 112px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5.5vw, 96px);
+  align-items: center;
 }
 
 .founderGrid:has(.founderContent:only-child) {
@@ -480,6 +564,13 @@
   color: var(--ice);
 }
 
+.leadershipPin .leadershipHeading {
+  margin: 0 0 1.75rem;
+  font: 500 0.8125rem/1.4 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .leadershipHeading::before {
   content: "";
   width: 32px;
@@ -493,20 +584,27 @@
   padding-top: clamp(24px, 3vw, 44px);
 }
 
-.founderRole, .founderCaption {
-  font: 400 .925rem/1.45 var(--sans);
+.founderRole {
+  font: 500 0.8125rem/1.45 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8b69f;
+}
+
+.founderCaption {
+  font: 500 0.875rem/1.45 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
   color: #c8b69f;
 }
 
 .founderName {
-  font: 300 clamp(2.15rem, 4.2vw, 4.7rem)/1.06 var(--serif);
-  letter-spacing: -.035em;
-  margin: .65rem 0 1rem;
+  font: 600 clamp(2.15rem, 3.85vw, 4rem)/1.08 var(--font-leadership-display), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0.5rem 0 1.15rem;
   overflow-wrap: anywhere;
 }
 
 .ampersand {
-  font-family: var(--glare);
+  font-family: var(--font-leadership-display), system-ui, -apple-system, sans-serif;
   color: #c8b69f;
 }
 
@@ -515,9 +613,9 @@
 }
 
 .founderBio {
-  font: 400 clamp(1rem, 1.14vw, 1.2rem)/1.6 var(--text);
-  color: #ddd8d0;
-  max-width: 55ch;
+  font: 400 clamp(0.98rem, 1.05vw, 1.1rem)/1.7 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  color: rgba(245, 242, 236, 0.82);
+  max-width: 52ch;
 }
 
 .workshop {
@@ -529,13 +627,23 @@
 
 .workshopFrame {
   position: relative;
-  flex: 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: clamp(280px, 56vh, 480px);
+  overflow: hidden;
   background: var(--obsidian-soft);
 }
 
 .workshopFrame img {
   object-fit: cover;
   object-position: 56% center;
+  will-change: transform;
+}
+
+.leaderPhoto {
+  object-fit: cover;
+  object-position: center top !important;
+  will-change: transform;
 }
 
 .founderCaption {
@@ -545,10 +653,71 @@
   gap: 4px 12px;
 }
 
-.pillarsBlock {
-  margin-top: clamp(48px, 8vh, 88px);
-  padding-top: clamp(32px, 5vh, 52px);
+.leaderPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(200, 182, 159, 0.08) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(245, 242, 236, 0.02) 0%, rgba(18, 17, 16, 0.35) 100%);
+  border: 1px solid var(--hair-dark);
+  will-change: transform;
+}
+
+.leaderPlaceholder::before,
+.leaderPlaceholder::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.leaderPlaceholder::before {
+  top: 20px;
+  left: 20px;
+  border-top: 1px solid rgba(200, 182, 159, 0.36);
+  border-left: 1px solid rgba(200, 182, 159, 0.36);
+}
+
+.leaderPlaceholder::after {
+  right: 20px;
+  bottom: 20px;
+  border-right: 1px solid rgba(200, 182, 159, 0.36);
+  border-bottom: 1px solid rgba(200, 182, 159, 0.36);
+}
+
+.leaderMonogram {
+  font-family: var(--font-leadership-display), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: rgba(245, 242, 236, 0.24);
+}
+
+.leaderPlaceholderLabel {
+  font-family: var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(200, 182, 159, 0.72);
+}
+
+.pillarsWrap {
+  padding: clamp(56px, 7.5vh, 96px) var(--gut) clamp(64px, 8vh, 108px);
   border-top: 1px solid var(--hair-dark);
+}
+
+.pillarsBlock {
+  margin: 0;
 }
 
 .pillarRule {
@@ -1056,18 +1225,50 @@
     grid-template-columns: 1fr;
   }
 
+  .leadershipPin {
+    height: auto;
+    overflow: visible;
+    padding: 56px var(--gut) 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .leadershipAct {
+    position: relative;
+    inset: auto;
+    padding: 0;
+    overflow: visible;
+    filter: none;
+    will-change: auto;
+  }
+
+  .leadershipAct + .leadershipAct {
+    border-top: 1px solid var(--hair-dark);
+    padding-top: 48px;
+  }
+
+  .leadershipRail {
+    display: none;
+  }
+
+  .pillarsWrap {
+    padding: 40px var(--gut) 56px;
+  }
+
   .workshopFrame {
     flex: auto;
+    max-height: none;
     aspect-ratio: 16 / 9;
   }
 
   .founderName {
-    font-size: clamp(1.85rem, 8.3vw, 3.6rem);
+    font-size: clamp(1.9rem, 7.6vw, 3.1rem);
   }
 
   .founderSection {
     scroll-margin-top: var(--hd-h);
-    padding-block: 44px;
+    padding-block: 0;
   }
 
   .stagesGrid {
@@ -1096,6 +1297,10 @@
   .sectorsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 260px;
+  }
+
+  .legacyProgress {
+    display: none;
   }
 
   .legacyMediaCol {
@@ -1152,5 +1357,59 @@
     filter: none;
     transform: none;
     transition: opacity 0.25s ease;
+  }
+}
+
+/* Ensure reduced-motion visitors on desktop get a clean, unpinned vertical stack */
+@media (prefers-reduced-motion: reduce) {
+  .legacy {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .legacyProgress,
+  .leadershipRail {
+    display: none;
+  }
+
+  .leadershipPin {
+    height: auto;
+    overflow: visible;
+    padding: 56px var(--gut) 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .leadershipAct {
+    position: relative;
+    inset: auto;
+    padding: 0;
+    overflow: visible;
+    filter: none;
+    will-change: auto;
+  }
+
+  .leadershipAct + .leadershipAct {
+    border-top: 1px solid var(--hair-dark);
+    padding-top: 48px;
+  }
+
+  .workshopFrame {
+    max-height: none;
+  }
+
+  .pillarsWrap {
+    padding: 40px var(--gut) 56px;
+  }
+
+  .legacyMediaScale {
+    transform: none;
+  }
+
+  .legacyLayer,
+  .legacyAct {
+    transition: none;
   }
 }

@@ -661,7 +661,9 @@ export function MediaUploadInput({
             ? progress > 0
               ? `Uploading ${progress}%...`
               : "Uploading..."
-            : `Upload ${type === "audio" ? "Audio" : "Image"}`}
+            : value
+              ? `Update ${type === "audio" ? "Audio" : "Photo"}`
+              : `Add ${type === "audio" ? "Audio" : "Photo"}`}
           <input
             type="file"
             accept={
@@ -690,11 +692,16 @@ export function MediaUploadInput({
         {value ? (
           <button
             type="button"
-            onClick={() => onChange("")}
-            className="shrink-0 rounded-lg border border-zinc-800 p-2 text-zinc-400 hover:bg-red-500/15 hover:text-red-400"
-            title="Clear"
+            disabled={uploading}
+            onClick={() => {
+              setError("");
+              onChange("");
+            }}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-red-500/40 hover:bg-red-500/15 hover:text-red-300 disabled:opacity-50"
+            title={`Delete ${type === "audio" ? "audio" : "photo"}`}
           >
-            <X className="h-3.5 w-3.5" />
+            <Trash2 className="h-3.5 w-3.5" />
+            Delete
           </button>
         ) : null}
       </div>
