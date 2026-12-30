@@ -99,6 +99,13 @@ export default function ProjectDetailPage({
 }) {
   return (
     <>
+      <link
+        rel="preload"
+        href="/assets/fonts/pp-fragment/PPFragment-TextRegular.otf"
+        as="font"
+        type="font/otf"
+        crossOrigin="anonymous"
+      />
       <Header />
       <NavigationMenu />
 
