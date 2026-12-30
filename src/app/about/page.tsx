@@ -7,8 +7,8 @@ import { AboutPageClient } from "@/components/about/AboutPageClient";
 
 export const metadata = pageMetadata(
   "/about",
-  "About | KBP Interior Projects — History, Factories & Project Process",
-  "Established in 1971 in Ahmedabad, KBP Interior Projects delivers turnkey interior execution across India, supported by two manufacturing units and KBP Modular Kitchens.",
+  "About KBP Interior Projects | The Pawar Family & Our Work",
+  "Banshi P. Pawar founded KBP in Ahmedabad in 1971. His sons Rahul B. Pawar and Kishor B. Pawar now lead the family’s turnkey interior business across India.",
 );
 
 export default function AboutPage() {

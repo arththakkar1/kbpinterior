@@ -191,6 +191,7 @@ export function AboutPageClient() {
   const { openEnquiry } = useHpad();
   const { cms } = useCms();
   const about = cms.about_page;
+  const { founder } = about;
   const chapters = about.chapters.length > 0 ? about.chapters : PRACTICE_CHAPTERS;
   const safeChapter = Math.min(activeChapter, chapters.length - 1);
 
@@ -437,41 +438,51 @@ export function AboutPageClient() {
         data-theme="night"
         data-studio="design"
         data-founder-section=""
+        aria-labelledby="leadership-heading"
       >
         <div className={styles.founderGrid}>
-          <div className={styles.founderPortraitWrap} data-founder-item="">
-            <div className={styles.founderPortraitFrame}>
-              <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
-                src={about.founder.image}
-                alt={about.founder.imageAlt}
-                loading="lazy"
-              />
-            </div>
-            <div className={styles.founderCaption}>
-              <span>{about.founder.captionLeft}</span>
-              <span>{about.founder.captionRight}</span>
-            </div>
-          </div>
-
           <div className={styles.founderContent} data-founder-item="">
-            <span className={styles.chapterTag}>{about.founder.sectionTag}</span>
-            <div>
-              <h2 className={styles.founderName}>{about.founder.name}</h2>
-              <p className={styles.founderRole}>{about.founder.role}</p>
+            <h2 className={styles.leadershipHeading} id="leadership-heading">
+              {founder.sectionTag}
+            </h2>
+            <div className={styles.generation}>
+              <p className={styles.founderRole}>{founder.role}</p>
+              <h3 className={styles.founderName}>{founder.name}</h3>
+              <p className={styles.founderBio}>{founder.bio}</p>
             </div>
-
-            <p className={styles.founderBio}>{about.founder.bio}</p>
-
-            <blockquote className={styles.founderQuote}>
-              <p>&ldquo;{about.founder.quote}&rdquo;</p>
-            </blockquote>
+            <div className={styles.generation}>
+              <p className={styles.founderRole}>{founder.successorRole}</p>
+              <h3 className={styles.founderName}>
+                {founder.successors[0]}{" "}
+                <span className={styles.ampersand}>&amp;</span>{" "}
+                <span className={styles.secondName}>{founder.successors[1]}</span>
+              </h3>
+              <p className={styles.founderBio}>{founder.successorBio}</p>
+            </div>
           </div>
+          {founder.image && (
+            <figure className={styles.workshop} data-founder-item="">
+              <div className={styles.workshopFrame}>
+                <Image
+                  fill
+                  sizes="(max-width: 960px) 100vw, 44vw"
+                  src={founder.image}
+                  alt={founder.imageAlt}
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className={styles.founderCaption}>
+                <span>{founder.captionLeft}</span>
+                <span>{founder.captionRight}</span>
+              </figcaption>
+            </figure>
+          )}
         </div>
 
         <div className={styles.pillarsBlock} data-pillars-block="">
-          <span className={styles.chapterTag}>{about.founder.pillarsTag}</span>
+          <h2 className={styles.leadershipHeading}>{founder.pillarsTag}</h2>
           <div className={styles.pillarRule} />
-          {(about.founder.pillars || LEADERSHIP_PILLARS).map((pillar, idx) => (
+          {(founder.pillars || LEADERSHIP_PILLARS).map((pillar, idx) => (
             <div key={`${pillar.title}-${idx}`}>
               <div className={styles.pillarItem} data-pillar-item="">
                 <span className={styles.pillarIndex}>{pillar.num}</span>

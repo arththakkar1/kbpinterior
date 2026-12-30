@@ -279,7 +279,9 @@ export interface AboutPageCmsData {
     name: string;
     role: string;
     bio: string;
-    quote: string;
+    successors: [string, string];
+    successorRole: string;
+    successorBio: string;
     image: string;
     imageAlt: string;
     captionLeft: string;
@@ -684,16 +686,16 @@ export const CMS_DEFAULTS: CmsData = {
     ],
     founder: {
       sectionTag: "Leadership",
-      name: "Jigneshbhai K. Panchal",
-      role: "Principal & Managing Director · Second-Generation Master Craftsman",
-      bio: "Since joining the workshop in the early nineties, Jigneshbhai has grown KBP from a carpentry workshop into a nationwide turnkey contracting company — pairing two manufacturing units with experienced on-site supervision.",
-      quote:
-        "A drawing is only a promise; quality is proven in every joint, every finish, and the day we hand over on schedule.",
-      image: "/images/projects/rubamin-hq-cover.webp",
-      imageAlt:
-        "Completed interior execution led by Jigneshbhai K. Panchal",
-      captionLeft: "Jigneshbhai K. Panchal",
-      captionRight: "Shilaj Workshop · Ahmedabad",
+      name: "Banshi P. Pawar",
+      role: "Founder · 1971",
+      bio: "Banshi P. Pawar founded KBP in Ahmedabad in 1971. In his workshop, the work began with custom furniture and joinery. His attention to how each piece was made and fitted became a tradition his sons would carry forward.",
+      successors: ["Rahul B. Pawar", "Kishor B. Pawar"],
+      successorRole: "Second generation",
+      successorBio: "His sons, Rahul and Kishor, took over the family business. Today they lead KBP Interior Projects, bringing the craft of their father’s workshop to interiors across India. Their teams make the joinery in Shilaj and Gota and oversee each project through installation and handover.",
+      image: "/images/departments/workshop-joinery-studio.webp",
+      imageAlt: "Timber panels, clamps and cabinet frames on sunlit joinery benches",
+      captionLeft: "Custom joinery",
+      captionRight: "Ahmedabad, Gujarat",
       pillarsTag: "How we work",
       pillars: [
         {

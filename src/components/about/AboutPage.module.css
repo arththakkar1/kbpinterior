@@ -462,89 +462,87 @@
 
 .founderGrid {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(36px, 5.5vw, 84px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 112px);
+  align-items: stretch;
 }
 
-.founderPortraitWrap {
-  position: sticky;
-  top: calc(var(--hd-h) + 32px);
-  display: grid;
+.founderGrid:has(.founderContent:only-child) {
+  grid-template-columns: minmax(0, 48rem);
+}
+
+.leadershipHeading {
+  display: flex;
+  align-items: center;
   gap: 14px;
+  margin: 0 0 2rem;
+  font: 400 1rem/1.4 var(--sans);
+  color: var(--ice);
 }
 
-.founderPortraitFrame {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: #1b1a18;
+.leadershipHeading::before {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: var(--kbp-red);
 }
 
-.founderPortraitFrame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.generation + .generation {
+  border-top: 1px solid var(--hair-dark);
+  margin-top: clamp(24px, 3vw, 44px);
+  padding-top: clamp(24px, 3vw, 44px);
+}
+
+.founderRole, .founderCaption {
+  font: 400 .925rem/1.45 var(--sans);
+  color: #c8b69f;
+}
+
+.founderName {
+  font: 300 clamp(2.15rem, 4.2vw, 4.7rem)/1.06 var(--serif);
+  letter-spacing: -.035em;
+  margin: .65rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.ampersand {
+  font-family: var(--glare);
+  color: #c8b69f;
+}
+
+.secondName {
   display: block;
+}
+
+.founderBio {
+  font: 400 clamp(1rem, 1.14vw, 1.2rem)/1.6 var(--text);
+  color: #ddd8d0;
+  max-width: 55ch;
+}
+
+.workshop {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.workshopFrame {
+  position: relative;
+  flex: 1;
+  background: var(--obsidian-soft);
+}
+
+.workshopFrame img {
+  object-fit: cover;
+  object-position: 56% center;
 }
 
 .founderCaption {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  font-family: var(--mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(245, 242, 236, 0.68);
-}
-
-.founderContent {
-  display: grid;
-  gap: 24px;
-}
-
-.founderName {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(2.4rem, 4.6vw, 4.5rem);
-  line-height: 0.96;
-  letter-spacing: -0.025em;
-  margin: 0;
-  color: var(--ice);
-}
-
-.founderRole {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(245, 242, 236, 0.6);
-  margin: 6px 0 0;
-}
-
-.founderBio {
-  font-family: var(--text);
-  font-size: clamp(1rem, 1.15vw, 1.15rem);
-  line-height: 1.66;
-  color: rgba(245, 242, 236, 0.8);
-  margin: 0;
-}
-
-.founderQuote {
-  margin: 12px 0;
-  padding: 20px 0 20px clamp(20px, 2.5vw, 32px);
-  border-left: 2px solid var(--kbp-red);
-}
-
-.founderQuote p {
-  font-family: var(--glare);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.35rem, 2.1vw, 1.95rem);
-  line-height: 1.32;
-  color: var(--ice);
-  margin: 0;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 
 .pillarsBlock {
@@ -1058,8 +1056,18 @@
     grid-template-columns: 1fr;
   }
 
-  .founderPortraitWrap {
-    position: static;
+  .workshopFrame {
+    flex: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .founderName {
+    font-size: clamp(1.85rem, 8.3vw, 3.6rem);
+  }
+
+  .founderSection {
+    scroll-margin-top: var(--hd-h);
+    padding-block: 44px;
   }
 
   .stagesGrid {

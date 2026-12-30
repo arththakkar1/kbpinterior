@@ -421,16 +421,47 @@ export function AboutFounderEditor({
             onChange({ ...data, founder: { ...data.founder, bio: v } })
           }
         />
+      </SectionCard>
+      <SectionCard title="Second generation">
+        <Field
+          label="Generation heading"
+          value={data.founder.successorRole}
+          onChange={(successorRole) =>
+            onChange({ ...data, founder: { ...data.founder, successorRole } })
+          }
+        />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {data.founder.successors.map((name, index) => (
+            <Field
+              key={index}
+              label={`Successor ${index + 1}`}
+              value={name}
+              onChange={(value) => {
+                const successors: [string, string] = [...data.founder.successors];
+                successors[index] = value;
+                onChange({ ...data, founder: { ...data.founder, successors } });
+              }}
+            />
+          ))}
+        </div>
         <TextArea
-          label="Quote"
-          rows={2}
-          value={data.founder.quote}
-          onChange={(v) =>
-            onChange({ ...data, founder: { ...data.founder, quote: v } })
+          label="Succession and current leadership"
+          value={data.founder.successorBio}
+          onChange={(successorBio) =>
+            onChange({ ...data, founder: { ...data.founder, successorBio } })
+          }
+        />
+      </SectionCard>
+      <SectionCard title="Leadership photograph">
+        <Field
+          label="Image description"
+          value={data.founder.imageAlt}
+          onChange={(imageAlt) =>
+            onChange({ ...data, founder: { ...data.founder, imageAlt } })
           }
         />
         <MediaUploadInput
-          label="Portrait / Studio Photo"
+          label="Workshop or family photograph"
           value={data.founder.image}
           onChange={(v) =>
             onChange({ ...data, founder: { ...data.founder, image: v } })
