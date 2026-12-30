@@ -1,3 +1,4 @@
+import { APP_API } from "@/lib/app-api";
 const CHUNK_SIZE = 750 * 1024; // 750 KB — safely below proxy/nginx 413 limits
 
 export interface UploadResult {
@@ -50,7 +51,7 @@ export async function uploadMediaFile(
   kind: "image" | "audio",
   onProgress?: (percent: number) => void
 ): Promise<UploadResult> {
-  const endpoint = kind === "audio" ? "/api/audio" : "/api/images";
+  const endpoint = kind === "audio" ? `${APP_API}/audio` : `${APP_API}/images`;
   const fieldName = kind === "audio" ? "audio" : "image";
 
   // Small files: upload in a single request

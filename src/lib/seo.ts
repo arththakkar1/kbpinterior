@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
+const deploymentOrigin = process.env.VERCEL
+  ? "https://kbpinterior-opal.vercel.app"
+  : "https://insightful-yellow-sandpiper-52.hostingersite.com";
+
 export const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL || "https://kbpinterior-opal.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || deploymentOrigin
 ).origin;
 
 export function pageMetadata(

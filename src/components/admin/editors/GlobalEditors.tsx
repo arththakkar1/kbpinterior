@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_API } from "@/lib/app-api";
 import { useEffect, useState, type DragEvent } from "react";
 import { Check, Copy, RefreshCw, Upload } from "lucide-react";
 import type { FooterContactCmsData, SongCmsData } from "@/lib/cms-defaults";
@@ -263,7 +264,7 @@ export function MediaLibraryEditor({
   const loadFiles = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/images", { cache: "no-store" });
+      const res = await fetch(`${APP_API}/images`, { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to load images");
       const json = (await res.json()) as { files?: MediaFile[] };
       setFiles(json.files || []);
@@ -345,7 +346,7 @@ export function MediaLibraryEditor({
   const handleDelete = async (file: MediaFile) => {
     const target = file.id || file.filename;
     try {
-      const res = await fetch(`/api/images/${encodeURIComponent(target)}`, {
+      const res = await fetch(`${APP_API}/images/${encodeURIComponent(target)}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Delete failed");

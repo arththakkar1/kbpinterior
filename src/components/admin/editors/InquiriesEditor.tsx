@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_API } from "@/lib/app-api";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Calendar,
@@ -268,7 +269,7 @@ export function InquiriesEditor() {
     const activeCutoff = computeDeleteCutoff(deleteScope, customBeforeDate);
     setDeletingBulk(true);
     try {
-      const res = await fetch("/api/admin/inquiries/bulk", {
+      const res = await fetch(`${APP_API}/admin/inquiries/bulk`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -305,7 +306,7 @@ export function InquiriesEditor() {
   const loadInquiries = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/inquiries", { cache: "no-store" });
+      const res = await fetch(`${APP_API}/admin/inquiries`, { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to load submissions");
       const json = (await res.json()) as { items?: InquiryRecord[] };
       const list = json.items || [];
@@ -371,7 +372,7 @@ export function InquiriesEditor() {
   const handleStatusChange = async (id: string, nextStatus: InquiryStatus) => {
     setUpdatingId(id);
     try {
-      const res = await fetch(`/api/admin/inquiries/${encodeURIComponent(id)}`, {
+      const res = await fetch(`${APP_API}/admin/inquiries/${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: nextStatus }),
@@ -390,7 +391,7 @@ export function InquiriesEditor() {
 
   const handleDelete = async (id: string) => {
     try {
-      const res = await fetch(`/api/admin/inquiries/${encodeURIComponent(id)}`, {
+      const res = await fetch(`${APP_API}/admin/inquiries/${encodeURIComponent(id)}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Delete failed");
@@ -442,7 +443,7 @@ export function InquiriesEditor() {
         if (query.trim()) params.set("q", query.trim());
       }
 
-      const res = await fetch(`/api/admin/inquiries/export?${params.toString()}`, {
+      const res = await fetch(`${APP_API}/admin/inquiries/export?${params.toString()}`, {
         cache: "no-store",
       });
       if (!res.ok) {

@@ -1,3 +1,4 @@
+import { APP_API } from "@/lib/app-api";
 import type { CreateInquiryInput } from "./pb";
 
 export async function submitInquiry(
@@ -7,7 +8,7 @@ export async function submitInquiry(
     payload.sourcePage ||
     (typeof window !== "undefined" ? window.location.pathname : "");
 
-  const res = await fetch("/api/inquiries", {
+  const res = await fetch(`${APP_API}/inquiries`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...payload, sourcePage }),

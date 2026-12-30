@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_API } from "@/lib/app-api";
 import {
   createContext,
   useCallback,
@@ -118,7 +119,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const loadContent = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/content", { cache: "no-store" });
+      const res = await fetch(`${APP_API}/admin/content`, { cache: "no-store" });
       if (res.status === 401) {
         setAuthenticated(false);
         return;
@@ -133,7 +134,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       setSections(loaded);
       dirtyKeysRef.current = new Set();
       setDirtyKeys(new Set());
-      fetch("/api/admin/inquiries?status=new", { cache: "no-store" })
+      fetch(`${APP_API}/admin/inquiries?status=new`, { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .then((data: { items?: unknown[] } | null) => {
           if (data?.items) setNewInquiriesCount(data.items.length);
@@ -150,7 +151,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string) => {
-      const res = await fetch("/api/admin/login", {
+      const res = await fetch(`${APP_API}/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -163,7 +164,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(async () => {
-    await fetch("/api/admin/logout", { method: "POST" });
+    await fetch(`${APP_API}/admin/logout`, { method: "POST" });
     setAuthenticated(false);
     dirtyKeysRef.current = new Set();
     setDirtyKeys(new Set());
@@ -216,7 +217,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       setSaving(true);
       try {
         for (const k of effectiveKeys) {
-          const res = await fetch("/api/admin/content", {
+          const res = await fetch(`${APP_API}/admin/content`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ key: k, data: sectionsRef.current[k] }),
@@ -280,7 +281,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const clearCache = useCallback(async () => {
     setClearingCache(true);
     try {
-      const res = await fetch("/api/admin/revalidate", { method: "POST" });
+      const res = await fetch(`${APP_API}/admin/revalidate`, { method: "POST" });
       if (!res.ok) {
         const j = (await res.json()) as { error?: string };
         throw new Error(j.error || "Failed to refresh live cache");

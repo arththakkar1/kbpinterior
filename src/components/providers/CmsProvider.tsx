@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_API } from "@/lib/app-api";
 import {
   createContext,
   useCallback,
@@ -34,7 +35,7 @@ export function CmsProvider({ children, initialCms }: { children: ReactNode; ini
 
   const refreshCms = useCallback(async () => {
     try {
-      const res = await fetch("/api/cms", { cache: "no-store" });
+      const res = await fetch(`${APP_API}/cms`, { cache: "no-store" });
       if (!res.ok) return;
       const data = (await res.json()) as CmsData;
       setCms(data);

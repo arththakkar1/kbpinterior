@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
+import { APP_API } from "./src/lib/app-api";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    // Internal rewrite preserves methods, request bodies, query strings and cookies.
+    return [{ source: `${APP_API}/:path*`, destination: "/api/:path*" }];
+  },
   async redirects() {
     return [{
       source: "/projects/residence-70-2",
