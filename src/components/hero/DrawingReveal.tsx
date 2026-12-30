@@ -339,7 +339,7 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
     let raf = 0;
     let busyUntil = 0;
     let tweening = 0;
-    let speed = 1;
+    let speed = fine ? 1 : 2;
     let fc = 0;
 
     const wake = () => {
@@ -413,7 +413,7 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
       const r = canvas.getBoundingClientRect();
       cssW = Math.max(1, r.width);
       cssH = Math.max(1, r.height);
-      dpr = Math.min(window.devicePixelRatio || 1, cssW < 700 ? 2 : 1.6);
+      dpr = Math.min(window.devicePixelRatio || 1, fine ? 1.6 : 1.5);
       W = Math.round(cssW * dpr);
       Hh = Math.round(cssH * dpr);
       if (canvas.width !== W || canvas.height !== Hh) {

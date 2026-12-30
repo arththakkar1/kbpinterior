@@ -455,6 +455,7 @@
 }
 
 .adjacentThumbWrap {
+  position: relative;
   width: 120px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -623,6 +624,30 @@
 }
 
 @media (max-width: 640px) {
+  .heroCrumb {
+    display: none;
+  }
+
+  .heroTitle {
+    font-size: clamp(2rem, 10vw, 2.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  .heroVisualScrim {
+    background: linear-gradient(180deg, rgba(14, 14, 16, 0.54), rgba(14, 14, 16, 0.36) 45%, rgba(14, 14, 16, 0.8));
+  }
+
+  .lightboxNav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lightboxNavBtn {
+    padding-inline: 5px;
+    letter-spacing: 0.08em;
+  }
+
   .bentoGrid {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
@@ -644,6 +669,42 @@
 
   .adjacentThumbWrap {
     width: 88px;
+  }
+}
+
+@media (pointer: coarse) {
+  .backBtn,
+  .lightboxClose,
+  .lightboxNavBtn {
+    min-height: 44px;
+  }
+
+  .lightboxClose {
+    flex-shrink: 0;
+  }
+
+  .lightbox {
+    gap: 10px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: max(12px, env(safe-area-inset-top)) max(var(--gut), env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(var(--gut), env(safe-area-inset-left));
+  }
+
+  .lightboxImg {
+    position: absolute;
+    max-height: 100%;
+  }
+}
+
+@media (pointer: coarse) and (max-height: 500px) {
+  .lightboxCap {
+    display: none;
+  }
+
+  .lightboxBottom {
+    justify-content: center;
+    padding-top: 0;
+    border: none;
   }
 }
 

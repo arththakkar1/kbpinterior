@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -141,7 +142,7 @@ export function ProjectDetailClient({
             });
           }
 
-          if (heroImgRef.current && heroWrapRef.current) {
+          if (!isMobile && heroImgRef.current && heroWrapRef.current) {
             gsap.fromTo(
               heroImgRef.current,
               { yPercent: 0, scale: 1 },
@@ -159,7 +160,8 @@ export function ProjectDetailClient({
             );
           }
 
-          if (bentoGridRef.current) {
+          // Touch users can reach the gallery before the scroll animation starts.
+          if (!isMobile && bentoGridRef.current) {
             gsap.from("[data-bento-card]", {
               y: 38,
               scale: 0.96,
@@ -278,7 +280,11 @@ export function ProjectDetailClient({
       {/* 1. ARCHITECTURAL FULL-SCREEN HERO (Matches DepartmentDrawer clip-path handoff) */}
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div ref={heroWrapRef} className={styles.heroVisualWrap}>
-          <img
+          <Image
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
             ref={heroImgRef}
             src={project.coverImage}
             alt={project.coverAlt}
@@ -370,11 +376,15 @@ export function ProjectDetailClient({
               }}
               aria-label={`View ${plate.caption}`}
             >
-              <img
+              <Image
+                fill
+                sizes={plate.span === "hero" || plate.span === "panorama"
+                  ? "100vw"
+                  : "(max-width: 640px) 100vw, 50vw"}
                 src={plate.src}
                 alt={plate.alt}
                 className={styles.bentoImg}
-                loading={idx < 2 ? "eager" : "lazy"}
+                loading="lazy"
               />
               <div className={styles.bentoHoverScrim} aria-hidden="true" />
               <div className={styles.bentoHoverCaption} aria-hidden="true">
@@ -460,7 +470,9 @@ export function ProjectDetailClient({
             }
           >
             <div className={styles.adjacentThumbWrap}>
-              <img
+              <Image
+                fill
+                sizes="(max-width: 640px) 88px, 120px"
                 src={prevProject.coverImage}
                 alt=""
                 className={styles.adjacentThumb}
@@ -490,7 +502,9 @@ export function ProjectDetailClient({
             }
           >
             <div className={styles.adjacentThumbWrap}>
-              <img
+              <Image
+                fill
+                sizes="(max-width: 640px) 88px, 120px"
                 src={nextProject.coverImage}
                 alt=""
                 className={styles.adjacentThumb}

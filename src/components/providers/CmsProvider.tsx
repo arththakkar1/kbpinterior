@@ -31,7 +31,6 @@ export function useCms(): CmsContextValue {
 
 export function CmsProvider({ children, initialCms }: { children: ReactNode; initialCms: CmsData }) {
   const [cms, setCms] = useState<CmsData>(initialCms);
-  const [loaded, setLoaded] = useState(false);
 
   const refreshCms = useCallback(async () => {
     try {
@@ -40,15 +39,9 @@ export function CmsProvider({ children, initialCms }: { children: ReactNode; ini
       const data = (await res.json()) as CmsData;
       setCms(data);
     } catch {
-      // keep defaults if backend is unreachable
-    } finally {
-      setLoaded(true);
+      // Keep the server-rendered snapshot if a refresh fails.
     }
   }, []);
-
-  useEffect(() => {
-    void refreshCms();
-  }, [refreshCms]);
 
   // Immediately refresh open tabs whenever admin saves or clears the CMS cache
   useEffect(() => {
@@ -74,7 +67,7 @@ export function CmsProvider({ children, initialCms }: { children: ReactNode; ini
   }, [refreshCms]);
 
   return (
-    <CmsContext.Provider value={{ cms, loaded, refreshCms }}>
+    <CmsContext.Provider value={{ cms, loaded: true, refreshCms }}>
       {children}
     </CmsContext.Provider>
   );

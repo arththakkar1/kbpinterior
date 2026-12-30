@@ -84,6 +84,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
           <input
             id={`${idPrefix}-name`}
             name="name"
+            autoComplete="name"
             type="text"
             required
             placeholder="Your full name"
@@ -100,6 +101,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
           <input
             id={`${idPrefix}-email`}
             name="email"
+            autoComplete="email"
             type="email"
             required
             placeholder="you@domain.com"
@@ -118,6 +120,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
           <input
             id={`${idPrefix}-phone`}
             name="phone"
+            autoComplete="tel"
             type="tel"
             required
             placeholder="+91 98980 87683"
@@ -134,6 +137,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
           <input
             id={`${idPrefix}-city`}
             name="city"
+            autoComplete="address-level2"
             type="text"
             required
             placeholder="Ahmedabad"

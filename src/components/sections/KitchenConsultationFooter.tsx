@@ -182,12 +182,13 @@ export function KitchenConsultationFooter({
                       </label>
                       <input
                         id="kitchen-name"
+                        autoComplete="name"
                         type="text"
                         required
                         placeholder="Full name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
                       />
                     </div>
 
@@ -205,7 +206,7 @@ export function KitchenConsultationFooter({
                         placeholder="+91 98980 87683 or email"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -222,7 +223,7 @@ export function KitchenConsultationFooter({
                         id="kitchen-type"
                         value={projectType}
                         onChange={(e) => setProjectType(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                       >
                         {info.projectTypes.map((type) => (
                           <option key={type} value={type}>
@@ -245,7 +246,7 @@ export function KitchenConsultationFooter({
                         onChange={(e) =>
                           setLayoutPref(e.target.value as KitchenLayoutType)
                         }
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                       >
                         {info.layoutPreferences.map((layout) => (
                           <option key={layout} value={layout}>
