@@ -120,7 +120,7 @@ export function NavigationMenu() {
   }, [menuOpen]);
 
   return (
-    <div ref={menuRef} className="menu" id="menu" aria-hidden={!menuOpen}>
+    <div ref={menuRef} className="menu" id="menu" data-lenis-prevent="" aria-hidden={!menuOpen}>
       <nav ref={navRef} className={styles.nav} aria-label="Menu">
         {menuLinks.map((item, idx) => {
           const isExternal = item.href.startsWith("http");

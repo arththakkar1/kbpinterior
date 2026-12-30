@@ -801,12 +801,30 @@ html.sound-on .hd-sound i:nth-child(4) { animation-duration: .55s; animation-del
   .hd-cta { gap: 16px; }
 }
 
+@media (max-width: 480px) {
+  .hd-cta { flex-shrink: 0; gap: 6px; }
+  .hd-brand-text {
+    max-width: 9em;
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 374px) {
+  .hd-brand-sep,
+  .hd-brand-text { display: none; }
+  .hd-brand { justify-content: center; min-width: 44px; }
+}
+
 /* fullscreen menu */
 .menu {
   --menu-r: 0vmax;
   position: fixed;
   inset: 0;
   z-index: 55;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--purple);
   color: var(--ice);
   display: flex;
@@ -850,6 +868,10 @@ html.menu-open body {
   justify-content: space-between;
   gap: 20px;
   opacity: .6;
+}
+
+@media (max-width: 359px) {
+  .menu-foot { flex-direction: column; gap: 0; }
 }
 
 .menu-sound {
