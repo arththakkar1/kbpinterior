@@ -65,7 +65,7 @@ export function KitchenCollectionsSection({
         {/* Section Header + Filter Pills */}
         <EditorialReveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
               {kitchen.collectionsTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414] sm:text-4xl">
@@ -135,7 +135,6 @@ export function KitchenCollectionsSection({
             {visibleSystems.map((system, idx) => (
               <motion.button
                 type="button"
-                aria-label={`View ${system.name} kitchen photos and specifications`}
                 key={`${system.id}-${idx}`}
                 layout
                 initial={{ opacity: 0, y: 16 }}
@@ -168,7 +167,7 @@ export function KitchenCollectionsSection({
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A7E72]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6C6055]">
                         {system.code}
                       </p>
                       <span className="font-mono text-[10px] text-[#6E6E6B]">
@@ -188,7 +187,7 @@ export function KitchenCollectionsSection({
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#141414]">
                       {(system.gallery || []).filter(Boolean).length} photos · View specs
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#8A7E72] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#141414]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#6C6055] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#141414]" />
                   </div>
                 </div>
               </motion.button>

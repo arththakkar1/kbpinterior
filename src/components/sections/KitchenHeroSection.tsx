@@ -127,7 +127,7 @@ export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) 
             transition={{ duration: 0.85, delay: 0.28, ease: ARCH_EASE }}
             className="lg:col-span-4 lg:text-right"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A7E72]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/90">
               {kitchenHero.code}
             </p>
             <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-white/75 lg:ml-auto">

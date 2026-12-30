@@ -34,7 +34,7 @@ export function KitchenPhilosophySection() {
           {/* Left Manifesto */}
           <EditorialReveal className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
                 {intro.kicker}
               </p>
               <h2 className="mt-4 text-3xl font-light tracking-[-0.02em] leading-[1.15] text-[#141414] sm:text-4xl">
@@ -100,7 +100,7 @@ export function KitchenPhilosophySection() {
                         : "text-[#6E6E6B] hover:text-[#141414]"
                     )}
                   >
-                    <span className="block font-mono text-[10px] tracking-[0.14em] text-[#8A7E72]">
+                    <span className="block font-mono text-[10px] tracking-[0.14em] text-[#6C6055]">
                       {tab.code.split(" / ")[0]}
                     </span>
                     <span className="mt-1 block text-base font-normal sm:text-lg">

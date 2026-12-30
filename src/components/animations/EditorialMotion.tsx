@@ -31,7 +31,7 @@ export function EditorialReveal({
       if (!el) return;
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
         gsap.fromTo(
           el,
           { autoAlpha: 0, y },
@@ -76,7 +76,7 @@ export function HairlineDivider({ className }: HairlineDividerProps) {
       if (!el) return;
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
         gsap.fromTo(
           el,
           { scaleX: 0 },
@@ -134,7 +134,7 @@ export function ParallaxImage({
       if (!container || !img) return;
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
         gsap.fromTo(
           img,
           { yPercent: -speedPercent, scale: 1.09 },

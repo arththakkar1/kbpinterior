@@ -34,7 +34,7 @@ export function KitchenMaterialsSection() {
 
         <EditorialReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
               {kitchen.materialsTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414] sm:text-4xl">
@@ -78,7 +78,7 @@ export function KitchenMaterialsSection() {
                       }}
                     />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A7E72]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6C6055]">
                         {swatch.code}
                       </p>
                       <p className="mt-0.5 text-base font-normal text-[#141414]">
@@ -91,7 +91,7 @@ export function KitchenMaterialsSection() {
                   <span
                     className={cn(
                       "font-mono text-[10px] uppercase tracking-[0.14em] transition-colors",
-                      isSelected ? "text-[#141414]" : "text-[#6E6E6B]/60"
+                      isSelected ? "text-[#141414]" : "text-[#6E6E6B]"
                     )}
                   >
                     {swatch.thickness.split(" ")[0]} {swatch.thickness.split(" ")[1]}

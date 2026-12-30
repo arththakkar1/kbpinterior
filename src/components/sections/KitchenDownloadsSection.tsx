@@ -21,7 +21,7 @@ export function KitchenDownloadsSection() {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <EditorialReveal className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
               {kitchen.downloadsTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414]">
@@ -44,7 +44,7 @@ export function KitchenDownloadsSection() {
                   className="group flex w-full flex-col justify-between gap-4 py-6 text-left transition-colors hover:bg-white/70 sm:flex-row sm:items-center sm:px-4"
                 >
                   <div className="max-w-xl">
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A7E72]">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6C6055]">
                       <span>{doc.code}</span>
                       <span className="text-neutral-300">/</span>
                       <span>{doc.updated}</span>

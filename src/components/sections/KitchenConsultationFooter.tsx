@@ -92,7 +92,7 @@ export function KitchenConsultationFooter({
             {/* Left Showroom Info */}
             <EditorialReveal className="flex flex-col justify-between lg:col-span-5">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
                   {info.kicker}
                 </p>
                 <h2 className="mt-4 text-3xl font-light tracking-[-0.02em] leading-[1.15] text-[#141414] sm:text-4xl">
@@ -154,7 +154,7 @@ export function KitchenConsultationFooter({
             <div className="border border-neutral-200 bg-[#FAF9F6] p-6 sm:p-10 lg:col-span-7">
               {submitted ? (
                 <div className="flex h-full flex-col justify-center py-8" role="status">
-                  <CheckCircle2 className="h-8 w-8 text-[#8A7E72]" />
+                  <CheckCircle2 className="h-8 w-8 text-[#6C6055]" />
                   <h3 className="mt-4 text-2xl font-light text-[#141414]">
                     Enquiry received.
                   </h3>
@@ -182,7 +182,7 @@ export function KitchenConsultationFooter({
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6E6E6B]">
                       Discuss your kitchen
                     </span>
-                    <span className="font-mono text-[10px] text-[#8A7E72]">
+                    <span className="font-mono text-[10px] text-[#6C6055]">
                       HOMES &amp; ARCHITECTS
                     </span>
                   </div>
@@ -203,7 +203,7 @@ export function KitchenConsultationFooter({
                         placeholder="Full name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B] focus:border-[#141414] focus:outline-none"
                       />
                     </div>
 
@@ -221,7 +221,7 @@ export function KitchenConsultationFooter({
                         placeholder="+91 98980 87683 or email"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B] focus:border-[#141414] focus:outline-none"
                       />
                     </div>
                   </div>

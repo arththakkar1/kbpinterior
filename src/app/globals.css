@@ -483,7 +483,7 @@ html.menu-open .hd-brand {
 html[data-theme="photo"] .hd-brand,
 html[data-theme="hero"][data-hero="ready"] .hd-brand,
 html[data-theme="hero"][data-hero="static"] .hd-brand {
-  background: rgba(18, 22, 32, .52);
+  background: rgba(18, 22, 32, .76);
   border-color: rgba(244, 249, 253, .14);
 }
 
@@ -1361,7 +1361,7 @@ html[data-hero="static"] .hero-down {
   left: var(--gut);
   top: calc(var(--hd-h) + 14px);
   z-index: 6;
-  color: rgba(30, 30, 32, .56);
+  color: rgba(30, 30, 32, .76);
 }
 
 .dch-copy {
@@ -2371,12 +2371,12 @@ html[data-hero="static"] .hero-down {
 }
 
 .ba-cap-after {
-  opacity: .35;
+  opacity: .76;
 }
 
 .is-after > .ba-cap-before,
 .is-after > .ba-cap > .ba-cap-before {
-  opacity: .35;
+  opacity: .76;
 }
 
 .is-after > .ba-cap-after,

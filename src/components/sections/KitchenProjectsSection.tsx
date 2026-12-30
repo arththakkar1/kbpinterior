@@ -133,7 +133,7 @@ export function KitchenProjectsSection({
         {/* End-to-End Modular Kitchen Services We Provide */}
         <EditorialReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
               {kitchen.servicesTag}
             </p>
             <h2 className="mt-3 text-3xl font-light tracking-[-0.02em] text-[#141414] sm:text-4xl">
@@ -152,7 +152,7 @@ export function KitchenProjectsSection({
               className="flex flex-col justify-between border-b border-r border-neutral-200 bg-[#FAF9F6] p-6 sm:p-8"
             >
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A7E72]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6C6055]">
                   {service.code}
                 </p>
                 <h3 className="mt-3 text-xl font-normal tracking-tight text-[#141414]">
@@ -179,7 +179,7 @@ export function KitchenProjectsSection({
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
                 {kitchen.catalogueTag} · {allPlates.length} LAYOUTS
               </p>
               <h3 className="mt-2.5 text-2xl font-light tracking-[-0.02em] text-[#141414] sm:text-3xl">
@@ -237,7 +237,7 @@ export function KitchenProjectsSection({
                 </div>
                 <div className="flex items-center justify-between gap-2 border-t border-neutral-200 px-3.5 py-3">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A7E72]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6C6055]">
                       {plate.code.split(" / ")[0]}
                     </p>
                     <p className="mt-0.5 text-xs font-normal text-[#141414]">
@@ -276,7 +276,7 @@ export function KitchenProjectsSection({
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141414] transition-colors hover:border-[#141414] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ArrowLeft className="h-3 w-3" />
-                  Prev
+                  Previous
                 </button>
 
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(
