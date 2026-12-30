@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -41,10 +42,12 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: `${project.title} | KBP Interior Projects`,
-    description: project.summary,
-  };
+  return pageMetadata(
+    `/projects/${encodeURIComponent(project.slug)}`,
+    `${project.title} | KBP Interior Projects`,
+    project.summary,
+    project.coverImage || undefined
+  );
 }
 
 function ProjectDetailShellFallback() {

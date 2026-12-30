@@ -29,8 +29,8 @@ export function useCms(): CmsContextValue {
   return useContext(CmsContext);
 }
 
-export function CmsProvider({ children }: { children: ReactNode }) {
-  const [cms, setCms] = useState<CmsData>(CMS_DEFAULTS);
+export function CmsProvider({ children, initialCms }: { children: ReactNode; initialCms: CmsData }) {
+  const [cms, setCms] = useState<CmsData>(initialCms);
   const [loaded, setLoaded] = useState(false);
 
   const refreshCms = useCallback(async () => {

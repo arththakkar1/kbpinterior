@@ -398,6 +398,7 @@ export interface ModularKitchenCmsData {
 }
 
 export interface CmsData {
+  site_seo: { homeTitle: string; kitchenTitle: string };
   song: SongCmsData;
   site_navigation: SiteNavigationCmsData;
   home_hero: HomeHeroCmsData;
@@ -421,6 +422,10 @@ export interface CmsData {
 export type CmsSectionKey = keyof CmsData;
 
 export const CMS_DEFAULTS: CmsData = {
+  site_seo: {
+    homeTitle: "Turnkey Interior Contractors in Ahmedabad | KBP Interior Projects",
+    kitchenTitle: "Modular Kitchen Manufacturer in Ahmedabad | KBP Modular Kitchens",
+  },
   song: {
     enabled: true,
     src: "/assets/audio/arulo-serene-view.mp3",

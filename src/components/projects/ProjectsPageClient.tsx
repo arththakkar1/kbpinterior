@@ -506,6 +506,8 @@ export function ProjectsPageClient() {
                 id: idx + 1,
                 className: getUnifiedSpanClass(filteredProjects.length, idx),
                 thumbnail: project.coverImage,
+                href: `/projects/${encodeURIComponent(project.slug)}`,
+                alt: project.coverAlt,
                 overlay: (
                   <div className={styles.plateOverlay}>
                     <span className={styles.plateOverlayMeta}>

@@ -63,7 +63,7 @@ export function BackgroundAudioProvider({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userMutedRef = useRef(false);
   const blockedRef = useRef(false);
-  const clearGestureListenersRef = useRef<(() => void) | null>(null);
+  const requestedRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [userMuted, setUserMuted] = useState(false);
@@ -80,12 +80,12 @@ export function BackgroundAudioProvider({
     const el = audioRef.current;
     if (!el || userMutedRef.current || !songEnabled) return false;
 
+    requestedRef.current = true;
     el.muted = false;
     el.volume = bgVolume;
 
     if (!el.paused && !el.ended) {
       blockedRef.current = false;
-      clearGestureListenersRef.current?.();
       syncState();
       return true;
     }
@@ -100,7 +100,6 @@ export function BackgroundAudioProvider({
       blockedRef.current = false;
       el.muted = false;
       el.volume = bgVolume;
-      clearGestureListenersRef.current?.();
       syncState();
       return true;
     } catch (err: unknown) {
@@ -136,19 +135,18 @@ export function BackgroundAudioProvider({
     if (!el) return;
 
     el.loop = true;
-    el.preload = "auto";
     el.muted = false;
     el.volume = bgVolume;
 
     const onPlay = () => {
       blockedRef.current = false;
-      clearGestureListenersRef.current?.();
       syncState();
     };
     const onPause = () => syncState();
     const onVolumeChange = () => syncState();
     const onError = () => syncState();
     const onCanPlay = () => {
+      if (!requestedRef.current) return;
       if (
         !userMutedRef.current &&
         !document.hidden &&
@@ -167,6 +165,7 @@ export function BackgroundAudioProvider({
       }
     };
     const onVisibilityChange = () => {
+      if (!requestedRef.current) return;
       if (document.hidden) {
         if (!el.paused) {
           el.pause();
@@ -199,61 +198,6 @@ export function BackgroundAudioProvider({
     };
   }, [play, syncState, bgVolume]);
 
-  // Autoplay immediately when not muted; if blocked, attach one-time gesture listeners.
-  useEffect(() => {
-    if (userMuted || !songEnabled) return;
-
-    let cancelled = false;
-    let listenersAttached = false;
-    const gestureEvents = ["pointerdown", "keydown", "touchend", "click"] as const;
-
-    const removeGestureListeners = () => {
-      if (!listenersAttached) return;
-      listenersAttached = false;
-      gestureEvents.forEach((ev) =>
-        window.removeEventListener(ev, onFirstGesture, { capture: true })
-      );
-      if (clearGestureListenersRef.current === removeGestureListeners) {
-        clearGestureListenersRef.current = null;
-      }
-    };
-
-    const onFirstGesture = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("[data-sound-control]")) return;
-      blockedRef.current = false;
-      void play().then((ok) => {
-        if (ok || cancelled) {
-          removeGestureListeners();
-        }
-      });
-    };
-
-    const attachGestureListeners = () => {
-      if (listenersAttached || cancelled || userMutedRef.current) return;
-      listenersAttached = true;
-      clearGestureListenersRef.current = removeGestureListeners;
-      gestureEvents.forEach((ev) =>
-        window.addEventListener(ev, onFirstGesture, {
-          capture: true,
-          passive: true,
-        })
-      );
-    };
-
-    void play().then((ok) => {
-      if (cancelled) return;
-      if (!ok && !userMutedRef.current) {
-        attachGestureListeners();
-      }
-    });
-
-    return () => {
-      cancelled = true;
-      removeGestureListeners();
-    };
-  }, [userMuted, play, songEnabled]);
-
   const soundLabel = isPlaying
     ? "Sound on"
     : userMuted
@@ -276,7 +220,7 @@ export function BackgroundAudioProvider({
         id="kbp-bg-audio"
         src={trackSrc}
         loop
-        preload="auto"
+        preload="none"
         playsInline
         aria-hidden="true"
         hidden

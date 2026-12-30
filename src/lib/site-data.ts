@@ -518,10 +518,10 @@ export const SELECTED_PROJECTS: FeaturedProject[] = [
     "fx": 0.5
   },
   {
-    "slug": "residence-70-2",
-    "name": "70-2 Residence",
+    "slug": "seventy-residence",
+    "name": "Seventy Residence",
     "code": "KBP-102",
-    "href": "/projects/residence-70-2",
+    "href": "/projects/seventy-residence",
     "image": "/images/projects/residence-70-2/01.jpg",
     "alt": "Open living and dining space with tufted navy seating, statement ceiling lighting, and circular wall art.",
     "width": 1600,
@@ -589,10 +589,10 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterPair[] = [
     id: "ba1",
     beforeSrc: "/images/before-after/living-before.webp",
     beforeAlt:
-      "70-2 Residence bare shell: unfinished grey plaster walls, exposed ceiling conduits, raw doorway opening, and dusty concrete screed.",
+      "Seventy Residence bare shell: unfinished grey plaster walls, exposed ceiling conduits, raw doorway opening, and dusty concrete screed.",
     afterSrc: "/images/before-after/living-after.webp",
     afterAlt:
-      "70-2 Residence handed over: fluted glass sliding door, tufted sectional sofa, patterned red rug, recessed spotlights, and finished ceiling.",
+      "Seventy Residence handed over: fluted glass sliding door, tufted sectional sofa, patterned red rug, recessed spotlights, and finished ceiling.",
   },
   {
     id: "ba2",
@@ -1210,9 +1210,9 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     ]
   },
   {
-    "slug": "residence-70-2",
+    "slug": "seventy-residence",
     "code": "KBP-102",
-    "title": "70-2 Residence",
+    "title": "Seventy Residence",
     "sectorId": "residential",
     "sectorCode": "RES",
     "sectorLabel": "Residential",
@@ -1237,77 +1237,77 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         "src": "/images/projects/residence-70-2/01.jpg",
         "alt": "Open living and dining space with tufted navy seating, statement ceiling lighting, and circular wall art.",
-        "caption": "Photo 01 · 70-2 Residence — Main view",
+        "caption": "Photo 01 · Seventy Residence — Main view",
         "tag": "Civil & Shell",
         "span": "hero"
       },
       {
         "src": "/images/projects/residence-70-2/02.jpg",
-        "alt": "70-2 Residence — residential interior view 02",
-        "caption": "Photo 02 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 02",
+        "caption": "Photo 02 · Seventy Residence — Residential interior",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
         "src": "/images/projects/residence-70-2/03.jpg",
-        "alt": "70-2 Residence — residential interior view 03",
-        "caption": "Photo 03 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 03",
+        "caption": "Photo 03 · Seventy Residence — Residential interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/residence-70-2/04.jpg",
-        "alt": "70-2 Residence — residential interior view 04",
-        "caption": "Photo 04 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 04",
+        "caption": "Photo 04 · Seventy Residence — Residential interior",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
         "src": "/images/projects/residence-70-2/05.jpg",
-        "alt": "70-2 Residence — residential interior view 05",
-        "caption": "Photo 05 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 05",
+        "caption": "Photo 05 · Seventy Residence — Residential interior",
         "tag": "Interiors",
         "span": "tall"
       },
       {
         "src": "/images/projects/residence-70-2/06.jpg",
-        "alt": "70-2 Residence — residential interior view 06",
-        "caption": "Photo 06 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 06",
+        "caption": "Photo 06 · Seventy Residence — Residential interior",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
         "src": "/images/projects/residence-70-2/07.jpg",
-        "alt": "70-2 Residence — residential interior view 07",
-        "caption": "Photo 07 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 07",
+        "caption": "Photo 07 · Seventy Residence — Residential interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/residence-70-2/08.jpg",
-        "alt": "70-2 Residence — residential interior view 08",
-        "caption": "Photo 08 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 08",
+        "caption": "Photo 08 · Seventy Residence — Residential interior",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
         "src": "/images/projects/residence-70-2/09.jpg",
-        "alt": "70-2 Residence — residential interior view 09",
-        "caption": "Photo 09 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 09",
+        "caption": "Photo 09 · Seventy Residence — Residential interior",
         "tag": "Interiors",
         "span": "square"
       },
       {
         "src": "/images/projects/residence-70-2/10.jpg",
-        "alt": "70-2 Residence — residential interior view 10",
-        "caption": "Photo 10 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 10",
+        "caption": "Photo 10 · Seventy Residence — Residential interior",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
         "src": "/images/projects/residence-70-2/11.jpg",
-        "alt": "70-2 Residence — residential interior view 11",
-        "caption": "Photo 11 · 70-2 Residence — Residential interior",
+        "alt": "Seventy Residence — residential interior view 11",
+        "caption": "Photo 11 · Seventy Residence — Residential interior",
         "tag": "Styling & MEP",
         "span": "panorama"
       }

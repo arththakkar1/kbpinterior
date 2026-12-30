@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -8,6 +9,8 @@ export type LayoutGridCard = {
   content: React.JSX.Element | React.ReactNode | string;
   className: string;
   thumbnail: string;
+  href?: string;
+  alt?: string;
   overlay?: React.ReactNode;
 };
 
@@ -47,7 +50,7 @@ export const LayoutGrid = ({
       {cards.map((card, i) => (
         <div key={i} className={cn(card.className, "")}>
           <motion.div
-            onClick={(e) => handleClick(card, e.currentTarget)}
+            onClick={card.href ? undefined : (e) => handleClick(card, e.currentTarget)}
             className={cn(
               card.className,
               "relative overflow-hidden",
@@ -61,8 +64,26 @@ export const LayoutGrid = ({
             layoutId={`card-${card.id}`}
           >
             {selected?.id === card.id && <SelectedCard selected={selected} />}
-            <ImageComponent card={card} />
-            {card.overlay}
+            {card.href ? (
+              <a
+                href={card.href}
+                className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4"
+                onClick={(event) => {
+                  if (!onCardClick || event.defaultPrevented || event.button !== 0 ||
+                    event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  onCardClick(card, event.currentTarget);
+                }}
+              >
+                <ImageComponent card={card} />
+                {card.overlay}
+              </a>
+            ) : (
+              <>
+                <ImageComponent card={card} />
+                {card.overlay}
+              </>
+            )}
           </motion.div>
         </div>
       ))}
@@ -84,6 +105,18 @@ const ImageComponent = ({ card }: { card: LayoutGridCard }) => {
       <div
         aria-hidden="true"
         className="absolute inset-0 h-full w-full bg-neutral-200"
+      />
+    );
+  }
+  if (card.href) {
+    return (
+      <Image
+        fill
+        loading="lazy"
+        sizes="(max-width: 767px) 100vw, 50vw"
+        src={card.thumbnail}
+        alt={card.alt || ""}
+        className="object-cover object-center"
       />
     );
   }
