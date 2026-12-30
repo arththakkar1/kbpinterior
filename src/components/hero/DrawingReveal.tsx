@@ -119,7 +119,7 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
     };
 
     let gl: WebGLRenderingContext | null = null;
-    if (!reduce) {
+    if (!reduce && fine && window.innerWidth >= 768) {
       try {
         gl =
           canvas.getContext("webgl", {

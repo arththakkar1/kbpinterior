@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useCms } from "@/components/providers/CmsProvider";
-import { type TradeDownloadItem } from "@/data/kitchenData";
 import {
   EditorialReveal,
   HairlineDivider,
@@ -12,45 +10,6 @@ import {
 export function KitchenDownloadsSection() {
   const { cms } = useCms();
   const kitchen = cms.modular_kitchen_page;
-  const [downloadedId, setDownloadedId] = useState<string | null>(null);
-
-  const handleDownload = (doc: TradeDownloadItem) => {
-    const content = [
-      `KBP MODULAR KITCHENS — ${doc.title.toUpperCase()}`,
-      `Document Code: ${doc.code}`,
-      `Format: ${doc.format} | Revision: ${doc.updated}`,
-      "",
-      doc.subtitle,
-      "",
-      "Included specifications:",
-      ...doc.summaryNotes.map((n, idx) => `0${idx + 1}. ${n}`),
-      "",
-      "Showroom & enquiries:",
-      "KBP Modular Kitchens Studio",
-      "Office 103, Swati Clover, Shilaj Circle, Ahmedabad - 380058",
-      "kbpinteriorprojects@gmail.com | +91 98980 87683",
-    ].join("\n");
-
-    try {
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `KBP-Modular-${doc.id}-Spec.txt`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch {
-      // ignore fallback in restricted viewers
-    }
-
-    setDownloadedId(doc.id);
-    setTimeout(() => {
-      setDownloadedId((curr) => (curr === doc.id ? null : curr));
-    }, 3000);
-  };
-
   return (
     <section
       id="downloads"
@@ -75,12 +34,13 @@ export function KitchenDownloadsSection() {
 
           <div className="divide-y divide-neutral-200 border-y border-neutral-200 lg:col-span-8">
             {kitchen.downloads.map((doc, idx) => {
-              const isDownloaded = downloadedId === doc.id;
+              const title = doc.title.replace(/ PDF$/i, "");
+              const subject = encodeURIComponent("Request for " + title);
+              const body = encodeURIComponent("Please send me the latest " + title + " (" + doc.code + ").");
               return (
-                <button
+                <a
                   key={`${doc.id}-${idx}`}
-                  type="button"
-                  onClick={() => handleDownload(doc)}
+                  href={`mailto:${kitchen.consultation.email}?subject=${subject}&body=${body}`}
                   className="group flex w-full flex-col justify-between gap-4 py-6 text-left transition-colors hover:bg-white/70 sm:flex-row sm:items-center sm:px-4"
                 >
                   <div className="max-w-xl">
@@ -90,26 +50,22 @@ export function KitchenDownloadsSection() {
                       <span>{doc.updated}</span>
                     </div>
                     <h3 className="mt-1.5 text-xl font-normal text-[#141414]">
-                      {doc.title}
+                      {title}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#6E6E6B]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#6E6E6B]">
                       {doc.subtitle}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-4 self-start sm:self-center">
-                    <span className="font-mono text-[11px] text-[#6E6E6B]">
-                      {doc.format} · {doc.size}
+                    <span className="text-sm font-medium text-[#141414]">
+                      Request by email
                     </span>
                     <span className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#141414] transition-all duration-300 group-hover:border-[#141414] group-hover:bg-[#141414] group-hover:text-white">
-                      {isDownloaded ? (
-                        <Check className="h-4 w-4 text-emerald-600 group-hover:text-white" />
-                      ) : (
-                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      )}
+                      <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
-                </button>
+                </a>
               );
             })}
           </div>

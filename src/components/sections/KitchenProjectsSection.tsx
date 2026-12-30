@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCms } from "@/components/providers/CmsProvider";
@@ -225,7 +227,7 @@ export function KitchenProjectsSection({
                 className="group flex flex-col border border-neutral-200 bg-[#FAF9F6] text-left transition-colors hover:border-[#141414]"
               >
                 <div className="aspect-[4/4.4] w-full overflow-hidden bg-neutral-100">
-                  <img
+                  <Image width={1600} height={1067} sizes="(max-width: 1023px) 50vw, 25vw"
                     src={plate.image}
                     alt={plate.alt}
                     loading="lazy"

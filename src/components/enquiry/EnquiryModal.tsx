@@ -36,11 +36,29 @@ export function EnquiryModal() {
     }
   }, [enquiry.open]);
 
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const sheet = sheetRef.current;
+    if (!enquiry.open || !viewport || !sheet) return;
+    const resize = () => {
+      sheet.style.setProperty("--sheet-height", viewport.height + "px");
+      sheet.style.setProperty("--sheet-top", viewport.offsetTop + "px");
+    };
+    resize();
+    viewport.addEventListener("resize", resize);
+    viewport.addEventListener("scroll", resize);
+    return () => {
+      viewport.removeEventListener("resize", resize);
+      viewport.removeEventListener("scroll", resize);
+    };
+  }, [enquiry.open]);
+
   // Focus trap inside modal
   useEffect(() => {
     if (!enquiry.open) return;
     const sheet = sheetRef.current;
     if (!sheet) return;
+    const opener = document.activeElement;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
       const focusable = Array.from(
@@ -61,7 +79,10 @@ export function EnquiryModal() {
       }
     };
     sheet.addEventListener("keydown", onKeyDown);
-    return () => sheet.removeEventListener("keydown", onKeyDown);
+    return () => {
+      sheet.removeEventListener("keydown", onKeyDown);
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
   }, [enquiry.open]);
 
   return (
@@ -92,7 +113,6 @@ export function EnquiryModal() {
         </div>
 
         <ContactForm
-          key={enquiry.open ? "modal-open" : "modal-closed"}
           idPrefix="modal-contact"
         />
 

@@ -47,9 +47,6 @@ export interface ProjectTransitionMeta {
 }
 
 interface HpadContextValue {
-  gated: boolean;
-  entered: boolean;
-  enterOxygen: (fromSoundBtn?: boolean) => void;
   menuOpen: boolean;
   setMenuOpen: (open: boolean) => void;
   enquiry: EnquiryContextState;
@@ -84,8 +81,6 @@ export function useHpad(): HpadContextValue {
 export function HpadProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [gated, setGated] = useState(true);
-  const [entered, setEntered] = useState(false);
   const [menuOpen, setMenuOpenState] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
@@ -112,9 +107,8 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   const transitionFailSafeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const useHistoryBackRef = useRef(false);
   const pendingRestoreScrollRef = useRef<number | null>(null);
-  const stateRef = useRef({ gated: true, menuOpen: false, enquiryOpen: false, deptOpen: false });
+  const stateRef = useRef({ menuOpen: false, enquiryOpen: false, deptOpen: false });
   stateRef.current = {
-    gated,
     menuOpen,
     enquiryOpen: enquiry.open,
     deptOpen: deptDrawer.id !== null,
@@ -133,7 +127,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     const lenis = lenisRef.current;
     if (!lenis) return;
     const s = stateRef.current;
-    if (s.gated || s.menuOpen || s.enquiryOpen || s.deptOpen) {
+    if (s.menuOpen || s.enquiryOpen || s.deptOpen) {
       lenis.stop();
     } else {
       lenis.start();
@@ -146,47 +140,9 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     document.documentElement.classList.toggle("menu-open", open);
     if (lenisRef.current) {
       if (open) lenisRef.current.stop();
-      else if (!stateRef.current.enquiryOpen && !stateRef.current.deptOpen && !stateRef.current.gated) {
+      else if (!stateRef.current.enquiryOpen && !stateRef.current.deptOpen) {
         lenisRef.current.start();
       }
-    }
-  }, []);
-
-  const enterOxygen = useCallback(() => {
-    if (!stateRef.current.gated) return;
-    stateRef.current.gated = false;
-    try {
-      sessionStorage.setItem("hpad-entered", "1");
-    } catch {
-      // ignore
-    }
-    setGated(false);
-    setEntered(true);
-    const H = document.documentElement;
-    H.classList.remove("gated");
-    H.classList.add("entered");
-    if (lenisRef.current) lenisRef.current.start();
-    const restoreY = pendingRestoreScrollRef.current;
-    if (restoreY !== null) {
-      pendingRestoreScrollRef.current = null;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(restoreY, { immediate: true, force: true });
-      }
-      window.scrollTo(0, restoreY);
-    }
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-  }, []);
-
-  const updateUrlParam = useCallback((key: string, val: string) => {
-    try {
-      const u = new URL(window.location.href);
-      if (val) u.searchParams.set(key, val);
-      else u.searchParams.delete(key);
-      window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
-    } catch {
-      // ignore
     }
   }, []);
 
@@ -201,27 +157,36 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         scope ??
         (tab === "turnkey" ? "Full Turnkey Package" : "Site preparation & scheduling");
       if (stateRef.current.menuOpen) setMenuOpen(false);
-      if (stateRef.current.gated) enterOxygen();
       stateRef.current.enquiryOpen = true;
       setEnquiry({ open: true, tab, place, scope: resolvedScope, about });
       document.documentElement.classList.add("sheet-open");
-      updateUrlParam("enquire", tab);
-      updateUrlParam("about", about);
+      const url = new URL(location.href);
+      if (!url.searchParams.has("enquire")) {
+        url.searchParams.set("enquire", tab);
+        if (about) url.searchParams.set("about", about);
+        window.history.pushState({ kbpEnquiry: true }, "", url.href);
+      }
       if (lenisRef.current) lenisRef.current.stop();
     },
-    [enterOxygen, setMenuOpen, updateUrlParam]
+    [setMenuOpen]
   );
 
   const closeEnquiry = useCallback(() => {
     stateRef.current.enquiryOpen = false;
     setEnquiry((prev) => ({ ...prev, open: false }));
     document.documentElement.classList.remove("sheet-open");
-    updateUrlParam("enquire", "");
-    updateUrlParam("about", "");
-    if (lenisRef.current && !stateRef.current.menuOpen && !stateRef.current.deptOpen && !stateRef.current.gated) {
+    if (window.history.state?.kbpEnquiry) {
+      window.history.back();
+    } else {
+      const url = new URL(location.href);
+      url.searchParams.delete("enquire");
+      url.searchParams.delete("about");
+      window.history.replaceState(null, "", url.href);
+    }
+    if (lenisRef.current && !stateRef.current.menuOpen && !stateRef.current.deptOpen) {
       lenisRef.current.start();
     }
-  }, [updateUrlParam]);
+  }, []);
 
   const openDeptDrawer = useCallback((id: string, sourceEl?: HTMLElement | null) => {
     const imgEl = sourceEl?.querySelector<HTMLElement>(".dch-img") || sourceEl;
@@ -246,7 +211,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     stateRef.current.deptOpen = false;
     document.documentElement.classList.remove("dview-open");
     setDeptDrawer({ id: null, originRect: null });
-    if (lenisRef.current && !stateRef.current.menuOpen && !stateRef.current.enquiryOpen && !stateRef.current.gated) {
+    if (lenisRef.current && !stateRef.current.menuOpen && !stateRef.current.enquiryOpen) {
       lenisRef.current.start();
     }
   }, []);
@@ -254,7 +219,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   const scrollToTarget = useCallback(
     (selectorOrEl: string | HTMLElement | null) => {
       if (stateRef.current.menuOpen) setMenuOpen(false);
-      if (stateRef.current.gated) enterOxygen();
       if (typeof selectorOrEl === "string" && selectorOrEl.startsWith("#")) {
         const el = document.querySelector<HTMLElement>(selectorOrEl);
         if (!el) {
@@ -276,7 +240,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     },
-    [enterOxygen, router, setMenuOpen]
+    [router, setMenuOpen]
   );
 
   const scrollToTop = useCallback(
@@ -302,7 +266,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       if (stateRef.current.menuOpen) setMenuOpen(false);
       if (stateRef.current.enquiryOpen) closeEnquiry();
       if (stateRef.current.deptOpen) closeDeptDrawer();
-      if (stateRef.current.gated) enterOxygen();
 
       if (pathname === targetHref) {
         scrollToTop();
@@ -365,7 +328,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         origin,
       });
     },
-    [closeDeptDrawer, closeEnquiry, enterOxygen, pathname, router, scrollToTop, setMenuOpen]
+    [closeDeptDrawer, closeEnquiry, pathname, router, scrollToTop, setMenuOpen]
   );
 
   const handleTransitionStartNavigate = useCallback(
@@ -407,7 +370,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     }
     setProjectTransition((curr) => (curr && curr.id === id ? null : curr));
     const s = stateRef.current;
-    if (!s.menuOpen && !s.enquiryOpen && !s.deptOpen && !s.gated) {
+    if (!s.menuOpen && !s.enquiryOpen && !s.deptOpen) {
       lenisRef.current?.start();
     }
     const restoreY = pendingRestoreScrollRef.current;
@@ -449,12 +412,8 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   }, [pathname, projectTransition]);
 
   useEffect(() => {
-    if (pathname !== "/" && stateRef.current.gated) {
-      enterOxygen();
-    }
     if (lenisRef.current) {
       if (
-        !stateRef.current.gated &&
         !stateRef.current.menuOpen &&
         !stateRef.current.enquiryOpen &&
         !stateRef.current.deptOpen
@@ -537,7 +496,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       if (hashTimer1) clearTimeout(hashTimer1);
       if (hashTimer2) clearTimeout(hashTimer2);
     };
-  }, [pathname, enterOxygen]);
+  }, [pathname]);
 
   useEffect(() => {
     const H = document.documentElement;
@@ -545,33 +504,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (reduce) H.classList.add("no-anim");
-
-    // Check if gate should be skipped (hash, search param, or already entered this session)
-    let skipGate = false;
-    try {
-      const hs = window.location.hash;
-      if (
-        window.location.pathname !== "/" ||
-        sessionStorage.getItem("hpad-entered") === "1" ||
-        (hs && hs !== "#top") ||
-        /[?&]enquire=/.test(window.location.search)
-      ) {
-        skipGate = true;
-      }
-    } catch {
-      // ignore
-    }
-
-    if (skipGate) {
-      stateRef.current.gated = false;
-      setGated(false);
-      setEntered(true);
-      H.classList.remove("gated");
-      H.classList.add("entered");
-    } else {
-      H.classList.add("gated");
-      window.scrollTo(0, 0);
-    }
 
     // Read URL query for direct modal opening
     const q = new URLSearchParams(window.location.search);
@@ -590,7 +522,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
       lenisRef.current = lenis;
       (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
-      if (stateRef.current.gated) lenis.stop();
       lenis.on("scroll", ScrollTrigger.update);
       tickerCb = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tickerCb);
@@ -635,8 +566,9 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       const up = y < lastSY - 2;
       document.body.style.setProperty("--prog", Math.min(1, y / maxY).toFixed(4));
       lastSY = y;
+      H.classList.toggle("hd-scrolled", y > 64);
       const keep =
-        y < 140 ||
+        !fine || y < 140 ||
         stateRef.current.menuOpen ||
         stateRef.current.enquiryOpen ||
         stateRef.current.deptOpen;
@@ -673,6 +605,19 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     });
     probe();
 
+    const onHistory = () => {
+      const tab = new URLSearchParams(location.search).get("enquire");
+      if (!tab && stateRef.current.enquiryOpen) {
+        stateRef.current.enquiryOpen = false;
+        setEnquiry((prev) => ({ ...prev, open: false }));
+        H.classList.remove("sheet-open");
+        syncLenisLock();
+      } else if (tab && ["design", "visit", "turnkey"].includes(tab) && !stateRef.current.enquiryOpen) {
+        openEnquiry(tab as EnquiryTab);
+      }
+    };
+    window.addEventListener("popstate", onHistory);
+
     // Escape handler
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -697,6 +642,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         clearTimeout(transitionFailSafeRef.current);
         transitionFailSafeRef.current = null;
       }
+      window.removeEventListener("popstate", onHistory);
       ro?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("hrun:update", onHrunUpdate);
@@ -710,9 +656,6 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   return (
     <HpadContext.Provider
       value={{
-        gated,
-        entered,
-        enterOxygen,
         menuOpen,
         setMenuOpen,
         enquiry,

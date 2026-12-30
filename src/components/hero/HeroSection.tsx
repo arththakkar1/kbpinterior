@@ -20,7 +20,7 @@ export function HeroSection() {
     const media = mediaRef.current;
     if (!hero || !media) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce || window.matchMedia("(pointer: coarse), (max-width: 767px)").matches) return;
 
     const tween = gsap.to(media, {
       yPercent: 16,

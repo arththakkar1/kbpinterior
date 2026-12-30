@@ -117,7 +117,7 @@ export const KITCHEN_NAV_LINKS: KitchenNavLink[] = [
   { label: "Collections", href: "#collections" },
   { label: "Materials", href: "#materials" },
   { label: "Services", href: "#services" },
-  { label: "Downloads", href: "#downloads" },
+  { label: "Guides", href: "#downloads" },
 ];
 
 export const KITCHEN_HERO = {
@@ -580,10 +580,10 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
   {
     id: "catalog-2026",
     code: "DOC-01 / CAT",
-    title: "2026 Modular Kitchen Guide PDF",
+    title: "2026 Modular Kitchen Guide",
     subtitle: "Overview of Island, L-Shape, Parallel, U-Shape, and G-Shape kitchen layouts",
-    format: "PDF Brochure",
-    size: "18.4 MB",
+    format: "By email",
+    size: "",
     updated: "Rev. 04 · 2026",
     summaryNotes: [
       "Factory specifications for all 5 modular layout options",
@@ -596,8 +596,8 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
     code: "DOC-02 / CARE",
     title: "Material Care Guide",
     subtitle: "Daily care guidelines for sintered stone, Fenix NTM, veneers, and lacquer",
-    format: "PDF Guide",
-    size: "4.2 MB",
+    format: "By email",
+    size: "",
     updated: "Rev. 02 · 2026",
     summaryNotes: [
       "Approved mild cleaners and stain removal guide",
@@ -610,8 +610,8 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
     code: "DOC-03 / SPEC",
     title: "Technical Spec Sheet & Pre-Install Guide",
     subtitle: "MEP (Mechanical, Electrical and Plumbing) points, plumbing centres & cabinet dimensions",
-    format: "PDF Specification",
-    size: "31.6 MB",
+    format: "By email",
+    size: "",
     updated: "Rev. 05 · 2026",
     summaryNotes: [
       "Electrical load, appliance space, and ducting notes",

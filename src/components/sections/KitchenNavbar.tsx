@@ -10,6 +10,31 @@ interface KitchenNavbarProps {
 }
 
 export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const dismiss = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [menuOpen]);
+
   const [scrolled, setScrolled] = useState(false);
   const [dropOpen, setDropOpen] = useState(false);
 
@@ -34,7 +59,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
   }, []);
 
   return (
-    <header
+    <header ref={header}
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
         scrolled
@@ -65,6 +90,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
             onClick={(e) => {
               e.preventDefault();
               setDrop(false);
+              setMenuOpen(false);
               onAnchorClick("#hero");
             }}
             className="inline-flex min-h-11 min-w-11 items-center gap-2.5 py-2 tracking-[0.18em]"
@@ -83,7 +109,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
           <nav
             aria-label="KBP Interior Projects sites"
             className={cn(
-              "absolute -left-3 top-[calc(100%+6px)] grid min-w-[248px] gap-0.5 rounded-2xl border p-2 shadow-[0_14px_40px_rgba(18,18,20,0.16)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "absolute hidden lg:grid -left-3 top-[calc(100%+6px)] min-w-[248px] gap-0.5 rounded-2xl border p-2 shadow-[0_14px_40px_rgba(18,18,20,0.16)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               scrolled
                 ? "border-neutral-200 bg-[#FAF9F6]/95 text-[#141414]"
                 : "border-white/15 bg-[#141414]/82 text-[#FAF9F6]",
@@ -112,7 +138,8 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
               onClick={(e) => {
                 e.preventDefault();
                 setDrop(false);
-                onAnchorClick("#hero");
+                setMenuOpen(false);
+              onAnchorClick("#hero");
               }}
               className={cn(
                 "group flex items-center justify-between gap-4 rounded-[10px] px-3 py-2.5 transition-colors duration-200",
@@ -132,7 +159,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
         {/* Anchor Links */}
         <nav
           aria-label="Modular Kitchens Sections"
-          className="hidden items-center gap-8 md:flex lg:gap-10"
+          className="hidden items-center gap-8 lg:flex lg:gap-10"
         >
           {KITCHEN_NAV_LINKS.map((link) => (
             <a
@@ -157,6 +184,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
           href="#consultation"
           onClick={(e) => {
             e.preventDefault();
+            setMenuOpen(false);
             onAnchorClick("#consultation");
           }}
           className={cn(
@@ -168,7 +196,33 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
         >
           Book a visit
         </a>
+        <button
+          ref={menuButton}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="kitchen-links"
+          className="min-h-12 min-w-12 text-sm font-medium lg:hidden"
+          onClick={() => { setDrop(false); setMenuOpen(!menuOpen); }}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
       </div>
+      <nav id="kitchen-links" aria-label="Kitchen sections" hidden={!menuOpen}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-90px)] overflow-y-auto bg-[#FAF9F6] px-6 py-3 text-[#141414] shadow-lg lg:hidden">
+        {KITCHEN_NAV_LINKS.map(link => (
+          <a key={link.href} href={link.href}
+            className="flex min-h-12 items-center border-b border-neutral-200"
+            onClick={(event) => {
+              event.preventDefault();
+              setMenuOpen(false);
+              menuButton.current?.focus({ preventScroll: true });
+              onAnchorClick(link.href);
+            }}>
+            {link.href === "#downloads" ? "Guides" : link.label}
+          </a>
+        ))}
+        <Link className="flex min-h-12 items-center font-medium" href="/">← Back to KBP Interior</Link>
+      </nav>
     </header>
   );
 }

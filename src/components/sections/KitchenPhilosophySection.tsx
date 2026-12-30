@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCms } from "@/components/providers/CmsProvider";
@@ -129,7 +131,7 @@ export function KitchenPhilosophySection() {
                 >
                   <div className="aspect-[4/4.2] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
                     {activeTab.image ? (
-                      <img
+                      <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                         src={activeTab.image}
                         alt={activeTab.alt}
                         className="h-full w-full object-cover"

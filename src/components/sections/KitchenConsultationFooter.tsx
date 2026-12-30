@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUp, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { useCms } from "@/components/providers/CmsProvider";
+import { inquiryError } from "@/lib/inquiry-validation";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import {
   KITCHEN_NAV_LINKS,
@@ -41,8 +42,18 @@ export function KitchenConsultationFooter({
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     const trimmedContact = contact.trim();
     const isEmail = trimmedContact.includes("@");
+    const error = inquiryError(name, isEmail ? trimmedContact : "", isEmail ? "" : trimmedContact);
+    if (error) {
+      setSubmitError(error);
+      const field = e.currentTarget.querySelector<HTMLInputElement>(
+        name.trim().length < 2 ? 'input[autocomplete="name"]' : '#kitchen-contact'
+      );
+      field?.focus();
+      return;
+    }
     setSubmitting(true);
     setSubmitError("");
     try {
@@ -130,6 +141,10 @@ export function KitchenConsultationFooter({
                     >
                       {info.phone}
                     </a>
+                    {cms.footer_contact.whatsappUrl && (
+                      <a className="inline-flex min-h-12 items-center text-sm underline underline-offset-4"
+                        href={cms.footer_contact.whatsappUrl}>WhatsApp KBP ↗</a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -188,7 +203,7 @@ export function KitchenConsultationFooter({
                         placeholder="Full name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
                       />
                     </div>
 
@@ -206,7 +221,7 @@ export function KitchenConsultationFooter({
                         placeholder="+91 98980 87683 or email"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B]/60 focus:border-[#141414] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -223,7 +238,7 @@ export function KitchenConsultationFooter({
                         id="kitchen-type"
                         value={projectType}
                         onChange={(e) => setProjectType(e.target.value)}
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] focus:border-[#141414] focus:outline-none"
                       >
                         {info.projectTypes.map((type) => (
                           <option key={type} value={type}>
@@ -246,7 +261,7 @@ export function KitchenConsultationFooter({
                         onChange={(e) =>
                           setLayoutPref(e.target.value as KitchenLayoutType)
                         }
-                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base md:text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                        className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] focus:border-[#141414] focus:outline-none"
                       >
                         {info.layoutPreferences.map((layout) => (
                           <option key={layout} value={layout}>
@@ -257,8 +272,9 @@ export function KitchenConsultationFooter({
                     </div>
                   </div>
 
+                  <p className="text-sm leading-relaxed text-neutral-700">KBP stores your details to respond to your kitchen enquiry. Please leave out sensitive information.</p>
                   {submitError ? (
-                    <p role="alert" className="text-xs text-red-600">
+                    <p role="alert" ref={(el) => { el?.scrollIntoView({ block: "nearest" }); }} className="text-sm text-red-800">
                       {submitError}
                     </p>
                   ) : null}
@@ -299,6 +315,7 @@ export function KitchenConsultationFooter({
                 href={link.href}
                 onClick={(e) => {
                   e.preventDefault();
+    if (submitting) return;
                   onAnchorClick(link.href);
                 }}
                 className="transition-colors hover:text-[#141414]"

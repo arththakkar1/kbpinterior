@@ -970,7 +970,7 @@ export const CMS_DEFAULTS: CmsData = {
     downloadsTag: "05 · SPECIFICATIONS & GUIDES",
     downloadsHeading: "Technical guides for homeowners and architects.",
     downloadsLead:
-      "Download overview notes, material care instructions, and pre-installation MEP (Mechanical, Electrical and Plumbing) guidelines.",
+      "Choose a guide to request by email. Your email app will open with the guide name filled in.",
     downloads: TRADE_DOWNLOADS,
     consultation: {
       ...CONSULTATION_INFO,

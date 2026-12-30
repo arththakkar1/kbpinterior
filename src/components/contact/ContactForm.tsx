@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { inquiryError } from "@/lib/inquiry-validation";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import styles from "./ContactPage.module.css";
 
@@ -25,6 +26,15 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
+    const error = inquiryError(name, email, phone);
+    if (error) {
+      setSubmitError(error);
+      const target = name.trim().length < 2 ? "name"
+        : !phone.trim() || (email.trim() && inquiryError(name, email, "")) ? "email" : "phone";
+      e.currentTarget.querySelector<HTMLInputElement>(`[name="${target}"]`)?.focus();
+      return;
+    }
     setSubmitting(true);
     setSubmitError("");
     try {
@@ -65,7 +75,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
         <h3 className={styles.successTitle}>Enquiry received.</h3>
         <p className={styles.successCopy}>
           Thank you, {name}. Our team will review your {domain.toLowerCase()}{" "}
-          enquiry for {city} and reach out shortly.
+          enquiry{city.trim() ? ` for ${city.trim()}` : ""} and reach out shortly.
         </p>
         <button type="button" className={styles.resetBtn} onClick={handleReset}>
           Send another message
@@ -76,6 +86,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
+      <p className={styles.note}>Enter your name and either an email address or a phone number.</p>
       <div className={styles.fieldRow}>
         <div className={styles.field}>
           <label htmlFor={`${idPrefix}-name`} className={styles.label}>
@@ -84,9 +95,10 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
           <input
             id={`${idPrefix}-name`}
             name="name"
+            required
+            minLength={2}
             autoComplete="name"
             type="text"
-            required
             placeholder="Your full name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -103,7 +115,6 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
             name="email"
             autoComplete="email"
             type="email"
-            required
             placeholder="you@domain.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -122,7 +133,6 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
             name="phone"
             autoComplete="tel"
             type="tel"
-            required
             placeholder="+91 98980 87683"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -132,14 +142,13 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
 
         <div className={styles.field}>
           <label htmlFor={`${idPrefix}-city`} className={styles.label}>
-            City
+            City (optional)
           </label>
           <input
             id={`${idPrefix}-city`}
             name="city"
             autoComplete="address-level2"
             type="text"
-            required
             placeholder="Ahmedabad"
             value={city}
             onChange={(e) => setCity(e.target.value)}
@@ -169,12 +178,11 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
 
       <div className={styles.field}>
         <label htmlFor={`${idPrefix}-message`} className={styles.label}>
-          Message
+          Message (optional)
         </label>
         <textarea
           id={`${idPrefix}-message`}
           name="message"
-          required
           placeholder="Tell us about your project..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -182,8 +190,9 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
         />
       </div>
 
+      <p className={styles.note}>KBP stores your details to respond to this enquiry. Please leave out sensitive information.</p>
       {submitError ? (
-        <p role="alert" style={{ color: "#b91c1c", fontSize: "0.85rem", margin: 0 }}>
+        <p role="alert" ref={(el) => { el?.scrollIntoView({ block: "nearest" }); }} className={styles.error}>
           {submitError}
         </p>
       ) : null}

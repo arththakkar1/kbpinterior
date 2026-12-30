@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useEffect, useRef, useState } from "react";
 import { useRevealScope } from "@/lib/reveal";
 import { useCms } from "@/components/providers/CmsProvider";
@@ -61,7 +63,7 @@ export function FounderSection() {
       data-chapter="studio"
     >
       <figure className="band-img">
-        <img
+        <Image
           src={stats.image || "/images/sections/stats-courtyard-banner-hd.webp"}
           sizes="100vw"
           width={2752}

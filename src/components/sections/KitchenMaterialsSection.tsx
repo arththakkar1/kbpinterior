@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCms } from "@/components/providers/CmsProvider";
@@ -112,7 +114,7 @@ export function KitchenMaterialsSection() {
               >
                 <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-neutral-100">
                   {activeSwatch.image ? (
-                    <img
+                    <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                       src={activeSwatch.image}
                       alt={activeSwatch.alt}
                       className="h-full w-full object-cover"

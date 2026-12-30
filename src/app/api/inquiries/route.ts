@@ -1,3 +1,4 @@
+import { inquiryError } from "@/lib/inquiry-validation";
 import { NextResponse } from "next/server";
 import { createInquiryInPB, type InquiryFormType } from "@/lib/pb";
 
@@ -28,6 +29,23 @@ function sanitizeDetails(raw: unknown): Record<string, unknown> {
   return out;
 }
 
+// Short-lived, per-instance protection. Never retain contact information here.
+const attempts = new Map<string, { count: number; until: number }>();
+
+function overLimit(request: Request) {
+  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0];
+  if (!ip) return false;
+  const now = Date.now();
+  const entry = attempts.get(ip);
+  if (entry && entry.until > now) return ++entry.count > 5;
+  if (attempts.size >= 4096) {
+    for (const [key, item] of attempts) if (item.until <= now) attempts.delete(key);
+    if (attempts.size >= 4096) return true;
+  }
+  attempts.set(ip, { count: 1, until: now + 60000 });
+  return false;
+}
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
@@ -48,24 +66,12 @@ export async function POST(request: Request) {
     const message = clamp(body.message, 4000);
     const sourcePage = clamp(body.sourcePage, 200);
 
-    if (name.length < 2) {
+    const error = inquiryError(name, email, phone);
+    if (error) return NextResponse.json({ error }, { status: 400 });
+    if (overLimit(request)) {
       return NextResponse.json(
-        { error: "Please enter your name." },
-        { status: 400 }
-      );
-    }
-
-    if (!email && !phone) {
-      return NextResponse.json(
-        { error: "Please provide a phone number or email address." },
-        { status: 400 }
-      );
-    }
-
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      return NextResponse.json(
-        { error: "Please enter a valid email address." },
-        { status: 400 }
+        { error: "Too many enquiries. Please wait a minute and try again." },
+        { status: 429, headers: { "Retry-After": "60" } }
       );
     }
 
@@ -83,6 +89,7 @@ export async function POST(request: Request) {
       details,
     });
 
+    if (!saved.id) throw new Error("Missing enquiry confirmation");
     return NextResponse.json({ ok: true, id: saved.id }, { status: 201 });
   } catch (error) {
     console.error("Save inquiry failed:", error);

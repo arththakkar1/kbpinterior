@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitchenViewer } from "./useKitchenViewer";
+
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -22,6 +24,8 @@ export function ProjectLightboxModal({
   onNext,
   onRequestLayout,
 }: ProjectLightboxModalProps) {
+  const { dialog, swipe } = useKitchenViewer(!!project, onPrev, onNext);
+
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -38,6 +42,7 @@ export function ProjectLightboxModal({
       {project && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+          ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label={`${project.title} specification preview`}
@@ -58,10 +63,10 @@ export function ProjectLightboxModal({
             exit={{ opacity: 0, y: 14, scale: 0.98 }}
             transition={{ duration: 0.4, ease: ARCH_EASE }}
             data-lenis-prevent=""
-            className="relative z-10 grid max-h-[90vh] w-full max-w-5xl grid-cols-1 overflow-y-auto border border-neutral-200 bg-[#FAF9F6] text-[#141414] shadow-2xl lg:grid-cols-12"
+            className="relative z-10 grid max-h-[90dvh] w-full max-w-5xl grid-cols-1 overflow-y-auto border border-neutral-200 bg-[#FAF9F6] text-[#141414] shadow-2xl lg:grid-cols-12"
           >
             {/* Visual Plate */}
-            <div className="relative bg-neutral-100 lg:col-span-7">
+            <div {...swipe} className="relative bg-neutral-100 lg:col-span-7">
               <div className="aspect-[4/4.3] h-full w-full lg:aspect-auto">
                 <img
                   src={project.image}
@@ -91,7 +96,7 @@ export function ProjectLightboxModal({
                     type="button"
                     onClick={onClose}
                     aria-label="Close kitchen configuration preview"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#141414] transition-colors hover:border-[#141414]"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#141414] transition-colors hover:border-[#141414]"
                   >
                     <X className="h-4 w-4" />
                   </button>

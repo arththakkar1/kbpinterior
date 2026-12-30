@@ -916,3 +916,22 @@
     transition: none;
   }
 }
+
+@media (pointer: coarse), (max-width: 767px) {
+  .filters { gap: 6px 14px; }
+  .filterBtn {
+    align-items: center;
+    min-height: 48px;
+    min-width: 48px;
+    font-size: .875rem;
+    letter-spacing: .045em;
+    color: rgba(27,25,23,.8);
+  }
+}
+
+@media (max-width: 600px) {
+  .heroCenter { grid-template-columns: minmax(0, 1fr); }
+  .heroDisplay { font-size: clamp(2rem, 12vw, 3.3rem); overflow-wrap: anywhere; }
+  .heroActions { gap: 8px 16px; }
+  .heroActions :is(a, button) { min-height: 48px; font-size: .875rem; }
+}

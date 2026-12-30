@@ -21,7 +21,7 @@ export async function submitInquiry(
     throw new Error("Could not save your submission. Please try again.");
   }
 
-  if (!res.ok) {
+  if (!res.ok || json.ok !== true || !json.id) {
     throw new Error(
       json.error || "Could not save your submission. Please try again."
     );

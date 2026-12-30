@@ -1,5 +1,7 @@
 "use client";
 
+import { useKitchenViewer } from "./useKitchenViewer";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ArrowUpRight, ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -19,6 +21,12 @@ export function CollectionQuickViewDrawer({
   onRequestLayout,
 }: CollectionQuickViewDrawerProps) {
   const [plateIdx, setPlateIdx] = useState(0);
+  const count = system?.gallery.length || 1;
+  const { dialog, swipe } = useKitchenViewer(
+    !!system,
+    () => setPlateIdx(i => (i + count - 1) % count),
+    () => setPlateIdx(i => (i + 1) % count)
+  );
 
   useEffect(() => {
     setPlateIdx(0);
@@ -48,6 +56,7 @@ export function CollectionQuickViewDrawer({
       {system && (
         <div
           className="fixed inset-0 z-50 flex justify-end"
+          ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label={`${system.name} specifications`}
@@ -84,7 +93,7 @@ export function CollectionQuickViewDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close system specifications"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#141414] transition-colors hover:border-[#141414]"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#141414] transition-colors hover:border-[#141414]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -93,7 +102,7 @@ export function CollectionQuickViewDrawer({
             {/* Body */}
             <div className="flex-1 space-y-8 p-6 sm:p-8">
               <div>
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
+                <div {...swipe} className="relative aspect-[4/4.3] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activePlate}
@@ -125,7 +134,7 @@ export function CollectionQuickViewDrawer({
                               system.gallery.length
                           )
                         }
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-[#141414]/75 text-white backdrop-blur-sm transition-colors hover:bg-[#141414]"
+                        className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-[#141414]/75 text-white backdrop-blur-sm transition-colors hover:bg-[#141414]"
                       >
                         <ArrowLeft className="h-3.5 w-3.5" />
                       </button>
@@ -135,7 +144,7 @@ export function CollectionQuickViewDrawer({
                         onClick={() =>
                           setPlateIdx((i) => (i + 1) % system.gallery.length)
                         }
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-[#141414]/75 text-white backdrop-blur-sm transition-colors hover:bg-[#141414]"
+                        className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-[#141414]/75 text-white backdrop-blur-sm transition-colors hover:bg-[#141414]"
                       >
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>

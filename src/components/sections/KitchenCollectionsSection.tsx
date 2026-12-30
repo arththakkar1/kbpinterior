@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -131,7 +133,9 @@ export function KitchenCollectionsSection({
         >
           <AnimatePresence mode="popLayout">
             {visibleSystems.map((system, idx) => (
-              <motion.article
+              <motion.button
+                type="button"
+                aria-label={`View ${system.name} kitchen photos and specifications`}
                 key={`${system.id}-${idx}`}
                 layout
                 initial={{ opacity: 0, y: 16 }}
@@ -140,7 +144,7 @@ export function KitchenCollectionsSection({
                 transition={{ duration: 0.42, ease: ARCH_EASE }}
                 onClick={() => onSelectSystem(system)}
                 className={cn(
-                  "group flex shrink-0 cursor-pointer flex-col border border-neutral-200 bg-[#FAF9F6] transition-colors hover:border-[#8A7E72] snap-start",
+                  "group flex text-left focus-visible:outline-2 focus-visible:-outline-offset-2 shrink-0 cursor-pointer flex-col border border-neutral-200 bg-[#FAF9F6] transition-colors hover:border-[#8A7E72] snap-start",
                   visibleSystems.length > 2
                     ? "w-[86vw] sm:w-[440px] lg:w-[460px]"
                     : "w-full"
@@ -148,7 +152,7 @@ export function KitchenCollectionsSection({
               >
                 <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-neutral-100">
                   {system.image ? (
-                    <img
+                    <Image width={1600} height={1067} sizes="(max-width: 640px) 86vw, 460px"
                       src={system.image}
                       alt={system.alt}
                       loading="lazy"
@@ -187,7 +191,7 @@ export function KitchenCollectionsSection({
                     <ArrowUpRight className="h-4 w-4 text-[#8A7E72] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#141414]" />
                   </div>
                 </div>
-              </motion.article>
+              </motion.button>
             ))}
           </AnimatePresence>
         </div>

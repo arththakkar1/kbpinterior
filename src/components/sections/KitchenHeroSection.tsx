@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -63,7 +65,7 @@ export function KitchenHeroSection({ onExploreClick }: KitchenHeroSectionProps) 
     >
       {/* Full-bleed Parallax Image */}
       <div className="pointer-events-none absolute inset-0">
-        <img
+        <Image width={1600} height={1067} sizes="100vw" fetchPriority="high"
           ref={bgImgRef}
           src={kitchenHero.image}
           alt={kitchenHero.alt}

@@ -275,3 +275,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+.note, .error {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: rgba(245,242,236,.85);
+}
+.error { color: #ffb4ae; }
+.label, .submitBtn, .resetBtn, .metaLabel {
+  font-size: .875rem;
+  letter-spacing: .06em;
+  line-height: 1.5;
+}
+.field { min-width: 0; }
+.input, .select, .textarea { min-height: 48px; line-height: 1.5; }
+.input::placeholder, .textarea::placeholder { color: rgba(245,242,236,.65); }

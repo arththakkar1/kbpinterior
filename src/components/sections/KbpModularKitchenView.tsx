@@ -73,15 +73,17 @@ export function KbpModularKitchenView() {
       }
     ).__lenis;
 
+    const offset = document.querySelector("header")?.offsetHeight ?? 80;
     if (lenis) {
-      lenis.scrollTo(target, { offset: 0, duration: 1.15 });
+      lenis.scrollTo(target, { offset: -offset, duration: 0.7 });
     } else {
       const reduce = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
-      target.scrollIntoView({
+      window.scrollTo({
+        top: window.scrollY + target.getBoundingClientRect().top - offset,
         behavior: reduce ? "auto" : "smooth",
-        block: "start",
+
       });
     }
   }, []);
@@ -114,7 +116,7 @@ export function KbpModularKitchenView() {
             "var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif",
         } as CSSProperties
       }
-      className="min-h-screen bg-[#FAF9F6] text-[#141414] antialiased selection:bg-[#141414] selection:text-[#FAF9F6]"
+      className="kitchen-page min-h-screen bg-[#FAF9F6] text-[#141414] antialiased selection:bg-[#141414] selection:text-[#FAF9F6]"
     >
       <KitchenNavbar onAnchorClick={scrollToAnchor} />
 

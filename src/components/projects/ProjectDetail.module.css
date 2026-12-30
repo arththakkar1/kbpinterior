@@ -676,7 +676,7 @@
   .backBtn,
   .lightboxClose,
   .lightboxNavBtn {
-    min-height: 44px;
+    min-height: 48px;
   }
 
   .lightboxClose {

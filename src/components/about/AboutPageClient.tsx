@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
@@ -286,7 +288,7 @@ export function AboutPageClient() {
         data-hero-section=""
       >
         <div className={styles.heroBackdrop} aria-hidden="true">
-          <img
+          <Image width={1600} height={1067} sizes="100vw" loading="eager" fetchPriority="high"
             src={about.hero.image}
             alt=""
             className={styles.heroBgImg}
@@ -365,7 +367,7 @@ export function AboutPageClient() {
         <div className={styles.legacyMediaCol}>
           {chapters.map((chap, idx) =>
             chap.src ? (
-              <img
+              <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                 key={`${chap.tab}-${idx}`}
                 src={chap.src}
                 alt={chap.alt}
@@ -439,7 +441,7 @@ export function AboutPageClient() {
         <div className={styles.founderGrid}>
           <div className={styles.founderPortraitWrap} data-founder-item="">
             <div className={styles.founderPortraitFrame}>
-              <img
+              <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                 src={about.founder.image}
                 alt={about.founder.imageAlt}
                 loading="lazy"
@@ -511,7 +513,7 @@ export function AboutPageClient() {
               className={styles.sectorCard}
             >
               {card.image ? (
-                <img
+                <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                   src={card.image}
                   alt={card.alt}
                   className={styles.sectorCardImg}
@@ -574,7 +576,7 @@ export function AboutPageClient() {
         <div className={styles.factoriesGrid}>
           <div className={styles.collageWrap}>
             <figure className={styles.collageMain} data-collage-main="">
-              <img
+              <Image sizes="(max-width: 767px) 100vw, 50vw"
                 src={about.manufacturing.imageMain}
                 alt={about.manufacturing.imageMainAlt}
                 width={1080}
@@ -583,7 +585,7 @@ export function AboutPageClient() {
               />
             </figure>
             <figure className={styles.collageInset} data-collage-inset="">
-              <img
+              <Image sizes="(max-width: 767px) 100vw, 50vw"
                 src={about.manufacturing.imageInset}
                 alt={about.manufacturing.imageInsetAlt}
                 width={1080}
