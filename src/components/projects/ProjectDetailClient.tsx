@@ -106,7 +106,8 @@ export function ProjectDetailClient({
 
           let split: SplitText | null = null;
           const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
-          if (titleEl && isFirstIntroForSlug) {
+          // Keep already-painted mobile headings and summaries visible through hydration.
+          if (!isMobile && titleEl && isFirstIntroForSlug) {
             let splitAnimated = false;
             split = SplitText.create(titleEl, {
               type: "lines,words",
@@ -117,9 +118,9 @@ export function ProjectDetailClient({
                 splitAnimated = true;
                 return gsap.from(self.words, {
                   yPercent: 108,
-                  ...(isMobile ? {} : { filter: "blur(10px)" }),
+                  filter: "blur(10px)",
                   autoAlpha: 0,
-                  duration: isMobile ? 0.5 : 0.85,
+                  duration: 0.85,
                   delay: baseDelay,
                   stagger: 0.04,
                   ease: "power4.out",
@@ -129,12 +130,12 @@ export function ProjectDetailClient({
             });
           }
 
-          if (isFirstIntroForSlug) {
+          if (!isMobile && isFirstIntroForSlug) {
             gsap.from("[data-detail-hero]", {
               y: 18,
-              ...(isMobile ? {} : { filter: "blur(12px)" }),
+              filter: "blur(12px)",
               autoAlpha: 0,
-              duration: isMobile ? 0.45 : 0.78,
+              duration: 0.78,
               delay: baseDelay + 0.06,
               stagger: 0.06,
               ease: "power3.out",
