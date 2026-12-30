@@ -7,14 +7,14 @@ import { CustomCursor } from "@/components/interactive/CustomCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KBP Interior Projects | Turnkey Contracting & Bespoke Joinery",
+  title: "KBP Interior Projects | Turnkey Interior Execution & Custom Joinery",
   description:
-    "Established in 1971 in Ahmedabad. KBP Interior Projects executes residences, corporate workplaces, hospitality venues, and retail flagships from issued drawings to precision handover.",
+    "Established in 1971 in Ahmedabad. KBP Interior Projects executes homes, corporate offices, hospitality venues, and retail showrooms from approved drawings to final handover.",
   openGraph: {
     type: "website",
-    title: "KBP Interior Projects | Turnkey Contracting & Bespoke Joinery",
+    title: "KBP Interior Projects | Turnkey Interior Execution & Custom Joinery",
     description:
-      "Your issued drawings. Built to endure. Over 1.4M sq. ft. of turnkey interiors delivered across India since 1971.",
+      "From approved drawings to final handover. Turnkey interior execution, custom joinery, and factory-made furniture from Ahmedabad since 1971.",
     siteName: "KBP Interior Projects",
     locale: "en_IN",
   },
@@ -32,7 +32,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       data-studio="design"
       data-theme="hero"
       data-hero="drawing"

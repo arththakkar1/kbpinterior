@@ -139,7 +139,7 @@ export function KitchenMaterialsSection() {
                       </p>
                     </div>
                     <span className="font-mono text-xs text-[#2C353D]">
-                      Gauge: {activeSwatch.thickness}
+                      Thickness: {activeSwatch.thickness}
                     </span>
                   </div>
 
@@ -147,7 +147,7 @@ export function KitchenMaterialsSection() {
                   <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="border border-neutral-200 bg-[#FAF9F6] p-3.5">
                       <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-                        Abrasion
+                        Scratch resistance
                       </dt>
                       <dd className="mt-1 text-xs font-medium text-[#141414]">
                         {activeSwatch.resistance.scratch}
@@ -155,7 +155,7 @@ export function KitchenMaterialsSection() {
                     </div>
                     <div className="border border-neutral-200 bg-[#FAF9F6] p-3.5">
                       <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-                        Thermal Rating
+                        Heat resistance
                       </dt>
                       <dd className="mt-1 text-xs font-medium text-[#141414]">
                         {activeSwatch.resistance.heat}
@@ -163,7 +163,7 @@ export function KitchenMaterialsSection() {
                     </div>
                     <div className="border border-neutral-200 bg-[#FAF9F6] p-3.5">
                       <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-                        Humidity Shield
+                        Moisture resistance
                       </dt>
                       <dd className="mt-1 text-xs font-medium text-[#141414]">
                         {activeSwatch.resistance.moisture}
@@ -173,7 +173,7 @@ export function KitchenMaterialsSection() {
 
                   <p className="text-xs leading-relaxed text-[#6E6E6B]">
                     <span className="font-mono uppercase tracking-[0.12em] text-[#141414]">
-                      Care Protocol:{" "}
+                      Care guide:{" "}
                     </span>
                     {activeSwatch.careNote}
                   </p>

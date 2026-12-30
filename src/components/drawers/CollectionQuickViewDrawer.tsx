@@ -110,14 +110,14 @@ export function CollectionQuickViewDrawer({
                   {/* Counter + Controls */}
                   <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
                     <span className="border border-white/25 bg-[#141414]/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-sm">
-                      Plate {String(plateIdx + 1).padStart(2, "0")} /{" "}
+                      Photo {String(plateIdx + 1).padStart(2, "0")} /{" "}
                       {String(system.gallery.length).padStart(2, "0")}
                     </span>
 
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
-                        aria-label="Previous kitchen plate"
+                        aria-label="Previous kitchen photo"
                         onClick={() =>
                           setPlateIdx(
                             (i) =>
@@ -131,7 +131,7 @@ export function CollectionQuickViewDrawer({
                       </button>
                       <button
                         type="button"
-                        aria-label="Next kitchen plate"
+                        aria-label="Next kitchen photo"
                         onClick={() =>
                           setPlateIdx((i) => (i + 1) % system.gallery.length)
                         }
@@ -180,12 +180,12 @@ export function CollectionQuickViewDrawer({
               {/* Technical Parameters */}
               <div className="border-t border-neutral-200 pt-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E6E6B]">
-                  Factory Specifications
+                  Technical specifications
                 </p>
                 <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="border border-neutral-200 bg-white p-4">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Minimum Footprint
+                      Minimum space
                     </dt>
                     <dd className="mt-1.5 text-sm font-medium text-[#141414]">
                       {system.footprint}
@@ -193,7 +193,7 @@ export function CollectionQuickViewDrawer({
                   </div>
                   <div className="border border-neutral-200 bg-white p-4">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Ergonomic Datum
+                      Counter height
                     </dt>
                     <dd className="mt-1.5 text-sm font-medium text-[#141414]">
                       {system.counterHeight}
@@ -201,7 +201,7 @@ export function CollectionQuickViewDrawer({
                   </div>
                   <div className="border border-neutral-200 bg-white p-4 sm:col-span-2">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Carcass &amp; Core Engineering
+                      Cabinet body material
                     </dt>
                     <dd className="mt-1.5 text-sm text-[#141414]">
                       {system.carcassSpec}
@@ -209,7 +209,7 @@ export function CollectionQuickViewDrawer({
                   </div>
                   <div className="border border-neutral-200 bg-white p-4 sm:col-span-2">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Movement &amp; Lighting Mechanics
+                      Hardware and lighting
                     </dt>
                     <dd className="mt-1.5 text-sm text-[#141414]">
                       {system.hardwareSpec}
@@ -221,7 +221,7 @@ export function CollectionQuickViewDrawer({
               {/* Valcucine-style Ergonomic Highlights */}
               <div className="border-t border-neutral-200 pt-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E6E6B]">
-                  Ergonomic &amp; Workflow Highlights
+                  Daily use highlights
                 </p>
                 <ul className="mt-4 divide-y divide-neutral-200 border border-neutral-200 bg-white">
                   {system.ergonomics.map((item) => (
@@ -247,7 +247,7 @@ export function CollectionQuickViewDrawer({
               {/* Recommended Finishes */}
               <div className="border-t border-neutral-200 pt-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E6E6B]">
-                  Recommended Surface Pairings
+                  Recommended finishes
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {system.recommendedFinishes.map((finish) => (
@@ -269,7 +269,7 @@ export function CollectionQuickViewDrawer({
                 onClick={() => onRequestLayout(system.category)}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#FAF9F6] transition-opacity hover:opacity-90"
               >
-                Specify {system.category} Layout in Brief
+                Enquire about {system.category} layout
                 <ArrowUpRight className="h-4 w-4" />
               </button>
             </div>

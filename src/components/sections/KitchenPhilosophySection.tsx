@@ -48,7 +48,7 @@ export function KitchenPhilosophySection() {
               <div className="grid grid-cols-3 gap-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-                    Grid System
+                    Cabinet widths
                   </p>
                   <p className="mt-1 font-mono text-xs text-[#141414]">
                     {activeTab.moduleGrid}
@@ -56,7 +56,7 @@ export function KitchenPhilosophySection() {
                 </div>
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-                    Worktop Plane
+                    Countertop
                   </p>
                   <p className="mt-1 font-mono text-xs text-[#141414]">
                     {activeTab.worktopProfile}
@@ -64,7 +64,7 @@ export function KitchenPhilosophySection() {
                 </div>
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-                    Shadow Reveal
+                    Door gap
                   </p>
                   <p className="mt-1 font-mono text-xs text-[#141414]">
                     {activeTab.revealGap}
@@ -79,7 +79,7 @@ export function KitchenPhilosophySection() {
             {/* SieMatic-style Minimal Hairline Tab Bar */}
             <div
               role="tablist"
-              aria-label="Design Philosophy Styles"
+              aria-label="Kitchen style options"
               className="flex flex-wrap border-b border-neutral-200"
             >
               {tabs.map((tab, idx) => {

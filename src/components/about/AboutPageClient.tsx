@@ -12,114 +12,114 @@ import styles from "./AboutPage.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const LEDGER_METRICS = [
-  { num: "1971.", label: "55+ Years Heritage · Fine Carpentry" },
-  { num: "1.4M+", label: "Sq. Ft. Executed Pan-India" },
-  { num: "200+", label: "In-House Craftsmen & Engineers" },
-  { num: "02", label: "Dedicated Ahmedabad Factories" },
+  { num: "1971.", label: "55+ years in custom carpentry" },
+  { num: "1.4M+", label: "Sq. ft. executed across India" },
+  { num: "200+", label: "In-house craftsmen and engineers" },
+  { num: "02", label: "Ahmedabad manufacturing units" },
 ];
 
 const PRACTICE_CHAPTERS = [
   {
     src: "/images/departments/millwork-timber-living.webp",
-    alt: "Fine woodworking and custom joinery craftsmanship in Ahmedabad",
+    alt: "Custom carpentry and joinery workshop work in Ahmedabad",
     tab: "1971",
-    kicker: "01 · The Foundation",
-    title: "Bespoke Carpentry & Joinery.",
-    copy: "KBP Interior Projects began in Ahmedabad as a workshop rooted in bespoke woodworking, custom joinery, and precision furniture contracting. Grounded in hands-on discipline and material integrity, the practice became a trusted collaborator for discerning homeowners and project teams.",
+    kicker: "01 · Our beginning",
+    title: "Custom carpentry and joinery.",
+    copy: "KBP Interior Projects started in Ahmedabad as a workshop focused on custom carpentry, joinery, and furniture contracting. Careful workmanship and honest materials earned the trust of homeowners and project teams.",
     stat: "55+ Yrs",
-    statDesc: "Woodworking & joinery heritage since 1971",
+    statDesc: "Carpentry and joinery experience since 1971",
   },
   {
     src: "/images/departments/design-analysis-materials.webp",
-    alt: "Full-spectrum interior and exterior contracting execution",
+    alt: "Material samples prepared for turnkey interior and exterior contracting",
     tab: "2015",
-    kicker: "02 · Turnkey Expansion",
-    title: "Integrated Interior & Exterior Contracting.",
-    copy: "Guided by the need for singular accountability on complex commercial and residential projects, KBP evolved into a comprehensive turnkey practice—uniting civil works, MEP engineering, bespoke millwork, and surface finishing under one roof.",
+    kicker: "02 · Full turnkey execution",
+    title: "Complete interior and exterior contracting.",
+    copy: "To give clients one responsible team on complex commercial and residential projects, KBP expanded into full turnkey execution — combining civil works, MEP (Mechanical, Electrical and Plumbing), custom joinery, factory-made furniture, and interior finishes.",
     stat: "1.4M+",
-    statDesc: "Square feet delivered across pan-India turnkey projects",
+    statDesc: "Sq. ft. completed across India",
   },
   {
     src: "/images/projects/green-hills-cover.webp",
-    alt: "Pan-India turnkey delivery and KBP Modular Kitchens studio",
+    alt: "Completed turnkey project and KBP Modular Kitchens division",
     tab: "Today",
-    kicker: "03 · Pan-India Scale",
-    title: "Pan-India Delivery & Modular Kitchens.",
-    copy: "Operating across Ahmedabad, Gujarat, and major metropolitan centres nationwide with 125–200 craftsmen, engineers, and senior specialists, KBP delivers enduring environments—supported by two dedicated manufacturing units and our KBP Modular Kitchens division.",
+    kicker: "03 · Present day",
+    title: "Pan-India execution and modular kitchens.",
+    copy: "Working across Ahmedabad, Gujarat, and major cities in India with 125–200 craftsmen, engineers, and site specialists, KBP executes projects supported by two manufacturing units and our KBP Modular Kitchens division.",
     stat: "200+",
-    statDesc: "In-house specialists & dedicated manufacturing facilities",
+    statDesc: "In-house team and two manufacturing units",
   },
 ];
 
 const LEADERSHIP_PILLARS = [
   {
     num: "01",
-    title: "Direct Factory Craft",
+    title: "In-house manufacturing",
     detail:
-      "In-house fabrication across our Shilaj and Gota facilities paired with direct procurement preserves specified material grades while eliminating unnecessary intermediaries.",
+      "We make furniture and joinery in our Shilaj and Gota units and source materials directly. This keeps material quality consistent and avoids unnecessary middlemen.",
   },
   {
     num: "02",
-    title: "Senior-Led Stewardship",
+    title: "Experienced project supervision",
     detail:
-      "Disciplined governance connecting Project Operations, Planning, Finance, Procurement, Logistics, Factory Production, and On-Site Supervision under single-point accountability.",
+      "Senior team members oversee operations, planning, finance, procurement, logistics, factory production, and daily site supervision under one responsible team.",
   },
   {
     num: "03",
-    title: "Foreseen Site Resolution",
+    title: "Proactive site problem-solving",
     detail:
-      "Decades of greenfield and adaptive projects across complex corporate and clinical environments prepare our site engineers to resolve challenges before schedules slip.",
+      "Years of working on new-build and active commercial and healthcare sites help our engineers spot issues early and keep schedules on track.",
   },
 ];
 
 const DELIVERY_STAGES = [
   {
     num: "01",
-    title: "Drawing & Scope Review",
-    copy: "Scope review against client-issued drawings, material specifications, and phased execution planning.",
+    title: "Drawing & scope review",
+    copy: "We review your approved drawings, material specifications, and site requirements to plan the work in clear phases.",
   },
   {
     num: "02",
-    title: "Site Coordination & Submittals",
-    copy: "Reviewing client-issued plans, aligning MEP rough-in points, and preparing factory production specs prior to cutting.",
+    title: "Site coordination & technical drawings",
+    copy: "We check site measurements against approved plans, align MEP (Mechanical, Electrical and Plumbing) points, and prepare production details before cutting begins.",
   },
   {
     num: "03",
-    title: "Samples & Sign-Off",
-    copy: "Physical material swatches, veneers, polishes, and functional mock-ups reviewed and formally approved prior to factory cutting.",
+    title: "Samples & approval",
+    copy: "Physical material swatches, veneers, polishes, and mock-ups are shared for formal sign-off before factory production starts.",
   },
   {
     num: "04",
-    title: "Submission Approval",
-    copy: "Final technical submittals, site readiness checks, and milestone schedules locked in for seamless multi-trade execution.",
+    title: "Final schedule sign-off",
+    copy: "Technical details, site readiness checks, and milestone schedules are confirmed so all trades work in sequence.",
   },
   {
     num: "05",
-    title: "Production & Installation",
-    copy: "Parallel off-site manufacturing at our Ahmedabad factories paired with precision on-site civil, MEP, and joinery installation.",
+    title: "Manufacturing & installation",
+    copy: "Factory-made furniture and custom joinery are built in our Ahmedabad units while civil, MEP, and finishing works progress on site.",
   },
   {
     num: "06",
-    title: "Final Handover",
-    copy: "Exhaustive quality audit, zero-snag closure, meticulous detailing, and occupation-ready handover delivered strictly to schedule.",
+    title: "Final handover",
+    copy: "We carry out final quality checks and corrections, deep cleaning, and detailing before handing over a ready-to-use space.",
   },
 ];
 
 const SECTOR_CARDS = [
   {
     id: "luxury-residences",
-    name: "Luxury Residences & Penthouses",
+    name: "Luxury Homes & Penthouses",
     code: "01",
     image: "/images/departments/millwork-timber-living.webp",
-    alt: "Luxury Residences & Penthouses",
+    alt: "Luxury homes and penthouses",
     sector: "residential",
   },
   {
     id: "corporate-hq",
-    name: "Corporate HQs & Branch Networks",
+    name: "Corporate Offices & Branch Networks",
     code: "02",
     image: "/images/projects/torrent-campus-facade.webp",
-    alt: "Corporate Headquarters & Branch Networks",
+    alt: "Corporate offices and branch networks",
     sector: "commercial",
   },
   {
@@ -127,7 +127,7 @@ const SECTOR_CARDS = [
     name: "Pharmaceutical & R&D Campuses",
     code: "03",
     image: "/images/projects/elevated-pavilion-exterior.webp",
-    alt: "Pharmaceutical & R&D Campuses",
+    alt: "Pharmaceutical and R&D campuses",
     sector: "commercial",
   },
   {
@@ -135,7 +135,7 @@ const SECTOR_CARDS = [
     name: "Hotels, Resorts, Cafés & Lounges",
     code: "04",
     image: "/images/departments/furnishings-pond-dining.webp",
-    alt: "Hotels, Resorts, Cafés & Lounges",
+    alt: "Hotels, resorts, cafés and lounges",
     sector: "hospitality",
   },
   {
@@ -143,15 +143,15 @@ const SECTOR_CARDS = [
     name: "Hospitals & Healthcare Centres",
     code: "05",
     image: "/images/departments/civil-marble-hall.webp",
-    alt: "Hospitals & Healthcare Centres",
+    alt: "Hospitals and healthcare centres",
     sector: "commercial",
   },
   {
     id: "malls-retail-clubs",
-    name: "Malls, Retail Flagships & Club Houses",
+    name: "Malls, Retail Showrooms & Club Houses",
     code: "06",
     image: "/images/projects/club-o7-court.webp",
-    alt: "Malls, Retail Flagships & Club Houses",
+    alt: "Malls, retail showrooms and club houses",
     sector: "retail",
   },
   {
@@ -159,7 +159,7 @@ const SECTOR_CARDS = [
     name: "Universities & Educational Institutions",
     code: "07",
     image: "/images/projects/club-o7-water-venue.webp",
-    alt: "Universities & Educational Institutions",
+    alt: "Universities and educational institutions",
     sector: "hospitality",
   },
 ];
@@ -167,19 +167,19 @@ const SECTOR_CARDS = [
 const FACTORY_SPECS = [
   {
     key: "Unit 01 · Shilaj Flagship (5,500 Sq. Ft.)",
-    val: "Bespoke millwork, veneer matching, fine finishing & mock-up assembly near Suramya-7 Road, Shilaj Village",
+    val: "Custom joinery, veneer matching, fine finishing, and mock-up assembly near Suramya-7 Road, Shilaj Village",
   },
   {
     key: "Unit 02 · Gota Meldi Estate",
-    val: "1137/4 Meldi Estate, Gota — bulk panel processing, Optimus multi-head boring & Pan-India commercial dispatch",
+    val: "1137/4 Meldi Estate, Gota — bulk panel processing, Optimus multi-head boring, and pan-India commercial dispatch",
   },
   {
-    key: "Imported Woodworking Lines",
-    val: "High-speed roller edge-banders, calibrated panel saws & centralized dust-extracted production bays",
+    key: "Imported woodworking lines",
+    val: "High-speed roller edge-banders, calibrated panel saws, and centralised dust-extracted production bays",
   },
   {
-    key: "Parallel Off-Site Fabrication",
-    val: "Factory millwork runs simultaneously with on-site civil and MEP works to compress handover timelines",
+    key: "Parallel factory production",
+    val: "Factory production runs alongside on-site civil and MEP works to keep handover timelines short",
   },
 ];
 
@@ -333,19 +333,19 @@ export function AboutPageClient() {
                 className={styles.linkUnderline}
                 onClick={() => openEnquiry("turnkey")}
               >
-                Schedule Consultation ↗
+                Discuss your project ↗
               </button>
               <Link href="/projects" className={styles.linkUnderline}>
-                View Projects
+                View projects
               </Link>
               <Link href="/" className={styles.linkUnderline}>
-                Return Home
+                Home
               </Link>
             </div>
           </div>
         </div>
 
-        <div className={styles.ledgerStrip} aria-label="Practice metrics">
+        <div className={styles.ledgerStrip} aria-label="Company highlights">
           {(about.hero.metrics || LEDGER_METRICS).map((item, idx) => (
             <div key={`${item.label}-${idx}`} className={styles.ledgerItem} data-ledger-item="">
               <span className={styles.ledgerNum}>{item.num}</span>
@@ -636,7 +636,7 @@ export function AboutPageClient() {
               Call {about.closing.phone}
             </a>
             <Link href="/projects" className={styles.linkUnderline}>
-              Explore Portfolio
+              Explore our projects
             </Link>
           </div>
         </div>

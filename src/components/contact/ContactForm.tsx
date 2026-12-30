@@ -62,7 +62,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
   if (submitted) {
     return (
       <div className={styles.successBox} role="status">
-        <h3 className={styles.successTitle}>Message received.</h3>
+        <h3 className={styles.successTitle}>Enquiry received.</h3>
         <p className={styles.successCopy}>
           Thank you, {name}. Our team will review your {domain.toLowerCase()}{" "}
           enquiry for {city} and reach out shortly.
@@ -146,7 +146,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
 
       <div className={styles.field}>
         <label htmlFor={`${idPrefix}-domain`} className={styles.label}>
-          Domain
+          Project type
         </label>
         <select
           id={`${idPrefix}-domain`}
@@ -185,7 +185,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
       ) : null}
 
       <button type="submit" disabled={submitting} className={styles.submitBtn}>
-        {submitting ? "Sending..." : "Send Message"}
+        {submitting ? "Sending..." : "Send enquiry"}
       </button>
     </form>
   );

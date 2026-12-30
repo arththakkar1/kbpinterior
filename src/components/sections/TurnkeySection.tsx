@@ -31,7 +31,7 @@ export function TurnkeySection() {
           <div className="tk-aside-foot">
             <div className="tk-brief-status label">
               <span>
-                {turnkey.defaultStatus || `Scope: Full Turnkey (01–${totalStr})`}
+                {turnkey.defaultStatus || `Scope: Full turnkey (01–${totalStr})`}
               </span>
             </div>
 
@@ -46,7 +46,7 @@ export function TurnkeySection() {
           </div>
         </aside>
 
-        <ol className="tk-ledger" aria-label="Turnkey interior project stages">
+        <ol className="tk-ledger" aria-label="Turnkey interior execution steps">
           {disciplines.map((discipline, index) => (
             <li
               key={`${discipline.id}-${index}`}

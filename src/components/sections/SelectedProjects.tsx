@@ -25,7 +25,7 @@ export function SelectedProjects() {
         fx: p.fx,
         href: `/projects/${p.slug}`,
       }))}
-      label={`${cms.home_copy.selectedProjectsPrefix || "Selected Projects · 01 —"} ${String(items.length).padStart(2, "0")}`}
+      label={`${cms.home_copy.selectedProjectsPrefix || "Selected projects · 01 —"} ${String(items.length).padStart(2, "0")}`}
       sectionId="work"
       chapter="work"
       bed="play"

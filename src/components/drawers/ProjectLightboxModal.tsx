@@ -104,7 +104,7 @@ export function ProjectLightboxModal({
                 <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-neutral-200 pt-5">
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Kitchen Type
+                      Layout
                     </dt>
                     <dd className="mt-1 text-sm font-medium text-[#141414]">
                       {project.layoutUsed}
@@ -112,7 +112,7 @@ export function ProjectLightboxModal({
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Recommended Span
+                      Minimum space
                     </dt>
                     <dd className="mt-1 text-sm font-medium text-[#141414]">
                       {project.footprint}
@@ -123,7 +123,7 @@ export function ProjectLightboxModal({
                 {/* Available Surfaces */}
                 <div className="mt-6 border-t border-neutral-200 pt-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                    Available Finish Pairings
+                    Recommended finishes
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {project.palette.map((tag) => (
@@ -141,7 +141,7 @@ export function ProjectLightboxModal({
                 <div className="mt-6 space-y-2 border-t border-neutral-200 pt-5 text-xs">
                   <div className="flex justify-between gap-4">
                     <span className="font-mono uppercase tracking-[0.12em] text-[#6E6E6B]">
-                      Carcass Build
+                      Cabinet body
                     </span>
                     <span className="text-right text-[#141414]">
                       {project.carcassSpec}
@@ -149,7 +149,7 @@ export function ProjectLightboxModal({
                   </div>
                   <div className="flex justify-between gap-4">
                     <span className="font-mono uppercase tracking-[0.12em] text-[#6E6E6B]">
-                      Hardware System
+                      Hardware
                     </span>
                     <span className="text-right text-[#141414]">
                       {project.hardwareSpec}
@@ -163,7 +163,7 @@ export function ProjectLightboxModal({
                     onClick={() => onRequestLayout(project.layoutUsed)}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.15em] text-[#FAF9F6] transition-opacity hover:opacity-90"
                   >
-                    Customise {project.layoutUsed} for Your Space
+                    Enquire about {project.layoutUsed} layout
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -177,14 +177,14 @@ export function ProjectLightboxModal({
                   className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#6E6E6B] transition-colors hover:text-[#141414]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  Previous Style
+                  Previous photo
                 </button>
                 <button
                   type="button"
                   onClick={onNext}
                   className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#6E6E6B] transition-colors hover:text-[#141414]"
                 >
-                  Next Style
+                  Next photo
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>

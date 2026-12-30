@@ -74,7 +74,7 @@ export function KitchenCollectionsSection({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div
               role="group"
-              aria-label="Filter kitchen configurations"
+              aria-label="Filter kitchen layouts"
               className="flex flex-wrap items-center gap-2"
             >
               {FILTER_OPTIONS.map((opt) => {
@@ -182,7 +182,7 @@ export function KitchenCollectionsSection({
 
                   <div className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4">
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#141414]">
-                      {(system.gallery || []).filter(Boolean).length} Plates · Quick View
+                      {(system.gallery || []).filter(Boolean).length} photos · View specs
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-[#8A7E72] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#141414]" />
                   </div>

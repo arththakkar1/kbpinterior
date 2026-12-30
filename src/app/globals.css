@@ -1028,7 +1028,8 @@ html[data-hero="ready"] .hw {
 html:not(.js) .hero-words,
 html[data-hero="static"] .hero-words {
   top: auto;
-  bottom: clamp(70px, 12vh, 120px);
+  bottom: clamp(250px, 38vh, 340px);
+  padding: 0 var(--gut);
   color: var(--ice);
   text-shadow: 0 2px 18px rgba(14, 14, 16, .65);
 }

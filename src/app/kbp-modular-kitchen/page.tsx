@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { KbpModularKitchenView } from "@/components/sections/KbpModularKitchenView";
 
 export const metadata: Metadata = {
-  title: "KBP Modular Kitchens | Factory Kitchen Systems",
+  title: "KBP Modular Kitchens | Factory-Made Modular Kitchens",
   description:
-    "Editorial showcase of KBP Modular Kitchens — Island, Linear, L-Shape, U-Shape, G-Shape, and Parallel kitchen systems fabricated in Ahmedabad since 1971.",
+    "Explore KBP Modular Kitchens — Island, L-Shape, Parallel, U-Shape, and G-Shape modular kitchens manufactured in Ahmedabad.",
 };
 
 export default function KbpModularKitchenPage() {

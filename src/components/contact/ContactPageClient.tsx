@@ -91,7 +91,7 @@ export function ContactPageClient() {
             </div>
             {c.hours ? (
               <div className={styles.metaBlock}>
-                <span className={styles.metaLabel}>Hours</span>
+                <span className={styles.metaLabel}>Opening hours</span>
                 <span className={styles.metaValue}>{c.hours}</span>
               </div>
             ) : null}

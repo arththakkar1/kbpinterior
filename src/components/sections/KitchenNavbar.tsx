@@ -166,7 +166,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
               : "border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-[#141414]"
           )}
         >
-          Book Consultation
+          Book a visit
         </a>
       </div>
     </header>

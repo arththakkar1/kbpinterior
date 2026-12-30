@@ -27,7 +27,7 @@ export function KitchenConsultationFooter({
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [projectType, setProjectType] = useState(
-    info.projectTypes[0] || "New Residence / Villa"
+    info.projectTypes[0] || "New home / villa"
   );
   const [layoutPref, setLayoutPref] =
     useState<KitchenLayoutType>(preferredLayout);
@@ -95,7 +95,7 @@ export function KitchenConsultationFooter({
               <div className="mt-10 space-y-6 border-t border-neutral-200 pt-8 text-sm">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                    Experience Showroom
+                    Showroom
                   </p>
                   <p className="mt-1.5 font-medium text-[#141414]">
                     {info.showroomName}
@@ -108,7 +108,7 @@ export function KitchenConsultationFooter({
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Visiting Hours
+                      Opening hours
                     </p>
                     <p className="mt-1 text-xs text-[#141414]">
                       {info.hours}
@@ -116,7 +116,7 @@ export function KitchenConsultationFooter({
                   </div>
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Direct Desk
+                      Direct contact
                     </p>
                     <a
                       href={`mailto:${info.email}`}
@@ -141,13 +141,13 @@ export function KitchenConsultationFooter({
                 <div className="flex h-full flex-col justify-center py-8" role="status">
                   <CheckCircle2 className="h-8 w-8 text-[#8A7E72]" />
                   <h3 className="mt-4 text-2xl font-light text-[#141414]">
-                    Consultation brief logged.
+                    Enquiry received.
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-[#6E6E6B]">
-                    Thank you, {name}. Our modular kitchen planning team will
-                    reach out via <span className="text-[#141414]">{contact}</span>{" "}
+                    Thank you, {name}. Our modular kitchen team will reach out
+                    via <span className="text-[#141414]">{contact}</span>{" "}
                     regarding your <span className="text-[#141414]">{layoutPref}</span>{" "}
-                    configuration brief.
+                    layout enquiry.
                   </p>
                   <button
                     type="button"
@@ -158,17 +158,17 @@ export function KitchenConsultationFooter({
                     }}
                     className="mt-8 w-fit border-b border-[#141414] pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#141414]"
                   >
-                    Submit Another Brief
+                    Send another enquiry
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6E6E6B]">
-                      Book Private Studio Visit
+                      Discuss your kitchen
                     </span>
                     <span className="font-mono text-[10px] text-[#8A7E72]">
-                      RESIDENTIAL &amp; TRADE
+                      HOMES &amp; ARCHITECTS
                     </span>
                   </div>
 
@@ -216,7 +216,7 @@ export function KitchenConsultationFooter({
                         htmlFor="kitchen-type"
                         className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]"
                       >
-                        Project Type
+                        Project type
                       </label>
                       <select
                         id="kitchen-type"
@@ -237,7 +237,7 @@ export function KitchenConsultationFooter({
                         htmlFor="kitchen-layout"
                         className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6B]"
                       >
-                        Layout Preference
+                        Kitchen layout
                       </label>
                       <select
                         id="kitchen-layout"
@@ -268,7 +268,7 @@ export function KitchenConsultationFooter({
                       disabled={submitting}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] text-[#FAF9F6] transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto sm:px-10"
                     >
-                      {submitting ? "Submitting..." : "Request Consultation"}
+                      {submitting ? "Sending..." : "Send enquiry"}
                       <ArrowUpRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -287,7 +287,7 @@ export function KitchenConsultationFooter({
               KBP Modular Kitchens
             </p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-              Factory Joinery Division · Est. 1971 · Ahmedabad
+              Modular Kitchens Division · Est. 1971 · Ahmedabad
             </p>
           </div>
 

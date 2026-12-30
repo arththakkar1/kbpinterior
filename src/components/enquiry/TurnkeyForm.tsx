@@ -149,10 +149,10 @@ export function TurnkeyForm({
     >
       <div className="tf-section">
         <div className="tf-head-row">
-          <span className="label tf-label">01 / Scope of Execution</span>
+          <span className="label tf-label">01 / Project scope</span>
           <span className="label tf-count">
             {scopeMode === "full" || customScopes.length === 0
-              ? "All 06 stages"
+              ? "All 06 services"
               : `${String(customScopes.length).padStart(2, "0")} selected`}
           </span>
         </div>
@@ -164,7 +164,7 @@ export function TurnkeyForm({
             aria-pressed={scopeMode === "full"}
             onClick={() => setScopeMode("full")}
           >
-            <span className="label">Full Turnkey (01–06)</span>
+            <span className="label">Full turnkey (01–06)</span>
           </button>
           <button
             type="button"
@@ -172,19 +172,20 @@ export function TurnkeyForm({
             aria-pressed={scopeMode === "custom"}
             onClick={() => setScopeMode("custom")}
           >
-            <span className="label">Select Disciplines</span>
+            <span className="label">Select services</span>
           </button>
         </div>
 
         {scopeMode === "full" ? (
           <p className="tf-note">
-            Single-source delivery covering Design Analysis &amp; Planning,
-            Civil &amp; Structural Works, MEP, Workshop Fabrication &amp;
-            Hardware, Surface Finishes, and Final Handover.
+            One responsible team covering site preparation and scheduling, civil
+            and structural works, MEP (Mechanical, Electrical and Plumbing),
+            custom joinery and factory-made furniture, interior finishes, and
+            final handover.
           </p>
         ) : (
           <fieldset className="tf-matrix">
-            <legend className="sr">Select turnkey disciplines</legend>
+            <legend className="sr">Select turnkey services</legend>
             {DISCIPLINE_SCOPES.map((item, idx) => {
               const checked = customScopes.includes(item.value);
               return (
@@ -345,9 +346,9 @@ export function TurnkeyForm({
           className="btn btn-fill tf-submit"
           type="submit"
           disabled={submitting}
-          aria-label="Send turnkey brief"
+          aria-label="Send enquiry"
         >
-          <RollText text={submitting ? "Sending..." : "Send turnkey brief"} />
+          <RollText text={submitting ? "Sending..." : "Send enquiry"} />
         </button>
       </div>
     </form>

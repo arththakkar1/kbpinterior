@@ -6,9 +6,9 @@ import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { AboutPageClient } from "@/components/about/AboutPageClient";
 
 export const metadata: Metadata = {
-  title: "About | KBP Interior Projects — Heritage, Factories & Turnkey Craft",
+  title: "About | KBP Interior Projects — History, Factories & Project Process",
   description:
-    "Established in 1971 in Ahmedabad, KBP Interior Projects delivers single-source turnkey execution across India — 1.4M+ sq. ft. completed, 200+ specialists, two manufacturing units, and the KBP Modular Kitchens division.",
+    "Established in 1971 in Ahmedabad, KBP Interior Projects delivers turnkey interior execution across India, supported by two manufacturing units and KBP Modular Kitchens.",
 };
 
 export default function AboutPage() {

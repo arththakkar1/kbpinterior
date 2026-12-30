@@ -295,7 +295,7 @@ export function ProjectDetailClient({
               navigateToProject({
                 slug: project.slug,
                 href: fromSelectedProjects ? "/" : "/projects",
-                title: fromSelectedProjects ? "Selected Projects" : "Built Portfolio Archive",
+                title: fromSelectedProjects ? "Selected projects" : "Completed projects",
                 code: fromSelectedProjects ? "01 — 06" : "KBP · 1971",
                 subtitle: fromSelectedProjects ? "KBP Interior Projects" : "All Projects",
                 coverImage: project.coverImage,
@@ -305,8 +305,8 @@ export function ProjectDetailClient({
             }
           >
             {fromSelectedProjects
-              ? "← Back to Selected Projects"
-              : "← Back to Projects Archive"}
+              ? "← Back to selected projects"
+              : "← Back to projects"}
           </button>
 
           <span className={styles.heroCrumb}>
@@ -335,15 +335,15 @@ export function ProjectDetailClient({
                 <span className={styles.specVal}>{project.location}</span>
               </div>
               <div className={styles.specCell}>
-                <span className={styles.specKey}>Executed Area</span>
+                <span className={styles.specKey}>Project scope</span>
                 <span className={styles.specVal}>{project.area}</span>
               </div>
               <div className={styles.specCell}>
-                <span className={styles.specKey}>Completion</span>
+                <span className={styles.specKey}>Year</span>
                 <span className={styles.specVal}>{project.year}</span>
               </div>
               <div className={styles.specCell}>
-                <span className={styles.specKey}>Delivery Scope</span>
+                <span className={styles.specKey}>Delivery</span>
                 <span className={styles.specVal}>{project.delivery}</span>
               </div>
             </div>
@@ -368,7 +368,7 @@ export function ProjectDetailClient({
               onClick={() => {
                 setLightboxIdx(idx);
               }}
-              aria-label={`Inspect ${plate.caption}`}
+              aria-label={`View ${plate.caption}`}
             >
               <img
                 src={plate.src}
@@ -396,9 +396,9 @@ export function ProjectDetailClient({
       >
         <div className={styles.scopeGrid}>
           <div data-scope-reveal="">
-            <span className={styles.scopeKicker}>Turnkey Execution Notes</span>
+            <span className={styles.scopeKicker}>Project scope &amp; execution</span>
             <h2 className={styles.scopeHeading}>
-              Single-point responsibility from site handover to key delivery.
+              One responsible team from site preparation to final handover.
             </h2>
             <p className={styles.scopeBrief}>{project.brief}</p>
             <button
@@ -413,7 +413,7 @@ export function ProjectDetailClient({
                 )
               }
             >
-              Enquire About a Similar Project ↗
+              Discuss a similar project ↗
             </button>
           </div>
 
@@ -467,7 +467,7 @@ export function ProjectDetailClient({
               />
             </div>
             <div className={styles.adjacentMeta}>
-              <span className={styles.adjacentDir}>← Previous Project</span>
+              <span className={styles.adjacentDir}>← Previous project</span>
               <span className={styles.adjacentTitle}>{prevProject.title}</span>
             </div>
           </button>
@@ -497,7 +497,7 @@ export function ProjectDetailClient({
               />
             </div>
             <div className={styles.adjacentMeta}>
-              <span className={styles.adjacentDir}>Next Project →</span>
+              <span className={styles.adjacentDir}>Next project →</span>
               <span className={styles.adjacentTitle}>{nextProject.title}</span>
             </div>
           </button>
@@ -624,7 +624,7 @@ export function ProjectDetailClient({
                     )
                   }
                 >
-                  ← Prev Plate
+                  ← Previous photo
                 </button>
                 <button
                   type="button"
@@ -635,7 +635,7 @@ export function ProjectDetailClient({
                     )
                   }
                 >
-                  Next Plate →
+                  Next photo →
                 </button>
               </div>
             </div>

@@ -27,16 +27,16 @@ const SECTOR_TABS: { id: "all" | ProjectSectorId; label: string }[] = [
 ];
 
 const WIPER_LABELS = [
-  "Living · Glass & Stone",
-  "Office · Timber & Marble",
-  "Showroom · Ceiling & Display",
+  "Living room · Glass & stone",
+  "Office · Timber & marble",
+  "Showroom · Ceiling & display",
 ];
 
 const HERO_METRICS = [
-  { num: "1.4M+", label: "Sq. Ft. Executed" },
-  { num: "04", label: "Core Categories" },
-  { num: "08", label: "Turnkey Disciplines" },
-  { num: "1971.", label: "Ahmedabad & Pan-India" },
+  { num: "1.4M+", label: "Sq. ft. executed" },
+  { num: "04", label: "Project categories" },
+  { num: "06", label: "Turnkey services" },
+  { num: "1971.", label: "Ahmedabad & India" },
 ];
 
 function getUnifiedSpanClass(total: number, idx: number): string {
@@ -439,14 +439,14 @@ export function ProjectsPageClient() {
                   scrollToTarget("#archive");
                 }}
               >
-                Browse Exhibition Plates ↓
+                Explore our projects ↓
               </a>
               <button
                 type="button"
                 className={styles.linkUnderline}
                 onClick={() => openEnquiry("turnkey")}
               >
-                Start a Turnkey Brief ↗
+                Discuss your project ↗
               </button>
             </div>
           </div>
@@ -471,7 +471,7 @@ export function ProjectsPageClient() {
         aria-label="Project archive"
       >
         <div className={styles.archiveHead}>
-          <div className={styles.filters} role="group" aria-label="Filter projects by sector">
+          <div className={styles.filters} role="group" aria-label="Filter projects by category">
             {SECTOR_TABS.map((tab) => {
               const count =
                 tab.id === "all"
@@ -516,7 +516,7 @@ export function ProjectsPageClient() {
                         {project.title}
                       </span>
                       <span className={styles.plateOverlayArrow} aria-hidden="true">
-                        Explore ↗
+                        View project ↗
                       </span>
                     </div>
                   </div>
@@ -602,14 +602,14 @@ export function ProjectsPageClient() {
 
           <div className={styles.wiperTags}>
             <span className={styles.wiperTag}>
-              <span className={styles.wiperTagFull}>On site · Civil &amp; MEP</span>
+              <span className={styles.wiperTagFull}>On site · Bare shell</span>
               <span className={styles.wiperTagShort}>On site</span>
             </span>
             <span ref={pctLabelRef} className={styles.wiperTag}>
               0%
             </span>
             <span className={styles.wiperTag}>
-              <span className={styles.wiperTagFull}>Handed over · Turnkey</span>
+              <span className={styles.wiperTagFull}>Handed over · Finished</span>
               <span className={styles.wiperTagShort}>Handed over</span>
             </span>
           </div>
@@ -620,7 +620,7 @@ export function ProjectsPageClient() {
           <h2 className={styles.craftTitle}>{projectsPage.craftSection.heading}</h2>
           <p className={styles.craftCopy}>{projectsPage.craftSection.copy}</p>
 
-          <div className={styles.wiperTabs} role="group" aria-label="Select transformation study">
+          <div className={styles.wiperTabs} role="group" aria-label="Select before-and-after project">
             {beforeAfterPairs.map((pair, idx) => (
               <button
                 key={`${pair.id}-${idx}`}
@@ -629,7 +629,7 @@ export function ProjectsPageClient() {
                 aria-pressed={wiperIdx === idx}
                 onClick={() => jumpToStudy(idx)}
               >
-                {String(idx + 1).padStart(2, "0")} · {projectsPage.craftSection.wiperLabels[idx] ?? WIPER_LABELS[idx] ?? `Study ${idx + 1}`}
+                {String(idx + 1).padStart(2, "0")} · {projectsPage.craftSection.wiperLabels[idx] ?? WIPER_LABELS[idx] ?? `Project ${idx + 1}`}
               </button>
             ))}
           </div>
@@ -657,10 +657,10 @@ export function ProjectsPageClient() {
             {projectsPage.closingBand.ctaLabel}
           </button>
           <Link href="/about" className={styles.linkUnderline}>
-            Our Practice &amp; Factories
+            About KBP &amp; factories
           </Link>
           <Link href="/" className={styles.linkUnderline}>
-            Back to Home
+            Home
           </Link>
         </div>
       </section>

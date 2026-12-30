@@ -226,10 +226,10 @@ export function DepartmentsSection() {
       data-hrun=""
       data-chapter="departments"
       data-bed="play"
-      aria-label="Departments"
+      aria-label="Our six services"
     >
       <div ref={pinRef} className="hrun-pin">
-        <p className="label dch-kicker">{cms.home_copy.departmentsKicker || "Departments"}</p>
+        <p className="label dch-kicker">{cms.home_copy.departmentsKicker || "Our six services"}</p>
         <div ref={trackRef} className="hrun-track">
           {departments.map((dept, index) => {
             const Icon =

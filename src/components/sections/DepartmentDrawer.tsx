@@ -161,7 +161,7 @@ export function DepartmentDrawer() {
                   src={dept.image}
                   width={dept.imageWidth}
                   height={dept.imageHeight}
-                  alt={`${dept.name} at KBP Interior Projects`}
+                  alt={`${dept.name} — KBP Interior Projects`}
                   decoding="async"
                 />
               ) : null}
@@ -223,7 +223,7 @@ export function DepartmentDrawer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Visit KBP Visions
+                Explore more
               </a>
             ) : null}
           </div>

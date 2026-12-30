@@ -39,19 +39,19 @@ export function LearningSection() {
         </a>
 
         <div className="learn-words">
-          <h2 className="learn-title" id="learn-title" aria-label="KBP Studio">
-            <HopText text="KBP Studio" />
+          <h2 className="learn-title" id="learn-title" aria-label="KBP Interior Projects">
+            <HopText text="KBP Interior Projects" />
           </h2>
           <p className="learn-line rv">
-            Custom millwork, MEP, and turnkey execution in Ahmedabad.
+            Custom joinery, MEP (Mechanical, Electrical and Plumbing), and turnkey interior execution in Ahmedabad.
           </p>
           <div className="learn-actions rv">
             <a
               className="btn btn-fill"
               href="/projects"
-              aria-label="Explore projects"
+              aria-label="Explore our projects"
             >
-              <RollText text="Explore projects" />
+              <RollText text="Explore our projects" />
             </a>
           </div>
         </div>

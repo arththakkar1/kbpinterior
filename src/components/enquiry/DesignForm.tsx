@@ -31,7 +31,7 @@ export function DesignForm({
   onSubmitted,
 }: DesignFormProps) {
   const [scopes, setScopes] = useState<string[]>([
-    initialScope || "Design Analysis & Planning",
+    initialScope || "Site preparation & scheduling",
   ]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -124,13 +124,13 @@ export function DesignForm({
     >
       <div className="tf-section">
         <div className="tf-head-row">
-          <span className="label tf-label">01 / Disciplines</span>
+          <span className="label tf-label">01 / Services</span>
           <span className="label tf-count">
             {String(scopes.length).padStart(2, "0")} selected
           </span>
         </div>
         <fieldset className="tf-matrix">
-          <legend className="sr">I am thinking about</legend>
+          <legend className="sr">Services you need</legend>
           {DESIGN_SCOPES.map((scope, idx) => {
             const checked = scopes.includes(scope.value);
             return (

@@ -178,7 +178,7 @@ export function KitchenProjectsSection({
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A7E72]">
-                {kitchen.catalogueTag} · {allPlates.length} CONFIGURATIONS
+                {kitchen.catalogueTag} · {allPlates.length} LAYOUTS
               </p>
               <h3 className="mt-2.5 text-2xl font-light tracking-[-0.02em] text-[#141414] sm:text-3xl">
                 {kitchen.catalogueHeading}
@@ -187,7 +187,7 @@ export function KitchenProjectsSection({
 
             <div
               role="group"
-              aria-label="Filter modular kitchen types we manufacture"
+              aria-label="Filter modular kitchen layouts we manufacture"
               className="flex flex-wrap items-center gap-2"
             >
               {ARCHIVE_FILTERS.map((cat) => {

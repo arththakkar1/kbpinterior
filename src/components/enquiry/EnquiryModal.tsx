@@ -80,7 +80,7 @@ export function EnquiryModal() {
       <div className="sheet-panel" data-lenis-prevent="">
         <div className="sheet-top">
           <h2 className="label" id="sheet-title">
-            {nav.modalTitle || "Contact Us"}
+            {nav.modalTitle || "Tell us about your project."}
           </h2>
           <button
             className="sheet-close label"

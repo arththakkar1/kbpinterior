@@ -117,7 +117,7 @@ export function Footer() {
   const handleShare = () => {
     const shareData = {
       title: document.title,
-      text: "KBP Interior Projects. Your issued drawings. Built to endure.",
+      text: "KBP Interior Projects. From approved drawings to final handover.",
       url: window.location.href.split("#")[0],
     };
     if (navigator.share) {

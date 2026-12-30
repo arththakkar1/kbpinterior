@@ -104,7 +104,7 @@ export function Header() {
           <span className="hd-brand-text">{nav.brandText || "KBP Interior Projects"}</span>
         </a>
 
-        <nav className="hd-drop" aria-label="KBP Interior Projects sites">
+        <nav className="hd-drop" aria-label="KBP Interior Projects websites">
           {(nav.siteSwitcher || []).map((item, idx) => (
             <Link
               key={`${item.href}-${idx}`}
