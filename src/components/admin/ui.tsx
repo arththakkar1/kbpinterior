@@ -150,6 +150,9 @@ export function CollapsibleItem({
   subtitle,
   badge,
   defaultOpen = false,
+  open: controlledOpen,
+  onOpenChange,
+  itemId,
   onMoveUp,
   onMoveDown,
   onDuplicate,
@@ -161,6 +164,9 @@ export function CollapsibleItem({
   subtitle?: string;
   badge?: string;
   defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (next: boolean) => void;
+  itemId?: string;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
   onDuplicate?: () => void;
@@ -168,10 +174,16 @@ export function CollapsibleItem({
   previewImage?: string;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const setOpen = (next: boolean) => {
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
 
   return (
     <div
+      id={itemId}
       className={`overflow-hidden rounded-xl border transition-colors ${
         open
           ? "border-zinc-700 bg-zinc-900/75"
@@ -181,7 +193,7 @@ export function CollapsibleItem({
       <div className="flex items-center gap-3 px-4 py-3">
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen(!open)}
           className="flex min-w-0 flex-1 items-center gap-3 text-left"
         >
           {open ? (
@@ -639,7 +651,7 @@ export function MediaUploadInput({
             : `Drag & drop ${type} here or click upload`}
         </span>
       </div>
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div className="flex flex-wrap items-center gap-2">
         <input
           type="text"
           value={value}
@@ -649,7 +661,7 @@ export function MediaUploadInput({
               ? "https://... or /assets/audio/..."
               : "https://... or /images/..."
           }
-          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
+          className="min-w-[180px] flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
         />
         <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-medium text-zinc-100 transition hover:bg-zinc-700">
           {type === "audio" ? (

@@ -51,7 +51,6 @@ export function ProjectsPageClient() {
   const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
   const projectsPage = cms.projects_page;
   const projectsCatalog = cms.projects;
-  const beforeAfterPairs = cms.home_before_after;
 
   const rootRef = useRef<HTMLDivElement>(null);
   const craftStageRef = useRef<HTMLElement>(null);
@@ -61,6 +60,24 @@ export function ProjectsPageClient() {
 
   const [sectorFilter, setSectorFilter] = useState<"all" | ProjectSectorId>("all");
   const [wiperIdx, setWiperIdx] = useState(0);
+
+  const beforeAfterPairs = useMemo(() => {
+    const byTab = projectsPage.beforeAfterByTab;
+    if (byTab) {
+      return byTab[sectorFilter] ?? [];
+    }
+    return cms.home_before_after.map((item, idx) => ({
+      ...item,
+      label: projectsPage.craftSection.wiperLabels[idx] ?? WIPER_LABELS[idx],
+    }));
+  }, [projectsPage.beforeAfterByTab, projectsPage.craftSection.wiperLabels, sectorFilter, cms.home_before_after]);
+
+  useEffect(() => {
+    setWiperIdx(0);
+    if (pctLabelRef.current) {
+      pctLabelRef.current.textContent = "0%";
+    }
+  }, [sectorFilter]);
 
   const jumpToStudy = (idx: number) => {
     const st = craftScrollTriggerRef.current;
@@ -277,13 +294,14 @@ export function ProjectsPageClient() {
       });
 
       craftScrollTriggerRef.current = st;
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, stage);
 
     return () => {
       craftScrollTriggerRef.current = null;
       ctx.revert();
     };
-  }, [beforeAfterPairs]);
+  }, [beforeAfterPairs, sectorFilter]);
 
   // Reduced-motion tab switching fallback
   useEffect(() => {
@@ -546,7 +564,7 @@ export function ProjectsPageClient() {
       </section>
 
       {/* 3. SCROLL-DRIVEN ON-SITE TO HANDOVER CURTAIN */}
-      {beforeAfterPairs.length > 0 ? (
+      <div hidden={beforeAfterPairs.length === 0}>
       <section
         ref={craftStageRef}
         className={styles.craftStage}
@@ -559,7 +577,7 @@ export function ProjectsPageClient() {
             const isActive = wiperIdx === idx;
             return (
               <div
-                key={`${pair.id}-${idx}`}
+                key={`${sectorFilter}-${pair.id}-${idx}`}
                 data-ba-study=""
                 className={styles.wiperStudy}
                 aria-hidden={!isActive}
@@ -631,7 +649,7 @@ export function ProjectsPageClient() {
                 aria-pressed={wiperIdx === idx}
                 onClick={() => jumpToStudy(idx)}
               >
-                {String(idx + 1).padStart(2, "0")} · {projectsPage.craftSection.wiperLabels[idx] ?? WIPER_LABELS[idx] ?? `Project ${idx + 1}`}
+                {String(idx + 1).padStart(2, "0")} · {pair.label || projectsPage.craftSection.wiperLabels[idx] || WIPER_LABELS[idx] || `Project ${idx + 1}`}
               </button>
             ))}
           </div>
@@ -645,7 +663,7 @@ export function ProjectsPageClient() {
           </button>
         </div>
       </section>
-      ) : null}
+      </div>
 
       {/* 4. CLOSING BAND */}
       <section className={styles.closingBand} data-theme="paper" data-studio="design">

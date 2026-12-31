@@ -15,6 +15,7 @@ import {
   type FeaturedProject,
   type NavItem,
   type ProjectRecord,
+  type ProjectSectorId,
 } from "@/lib/site-data";
 import {
   CONSULTATION_INFO,
@@ -333,6 +334,12 @@ export interface AboutPageCmsData {
   };
 }
 
+export type ProjectsBeforeAfterTabKey = "all" | ProjectSectorId;
+
+export interface ProjectsBeforeAfterItem extends BeforeAfterPair {
+  label?: string;
+}
+
 export interface ProjectsPageCmsData {
   hero: {
     metaLeft: string;
@@ -352,6 +359,9 @@ export interface ProjectsPageCmsData {
     ctaLabel: string;
     wiperLabels: string[];
   };
+  beforeAfterByTab?: Partial<
+    Record<ProjectsBeforeAfterTabKey, ProjectsBeforeAfterItem[]>
+  >;
   closingBand: {
     title: string;
     ctaLabel: string;
@@ -929,6 +939,23 @@ export const CMS_DEFAULTS: CmsData = {
         "Living room · Glass & stone",
         "Office · Timber & marble",
         "Showroom · Ceiling & display",
+      ],
+    },
+    beforeAfterByTab: {
+      all: [
+        { ...BEFORE_AFTER_PAIRS[0], label: "Living room · Glass & stone" },
+        { ...BEFORE_AFTER_PAIRS[1], label: "Office · Timber & marble" },
+        { ...BEFORE_AFTER_PAIRS[2], label: "Showroom · Ceiling & display" },
+      ],
+      residential: [
+        { ...BEFORE_AFTER_PAIRS[0], label: "Living room · Glass & stone" },
+      ],
+      commercial: [
+        { ...BEFORE_AFTER_PAIRS[1], label: "Office · Timber & marble" },
+      ],
+      hospitality: [],
+      retail: [
+        { ...BEFORE_AFTER_PAIRS[2], label: "Showroom · Ceiling & display" },
       ],
     },
     closingBand: {

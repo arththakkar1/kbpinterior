@@ -1,13 +1,13 @@
 "use client";
 
-import { Plus, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Plus, Search, X } from "lucide-react";
+import { ProjectGalleryManager } from "./ProjectGalleryManager";
 import type {
   BeforeAfterPair,
-  BentoSpan,
   DepartmentData,
   DepartmentId,
   FeaturedProject,
-  ProjectGalleryPlate,
   ProjectHighlightCode,
   ProjectRecord,
   ProjectSectorId,
@@ -49,21 +49,6 @@ const ICON_OPTIONS: { value: DepartmentId; label: string }[] = [
   { value: "surface-finishes", label: "Paintbrush (Surface Finishes)" },
   { value: "hardware-decor", label: "Wrench (Hardware)" },
   { value: "management-handover", label: "Clipboard (Management & Handover)" },
-];
-
-const PLATE_TAG_OPTIONS: { value: ProjectGalleryPlate["tag"]; label: string }[] = [
-  { value: "Civil & Shell", label: "Civil & Shell" },
-  { value: "Interiors", label: "Interiors" },
-  { value: "Millwork & Craft", label: "Millwork & Craft" },
-  { value: "Styling & MEP", label: "Styling & MEP" },
-];
-
-const BENTO_SPAN_OPTIONS: { value: BentoSpan; label: string }[] = [
-  { value: "hero", label: "Hero (Full Width · 16:9)" },
-  { value: "wide", label: "Wide (Half Width · 16:9)" },
-  { value: "tall", label: "Alt (Half Width · 16:9)" },
-  { value: "square", label: "Square (Half Width · 16:9)" },
-  { value: "panorama", label: "Panorama (Full Width · 16:9)" },
 ];
 
 export function HomeStatsEditor({
@@ -602,10 +587,49 @@ export function ProjectsCatalogEditor({
   onChangeCatalog: (next: ProjectRecord[]) => void;
   onRenameProject?: (oldSlug: string, updated: ProjectRecord) => void;
 }) {
-  const addProject = () =>
-    onChangeCatalog([
+  const latestCatalogRef = useRef(catalog);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    latestCatalogRef.current = catalog;
+  }, [catalog]);
+
+  const commitCatalog = (next: ProjectRecord[]) => {
+    latestCatalogRef.current = next;
+    onChangeCatalog(next);
+  };
+
+  useEffect(() => {
+    const focusProject = (slug: string) => {
+      if (!slug) return;
+      setSearchQuery("");
+      setOpenSlug(slug);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`admin-project-${slug}`);
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const initialSlug = params.get("project");
+    if (initialSlug) {
+      focusProject(initialSlug);
+    }
+
+    const onOpenEvent = (e: Event) => {
+      const slug = (e as CustomEvent<{ slug?: string }>).detail?.slug;
+      if (slug) focusProject(slug);
+    };
+    window.addEventListener("kbp-admin:open-project", onOpenEvent);
+    return () => window.removeEventListener("kbp-admin:open-project", onOpenEvent);
+  }, []);
+
+  const addProject = () => {
+    const newSlug = `project-${Date.now()}`;
+    commitCatalog([
       {
-        slug: `project-${Date.now()}`,
+        slug: newSlug,
         code: "",
         title: "New Project",
         sectorId: "residential",
@@ -623,8 +647,45 @@ export function ProjectsCatalogEditor({
         disciplines: ["Design Analysis & Planning"],
         gallery: [],
       },
-      ...catalog,
+      ...latestCatalogRef.current,
     ]);
+    setSearchQuery("");
+    setOpenSlug(newSlug);
+  };
+
+  const queryWords = useMemo(
+    () =>
+      searchQuery
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean),
+    [searchQuery]
+  );
+
+  const filteredEntries = useMemo(() => {
+    const indexed = catalog.map((proj, origIdx) => ({ proj, origIdx }));
+    if (queryWords.length === 0) return indexed;
+    return indexed.filter(({ proj }) => {
+      const haystack = [
+        proj.title,
+        proj.slug,
+        proj.location,
+        proj.sectorLabel,
+        proj.sectorCode,
+        proj.area,
+        proj.year,
+        proj.delivery,
+        proj.summary,
+        proj.brief,
+        ...(proj.disciplines || []),
+        ...(proj.gallery || []).flatMap((g) => [g.caption, g.alt, g.tag]),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return queryWords.every((w) => haystack.includes(w));
+    });
+  }, [catalog, queryWords]);
 
   return (
     <SectionCard
@@ -632,6 +693,34 @@ export function ProjectsCatalogEditor({
       description="Complete project list displayed on /projects and every /projects/[slug] detail page."
       action={<AddButton label="Add Project" onClick={addProject} />}
     >
+      {catalog.length > 0 ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative min-w-[220px] flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects by name, location, word, discipline, or photo caption…"
+              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pl-9 pr-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none"
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-400 hover:text-white"
+                aria-label="Clear project search"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            ) : null}
+          </div>
+          <span className="font-mono text-[11px] text-zinc-500">
+            Showing {filteredEntries.length} of {catalog.length}
+          </span>
+        </div>
+      ) : null}
+
       {catalog.length === 0 ? (
         <EmptyState
           title="No projects in archive"
@@ -639,23 +728,30 @@ export function ProjectsCatalogEditor({
           actionLabel="Add Project"
           onAction={addProject}
         />
+      ) : filteredEntries.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/40 px-4 py-8 text-center text-xs text-zinc-400">
+          No projects match “{searchQuery}”.
+        </div>
       ) : (
         <div className="space-y-3">
-          {catalog.map((proj, idx) => (
+          {filteredEntries.map(({ proj, origIdx: idx }) => (
             <CollapsibleItem
-              key={idx}
+              key={proj.slug || idx}
+              itemId={`admin-project-${proj.slug}`}
               badge={proj.sectorLabel}
               title={proj.title}
-              subtitle={`${proj.location} · ${proj.year} · ${(proj.gallery || []).length} plates`}
+              subtitle={`${proj.location} · ${proj.year} · ${(proj.gallery || []).length} photos`}
               previewImage={proj.coverImage}
+              open={openSlug === proj.slug}
+              onOpenChange={(next) => setOpenSlug(next ? proj.slug : null)}
               onMoveUp={
-                idx > 0
-                  ? () => onChangeCatalog(moveItem(catalog, idx, idx - 1))
+                idx > 0 && queryWords.length === 0
+                  ? () => commitCatalog(moveItem(catalog, idx, idx - 1))
                   : undefined
               }
               onMoveDown={
-                idx < catalog.length - 1
-                  ? () => onChangeCatalog(moveItem(catalog, idx, idx + 1))
+                idx < catalog.length - 1 && queryWords.length === 0
+                  ? () => commitCatalog(moveItem(catalog, idx, idx + 1))
                   : undefined
               }
               onDuplicate={() => {
@@ -667,10 +763,10 @@ export function ProjectsCatalogEditor({
                   disciplines: [...(proj.disciplines || [])],
                   gallery: [...(proj.gallery || [])],
                 });
-                onChangeCatalog(next);
+                commitCatalog(next);
               }}
               onDelete={() =>
-                onChangeCatalog(catalog.filter((_, i) => i !== idx))
+                commitCatalog(catalog.filter((_, i) => i !== idx))
               }
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -850,146 +946,48 @@ export function ProjectsCatalogEditor({
                 }}
               />
 
-              {/* Gallery Plates Editor */}
-              <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                    Project Gallery Plates ({(proj.gallery || []).length})
-                  </label>
-                  <AddButton
-                    label="Add Plate"
-                    variant="secondary"
-                    onClick={() => {
-                      const next = [...catalog];
-                      const pNum = String((proj.gallery || []).length + 1).padStart(
-                        2,
-                        "0"
-                      );
-                      next[idx] = {
-                        ...proj,
-                        gallery: [
-                          ...(proj.gallery || []),
-                          {
-                            src: "",
-                            alt: "",
-                            caption: `Plate ${pNum}`,
-                            tag: "Civil & Shell",
-                            span: "wide",
-                          },
-                        ],
-                      };
-                      onChangeCatalog(next);
-                    }}
-                  />
-                </div>
-                {(proj.gallery || []).map((plate, pi) => (
-                  <CollapsibleItem
-                    key={pi}
-                    badge={plate.span}
-                    title={plate.caption || `Plate ${pi + 1}`}
-                    subtitle={plate.tag}
-                    previewImage={plate.src}
-                    onMoveUp={
-                      pi > 0
-                        ? () => {
-                            const next = [...catalog];
-                            next[idx] = {
-                              ...proj,
-                              gallery: moveItem(proj.gallery, pi, pi - 1),
-                            };
-                            onChangeCatalog(next);
-                          }
-                        : undefined
-                    }
-                    onMoveDown={
-                      pi < proj.gallery.length - 1
-                        ? () => {
-                            const next = [...catalog];
-                            next[idx] = {
-                              ...proj,
-                              gallery: moveItem(proj.gallery, pi, pi + 1),
-                            };
-                            onChangeCatalog(next);
-                          }
-                        : undefined
-                    }
-                    onDelete={() => {
-                      const next = [...catalog];
-                      next[idx] = {
-                        ...proj,
-                        gallery: proj.gallery.filter((_, i) => i !== pi),
-                      };
-                      onChangeCatalog(next);
-                    }}
-                  >
-                    <MediaUploadInput
-                      label="Plate Image"
-                      compact
-                      value={plate.src}
-                      onChange={(v) => {
-                        const nextG = [...proj.gallery];
-                        nextG[pi] = { ...plate, src: v };
-                        const next = [...catalog];
-                        next[idx] = { ...proj, gallery: nextG };
-                        onChangeCatalog(next);
-                      }}
-                    />
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <Field
-                        label="Caption"
-                        value={plate.caption}
-                        onChange={(v) => {
-                          const nextG = [...proj.gallery];
-                          nextG[pi] = { ...plate, caption: v };
-                          const next = [...catalog];
-                          next[idx] = { ...proj, gallery: nextG };
-                          onChangeCatalog(next);
-                        }}
-                      />
-                      <Field
-                        label="Alt Text"
-                        value={plate.alt}
-                        onChange={(v) => {
-                          const nextG = [...proj.gallery];
-                          nextG[pi] = { ...plate, alt: v };
-                          const next = [...catalog];
-                          next[idx] = { ...proj, gallery: nextG };
-                          onChangeCatalog(next);
-                        }}
-                      />
-                    </div>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <SelectField
-                        label="Category Tag"
-                        value={plate.tag}
-                        options={PLATE_TAG_OPTIONS}
-                        onChange={(v) => {
-                          const nextG = [...proj.gallery];
-                          nextG[pi] = {
-                            ...plate,
-                            tag: v as ProjectGalleryPlate["tag"],
-                          };
-                          const next = [...catalog];
-                          next[idx] = { ...proj, gallery: nextG };
-                          onChangeCatalog(next);
-                        }}
-                      />
-                      <SelectField
-                        label="Bento Grid Span"
-                        value={plate.span}
-                        options={BENTO_SPAN_OPTIONS}
-                        onChange={(v) => {
-                          const nextG = [...proj.gallery];
-                          nextG[pi] = { ...plate, span: v as BentoSpan };
-                          const next = [...catalog];
-                          next[idx] = { ...proj, gallery: nextG };
-                          onChangeCatalog(next);
-                        }}
-                      />
-                    </div>
-                  </CollapsibleItem>
-                ))}
-              </div>
+              {/* Gallery Plates Editor — Multi-photo upload & drag-and-drop reorder */}
+              <ProjectGalleryManager
+                projectTitle={proj.title}
+                coverImage={proj.coverImage}
+                gallery={proj.gallery || []}
+                onUpdateGallery={(updater, firstUploadedUrl) => {
+                  const latest = [...latestCatalogRef.current];
+                  const target = latest[idx];
+                  if (!target) return;
+                  const nextGallery = updater(target.gallery || []);
+                  const updated: ProjectRecord = {
+                    ...target,
+                    gallery: nextGallery,
+                    coverImage:
+                      !target.coverImage && firstUploadedUrl
+                        ? firstUploadedUrl
+                        : target.coverImage,
+                    coverAlt:
+                      !target.coverAlt && !target.coverImage && firstUploadedUrl
+                        ? `${target.title} — Photo 01`
+                        : target.coverAlt,
+                  };
+                  latest[idx] = updated;
+                  commitCatalog(latest);
+                  if (updated.coverImage !== target.coverImage) {
+                    onRenameProject?.(target.slug, updated);
+                  }
+                }}
+                onSetCover={(url, alt) => {
+                  const latest = [...latestCatalogRef.current];
+                  const target = latest[idx];
+                  if (!target) return;
+                  const updated: ProjectRecord = {
+                    ...target,
+                    coverImage: url,
+                    coverAlt: alt || target.coverAlt || target.title,
+                  };
+                  latest[idx] = updated;
+                  commitCatalog(latest);
+                  onRenameProject?.(target.slug, updated);
+                }}
+              />
             </CollapsibleItem>
           ))}
         </div>
@@ -1064,8 +1062,9 @@ export function BeforeAfterEditor({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-zinc-400">
-          Used on both the Home Page and Projects Page scroll-driven Before /
-          After curtain.
+          Used on the Home Page scroll-driven Before / After curtain. Projects
+          page per-tab comparisons (All, Residential, Commercial, Hospitality,
+          Retail) are managed separately in Projects Page → Before &amp; After.
         </p>
         <AddButton label="Add Comparison" onClick={addPair} />
       </div>

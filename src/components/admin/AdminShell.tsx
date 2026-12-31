@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ComponentType, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ComponentType, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -50,6 +50,7 @@ import {
 } from "lucide-react";
 import type { CmsSectionKey } from "@/lib/cms-defaults";
 import { useAdmin } from "./AdminContext";
+import { AdminSearchModal, AdminSearchTrigger } from "./AdminSearch";
 
 interface BreadcrumbItem {
   label: string;
@@ -325,6 +326,16 @@ const ROUTE_META: Record<string, RouteMeta> = {
     keys: ["projects"],
     liveHref: "/projects",
   },
+  "/admin/projects/before-after": {
+    title: "Projects Before & After (By Tab)",
+    breadcrumb: [
+      { label: "Admin", href: "/admin" },
+      { label: "Projects Page", href: "/admin/projects" },
+      { label: "Before & After" },
+    ],
+    keys: ["projects_page"],
+    liveHref: "/projects",
+  },
   // Contact
   "/admin/contact": {
     title: "Contact Page",
@@ -436,7 +447,8 @@ const RELATED_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/admin/media", label: "Media Library" },
   ],
   "/admin/home/before-after": [
-    { href: "/admin/projects/hero", label: "Projects Page Before & After Copy" },
+    { href: "/admin/projects/before-after", label: "Projects Page Before & After (By Tab)" },
+    { href: "/admin/projects/hero", label: "Projects Page Copy" },
   ],
   "/admin/home/clients": [
     { href: "/admin/about/trusted", label: "About Page Marquee Heading" },
@@ -455,7 +467,11 @@ const RELATED_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
   "/admin/projects/hero": [
     { href: "/admin/projects/archive", label: "Projects Archive Catalog" },
-    { href: "/admin/home/before-after", label: "Before & After Pairs" },
+    { href: "/admin/projects/before-after", label: "Before & After (By Tab)" },
+  ],
+  "/admin/projects/before-after": [
+    { href: "/admin/home/before-after", label: "Home Page Before & After" },
+    { href: "/admin/projects/archive", label: "Projects Archive Catalog" },
   ],
   "/admin/projects/archive": [
     { href: "/admin/home/selected-projects", label: "Home Featured Carousel" },
@@ -680,6 +696,13 @@ const NAV_GROUPS: NavGroup[] = [
         icon: LayoutGrid,
         keys: ["projects"],
       },
+      {
+        href: "/admin/projects/before-after",
+        num: "03",
+        label: "Before & After",
+        icon: SlidersHorizontal,
+        keys: ["projects_page"],
+      },
     ],
   },
   {
@@ -765,7 +788,29 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+
+  const searchPages = useMemo(
+    () =>
+      Object.entries(ROUTE_META).map(([href, m]) => ({
+        href,
+        title: m.title,
+        breadcrumb: m.breadcrumb.map((b) => b.label).join(" › "),
+      })),
+    []
+  );
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const toggleGroup = (id: string) => {
     setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -973,6 +1018,16 @@ export function AdminShell({ children }: { children: ReactNode }) {
             >
               <X className="h-4 w-4" />
             </button>
+          </div>
+
+          <div className="mb-3">
+            <AdminSearchTrigger
+              fullWidth
+              onClick={() => {
+                setSidebarOpen(false);
+                setSearchOpen(true);
+              }}
+            />
           </div>
 
           <nav className="space-y-4">
@@ -1186,6 +1241,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <AdminSearchTrigger onClick={() => setSearchOpen(true)} />
             <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
 
             {routeDirty ? (
@@ -1398,6 +1454,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
           ) : null}
         </main>
       </div>
+
+      <AdminSearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        pages={searchPages}
+      />
 
       {toast ? (
         <div

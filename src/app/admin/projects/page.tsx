@@ -1,17 +1,22 @@
 "use client";
 
-import { FileText, LayoutGrid } from "lucide-react";
+import { FileText, LayoutGrid, SlidersHorizontal } from "lucide-react";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { HubPage } from "@/components/admin/HubPage";
 
 export default function AdminProjectsHubPage() {
   const { sections } = useAdmin();
+  const byTab = sections.projects_page.beforeAfterByTab || {};
+  const totalBa = Object.values(byTab).reduce(
+    (sum, arr) => sum + (arr?.length ?? 0),
+    0
+  );
 
   return (
     <HubPage
-      eyebrow="Projects Page · 01 — 02"
+      eyebrow="Projects Page · 01 — 03"
       title="Projects Page & Full Archive"
-      description="Separate page copy from the project catalog so adding case studies, bento plates, and sector filters stays fast and uncluttered."
+      description="Separate page copy, full project catalog, and per-tab Before & After sections so managing /projects stays fast and uncluttered."
       liveHref="/projects"
       items={[
         {
@@ -27,10 +32,19 @@ export default function AdminProjectsHubPage() {
           href: "/admin/projects/archive",
           num: "02",
           title: "Full Projects Archive Catalog",
-          desc: "Every project on /projects and /projects/[slug], including full bento gallery plates",
+          desc: "Every project on /projects and /projects/[slug], including multi-photo reorderable galleries",
           icon: LayoutGrid,
           keys: ["projects"],
           countLabel: `${sections.projects.length} projects`,
+        },
+        {
+          href: "/admin/projects/before-after",
+          num: "03",
+          title: "Before & After (By Tab)",
+          desc: "Separate Before & After comparisons for All Projects, Residential, Commercial, Hospitality, and Retail tabs",
+          icon: SlidersHorizontal,
+          keys: ["projects_page"],
+          countLabel: `${totalBa} comparisons`,
         },
       ]}
     />

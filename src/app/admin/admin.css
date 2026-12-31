@@ -135,20 +135,28 @@ body:has(.admin-root[data-admin-theme="light"]) .cur[data-mode="view"] .cur-labe
   color: #a1a1aa;
 }
 
-/* Restore crisp native arrow, move, and resize cursors over the Crop Modal */
+/* Restore crisp native arrow, move, and resize cursors over Crop & Search Modals */
 html.has-cur body:has(.admin-crop-modal) .cur,
-html.has-cur body:has(.admin-crop-modal) .tap-ring {
+html.has-cur body:has(.admin-crop-modal) .tap-ring,
+html.has-cur body:has(.admin-search-modal) .cur,
+html.has-cur body:has(.admin-search-modal) .tap-ring {
   opacity: 0 !important;
   visibility: hidden !important;
 }
 
 html.has-cur .admin-crop-modal,
-html.has-cur .admin-crop-modal * {
+html.has-cur .admin-crop-modal *,
+html.has-cur .admin-search-modal,
+html.has-cur .admin-search-modal * {
   cursor: default !important;
+}
+html.has-cur .admin-search-modal input {
+  cursor: text !important;
 }
 html.has-cur .admin-crop-modal button,
 html.has-cur .admin-crop-modal select,
-html.has-cur .admin-crop-modal label {
+html.has-cur .admin-crop-modal label,
+html.has-cur .admin-search-modal button {
   cursor: pointer !important;
 }
 html.has-cur .admin-crop-modal button:disabled,
@@ -163,4 +171,15 @@ html.has-cur .admin-crop-modal .cursor-nwse-resize {
 }
 html.has-cur .admin-crop-modal .cursor-nesw-resize {
   cursor: nesw-resize !important;
+}
+
+/* Search highlight contrast in dark and light admin themes */
+.admin-search-mark {
+  background-color: rgba(251, 191, 36, 0.28);
+  color: #fde68a;
+}
+
+.admin-root[data-admin-theme="light"] .admin-search-mark {
+  background-color: rgba(251, 191, 36, 0.42);
+  color: #451a03;
 }
