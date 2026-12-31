@@ -273,7 +273,7 @@ export function KitchenProjectsSection({
                   disabled={safePage === 1}
                   onClick={() => handlePageChange(safePage - 1)}
                   aria-label="Previous page"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141414] transition-colors hover:border-[#141414] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141414] transition-colors hover:border-[#141414] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:min-w-0 sm:px-3.5"
                 >
                   <ArrowLeft className="h-3 w-3" />
                   Previous
@@ -289,7 +289,7 @@ export function KitchenProjectsSection({
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => handlePageChange(pageNum)}
                         className={cn(
-                          "flex h-9 w-9 items-center justify-center rounded-full border font-mono text-[11px] transition-colors",
+                          "flex h-12 w-12 items-center justify-center rounded-full border font-mono text-[11px] transition-colors sm:h-9 sm:w-9",
                           isActive
                             ? "border-[#141414] bg-[#141414] text-[#FAF9F6]"
                             : "border-neutral-200 bg-white text-[#6E6E6B] hover:border-[#141414] hover:text-[#141414]"
@@ -306,7 +306,7 @@ export function KitchenProjectsSection({
                   disabled={safePage === totalPages}
                   onClick={() => handlePageChange(safePage + 1)}
                   aria-label="Next page"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141414] transition-colors hover:border-[#141414] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141414] transition-colors hover:border-[#141414] disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:min-w-0 sm:px-3.5"
                 >
                   Next
                   <ArrowRight className="h-3 w-3" />
