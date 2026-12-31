@@ -31,8 +31,8 @@ export async function GET(
       return NextResponse.json({ error: "Invalid filename" }, { status: 400 });
     }
 
-    const filePath = path.join(getUploadDir(), safeName);
-    const data = await readFile(filePath);
+    const filePath = path.join(/*turbopackIgnore: true*/ getUploadDir(), safeName);
+    const data = await readFile(/*turbopackIgnore: true*/ filePath);
     const ext = path.extname(safeName).toLowerCase();
     const contentType = MIME_TYPES[ext] || "audio/mpeg";
 
@@ -72,8 +72,8 @@ export async function DELETE(
       return NextResponse.json({ error: "Audio not found" }, { status: 404 });
     }
 
-    const filePath = path.join(getUploadDir(), safeName);
-    await unlink(filePath);
+    const filePath = path.join(/*turbopackIgnore: true*/ getUploadDir(), safeName);
+    await unlink(/*turbopackIgnore: true*/ filePath);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Audio not found" }, { status: 404 });
