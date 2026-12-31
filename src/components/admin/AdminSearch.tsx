@@ -183,7 +183,7 @@ function routeForCmsPath(
           href: "/admin/modular-kitchen/consultation",
           section: "Kitchens · Consultation",
         };
-      return { href: "/admin/modular-kitchen", section: "Modular Kitchens" };
+      return { href: "/admin/modular-kitchen", section: "Modular Furniture" };
     }
     default:
       return { href: "/admin", section: humanizeKey(topKey) };

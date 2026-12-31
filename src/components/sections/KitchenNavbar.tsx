@@ -102,7 +102,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
                 scrolled ? "text-[#6E6E6B]" : "text-white/70"
               )}
             >
-              Modular Kitchens
+              Modular Furniture
             </span>
           </a>
 
@@ -150,7 +150,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
                 KBP
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-72">
-                Modular Kitchen
+                Modular Furniture
               </span>
             </Link>
           </nav>
@@ -158,7 +158,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
 
         {/* Anchor Links */}
         <nav
-          aria-label="Modular Kitchens Sections"
+          aria-label="Modular Furniture Sections"
           className="hidden items-center gap-8 lg:flex lg:gap-10"
         >
           {KITCHEN_NAV_LINKS.map((link) => (

@@ -152,7 +152,7 @@ export default function AdminOverviewPage() {
         {
           href: "/admin/modular-kitchen",
           routeHint: "/admin/modular-kitchen/*",
-          title: "Modular Kitchens (7 Sections)",
+          title: "Modular Furniture (7 Sections)",
           desc: `${sections.modular_kitchen_page.collections.length} layouts · ${sections.modular_kitchen_page.materials.length} swatches · ${sections.modular_kitchen_page.services.length} services`,
           icon: ChefHat,
           keys: ["modular_kitchen_page"],

@@ -159,7 +159,7 @@ export function KitchenConsultationFooter({
                     Enquiry received.
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-[#6E6E6B]">
-                    Thank you, {name}. Our modular kitchen team will reach out
+                    Thank you, {name}. Our modular furniture team will reach out
                     via <span className="text-[#141414]">{contact}</span>{" "}
                     regarding your <span className="text-[#141414]">{layoutPref}</span>{" "}
                     layout enquiry.
@@ -301,10 +301,10 @@ export function KitchenConsultationFooter({
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
           <div>
             <p className="text-sm font-medium tracking-[0.16em] uppercase">
-              KBP Modular Kitchens
+              KBP Modular Furniture
             </p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-              Modular Kitchens Division · Est. 1971 · Ahmedabad
+              Modular Furniture Division · Est. 1971 · Ahmedabad
             </p>
           </div>
 

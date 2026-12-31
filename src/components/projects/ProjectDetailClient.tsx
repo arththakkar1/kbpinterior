@@ -452,18 +452,22 @@ export function ProjectDetailClient({
                 <span className={styles.specKey}>Location</span>
                 <span className={styles.specVal}>{project.location}</span>
               </div>
-              <div className={styles.specCell}>
-                <span className={styles.specKey}>Project scope</span>
-                <span className={styles.specVal}>{project.area}</span>
-              </div>
+              {project.showScope === true && project.area?.trim() ? (
+                <div className={styles.specCell}>
+                  <span className={styles.specKey}>Project scope</span>
+                  <span className={styles.specVal}>{project.area}</span>
+                </div>
+              ) : null}
               <div className={styles.specCell}>
                 <span className={styles.specKey}>Year</span>
                 <span className={styles.specVal}>{project.year}</span>
               </div>
-              <div className={styles.specCell}>
-                <span className={styles.specKey}>Delivery</span>
-                <span className={styles.specVal}>{project.delivery}</span>
-              </div>
+              {project.showDelivery === true && project.delivery?.trim() ? (
+                <div className={styles.specCell}>
+                  <span className={styles.specKey}>Delivery</span>
+                  <span className={styles.specVal}>{project.delivery}</span>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

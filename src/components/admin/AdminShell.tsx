@@ -343,12 +343,12 @@ const ROUTE_META: Record<string, RouteMeta> = {
     keys: ["contact_page"],
     liveHref: "/contact",
   },
-  // Modular Kitchens
+  // Modular Furniture
   "/admin/modular-kitchen": {
-    title: "Modular Kitchens Sections",
+    title: "Modular Furniture Sections",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens" },
+      { label: "Modular Furniture" },
     ],
     keys: [],
     liveHref: "/kbp-modular-kitchen",
@@ -357,7 +357,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Kitchen Hero",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Modular Furniture", href: "/admin/modular-kitchen" },
       { label: "Hero" },
     ],
     keys: ["modular_kitchen_page"],
@@ -367,7 +367,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Design Philosophy Tabs",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Modular Furniture", href: "/admin/modular-kitchen" },
       { label: "Philosophy" },
     ],
     keys: ["modular_kitchen_page"],
@@ -377,7 +377,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Kitchen Collections & Plates",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Modular Furniture", href: "/admin/modular-kitchen" },
       { label: "Collections" },
     ],
     keys: ["modular_kitchen_page"],
@@ -387,7 +387,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Materials & Finishes",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Modular Furniture", href: "/admin/modular-kitchen" },
       { label: "Materials" },
     ],
     keys: ["modular_kitchen_page"],
@@ -397,7 +397,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Services & Capabilities",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Modular Furniture", href: "/admin/modular-kitchen" },
       { label: "Services" },
     ],
     keys: ["modular_kitchen_page"],
@@ -407,7 +407,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Downloads & Brochures",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Modular Furniture", href: "/admin/modular-kitchen" },
       { label: "Downloads" },
     ],
     keys: ["modular_kitchen_page"],
@@ -417,7 +417,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
     title: "Consultation & Showroom Footer",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
-      { label: "Modular Kitchens", href: "/admin/modular-kitchen" },
+      { label: "Modular Furniture", href: "/admin/modular-kitchen" },
       { label: "Consultation" },
     ],
     keys: ["modular_kitchen_page"],
@@ -708,7 +708,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     id: "modular-kitchen",
     href: "/admin/modular-kitchen",
-    label: "Modular Kitchens",
+    label: "Modular Furniture",
     icon: ChefHat,
     keys: ["modular_kitchen_page"],
     children: [

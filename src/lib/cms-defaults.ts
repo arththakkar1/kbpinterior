@@ -445,7 +445,7 @@ export type CmsSectionKey = keyof CmsData;
 export const CMS_DEFAULTS: CmsData = {
   site_seo: {
     homeTitle: "Turnkey Interior Contractors in Ahmedabad | KBP Interior Projects",
-    kitchenTitle: "Modular Kitchen Manufacturer in Ahmedabad | KBP Modular Kitchens",
+    kitchenTitle: "Modular Furniture Manufacturer in Ahmedabad | KBP Modular Furniture",
   },
   song: {
     enabled: true,
@@ -462,7 +462,7 @@ export const CMS_DEFAULTS: CmsData = {
     headerCtaLabel: "Enquire",
     siteSwitcher: [
       { shortBrand: "KBP", label: "Website", href: "/" },
-      { shortBrand: "KBP", label: "Modular Kitchen", href: "/kbp-modular-kitchen" },
+      { shortBrand: "KBP", label: "Modular Furniture", href: "/kbp-modular-kitchen" },
     ],
     menuLinks: MENU_LINKS,
     menuEmail: "kbpinteriorprojects@gmail.com",
@@ -695,11 +695,11 @@ export const CMS_DEFAULTS: CmsData = {
       },
       {
         src: "/images/projects/green-hills-cover.webp",
-        alt: "Completed turnkey project and KBP Modular Kitchens division",
+        alt: "Completed turnkey project and KBP Modular Furniture division",
         tab: "Today",
         kicker: "03 · Present day",
-        title: "Pan-India execution and modular kitchens.",
-        copy: "Working across Ahmedabad, Gujarat, and major cities in India with 125–200 craftsmen, engineers, and site specialists, KBP executes projects supported by our Shilaj manufacturing unit, an upcoming 75,000 sq. ft. facility in Santej, and our KBP Modular Kitchens division.",
+        title: "Pan-India execution and modular furniture.",
+        copy: "Working across Ahmedabad, Gujarat, and major cities in India with 125–200 craftsmen, engineers, and site specialists, KBP executes projects supported by our Shilaj manufacturing unit, an upcoming 75,000 sq. ft. facility in Santej, and our KBP Modular Furniture division.",
         stat: "200+",
         statDesc: "In-house team · 1 active unit & 1 upcoming",
       },
@@ -894,7 +894,7 @@ export const CMS_DEFAULTS: CmsData = {
           copy: "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
         },
         {
-          title: "KBP Modular Kitchens",
+          title: "KBP Modular Furniture",
           copy: "Factory Kitchen Systems & Custom Workshop Studio · Shilaj Circle, Ahmedabad",
         },
         {
@@ -1022,7 +1022,7 @@ export const CMS_DEFAULTS: CmsData = {
       "Every kitchen is measured on site against your approved drawings, manufactured in our Shilaj unit (with an upcoming 75,000 sq. ft. facility at Santej), and installed by our own team.",
     services: KITCHEN_SERVICES,
     catalogueTag: "KITCHEN STYLES WE MANUFACTURE",
-    catalogueHeading: "Explore modular kitchen layouts we build.",
+    catalogueHeading: "Explore modular furniture and kitchen layouts we build.",
     downloadsTag: "05 · SPECIFICATIONS & GUIDES",
     downloadsHeading: "Technical guides for homeowners and architects.",
     downloadsLead:

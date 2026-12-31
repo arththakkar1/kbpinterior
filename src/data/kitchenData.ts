@@ -121,12 +121,12 @@ export const KITCHEN_NAV_LINKS: KitchenNavLink[] = [
 ];
 
 export const KITCHEN_HERO = {
-  eyebrow: "KBP MODULAR KITCHENS",
+  eyebrow: "KBP MODULAR FURNITURE",
   code: "EST. 1971 · AHMEDABAD",
   headlineLine1: "Precision-built",
-  headlineLine2: "modular kitchens.",
+  headlineLine2: "modular furniture.",
   subcopy:
-    "Factory-made modular kitchens, engineered stone countertops, and smooth soft-close hardware built to millimetre accuracy for modern homes.",
+    "Factory-made modular furniture and kitchens, engineered stone countertops, and smooth soft-close hardware built to millimetre accuracy for modern spaces.",
   ctaLabel: "Explore kitchen layouts",
   ctaHref: "#collections" as const,
   image: "/images/modular-kitchens/island/island-kitchen-01.webp",
@@ -136,7 +136,7 @@ export const KITCHEN_HERO = {
 export const PHILOSOPHY_INTRO = {
   kicker: "01 · HOW WE BUILD",
   heading: "Built for everyday cooking. Made in our manufacturing unit.",
-  body: "Backed by over five decades of woodworking in Ahmedabad, we manufacture modular kitchens focused on practical storage, clean alignment, easy maintenance, and long-lasting materials.",
+  body: "Backed by over five decades of woodworking in Ahmedabad, we manufacture modular furniture and kitchens focused on practical storage, clean alignment, easy maintenance, and long-lasting materials.",
 };
 
 export const PHILOSOPHY_TABS: PhilosophyTab[] = [
@@ -580,7 +580,7 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
   {
     id: "catalog-2026",
     code: "DOC-01 / CAT",
-    title: "2026 Modular Kitchen Guide",
+    title: "2026 Modular Furniture Guide",
     subtitle: "Overview of Island, L-Shape, Parallel, U-Shape, and G-Shape kitchen layouts",
     format: "By email",
     size: "",
@@ -623,10 +623,10 @@ export const TRADE_DOWNLOADS: TradeDownloadItem[] = [
 
 export const CONSULTATION_INFO = {
   kicker: "06 · KITCHEN ENQUIRY",
-  heading: "Discuss a modular kitchen for your floor plan.",
+  heading: "Discuss modular furniture for your floor plan.",
   subcopy:
-    "Visit the KBP Modular Kitchens Studio in Ahmedabad or share your approved layout to discuss scope, materials, and manufacturing.",
-  showroomName: "KBP Modular Kitchens Studio",
+    "Visit the KBP Modular Furniture Studio in Ahmedabad or share your approved layout to discuss scope, materials, and manufacturing.",
+  showroomName: "KBP Modular Furniture Studio",
   address:
     "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
   hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",

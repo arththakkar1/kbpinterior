@@ -130,7 +130,7 @@ export function KitchenProjectsSection({
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <HairlineDivider className="mb-12 sm:mb-16" />
 
-        {/* End-to-End Modular Kitchen Services We Provide */}
+        {/* End-to-End Modular Furniture Services We Provide */}
         <EditorialReveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C6055]">
@@ -171,7 +171,7 @@ export function KitchenProjectsSection({
           ))}
         </div>
 
-        {/* Complete 50-Style Modular Kitchen Catalogue (What We Build) */}
+        {/* Complete 50-Style Modular Furniture Catalogue (What We Build) */}
         <div
           id="catalogue"
           ref={archiveHeaderRef}
@@ -189,7 +189,7 @@ export function KitchenProjectsSection({
 
             <div
               role="group"
-              aria-label="Filter modular kitchen layouts we manufacture"
+              aria-label="Filter modular furniture layouts we manufacture"
               className="flex flex-wrap items-center gap-2"
             >
               {ARCHIVE_FILTERS.map((cat) => {

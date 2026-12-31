@@ -32,7 +32,7 @@ const FORM_TYPE_LABELS: Record<InquiryFormType, string> = {
   design: "Project Enquiry",
   turnkey: "Turnkey Brief",
   visit: "Visit Request",
-  kitchen: "Modular Kitchen",
+  kitchen: "Modular Furniture",
 };
 
 const FORM_FILTERS: ("all" | InquiryFormType)[] = [
@@ -518,7 +518,7 @@ export function InquiriesEditor() {
 
       <SectionCard
         title="Form Submissions & Enquiries"
-        description="Every submission from Contact, Project Enquiry, Turnkey Brief, Visit Request, and Modular Kitchen consultation forms is stored in PocketBase."
+        description="Every submission from Contact, Project Enquiry, Turnkey Brief, Visit Request, and Modular Furniture consultation forms is stored in PocketBase."
         action={
           <div className="flex flex-wrap items-center gap-2">
             <button

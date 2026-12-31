@@ -657,8 +657,10 @@ export function ProjectsCatalogEditor({
         sectorLabel: "Residential",
         location: "Ahmedabad",
         area: "Full Turnkey",
+        showScope: false,
         year: "2026",
         delivery: "Full Turnkey",
+        showDelivery: false,
         coverImage: "",
         coverAlt: "",
         aspect: "wide",
@@ -914,6 +916,46 @@ export function ProjectsCatalogEditor({
                   onChangeCatalog(next);
                 }}
               />
+
+              <div className="grid grid-cols-1 gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-3.5 sm:grid-cols-2">
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-950/80 px-3 py-2.5 text-xs text-zinc-200 transition hover:border-zinc-700">
+                  <div>
+                    <p className="font-medium text-zinc-100">Show Project scope</p>
+                    <p className="text-[11px] text-zinc-500">
+                      {proj.showScope === true ? "Visible on project page" : "Hidden on project page (default)"}
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={proj.showScope === true}
+                    onChange={(e) => {
+                      const next = [...catalog];
+                      next[idx] = { ...proj, showScope: e.target.checked };
+                      onChangeCatalog(next);
+                    }}
+                    className="h-4 w-4 accent-emerald-500"
+                  />
+                </label>
+
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-zinc-950/80 px-3 py-2.5 text-xs text-zinc-200 transition hover:border-zinc-700">
+                  <div>
+                    <p className="font-medium text-zinc-100">Show Delivery</p>
+                    <p className="text-[11px] text-zinc-500">
+                      {proj.showDelivery === true ? "Visible on project page" : "Hidden on project page (default)"}
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={proj.showDelivery === true}
+                    onChange={(e) => {
+                      const next = [...catalog];
+                      next[idx] = { ...proj, showDelivery: e.target.checked };
+                      onChangeCatalog(next);
+                    }}
+                    className="h-4 w-4 accent-emerald-500"
+                  />
+                </label>
+              </div>
 
               <TextArea
                 label="Summary"

@@ -18,9 +18,9 @@ export default function AdminModularKitchenHubPage() {
 
   return (
     <HubPage
-      eyebrow="Modular Kitchens · 01 — 07"
-      title="Modular Kitchens CMS"
-      description="Manage every section of the Modular Kitchens experience — hero banner, philosophy tabs, layout collections & plates, materials & swatches, services, brochures, and showroom footer."
+      eyebrow="Modular Furniture · 01 — 07"
+      title="Modular Furniture CMS"
+      description="Manage every section of the Modular Furniture experience — hero banner, philosophy tabs, layout collections & plates, materials & swatches, services, brochures, and studio footer."
       liveHref="/kbp-modular-kitchen"
       items={[
         {
@@ -62,7 +62,7 @@ export default function AdminModularKitchenHubPage() {
           href: "/admin/modular-kitchen/services",
           num: "05",
           title: "Services & Capabilities",
-          desc: "Section headings & modular kitchen fabrication/installation services",
+          desc: "Section headings & modular furniture fabrication/installation services",
           icon: Wrench,
           keys: ["modular_kitchen_page"],
           countLabel: `${k.services?.length ?? 0} services`,

@@ -99,8 +99,10 @@ export interface ProjectRecord {
   sectorLabel: string;
   location: string;
   area: string;
+  showScope?: boolean;
   year: string;
   delivery: string;
+  showDelivery?: boolean;
   coverImage: string;
   coverAlt: string;
   aspect: "wide" | "tall";
@@ -164,7 +166,7 @@ export const MENU_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
-  { label: "Modular Kitchens", href: "/kbp-modular-kitchen" },
+  { label: "Modular Furniture", href: "/kbp-modular-kitchen" },
   { label: "Contact us", href: "/contact" },
 ];
 
@@ -172,7 +174,7 @@ export const FOOTER_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
-  { label: "Modular Kitchens", href: "/kbp-modular-kitchen" },
+  { label: "Modular Furniture", href: "/kbp-modular-kitchen" },
   { label: "Contact us", href: "/contact" },
 ];
 
@@ -339,7 +341,7 @@ export const DEPARTMENTS: DepartmentData[] = [
     number: "04 / 06",
     name: "Custom joinery & factory furniture",
     description:
-      "Wardrobes, modular kitchens, built-in appliances, door hardware, and custom joinery — made in our Ahmedabad workshops and fitted on site.",
+      "Wardrobes, modular furniture & kitchens, built-in appliances, door hardware, and custom joinery — made in our Ahmedabad workshops and fitted on site.",
     ctaLabel: "Explore scope",
     theme: "paper",
     paperColor: "#F3EEE7",
@@ -353,7 +355,7 @@ export const DEPARTMENTS: DepartmentData[] = [
     scopeTitle: "Factory-made furniture, hardware & on-site fitting",
     scopeItems: [
       "Custom wardrobes and built-in storage made to millimetre accuracy in our Ahmedabad workshops",
-      "Modular kitchens with built-in cabinetry, appliances, and internal organisers",
+      "Modular furniture & kitchens with built-in cabinetry, appliances, and internal organisers",
       "Custom executive tables and heavy-duty counters",
       "Fluted, veneered, and solid-timber wall panelling plus flush and solid-core doors",
       "Door hardware, concealed hinges, locks, and soft-close fittings",
@@ -664,7 +666,7 @@ export const TURNKEY_DISCIPLINES: TurnkeyDiscipline[] = [
       "Made in our Ahmedabad workshops with quality hardware and built-in appliances, then installed cleanly on site.",
     items: [
       "Wardrobes & built-in storage",
-      "Modular kitchens & appliances",
+      "Modular furniture, kitchens & appliances",
       "Custom counters",
       "Timber wall & ceiling joinery",
       "Flush & solid-core doors",
@@ -788,7 +790,7 @@ export const PROJECT_CATEGORIES: ProjectCategoryMeta[] = [
     code: "RES",
     title: "RESIDENTIAL",
     description:
-      "Completed villas, bungalows, apartments, penthouses, sample flats, experience centres, modular kitchens, and custom wardrobes.",
+      "Completed villas, bungalows, apartments, penthouses, sample flats, experience centres, modular furniture, and custom wardrobes.",
   },
   {
     id: "commercial",

@@ -31,7 +31,7 @@ export function KitchenHeroEditor({
   onChange: (next: ModularKitchenCmsData) => void;
 }) {
   return (
-    <SectionCard title="Modular Kitchen Hero">
+    <SectionCard title="Modular Furniture Hero">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field
           label="Eyebrow"
