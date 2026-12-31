@@ -135,7 +135,7 @@ export const KITCHEN_HERO = {
 
 export const PHILOSOPHY_INTRO = {
   kicker: "01 · HOW WE BUILD",
-  heading: "Built for everyday cooking. Made in our Ahmedabad factories.",
+  heading: "Built for everyday cooking. Made in our manufacturing unit.",
   body: "Backed by over five decades of woodworking in Ahmedabad, we manufacture modular kitchens focused on practical storage, clean alignment, easy maintenance, and long-lasting materials.",
 };
 
@@ -510,7 +510,7 @@ export const KITCHEN_SERVICES: KitchenServiceItem[] = [
     title: "CNC cabinet body & waterproof sink base",
     summary:
       "Calibrated 18 mm BWR (Boiling Water Resistant) marine ply and HDHMR (High-Density High-Moisture Resistant) cabinet bodies cut on CNC saws with moisture-sealed PUR edges and anodised aluminium under-sink bases.",
-    deliverable: "Shilaj & Gota factory production",
+    deliverable: "Shilaj unit & upcoming Santej facility",
   },
   {
     id: "shutter-finishing",

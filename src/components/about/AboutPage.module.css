@@ -555,6 +555,85 @@
   grid-template-columns: minmax(0, 48rem);
 }
 
+/* Phase 2 — Second generation (Kishor B. Pawar & Rahul B. Pawar side by side) */
+.sonsPhase {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vh, 34px);
+  width: 100%;
+}
+
+.sonsHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px clamp(28px, 4.5vw, 64px);
+  align-items: end;
+}
+
+.sonsTitle {
+  font: 600 clamp(1.85rem, 3.1vw, 3.15rem)/1.08 var(--font-leadership-display), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0.4rem 0 0;
+  color: var(--ice);
+}
+
+.sonsBio {
+  margin: 0;
+  max-width: 56ch;
+  font: 400 clamp(0.92rem, 1vw, 1.02rem)/1.62 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  color: rgba(245, 242, 236, 0.8);
+}
+
+.sonsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+.sonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.sonFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: clamp(220px, 42vh, 380px);
+  overflow: hidden;
+  background: var(--obsidian-soft);
+}
+
+.sonCaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.sonCaptionName {
+  font: 600 clamp(1.02rem, 1.25vw, 1.22rem)/1.3 var(--font-leadership-display), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--ice);
+}
+
+.sonCaptionRole {
+  font: 500 0.78rem/1.4 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8b69f;
+}
+
+.sonBio {
+  margin: 0;
+  font: 400 0.92rem/1.55 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  color: rgba(245, 242, 236, 0.76);
+}
+
 .leadershipHeading {
   display: flex;
   align-items: center;
@@ -1218,11 +1297,18 @@
 
   .heroCenter,
   .founderGrid,
+  .sonsHead,
+  .sonsGrid,
   .hafeleGrid,
   .methodologyHead,
   .factoriesGrid,
   .pillarItem {
     grid-template-columns: 1fr;
+  }
+
+  .sonFrame {
+    max-height: none;
+    aspect-ratio: 4 / 3;
   }
 
   .leadershipPin {

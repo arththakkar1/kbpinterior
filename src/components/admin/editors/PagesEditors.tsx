@@ -390,9 +390,28 @@ export function AboutFounderEditor({
 
   return (
     <div className="space-y-6">
+      <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/50 px-4 py-3 text-xs text-zinc-300">
+        <span className="font-medium uppercase tracking-wider text-zinc-400">
+          On-site order (2 phases):
+        </span>{" "}
+        <span className="text-zinc-100">
+          01 / 02 {data.founder.name || "Founder"}
+        </span>
+        <span className="mx-2 text-zinc-600">→</span>
+        <span className="text-zinc-100">
+          02 / 02{" "}
+          {(data.founder.leaders && data.founder.leaders.length > 0
+            ? data.founder.leaders.map((l) => l.name)
+            : data.founder.successors || []
+          )
+            .filter(Boolean)
+            .join(" & ")}
+        </span>
+      </div>
+
       <SectionCard
-        title="Founder & Leadership Profile"
-        description="Edit Banshi P. Pawar's profile, portrait photo (add, update, crop, or delete), and captions."
+        title="Phase 01 · Founder Profile"
+        description="Shown first (01 / 02) on /about — portrait on the left, text on the right. Add, update, crop, or delete the photo below."
       >
         <Field
           label="Section Tag"
@@ -402,7 +421,7 @@ export function AboutFounderEditor({
           }
         />
         <CollapsibleItem
-          badge="01"
+          badge="01 / 02"
           title={data.founder.name || "Founder"}
           subtitle={data.founder.role}
           previewImage={data.founder.image}
@@ -470,8 +489,8 @@ export function AboutFounderEditor({
         </CollapsibleItem>
       </SectionCard>
       <SectionCard
-        title="Second generation (individual profiles & photos)"
-        description="Separate slides and photo upload slots (add, update, crop, or delete) for Rahul B. Pawar and Kishor B. Pawar."
+        title="Phase 02 · Second Generation (Side by Side)"
+        description="Shown together in Phase 02 (02 / 02) on /about — 1st card on the left (Kishor B. Pawar), 2nd card on the right (Rahul B. Pawar). Use the arrows to reorder."
       >
         <Field
           label="Generation heading"
@@ -487,7 +506,7 @@ export function AboutFounderEditor({
             onChange({ ...data, founder: { ...data.founder, successorBio } })
           }
         />
-        <div className="space-y-3 border-t border-zinc-800/80 pt-4">
+        <div className="grid grid-cols-1 gap-3 border-t border-zinc-800/80 pt-4 xl:grid-cols-2">
           {(data.founder.leaders && data.founder.leaders.length > 0
             ? data.founder.leaders
             : (data.founder.successors || []).map((name) => ({
@@ -498,10 +517,7 @@ export function AboutFounderEditor({
                 imageAlt: `Portrait of ${name}`,
               }))
           ).map((leader, idx, allLeaders) => {
-            const updateLeader = (patch: Partial<typeof leader>) => {
-              const next = allLeaders.map((item, i) =>
-                i === idx ? { ...item, ...patch } : item
-              );
+            const commitLeaders = (next: typeof allLeaders) => {
               const successors: [string, string] = [
                 next[0]?.name ?? data.founder.successors[0],
                 next[1]?.name ?? data.founder.successors[1],
@@ -511,14 +527,37 @@ export function AboutFounderEditor({
                 founder: { ...data.founder, leaders: next, successors },
               });
             };
+            const updateLeader = (patch: Partial<typeof leader>) => {
+              commitLeaders(
+                allLeaders.map((item, i) =>
+                  i === idx ? { ...item, ...patch } : item
+                )
+              );
+            };
+            const positionLabel =
+              idx === 0
+                ? "Left · 1st"
+                : idx === 1
+                  ? "Right · 2nd"
+                  : `#${idx + 1}`;
             return (
               <CollapsibleItem
                 key={idx}
-                badge={String(idx + 2).padStart(2, "0")}
+                badge={positionLabel}
                 title={leader.name || `Leader ${idx + 1}`}
-                subtitle={leader.role}
+                subtitle={`${leader.role || "Second generation"} · Phase 02 / 02`}
                 previewImage={leader.image}
                 defaultOpen
+                onMoveUp={
+                  idx > 0
+                    ? () => commitLeaders(moveItem(allLeaders, idx, idx - 1))
+                    : undefined
+                }
+                onMoveDown={
+                  idx < allLeaders.length - 1
+                    ? () => commitLeaders(moveItem(allLeaders, idx, idx + 1))
+                    : undefined
+                }
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field

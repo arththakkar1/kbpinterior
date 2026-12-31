@@ -43,7 +43,7 @@ const LEDGER_METRICS = [
   { num: "1971.", label: "55+ years in custom carpentry" },
   { num: "1.4M+", label: "Sq. ft. executed across India" },
   { num: "200+", label: "In-house craftsmen and engineers" },
-  { num: "02", label: "Ahmedabad manufacturing units" },
+  { num: "02", label: "Manufacturing units (1 upcoming)" },
 ];
 
 const PRACTICE_CHAPTERS = [
@@ -73,9 +73,9 @@ const PRACTICE_CHAPTERS = [
     tab: "Today",
     kicker: "03 · Present day",
     title: "Pan-India execution and modular kitchens.",
-    copy: "Working across Ahmedabad, Gujarat, and major cities in India with 125–200 craftsmen, engineers, and site specialists, KBP executes projects supported by two manufacturing units and our KBP Modular Kitchens division.",
+    copy: "Working across Ahmedabad, Gujarat, and major cities in India with 125–200 craftsmen, engineers, and site specialists, KBP executes projects supported by our Shilaj manufacturing unit, an upcoming 75,000 sq. ft. facility in Santej, and our KBP Modular Kitchens division.",
     stat: "200+",
-    statDesc: "In-house team and two manufacturing units",
+    statDesc: "In-house team · 1 active unit & 1 upcoming",
   },
 ];
 
@@ -84,7 +84,7 @@ const LEADERSHIP_PILLARS = [
     num: "01",
     title: "In-house manufacturing",
     detail:
-      "We make furniture and joinery in our Shilaj and Gota units and source materials directly. This keeps material quality consistent and avoids unnecessary middlemen.",
+      "We make furniture and joinery in our Shilaj unit (with an upcoming 75,000 sq. ft. facility at Santej, Kalol, Gandhinagar) and source materials directly. This keeps material quality consistent and avoids unnecessary middlemen.",
   },
   {
     num: "02",
@@ -124,7 +124,7 @@ const DELIVERY_STAGES = [
   {
     num: "05",
     title: "Manufacturing & installation",
-    copy: "Factory-made furniture and custom joinery are built in our Ahmedabad units while civil, MEP, and finishing works progress on site.",
+    copy: "Factory-made furniture and custom joinery are built in our manufacturing units while civil, MEP, and finishing works progress on site.",
   },
   {
     num: "06",
@@ -198,8 +198,8 @@ const FACTORY_SPECS = [
     val: "Custom joinery, veneer matching, fine finishing, and mock-up assembly near Suramya-7 Road, Shilaj Village",
   },
   {
-    key: "Unit 02 · Gota Meldi Estate",
-    val: "1137/4 Meldi Estate, Gota — bulk panel processing, Optimus multi-head boring, and pan-India commercial dispatch",
+    key: "Unit 02 · Upcoming Project (75,000 sq. ft.)",
+    val: "SR. 1817, Santej, Kalol, Gandhinagar, Gujarat, India — upcoming manufacturing facility",
   },
   {
     key: "Imported woodworking lines",
@@ -234,6 +234,7 @@ export function AboutPageClient() {
           image: "",
           imageAlt: `Portrait of ${name}`,
         }));
+  const sonsCombinedName = leaders.map((l) => l.name).filter(Boolean).join(" & ");
   const leadershipActs = [
     {
       key: "founder",
@@ -241,26 +242,20 @@ export function AboutPageClient() {
       role: founder.role,
       railLabel: "1971 · Founder",
       name: founder.name,
-      bio: founder.bio,
-      image: founder.image,
-      imageAlt: founder.imageAlt || `Portrait of ${founder.name}`,
-      captionLeft: founder.captionLeft || founder.name,
-      captionRight: founder.captionRight || founder.role,
       isFounder: true,
     },
-    ...leaders.map((leader, idx) => ({
-      key: `leader-${idx}-${leader.name}`,
-      sectionTag: founder.sectionTag,
-      role: leader.role || founder.successorRole || "Second generation",
-      railLabel: leader.role || founder.successorRole || "Second generation",
-      name: leader.name,
-      bio: leader.bio || founder.successorBio,
-      image: leader.image,
-      imageAlt: leader.imageAlt || `Portrait of ${leader.name}`,
-      captionLeft: leader.name,
-      captionRight: leader.role || founder.successorRole || "Second generation",
-      isFounder: false,
-    })),
+    ...(leaders.length > 0
+      ? [
+          {
+            key: "second-generation",
+            sectionTag: founder.sectionTag,
+            role: founder.successorRole || "Second generation",
+            railLabel: founder.successorRole || "Second generation",
+            name: sonsCombinedName,
+            isFounder: false,
+          },
+        ]
+      : []),
   ];
   const safeActiveGen = Math.min(activeGen, leadershipActs.length - 1);
 
@@ -415,7 +410,7 @@ export function AboutPageClient() {
             });
           }
 
-          // 3. PINNED Leadership Showcase — identical 2-column format for Banshi → Rahul → Kishor
+          // 3. PINNED Leadership Showcase — 2 phases: Father (01 / 02), then Sons: Kishor & Rahul (02 / 02)
           if (isDesktop) {
             const actEls = gsap.utils.toArray<HTMLElement>(
               "[data-leadership-act]",
@@ -444,7 +439,7 @@ export function AboutPageClient() {
               );
 
               actEls.forEach((actEl, idx) => {
-                const media = actEl.querySelector<HTMLElement>("[data-act-media]");
+                const mediaEls = actEl.querySelectorAll<HTMLElement>("[data-act-media]");
                 if (idx > 0) {
                   leadTl.to(
                     actEl,
@@ -459,10 +454,10 @@ export function AboutPageClient() {
                   );
                 }
 
-                // Gentle lens settle while this leader's slide holds in focus
-                if (media) {
+                // Gentle lens settle while this phase holds in focus
+                if (mediaEls.length > 0) {
                   leadTl.fromTo(
-                    media,
+                    mediaEls,
                     { scale: 1.05 },
                     { scale: 1, duration: 0.72, ease: "power1.out" },
                     idx
@@ -925,65 +920,142 @@ export function AboutPageClient() {
           className={`${styles.leadershipPin} ${leadershipSans.variable} ${leadershipDisplay.variable}`}
           data-leadership-pin=""
         >
-          {leadershipActs.map((person, idx) => (
-            <div
-              key={person.key}
-              className={styles.leadershipAct}
-              data-leadership-act={String(idx + 1)}
-            >
-              <div className={styles.founderGrid}>
-                <figure className={styles.workshop} data-founder-item="">
-                  <div className={styles.workshopFrame}>
-                    {person.image ? (
-                      <Image
-                        fill
-                        sizes="(max-width: 960px) 100vw, 44vw"
-                        src={person.image}
-                        alt={person.imageAlt}
-                        className={styles.leaderPhoto}
-                        data-act-media=""
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div
-                        className={styles.leaderPlaceholder}
-                        role="img"
-                        aria-label={person.imageAlt}
-                        data-act-media=""
-                      >
-                        <span className={styles.leaderMonogram} aria-hidden="true">
-                          {getInitials(person.name)}
-                        </span>
-                        <span className={styles.leaderPlaceholderLabel}>
-                          Portrait forthcoming
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <figcaption className={styles.founderCaption}>
-                    <span>{person.captionLeft}</span>
-                    {person.captionRight ? <span>{person.captionRight}</span> : null}
-                  </figcaption>
-                </figure>
+          {/* Phase 1 — Founder: Banshi P. Pawar */}
+          <div className={styles.leadershipAct} data-leadership-act="1">
+            <div className={styles.founderGrid}>
+              <figure className={styles.workshop} data-founder-item="">
+                <div className={styles.workshopFrame}>
+                  {founder.image ? (
+                    <Image
+                      fill
+                      sizes="(max-width: 960px) 100vw, 44vw"
+                      src={founder.image}
+                      alt={founder.imageAlt || `Portrait of ${founder.name}`}
+                      className={styles.leaderPhoto}
+                      data-act-media=""
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div
+                      className={styles.leaderPlaceholder}
+                      role="img"
+                      aria-label={founder.imageAlt || `Portrait of ${founder.name}`}
+                      data-act-media=""
+                    >
+                      <span className={styles.leaderMonogram} aria-hidden="true">
+                        {getInitials(founder.name)}
+                      </span>
+                      <span className={styles.leaderPlaceholderLabel}>
+                        Portrait forthcoming
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <figcaption className={styles.founderCaption}>
+                  <span>{founder.captionLeft || founder.name}</span>
+                  {founder.captionRight || founder.role ? (
+                    <span>{founder.captionRight || founder.role}</span>
+                  ) : null}
+                </figcaption>
+              </figure>
 
-                <div className={styles.founderContent} data-founder-item="">
-                  <h2
-                    className={styles.leadershipHeading}
-                    id={person.isFounder ? "leadership-heading" : undefined}
-                  >
-                    {person.sectionTag}
-                  </h2>
-                  <div className={styles.generation}>
-                    <p className={styles.founderRole}>{person.role}</p>
-                    <h3 className={styles.founderName}>{person.name}</h3>
-                    {person.bio ? (
-                      <p className={styles.founderBio}>{person.bio}</p>
-                    ) : null}
-                  </div>
+              <div className={styles.founderContent} data-founder-item="">
+                <h2 className={styles.leadershipHeading} id="leadership-heading">
+                  {founder.sectionTag}
+                </h2>
+                <div className={styles.generation}>
+                  <p className={styles.founderRole}>{founder.role}</p>
+                  <h3 className={styles.founderName}>{founder.name}</h3>
+                  {founder.bio ? (
+                    <p className={styles.founderBio}>{founder.bio}</p>
+                  ) : null}
                 </div>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Phase 2 — Second generation: Kishor B. Pawar & Rahul B. Pawar */}
+          {leaders.length > 0 ? (
+            <div className={styles.leadershipAct} data-leadership-act="2">
+              <div className={styles.sonsPhase}>
+                <div className={styles.sonsHead} data-founder-item="">
+                  <div>
+                    <h2 className={styles.leadershipHeading}>
+                      {founder.sectionTag}
+                    </h2>
+                    <p className={styles.founderRole}>
+                      {founder.successorRole || "Second generation"}
+                    </p>
+                    <h3 className={styles.sonsTitle}>
+                      {leaders.map((leader, idx) => (
+                        <span key={`${leader.name}-${idx}`}>
+                          {idx > 0 ? (
+                            <span className={styles.ampersand}> &amp; </span>
+                          ) : null}
+                          {leader.name}
+                        </span>
+                      ))}
+                    </h3>
+                  </div>
+                  {founder.successorBio ? (
+                    <p className={styles.sonsBio}>{founder.successorBio}</p>
+                  ) : null}
+                </div>
+
+                <div className={styles.sonsGrid}>
+                  {leaders.map((leader, idx) => (
+                    <figure
+                      key={`${leader.name}-${idx}`}
+                      className={styles.sonCard}
+                      data-founder-item=""
+                    >
+                      <div className={styles.sonFrame}>
+                        {leader.image ? (
+                          <Image
+                            fill
+                            sizes="(max-width: 960px) 100vw, 44vw"
+                            src={leader.image}
+                            alt={leader.imageAlt || `Portrait of ${leader.name}`}
+                            className={styles.leaderPhoto}
+                            data-act-media=""
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            className={styles.leaderPlaceholder}
+                            role="img"
+                            aria-label={leader.imageAlt || `Portrait of ${leader.name}`}
+                            data-act-media=""
+                          >
+                            <span
+                              className={styles.leaderMonogram}
+                              aria-hidden="true"
+                            >
+                              {getInitials(leader.name)}
+                            </span>
+                            <span className={styles.leaderPlaceholderLabel}>
+                              Portrait forthcoming
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <figcaption className={styles.sonCaption}>
+                        <span className={styles.sonCaptionName}>
+                          {leader.name}
+                        </span>
+                        <span className={styles.sonCaptionRole}>
+                          {leader.role || founder.successorRole || "Second generation"}
+                        </span>
+                      </figcaption>
+                      {leader.bio ? (
+                        <p className={styles.sonBio}>{leader.bio}</p>
+                      ) : null}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           <div className={styles.leadershipRail} aria-hidden="true">
             <span className={styles.leadershipRailLabel}>

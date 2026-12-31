@@ -490,7 +490,7 @@ export const CMS_DEFAULTS: CmsData = {
       { label: "Before & after projects", href: "/#construction" },
       { label: "Leadership & history (1971)", href: "/about#founder" },
       { label: "Six-step project process", href: "/about#methodology" },
-      { label: "Ahmedabad manufacturing units", href: "/about#factories" },
+      { label: "Manufacturing units", href: "/about#factories" },
     ],
     footerShareLabel: "Share",
     footerBackToTopLabel: "Back to top ↑",
@@ -614,7 +614,7 @@ export const CMS_DEFAULTS: CmsData = {
     addressMapUrl:
       "https://www.google.com/maps/search/?api=1&query=The%20Orchid%20Shopping%20Mall%2C%20Thaltej%20Metro%20Station%2C%20Ahmedabad%20380054",
     workshopsLine:
-      "Manufacturing Units: Shilaj Flagship Workshop & Gota Meldi Estate",
+      "Manufacturing Units: Shilaj Flagship Workshop & Upcoming Project – Santej (75,000 sq. ft.)",
     locations: [
       {
         id: "head-office",
@@ -632,11 +632,12 @@ export const CMS_DEFAULTS: CmsData = {
           "https://www.google.com/maps/search/?api=1&query=Shilaj%2C%20Ahmedabad%2C%20Gujarat",
       },
       {
-        id: "gota-unit",
-        label: "Gota Meldi Estate Unit",
-        address: "Gota Meldi Estate, Ahmedabad, Gujarat",
+        id: "santej-upcoming",
+        label:
+          "Upcoming Project – SR. 1817, Santej, Kalol, Gandhinagar (75,000 sq. ft.)",
+        address: "SR. 1817, Santej, Kalol, Gandhinagar, Gujarat, India",
         mapUrl:
-          "https://www.google.com/maps/search/?api=1&query=Gota%20Meldi%20Estate%2C%20Ahmedabad%2C%20Gujarat",
+          "https://www.google.com/maps/search/?api=1&query=SR.+1817%2C+Santej%2C+Kalol%2C+Gandhinagar%2C+Gujarat%2C+India",
       },
     ],
     phone: "+91 98980 87682",
@@ -667,7 +668,7 @@ export const CMS_DEFAULTS: CmsData = {
         { num: "1971.", label: "55+ years in custom carpentry" },
         { num: "1.4M+", label: "Sq. ft. executed across India" },
         { num: "200+", label: "In-house craftsmen and engineers" },
-        { num: "02", label: "Ahmedabad manufacturing units" },
+        { num: "02", label: "Manufacturing units (1 upcoming)" },
       ],
     },
     heritageTag: "Our history",
@@ -698,9 +699,9 @@ export const CMS_DEFAULTS: CmsData = {
         tab: "Today",
         kicker: "03 · Present day",
         title: "Pan-India execution and modular kitchens.",
-        copy: "Working across Ahmedabad, Gujarat, and major cities in India with 125–200 craftsmen, engineers, and site specialists, KBP executes projects supported by two manufacturing units and our KBP Modular Kitchens division.",
+        copy: "Working across Ahmedabad, Gujarat, and major cities in India with 125–200 craftsmen, engineers, and site specialists, KBP executes projects supported by our Shilaj manufacturing unit, an upcoming 75,000 sq. ft. facility in Santej, and our KBP Modular Kitchens division.",
         stat: "200+",
-        statDesc: "In-house team and two manufacturing units",
+        statDesc: "In-house team · 1 active unit & 1 upcoming",
       },
     ],
     founder: {
@@ -708,23 +709,23 @@ export const CMS_DEFAULTS: CmsData = {
       name: "Banshi P. Pawar",
       role: "Founder · 1971",
       bio: "Banshi P. Pawar founded KBP in Ahmedabad in 1971. In his workshop, the work began with custom furniture and joinery. His attention to how each piece was made and fitted became a tradition his sons would carry forward.",
-      successors: ["Rahul B. Pawar", "Kishor B. Pawar"],
+      successors: ["Kishor B. Pawar", "Rahul B. Pawar"],
       successorRole: "Second generation",
-      successorBio: "His sons, Rahul and Kishor, took over the family business. Today they lead KBP Interior Projects, bringing the craft of their father’s workshop to interiors across India. Their teams make the joinery in Shilaj and Gota and oversee each project through installation and handover.",
+      successorBio: "His sons, Kishor and Rahul, took over the family business. Today they lead KBP Interior Projects, bringing the craft of their father’s workshop to interiors across India. Their teams make the joinery in Shilaj (with an upcoming 75,000 sq. ft. facility at Santej, Kalol, Gandhinagar) and oversee each project through installation and handover.",
       leaders: [
-        {
-          name: "Rahul B. Pawar",
-          role: "Second generation",
-          bio: "",
-          image: "",
-          imageAlt: "Portrait of Rahul B. Pawar",
-        },
         {
           name: "Kishor B. Pawar",
           role: "Second generation",
           bio: "",
           image: "",
           imageAlt: "Portrait of Kishor B. Pawar",
+        },
+        {
+          name: "Rahul B. Pawar",
+          role: "Second generation",
+          bio: "",
+          image: "",
+          imageAlt: "Portrait of Rahul B. Pawar",
         },
       ],
       image: "",
@@ -737,7 +738,7 @@ export const CMS_DEFAULTS: CmsData = {
           num: "01",
           title: "In-house manufacturing",
           detail:
-            "We make furniture and joinery in our Shilaj and Gota units and source materials directly. This keeps material quality consistent and avoids unnecessary middlemen.",
+            "We make furniture and joinery in our Shilaj unit (with an upcoming 75,000 sq. ft. facility at Santej, Kalol, Gandhinagar) and source materials directly. This keeps material quality consistent and avoids unnecessary middlemen.",
         },
         {
           num: "02",
@@ -860,9 +861,9 @@ export const CMS_DEFAULTS: CmsData = {
     },
     manufacturing: {
       tag: "In-house manufacturing",
-      heading: "Two Ahmedabad factories.",
+      heading: "Our manufacturing facilities.",
       paragraph1:
-        "Our Shilaj flagship workshop and Gota Meldi Estate unit build custom joinery and factory-made furniture while civil and MEP works move ahead on site — helping maintain accuracy, consistent finishes, and reliable schedules.",
+        "Our Shilaj flagship workshop builds custom joinery and factory-made furniture while civil and MEP works move ahead on site — helping maintain accuracy, consistent finishes, and reliable schedules. A new 75,000 sq. ft. facility is upcoming at SR. 1817, Santej, Kalol, Gandhinagar.",
       paragraph2:
         "With imported edge-banding machines, calibrated panel saws, and centralised dust-extracted finishing bays, wardrobes, acoustic wall panels, and custom fixtures are checked and trial-fitted before dispatch.",
       imageMain: "/images/departments/mep-dining-hall.webp",
@@ -875,8 +876,8 @@ export const CMS_DEFAULTS: CmsData = {
           val: "Custom joinery, veneer matching, fine finishing, and mock-up assembly near Suramya-7 Road, Shilaj Village",
         },
         {
-          key: "Unit 02 · Gota Meldi Estate",
-          val: "1137/4 Meldi Estate, Gota — bulk panel processing, Optimus multi-head boring, and pan-India commercial dispatch",
+          key: "Unit 02 · Upcoming Project (75,000 sq. ft.)",
+          val: "SR. 1817, Santej, Kalol, Gandhinagar, Gujarat, India — upcoming manufacturing facility",
         },
         {
           key: "Imported woodworking lines",
@@ -898,7 +899,7 @@ export const CMS_DEFAULTS: CmsData = {
         },
         {
           title: "Manufacturing Units",
-          copy: "Unit 01: Near Suramya-7 Road, Shilaj Village · Unit 02: 1137/4 Meldi Estate, Gota, Ahmedabad",
+          copy: "Unit 01: Near Suramya-7 Road, Shilaj Village, Ahmedabad · Unit 02 (Upcoming): SR. 1817, Santej, Kalol, Gandhinagar, Gujarat, India (75,000 sq. ft.)",
         },
         {
           title: "Direct enquiries",
@@ -989,11 +990,12 @@ export const CMS_DEFAULTS: CmsData = {
           "https://www.google.com/maps/search/?api=1&query=Shilaj%2C%20Ahmedabad%2C%20Gujarat",
       },
       {
-        id: "gota-unit",
-        label: "Gota Meldi Estate Unit",
-        address: "Gota Meldi Estate, Ahmedabad, Gujarat",
+        id: "santej-upcoming",
+        label:
+          "Upcoming Project – SR. 1817, Santej, Kalol, Gandhinagar (75,000 sq. ft.)",
+        address: "SR. 1817, Santej, Kalol, Gandhinagar, Gujarat, India",
         mapUrl:
-          "https://www.google.com/maps/search/?api=1&query=Gota%20Meldi%20Estate%2C%20Ahmedabad%2C%20Gujarat",
+          "https://www.google.com/maps/search/?api=1&query=SR.+1817%2C+Santej%2C+Kalol%2C+Gandhinagar%2C+Gujarat%2C+India",
       },
     ],
     emailLabel: "Email",
@@ -1017,7 +1019,7 @@ export const CMS_DEFAULTS: CmsData = {
     servicesTag: "04 · KITCHEN EXECUTION SERVICES",
     servicesHeading: "One team, from measurements to installation.",
     servicesLead:
-      "Every kitchen is measured on site against your approved drawings, manufactured in our Shilaj and Gota units, and installed by our own team.",
+      "Every kitchen is measured on site against your approved drawings, manufactured in our Shilaj unit (with an upcoming 75,000 sq. ft. facility at Santej), and installed by our own team.",
     services: KITCHEN_SERVICES,
     catalogueTag: "KITCHEN STYLES WE MANUFACTURE",
     catalogueHeading: "Explore modular kitchen layouts we build.",
