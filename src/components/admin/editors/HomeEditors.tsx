@@ -41,6 +41,26 @@ const SECTOR_OPTIONS: {
   { value: "retail", label: "Retail & Showroom", code: "RTL" },
 ];
 
+const PROJECT_SERVICE_OPTIONS = [
+  "Full Turnkey",
+  "Complete Furniture",
+  "Loose Furniture",
+  "Fixed Furniture",
+  "Interior Fit-Out",
+] as const;
+
+function buildProjectServiceOptions(currentValue: string) {
+  const base = PROJECT_SERVICE_OPTIONS.map((v) => ({ value: v, label: v }));
+  const trimmed = currentValue.trim();
+  if (
+    trimmed &&
+    !PROJECT_SERVICE_OPTIONS.some((opt) => opt === trimmed)
+  ) {
+    return [{ value: trimmed, label: `${trimmed} (current)` }, ...base];
+  }
+  return base;
+}
+
 const ICON_OPTIONS: { value: DepartmentId; label: string }[] = [
   { value: "space-planning", label: "Compass (Design & Planning)" },
   { value: "civil-structural", label: "Layers (Civil & Structural)" },
@@ -636,9 +656,9 @@ export function ProjectsCatalogEditor({
         sectorCode: "RES",
         sectorLabel: "Residential",
         location: "Ahmedabad",
-        area: "10,000 sq. ft.",
+        area: "Full Turnkey",
         year: "2026",
-        delivery: "Full Turnkey (01–06)",
+        delivery: "Full Turnkey",
         coverImage: "",
         coverAlt: "",
         aspect: "wide",
@@ -850,9 +870,10 @@ export function ProjectsCatalogEditor({
                     onChangeCatalog(next);
                   }}
                 />
-                <Field
+                <SelectField
                   label="Area"
-                  value={proj.area}
+                  value={proj.area || "Full Turnkey"}
+                  options={buildProjectServiceOptions(proj.area || "")}
                   onChange={(v) => {
                     const next = [...catalog];
                     next[idx] = { ...proj, area: v };
@@ -883,9 +904,10 @@ export function ProjectsCatalogEditor({
                 />
               </div>
 
-              <Field
+              <SelectField
                 label="Delivery Scope"
-                value={proj.delivery}
+                value={proj.delivery || "Full Turnkey"}
+                options={buildProjectServiceOptions(proj.delivery || "")}
                 onChange={(v) => {
                   const next = [...catalog];
                   next[idx] = { ...proj, delivery: v };
