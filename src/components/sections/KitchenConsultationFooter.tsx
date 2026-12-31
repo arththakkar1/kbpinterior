@@ -218,7 +218,7 @@ export function KitchenConsultationFooter({
                         id="kitchen-contact"
                         type="text"
                         required
-                        placeholder="+91 98980 87683 or email"
+                        placeholder="+91 98980 87682 or email"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B] focus:border-[#141414] focus:outline-none"

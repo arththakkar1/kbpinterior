@@ -483,7 +483,7 @@ export const CMS_DEFAULTS: CmsData = {
       { label: "Residential", href: "/projects?sector=residential#archive" },
       { label: "Commercial", href: "/projects?sector=commercial#archive" },
       { label: "Hospitality", href: "/projects?sector=hospitality#archive" },
-      { label: "Retail", href: "/projects?sector=retail#archive" },
+      { label: "Retail & Showroom", href: "/projects?sector=retail#archive" },
     ],
     footerPracticeLinks: [
       { label: "Turnkey services (01–06)", href: "/#turnkey-scope" },
@@ -654,7 +654,7 @@ export const CMS_DEFAULTS: CmsData = {
   about_page: {
     hero: {
       metaLeft: "KBP Interior Projects · Turnkey Interior Execution",
-      phone1: "+91 98980 87683",
+      phone1: "+91 98980 87682",
       phone2: "+91 78020 00567",
       email: "kbpinteriorprojects@gmail.com",
       overline: "KBP Interior Projects · Ahmedabad",
@@ -902,14 +902,14 @@ export const CMS_DEFAULTS: CmsData = {
         },
         {
           title: "Direct enquiries",
-          copy: "kbpinteriorprojects@gmail.com · +91 98980 87683 · Monday to Saturday, 10:00 AM — 7:00 PM",
+          copy: "kbpinteriorprojects@gmail.com · +91 98980 87682 · Monday to Saturday, 10:00 AM — 7:00 PM",
         },
       ],
     },
     closing: {
       title: "Ready to discuss your next interior project?",
       ctaLabel: "Discuss your project ↗",
-      phone: "+91 98980 87683",
+      phone: "+91 98980 87682",
     },
   },
   projects_page: {

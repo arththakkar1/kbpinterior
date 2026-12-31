@@ -8,7 +8,7 @@ import { ProjectsPageClient } from "@/components/projects/ProjectsPageClient";
 export const metadata = pageMetadata(
   "/projects",
   "Projects | KBP Interior Projects — Completed Interior Projects",
-  "Explore KBP Interior Projects' completed residential, commercial, hospitality, and retail projects executed from approved drawings to final handover.",
+  "Explore KBP Interior Projects' completed residential, commercial, hospitality, and retail & showroom projects executed from approved drawings to final handover.",
 );
 
 export default function ProjectsPage() {

@@ -742,7 +742,7 @@ export const CLIENT_SECTORS: ClientSector[] = [
   {
     id: "retail",
     number: "04",
-    title: "Retail",
+    title: "Retail & Showroom",
     image: "/images/projects/green-hills-cover.webp",
     sectorTab: "retail",
   },
@@ -771,7 +771,7 @@ export const VISIT_PLACES: {
     chipClass: "c-oxy",
     name: "KBP Interior Projects — Head Office",
     email: "kbpinteriorprojects@gmail.com",
-    whatsapp: "919898087683",
+    whatsapp: "919898087682",
   },
 ];
 
@@ -1118,11 +1118,11 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "title": "Xylus Showroom",
     "sectorId": "retail",
     "sectorCode": "RTL",
-    "sectorLabel": "Retail",
+    "sectorLabel": "Retail & Showroom",
     "location": "Ahmedabad",
     "area": "Showroom fit-out",
     "year": "2025",
-    "delivery": "Retail turnkey (01–06)",
+    "delivery": "Retail & Showroom turnkey (01–06)",
     "coverImage": "/images/projects/xylus-showroom/01.jpg",
     "coverAlt": "Ergonomic seating showroom featuring sculpted wave ceilings, backlit display panels, and warm timber flooring.",
     "aspect": "wide",
@@ -1147,63 +1147,63 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         "src": "/images/projects/xylus-showroom/02.jpg",
         "alt": "Xylus Showroom — retail interior view 02",
-        "caption": "Photo 02 · Xylus Showroom — Retail interior",
+        "caption": "Photo 02 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
         "src": "/images/projects/xylus-showroom/03.jpg",
         "alt": "Xylus Showroom — retail interior view 03",
-        "caption": "Photo 03 · Xylus Showroom — Retail interior",
+        "caption": "Photo 03 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/xylus-showroom/04.jpg",
         "alt": "Xylus Showroom — retail interior view 04",
-        "caption": "Photo 04 · Xylus Showroom — Retail interior",
+        "caption": "Photo 04 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
         "src": "/images/projects/xylus-showroom/05.jpg",
         "alt": "Xylus Showroom — retail interior view 05",
-        "caption": "Photo 05 · Xylus Showroom — Retail interior",
+        "caption": "Photo 05 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "tall"
       },
       {
         "src": "/images/projects/xylus-showroom/06.jpg",
         "alt": "Xylus Showroom — retail interior view 06",
-        "caption": "Photo 06 · Xylus Showroom — Retail interior",
+        "caption": "Photo 06 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
         "src": "/images/projects/xylus-showroom/07.jpg",
         "alt": "Xylus Showroom — retail interior view 07",
-        "caption": "Photo 07 · Xylus Showroom — Retail interior",
+        "caption": "Photo 07 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/xylus-showroom/08.jpg",
         "alt": "Xylus Showroom — retail interior view 08",
-        "caption": "Photo 08 · Xylus Showroom — Retail interior",
+        "caption": "Photo 08 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
         "src": "/images/projects/xylus-showroom/09.jpg",
         "alt": "Xylus Showroom — retail interior view 09",
-        "caption": "Photo 09 · Xylus Showroom — Retail interior",
+        "caption": "Photo 09 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "wide"
       },
       {
         "src": "/images/projects/xylus-showroom/10.jpg",
         "alt": "Xylus Showroom — retail interior view 10",
-        "caption": "Photo 10 · Xylus Showroom — Retail interior",
+        "caption": "Photo 10 · Xylus Showroom — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "panorama"
       }
@@ -1781,7 +1781,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "location": "Ahmedabad",
     "area": "Dessert bar and café",
     "year": "2026",
-    "delivery": "Retail turnkey (01–06)",
+    "delivery": "Retail & Showroom turnkey (01–06)",
     "coverImage": "/images/projects/huber-and-holly/06.jpg",
     "coverAlt": "Boutique ice cream café interior with metal divider screens, globe pendant lamps, and arched street windows.",
     "aspect": "wide",
@@ -1909,16 +1909,16 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "title": "AMAMA Jewellers",
     "sectorId": "retail",
     "sectorCode": "RTL",
-    "sectorLabel": "Retail",
+    "sectorLabel": "Retail & Showroom",
     "location": "Ahmedabad",
     "area": "Flagship boutique",
     "year": "2025",
-    "delivery": "Retail turnkey (01–06)",
+    "delivery": "Retail & Showroom turnkey (01–06)",
     "coverImage": "/images/projects/amama-jewellers/07.jpg",
     "coverAlt": "Luxury jewellery boutique with warm beige niches, custom curved display pedestals, and brass showcase framing.",
     "aspect": "tall",
     "summary": "Jewellery showroom built with arched plaster niches, brass-framed display cases, curved pedestals, and focused showcase lighting.",
-    "brief": "Retail execution covering seamless plaster finishes, custom glass and metal display cases, focused showcase lighting, factory-made cabinetry, and final quality checks.",
+    "brief": "Retail & Showroom execution covering seamless plaster finishes, custom glass and metal display cases, focused showcase lighting, factory-made cabinetry, and final quality checks.",
     "disciplines": [
       "Site preparation and scheduling",
       "Civil and structural works",
@@ -1938,77 +1938,77 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         "src": "/images/projects/amama-jewellers/01.jpg",
         "alt": "AMAMA Jewellers — retail interior view 02",
-        "caption": "Photo 02 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 02 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
         "src": "/images/projects/amama-jewellers/02.jpg",
         "alt": "AMAMA Jewellers — retail interior view 03",
-        "caption": "Photo 03 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 03 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/amama-jewellers/03.jpg",
         "alt": "AMAMA Jewellers — retail interior view 04",
-        "caption": "Photo 04 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 04 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "square"
       },
       {
         "src": "/images/projects/amama-jewellers/04.jpg",
         "alt": "AMAMA Jewellers — retail interior view 05",
-        "caption": "Photo 05 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 05 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "tall"
       },
       {
         "src": "/images/projects/amama-jewellers/05.jpg",
         "alt": "AMAMA Jewellers — retail interior view 06",
-        "caption": "Photo 06 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 06 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
         "src": "/images/projects/amama-jewellers/06.jpg",
         "alt": "AMAMA Jewellers — retail interior view 07",
-        "caption": "Photo 07 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 07 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/amama-jewellers/08.jpg",
         "alt": "AMAMA Jewellers — retail interior view 08",
-        "caption": "Photo 08 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 08 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
         "src": "/images/projects/amama-jewellers/09.jpg",
         "alt": "AMAMA Jewellers — retail interior view 09",
-        "caption": "Photo 09 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 09 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "wide"
       },
       {
         "src": "/images/projects/amama-jewellers/10.jpg",
         "alt": "AMAMA Jewellers — retail interior view 10",
-        "caption": "Photo 10 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 10 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
         "src": "/images/projects/amama-jewellers/11.jpg",
         "alt": "AMAMA Jewellers — retail interior view 11",
-        "caption": "Photo 11 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 11 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "tall"
       },
       {
         "src": "/images/projects/amama-jewellers/12.jpg",
         "alt": "AMAMA Jewellers — retail interior view 12",
-        "caption": "Photo 12 · AMAMA Jewellers — Retail interior",
+        "caption": "Photo 12 · AMAMA Jewellers — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "panorama"
       }
@@ -2207,11 +2207,11 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "title": "Artivo Gallery",
     "sectorId": "retail",
     "sectorCode": "RTL",
-    "sectorLabel": "Retail",
+    "sectorLabel": "Retail & Showroom",
     "location": "Ahmedabad",
     "area": "Bathware showroom",
     "year": "2026",
-    "delivery": "Retail turnkey (01–06)",
+    "delivery": "Retail & Showroom turnkey (01–06)",
     "coverImage": "/images/projects/artivo-gallery/07.jpg",
     "coverAlt": "Contemporary bathware showroom displaying wall-mounted fittings on warm timber panels with recessed lighting.",
     "aspect": "wide",
@@ -2236,91 +2236,91 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         "src": "/images/projects/artivo-gallery/01.jpg",
         "alt": "Artivo Gallery — retail interior view 02",
-        "caption": "Photo 02 · Artivo Gallery — Retail interior",
+        "caption": "Photo 02 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "tall"
       },
       {
         "src": "/images/projects/artivo-gallery/02.jpg",
         "alt": "Artivo Gallery — retail interior view 03",
-        "caption": "Photo 03 · Artivo Gallery — Retail interior",
+        "caption": "Photo 03 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/artivo-gallery/03.jpg",
         "alt": "Artivo Gallery — retail interior view 04",
-        "caption": "Photo 04 · Artivo Gallery — Retail interior",
+        "caption": "Photo 04 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
         "src": "/images/projects/artivo-gallery/04.jpg",
         "alt": "Artivo Gallery — retail interior view 05",
-        "caption": "Photo 05 · Artivo Gallery — Retail interior",
+        "caption": "Photo 05 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "wide"
       },
       {
         "src": "/images/projects/artivo-gallery/05.jpg",
         "alt": "Artivo Gallery — retail interior view 06",
-        "caption": "Photo 06 · Artivo Gallery — Retail interior",
+        "caption": "Photo 06 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
         "src": "/images/projects/artivo-gallery/06.jpg",
         "alt": "Artivo Gallery — retail interior view 07",
-        "caption": "Photo 07 · Artivo Gallery — Retail interior",
+        "caption": "Photo 07 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/artivo-gallery/08.jpg",
         "alt": "Artivo Gallery — retail interior view 08",
-        "caption": "Photo 08 · Artivo Gallery — Retail interior",
+        "caption": "Photo 08 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "tall"
       },
       {
         "src": "/images/projects/artivo-gallery/09.jpg",
         "alt": "Artivo Gallery — retail interior view 09",
-        "caption": "Photo 09 · Artivo Gallery — Retail interior",
+        "caption": "Photo 09 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "wide"
       },
       {
         "src": "/images/projects/artivo-gallery/10.jpg",
         "alt": "Artivo Gallery — retail interior view 10",
-        "caption": "Photo 10 · Artivo Gallery — Retail interior",
+        "caption": "Photo 10 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "square"
       },
       {
         "src": "/images/projects/artivo-gallery/11.jpg",
         "alt": "Artivo Gallery — retail interior view 11",
-        "caption": "Photo 11 · Artivo Gallery — Retail interior",
+        "caption": "Photo 11 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "tall"
       },
       {
         "src": "/images/projects/artivo-gallery/12.jpg",
         "alt": "Artivo Gallery — retail interior view 12",
-        "caption": "Photo 12 · Artivo Gallery — Retail interior",
+        "caption": "Photo 12 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
         "src": "/images/projects/artivo-gallery/13.jpg",
         "alt": "Artivo Gallery — retail interior view 13",
-        "caption": "Photo 13 · Artivo Gallery — Retail interior",
+        "caption": "Photo 13 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "wide"
       },
       {
         "src": "/images/projects/artivo-gallery/14.jpg",
         "alt": "Artivo Gallery — retail interior view 14",
-        "caption": "Photo 14 · Artivo Gallery — Retail interior",
+        "caption": "Photo 14 · Artivo Gallery — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "panorama"
       }
@@ -2693,11 +2693,11 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "title": "Chandulal & Sons",
     "sectorId": "retail",
     "sectorCode": "RTL",
-    "sectorLabel": "Retail",
+    "sectorLabel": "Retail & Showroom",
     "location": "Ahmedabad",
     "area": "Showroom fit-out",
     "year": "2024",
-    "delivery": "Retail turnkey (01–06)",
+    "delivery": "Retail & Showroom turnkey (01–06)",
     "coverImage": "/images/projects/chandulal-showroom/02.jpg",
     "coverAlt": "Retail bathware showroom with dark ceiling bays, circular mirror installations, and illuminated fixture displays.",
     "aspect": "wide",
@@ -2722,35 +2722,35 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
       {
         "src": "/images/projects/chandulal-showroom/01.jpg",
         "alt": "Chandulal & Sons — retail interior view 02",
-        "caption": "Photo 02 · Chandulal & Sons — Retail interior",
+        "caption": "Photo 02 · Chandulal & Sons — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "wide"
       },
       {
         "src": "/images/projects/chandulal-showroom/03.jpg",
         "alt": "Chandulal & Sons — retail interior view 03",
-        "caption": "Photo 03 · Chandulal & Sons — Retail interior",
+        "caption": "Photo 03 · Chandulal & Sons — Retail & Showroom interior",
         "tag": "Styling & MEP",
         "span": "square"
       },
       {
         "src": "/images/projects/chandulal-showroom/04.jpg",
         "alt": "Chandulal & Sons — retail interior view 04",
-        "caption": "Photo 04 · Chandulal & Sons — Retail interior",
+        "caption": "Photo 04 · Chandulal & Sons — Retail & Showroom interior",
         "tag": "Civil & Shell",
         "span": "wide"
       },
       {
         "src": "/images/projects/chandulal-showroom/05.jpg",
         "alt": "Chandulal & Sons — retail interior view 05",
-        "caption": "Photo 05 · Chandulal & Sons — Retail interior",
+        "caption": "Photo 05 · Chandulal & Sons — Retail & Showroom interior",
         "tag": "Interiors",
         "span": "wide"
       },
       {
         "src": "/images/projects/chandulal-showroom/06.jpg",
         "alt": "Chandulal & Sons — retail interior view 06",
-        "caption": "Photo 06 · Chandulal & Sons — Retail interior",
+        "caption": "Photo 06 · Chandulal & Sons — Retail & Showroom interior",
         "tag": "Millwork & Craft",
         "span": "panorama"
       }
@@ -3376,7 +3376,7 @@ export const PROJECTS_CATALOG: ProjectRecord[] = [
     "location": "Ahmedabad",
     "area": "Studio showroom",
     "year": "2024",
-    "delivery": "Retail turnkey (01–06)",
+    "delivery": "Retail & Showroom turnkey (01–06)",
     "coverImage": "/images/projects/the-wicker-studio/01.jpg",
     "coverAlt": "Studio showroom featuring steel-mesh display frames, warm feature brick walls, and woven lounge seating.",
     "aspect": "wide",

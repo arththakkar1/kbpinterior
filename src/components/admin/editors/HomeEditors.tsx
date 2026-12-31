@@ -38,7 +38,7 @@ const SECTOR_OPTIONS: {
   { value: "residential", label: "Residential", code: "RES" },
   { value: "commercial", label: "Commercial", code: "COM" },
   { value: "hospitality", label: "Hospitality", code: "HSP" },
-  { value: "retail", label: "Retail", code: "RTL" },
+  { value: "retail", label: "Retail & Showroom", code: "RTL" },
 ];
 
 const ICON_OPTIONS: { value: DepartmentId; label: string }[] = [
@@ -1064,7 +1064,7 @@ export function BeforeAfterEditor({
         <p className="text-xs text-zinc-400">
           Used on the Home Page scroll-driven Before / After curtain. Projects
           page per-tab comparisons (All, Residential, Commercial, Hospitality,
-          Retail) are managed separately in Projects Page → Before &amp; After.
+          Retail &amp; Showroom) are managed separately in Projects Page → Before &amp; After.
         </p>
         <AddButton label="Add Comparison" onClick={addPair} />
       </div>

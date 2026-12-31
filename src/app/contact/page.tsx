@@ -8,7 +8,7 @@ import { ContactPageClient } from "@/components/contact/ContactPageClient";
 export const metadata = pageMetadata(
   "/contact",
   "Contact | KBP Interior Projects",
-  "Enquire with KBP Interior Projects for residential, commercial, hospitality, and retail turnkey interior execution across Ahmedabad and India.",
+  "Enquire with KBP Interior Projects for residential, commercial, hospitality, and retail & showroom turnkey interior execution across Ahmedabad and India.",
 );
 
 export default function ContactPage() {

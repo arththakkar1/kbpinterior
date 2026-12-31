@@ -23,7 +23,7 @@ const SECTOR_TABS: { id: "all" | ProjectSectorId; label: string }[] = [
   { id: "residential", label: "Residential" },
   { id: "commercial", label: "Commercial" },
   { id: "hospitality", label: "Hospitality" },
-  { id: "retail", label: "Retail" },
+  { id: "retail", label: "Retail & Showroom" },
 ];
 
 const WIPER_LABELS = [

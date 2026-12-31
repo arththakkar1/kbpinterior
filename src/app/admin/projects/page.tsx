@@ -41,7 +41,7 @@ export default function AdminProjectsHubPage() {
           href: "/admin/projects/before-after",
           num: "03",
           title: "Before & After (By Tab)",
-          desc: "Separate Before & After comparisons for All Projects, Residential, Commercial, Hospitality, and Retail tabs",
+          desc: "Separate Before & After comparisons for All Projects, Residential, Commercial, Hospitality, and Retail & Showroom tabs",
           icon: SlidersHorizontal,
           keys: ["projects_page"],
           countLabel: `${totalBa} comparisons`,

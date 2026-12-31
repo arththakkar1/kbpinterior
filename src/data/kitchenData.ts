@@ -630,7 +630,7 @@ export const CONSULTATION_INFO = {
   address:
     "Office 103, Swati Clover, Shilaj Circle, Sardar Patel Ring Rd, Thaltej, Ahmedabad — 380058",
   hours: "Monday — Saturday · 10:00 AM to 7:00 PM IST",
-  phone: "+91 98980 87683",
+  phone: "+91 98980 87682",
   email: "kbpinteriorprojects@gmail.com",
   projectTypes: [
     "New home / villa",

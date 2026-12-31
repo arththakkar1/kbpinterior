@@ -5,7 +5,7 @@ import { inquiryError } from "@/lib/inquiry-validation";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import styles from "./ContactPage.module.css";
 
-const DOMAINS = ["Residential", "Commercial", "Hospitality", "Retail"] as const;
+const DOMAINS = ["Residential", "Commercial", "Hospitality", "Retail & Showroom"] as const;
 
 interface ContactFormProps {
   idPrefix?: string;
@@ -18,7 +18,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
-  const [domain, setDomain] = useState<string>(domains[0]);
+  const [domain, setDomain] = useState<string>("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -33,6 +33,11 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
       const target = name.trim().length < 2 ? "name"
         : !phone.trim() || (email.trim() && inquiryError(name, email, "")) ? "email" : "phone";
       e.currentTarget.querySelector<HTMLInputElement>(`[name="${target}"]`)?.focus();
+      return;
+    }
+    if (!domain) {
+      setSubmitError("Please select a project type.");
+      e.currentTarget.querySelector<HTMLSelectElement>('[name="domain"]')?.focus();
       return;
     }
     setSubmitting(true);
@@ -63,7 +68,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
     setEmail("");
     setPhone("");
     setCity("");
-    setDomain(domains[0]);
+    setDomain("");
     setMessage("");
     setSubmitError("");
     setSubmitted(false);
@@ -133,7 +138,7 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
             name="phone"
             autoComplete="tel"
             type="tel"
-            placeholder="+91 98980 87683"
+            placeholder="+91 00000 00000"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className={styles.input}
@@ -164,10 +169,14 @@ export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
         <select
           id={`${idPrefix}-domain`}
           name="domain"
+          required
           value={domain}
           onChange={(e) => setDomain(e.target.value)}
           className={styles.select}
         >
+          <option value="" disabled>
+            Select a project
+          </option>
           {domains.map((item) => (
             <option key={item} value={item}>
               {item}

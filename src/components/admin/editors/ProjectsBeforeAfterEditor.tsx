@@ -50,9 +50,9 @@ const TABS: {
   },
   {
     id: "retail",
-    label: "Retail",
-    shortLabel: "Retail",
-    hint: "Shown on /projects when the “Retail” tab is selected.",
+    label: "Retail & Showroom",
+    shortLabel: "Retail & Showroom",
+    hint: "Shown on /projects when the “Retail & Showroom” tab is selected.",
   },
 ];
 

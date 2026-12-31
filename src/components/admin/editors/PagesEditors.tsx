@@ -24,7 +24,7 @@ const SECTOR_FILTER_OPTS = [
   { value: "residential", label: "Residential" },
   { value: "commercial", label: "Commercial" },
   { value: "hospitality", label: "Hospitality" },
-  { value: "retail", label: "Retail" },
+  { value: "retail", label: "Retail & Showroom" },
 ];
 
 export function AboutHeroEditor({

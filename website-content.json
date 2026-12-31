@@ -28,7 +28,7 @@
     },
     "/projects": {
       "title": "Projects | KBP Interior — Built Archive & Turnkey Monograph",
-      "description": "Explore KBP Interior's completed projects across Residential, Commercial, Hospitality, and Retail — executed from approved plans through precision handover."
+      "description": "Explore KBP Interior's completed projects across Residential, Commercial, Hospitality, and Retail & Showroom — executed from approved plans through precision handover."
     },
     "/projects/[slug]": {
       "titleTemplate": "{project.title} ({project.code}) | KBP Interior",
@@ -149,7 +149,7 @@
         },
         {
           "href": "/projects?sector=retail#archive",
-          "label": "Retail"
+          "label": "Retail & Showroom"
         }
       ],
       "footerPracticeLinks": [
@@ -999,7 +999,7 @@
         "title": "Green Hills Auto & Display Showroom",
         "sectorId": "retail",
         "sectorCode": "RTL",
-        "sectorLabel": "Retail",
+        "sectorLabel": "Retail & Showroom",
         "location": "Ahmedabad",
         "area": "34,000 sq. ft.",
         "year": "2024",
@@ -1524,7 +1524,7 @@
         "title": "Navratna Flagship Boutique & Display",
         "sectorId": "retail",
         "sectorCode": "RTL",
-        "sectorLabel": "Retail",
+        "sectorLabel": "Retail & Showroom",
         "location": "C.G. Road, Ahmedabad",
         "area": "8,600 sq. ft.",
         "year": "2025",
@@ -1711,7 +1711,7 @@
     "about_page": {
       "hero": {
         "metaLeft": "KBP Interior Projects · Plan · Create · Deliver",
-        "phone1": "+91 98980 87683",
+        "phone1": "+91 98980 87682",
         "phone2": "+91 78020 00567",
         "email": "kbpinteriorprojects@gmail.com",
         "overline": "KBP Interior Projects · Ahmedabad",
@@ -2595,7 +2595,7 @@
         "Residential",
         "Commercial",
         "Hospitality",
-        "Retail"
+        "Retail & Showroom"
       ],
       "categories": [
         {
@@ -2646,7 +2646,7 @@
           "Residential",
           "Commercial",
           "Hospitality",
-          "Retail"
+          "Retail & Showroom"
         ],
         "phonePlaceholder": "+91 98250 00000",
         "cityPlaceholder": "Ahmedabad",
@@ -2702,7 +2702,7 @@
     "observed_content_items_for_ai_review": {
       "phoneNumbersFound": [
         "+91 98250 00000 (footer_contact, contact_page, modular_kitchen, placeholders)",
-        "+91 98980 87683 (about_page hero phone1)",
+        "+91 98980 87682 (about_page hero phone1)",
         "+91 78020 00567 (about_page hero phone2)",
         "919537418264 (VisitForm WhatsApp button)",
         "917984611030 (VisitForm WhatsApp Nirav button)"
