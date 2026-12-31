@@ -3,7 +3,6 @@ import { NavigationMenu } from "@/components/navigation/NavigationMenu";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { FounderSection } from "@/components/sections/FounderSection";
 import { DepartmentsSection } from "@/components/sections/DepartmentsSection";
-import { DepartmentDrawer } from "@/components/sections/DepartmentDrawer";
 import { SelectedProjects } from "@/components/sections/SelectedProjects";
 import { ConstructionTransition } from "@/components/sections/ConstructionTransition";
 import { ConstructionBeforeAfter } from "@/components/sections/ConstructionSection";
@@ -68,7 +67,6 @@ export default async function HomePage() {
       </main>
 
       <Footer />
-      <DepartmentDrawer />
       <EnquiryModal />
     </>
   );

@@ -92,6 +92,36 @@ function positionPage(lenis: Lenis | null, target: HTMLElement | null, savedY?: 
   }
 }
 
+function getScrollKey(pathname: string, search = ""): string {
+  if (!search) return pathname;
+  const params = new URLSearchParams(search);
+  params.delete("enquire");
+  params.delete("about");
+  const clean = params.toString();
+  return clean ? `${pathname}?${clean}` : pathname;
+}
+
+const SCROLL_STORE_KEY = "kbp-scroll-positions";
+
+function readScrollStore(): Record<string, number> {
+  try {
+    const raw = sessionStorage.getItem(SCROLL_STORE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeScrollStore(store: Record<string, number>) {
+  try {
+    sessionStorage.setItem(SCROLL_STORE_KEY, JSON.stringify(store));
+  } catch {
+    // Storage can be unavailable in private browsing.
+  }
+}
+
 export function HpadProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -113,6 +143,11 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     useState<ActiveProjectTransition | null>(null);
 
   const previousPath = useRef<string | null>(null);
+  const previousScrollKeyRef = useRef<string | null>(null);
+  const scrollStoreRef = useRef<Record<string, number>>({});
+  const saveLockUntilRef = useRef<number>(0);
+  const isPopNavigationRef = useRef(false);
+  const lastPopBaseKeyRef = useRef<string>("");
   const lenisRef = useRef<Lenis | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transitionIdRef = useRef(0);
@@ -415,16 +450,30 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   }, [pathname, projectTransition]);
 
   useLayoutEffect(() => {
-    const fromDetail = previousPath.current?.startsWith("/projects/");
-    const returning = useHistoryBackRef.current;
+    const prevPath = previousPath.current;
+    const fromDetail = prevPath?.startsWith("/projects/");
+    const fromService = prevPath?.startsWith("/services/");
+    const returning = useHistoryBackRef.current || isPopNavigationRef.current;
+    const isHistoryTraversal = isPopNavigationRef.current || useHistoryBackRef.current;
     useHistoryBackRef.current = false;
+    isPopNavigationRef.current = false;
     previousPath.current = pathname;
+
+    const currentKey = getScrollKey(pathname, window.location.search);
+    previousScrollKeyRef.current = currentKey;
+    lastPopBaseKeyRef.current = currentKey;
+
     const state = stateRef.current;
     if (!state.menuOpen && !state.enquiryOpen && !state.deptOpen) {
       lenisRef.current?.start();
     }
 
-    // An old project visit must never override a fresh URL or an explicit anchor.
+    // Load persisted positions lazily on first mount/navigation.
+    if (Object.keys(scrollStoreRef.current).length === 0) {
+      scrollStoreRef.current = readScrollStore();
+    }
+
+    // 1. Explicit return targets (project details or service details)
     let restoreY: number | null = null;
     if (pathname === "/" || pathname === "/projects") {
       try {
@@ -433,25 +482,54 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         const target = sessionStorage.getItem("kbp-project-return-target");
         if (target === key && fromDetail && (!location.hash || returning)) {
           const raw = sessionStorage.getItem(`kbp-${key}-scroll`);
-          if (raw !== null && Number.isFinite(Number(raw))) restoreY = Math.max(0, Number(raw));
+          if (raw !== null && Number.isFinite(Number(raw))) {
+            restoreY = Math.max(0, Number(raw));
+          }
         }
         sessionStorage.removeItem("kbp-project-return-target");
         sessionStorage.removeItem("kbp-selected-projects-scroll");
         sessionStorage.removeItem("kbp-projects-archive-scroll");
+
+        if (home && fromService && restoreY === null) {
+          const rawSvc = sessionStorage.getItem("kbp-services-return-y");
+          if (rawSvc !== null && Number.isFinite(Number(rawSvc))) {
+            restoreY = Math.max(0, Number(rawSvc));
+          }
+        }
+        if (home) {
+          sessionStorage.removeItem("kbp-services-return-y");
+        }
       } catch {
         // Storage can be unavailable in private browsing.
       }
     }
+
+    // 2. General browser Back / Forward scroll restoration for every route
+    if (restoreY === null && isHistoryTraversal) {
+      const saved =
+        scrollStoreRef.current[currentKey] ??
+        scrollStoreRef.current[pathname];
+      if (typeof saved === "number" && Number.isFinite(saved)) {
+        restoreY = Math.max(0, saved);
+      }
+    }
+
     pendingRestoreScrollRef.current = restoreY;
     const hash = location.hash;
     let anchor = hash.slice(1);
     try { anchor = decodeURIComponent(anchor); } catch { /* malformed fragment */ }
 
     const align = () => {
-      if (location.hash !== hash) return;
-      const el = anchor && anchor !== "top" ? document.getElementById(anchor) : null;
+      if (restoreY === null && location.hash !== hash) return;
+      const el =
+        restoreY === null && anchor && anchor !== "top"
+          ? document.getElementById(anchor)
+          : null;
       positionPage(lenisRef.current, el, restoreY);
     };
+
+    // Keep programmatic alignment from overwriting saved scroll positions.
+    saveLockUntilRef.current = performance.now() + 900;
 
     // Align before paint and on layout changes, only until the visitor takes control.
     const controller = new AbortController();
@@ -459,6 +537,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       controller.abort();
       ScrollTrigger.removeEventListener("refresh", align);
       pendingRestoreScrollRef.current = null;
+      saveLockUntilRef.current = 0;
     };
     for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
       window.addEventListener(event, stop, { passive: true, signal: controller.signal });
@@ -564,6 +643,40 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       }, Math.max(0, 120 - (performance.now() - probeAt)));
     };
 
+    const persistCurrentScroll = () => {
+      if (performance.now() < saveLockUntilRef.current) return;
+      const key = previousScrollKeyRef.current || getScrollKey(location.pathname, location.search);
+      scrollStoreRef.current[key] = window.scrollY;
+      if (key !== location.pathname) {
+        scrollStoreRef.current[location.pathname] = window.scrollY;
+      }
+      writeScrollStore(scrollStoreRef.current);
+    };
+
+    // Snapshot scroll position right before leaving on an internal route link
+    const onDocumentClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      let dest: URL;
+      try {
+        dest = new URL(anchor.href, location.href);
+      } catch {
+        return;
+      }
+      if (dest.origin !== location.origin) return;
+      if (dest.pathname !== location.pathname) {
+        const key = previousScrollKeyRef.current || getScrollKey(location.pathname, location.search);
+        scrollStoreRef.current[key] = window.scrollY;
+        scrollStoreRef.current[location.pathname] = window.scrollY;
+        writeScrollStore(scrollStoreRef.current);
+        saveLockUntilRef.current = performance.now() + 900;
+      }
+    };
+    document.addEventListener("click", onDocumentClick, { capture: true });
+
     let rafTick = false;
     const onScroll = () => {
       if (!rafTick) {
@@ -572,6 +685,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
           rafTick = false;
           probeSoon();
           tuck();
+          persistCurrentScroll();
         });
       }
     };
@@ -582,7 +696,17 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     });
     probe();
 
+    lastPopBaseKeyRef.current = getScrollKey(location.pathname, location.search);
     const onHistory = () => {
+      const nextBaseKey = getScrollKey(location.pathname, location.search);
+      const isRouteChange = nextBaseKey !== lastPopBaseKeyRef.current;
+      lastPopBaseKeyRef.current = nextBaseKey;
+
+      if (isRouteChange) {
+        isPopNavigationRef.current = true;
+        saveLockUntilRef.current = performance.now() + 900;
+      }
+
       const tab = new URLSearchParams(location.search).get("enquire");
       if (!tab && stateRef.current.enquiryOpen) {
         stateRef.current.enquiryOpen = false;
@@ -620,6 +744,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         transitionFailSafeRef.current = null;
       }
       window.removeEventListener("popstate", onHistory);
+      document.removeEventListener("click", onDocumentClick, { capture: true });
       ro?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("hrun:update", onHrunUpdate);

@@ -408,6 +408,8 @@ export function ProjectsPageClient() {
             src={projectsPage.hero.image}
             alt=""
             className={styles.heroBgImg}
+            loading="eager"
+            fetchPriority="high"
             data-hero-bg=""
           />
           <div className={styles.heroScrim} />
@@ -520,6 +522,7 @@ export function ProjectsPageClient() {
                 thumbnail: project.coverImage,
                 href: `/projects/${encodeURIComponent(project.slug)}`,
                 alt: project.coverAlt,
+                loading: sectorFilter !== "all" || idx < 2 ? "eager" : "lazy",
                 overlay: (
                   <div className={styles.plateOverlay}>
                     <span className={styles.plateOverlayMeta}>

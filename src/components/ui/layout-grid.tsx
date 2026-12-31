@@ -11,6 +11,7 @@ export type LayoutGridCard = {
   thumbnail: string;
   href?: string;
   alt?: string;
+  loading?: "eager" | "lazy";
   overlay?: React.ReactNode;
 };
 
@@ -75,12 +76,12 @@ export const LayoutGrid = ({
                   onCardClick(card, event.currentTarget);
                 }}
               >
-                <ImageComponent card={card} />
+                <ImageComponent card={card} index={i} />
                 {card.overlay}
               </a>
             ) : (
               <>
-                <ImageComponent card={card} />
+                <ImageComponent card={card} index={i} />
                 {card.overlay}
               </>
             )}
@@ -99,7 +100,13 @@ export const LayoutGrid = ({
   );
 };
 
-const ImageComponent = ({ card }: { card: LayoutGridCard }) => {
+const ImageComponent = ({
+  card,
+  index,
+}: {
+  card: LayoutGridCard;
+  index: number;
+}) => {
   if (!card.thumbnail) {
     return (
       <div
@@ -112,7 +119,7 @@ const ImageComponent = ({ card }: { card: LayoutGridCard }) => {
     return (
       <Image
         fill
-        loading="lazy"
+        loading={card.loading ?? (index < 2 ? "eager" : "lazy")}
         sizes="(max-width: 767px) 100vw, 50vw"
         src={card.thumbnail}
         alt={card.alt || ""}

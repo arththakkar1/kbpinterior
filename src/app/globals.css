@@ -1408,6 +1408,7 @@ html[data-hero="static"] .hero-down {
 
 .dch-img {
   position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   max-height: 64svh;
@@ -1416,6 +1417,8 @@ html[data-hero="static"] .hero-down {
   border-radius: 6px;
   overflow: hidden;
   background: #dfe2e8;
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
   z-index: 2;
 }

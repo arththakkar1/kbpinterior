@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DISCIPLINE_ICONS } from "@/lib/discipline-icons";
 import { useCms } from "@/components/providers/CmsProvider";
-import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
 import { HopText } from "@/components/ui/HopText";
 
@@ -22,13 +22,20 @@ function hexToRgb(hex: string): [number, number, number] | null {
 }
 
 export function DepartmentsSection() {
-  const { openDeptDrawer } = useHpad();
   const { cms } = useCms();
   const departments = cms.home_departments;
   const runRef = useRef<HTMLElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const rememberServicesScroll = () => {
+    try {
+      sessionStorage.setItem("kbp-services-return-y", String(window.scrollY));
+    } catch {
+      // Storage may be unavailable in private browsing.
+    }
+  };
 
   useEffect(() => {
     const run = runRef.current;
@@ -235,6 +242,7 @@ export function DepartmentsSection() {
             const Icon =
               DISCIPLINE_ICONS[dept.icon || dept.id] ??
               DISCIPLINE_ICONS["space-planning"];
+            const serviceHref = `/services/${encodeURIComponent(dept.id)}`;
             return (
               <article
                 key={`${dept.id}-${index}`}
@@ -260,31 +268,21 @@ export function DepartmentsSection() {
 
                   <p className="dch-line">{dept.description}</p>
 
-                  <button
+                  <Link
                     className="dch-open btn btn-fill"
-                    type="button"
+                    href={serviceHref}
                     aria-label={dept.ctaLabel}
-                    onClick={(e) =>
-                      openDeptDrawer(
-                        dept.id,
-                        e.currentTarget.closest<HTMLElement>(".dch")
-                      )
-                    }
+                    onClick={rememberServicesScroll}
                   >
                     <RollText text={dept.ctaLabel} />
-                  </button>
+                  </Link>
                 </div>
 
-                <button
+                <Link
                   className="dch-img tilt"
-                  type="button"
-                  aria-label={dept.ctaLabel}
-                  onClick={(e) =>
-                    openDeptDrawer(
-                      dept.id,
-                      e.currentTarget.closest<HTMLElement>(".dch")
-                    )
-                  }
+                  href={serviceHref}
+                  aria-label={`View ${dept.name}`}
+                  onClick={rememberServicesScroll}
                 >
                   <span className="world-img-in">
                     {dept.image ? (
@@ -298,7 +296,7 @@ export function DepartmentsSection() {
                       />
                     ) : null}
                   </span>
-                </button>
+                </Link>
 
                 <h3 className="dch-name" aria-label={dept.name}>
                   <HopText text={dept.name} />
