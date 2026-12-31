@@ -2626,6 +2626,29 @@ html[data-hero="static"] .hero-down {
   .hrun-depts .dch .dch-img img { max-height: 51svh; }
 }
 
+@media (min-width: 560px) and (orientation: landscape) and (pointer: coarse),
+       (min-width: 560px) and (max-width: 767px) and (orientation: landscape) {
+  .interlude, .begin {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    padding: 24px var(--gut);
+    scroll-margin-top: var(--hd-h);
+    gap: clamp(18px, 3vw, 36px);
+  }
+  .interlude-words.wrap, .begin-words.wrap {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    gap: 16px;
+  }
+  .interlude .h2, .begin .h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
+  .interlude-actions .btn, .begin-actions .btn {
+    padding-inline: 14px;
+    font-size: .7rem;
+  }
+}
+
 /* ------------------------------------------------------------------ department drawer */
 .dview {
   position: fixed;
