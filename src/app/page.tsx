@@ -40,13 +40,13 @@ export default async function HomePage() {
           rel="preload"
           href="/images/hero/hero-atrium-colour-1600.webp"
           as="image"
-          media="(prefers-reduced-motion: no-preference) and (min-width: 700px)"
+          media="(prefers-reduced-motion: no-preference) and (min-width: 768px) and (hover: hover) and (pointer: fine)"
         />
         <link
           rel="preload"
           href="/images/hero/hero-atrium-lines-1600.webp"
           as="image"
-          media="(prefers-reduced-motion: no-preference) and (min-width: 700px)"
+          media="(prefers-reduced-motion: no-preference) and (min-width: 768px) and (hover: hover) and (pointer: fine)"
         />
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, "\\u003c") }}

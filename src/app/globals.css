@@ -2061,6 +2061,11 @@ html[data-hero="static"] .hero-down {
   opacity: .75;
 }
 
+@media (max-width: 400px) {
+  .hpac-head { grid-template-columns: minmax(0, 1fr); }
+  .hpac-head .nw { white-space: normal; }
+}
+
 .hpac-foot {
   padding-top: clamp(70px, 12vh, 130px);
   padding-bottom: clamp(80px, 14vh, 150px);
@@ -2468,8 +2473,12 @@ html[data-hero="static"] .hero-down {
 @media (min-width: 900px) {
   .no-pin .ba-stage { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(14px, 1.8vw, 28px); }
 }
-@media (max-width: 699px) {
-  .ba-stage { height: auto; width: 92vw; max-height: 70svh; }
+@media (max-width: 899px), (orientation: portrait) {
+  .ba:not(.no-pin) .ba-stage {
+    height: auto;
+    width: min(100%, 52.5svh);
+  }
+  .ba-before img, .ba-after img { object-fit: contain; }
 }
 
 /* Clients section styles live in src/components/sections/ClientsSection.module.css */
@@ -2532,26 +2541,89 @@ html[data-hero="static"] .hero-down {
   opacity: .85;
 }
 
-@media (max-width: 699px) {
-  .begin-cap { display: none; }
-
-  /* Limit how far landscape photography is scaled up on narrow screens. */
-  .band,
-  .interlude,
-  .begin {
-    height: clamp(420px, 60svh, 540px);
-    min-height: 400px;
+/* On phones the photo sets the height. Keep captions in flow so a wide
+   photograph never has to fill a portrait-sized text panel. */
+@media (pointer: coarse), (max-width: 767px) {
+  .band, .interlude, .begin {
+    height: auto;
+    min-height: 0;
+    background: var(--aubergine);
   }
-
+  .band-img, .interlude-img, .begin-img,
   .interlude-img > div, .begin-img > div {
-    inset: 0;
+    position: relative;
+    inset: auto;
+    margin: 0;
+  }
+  .band-img img, .interlude-img img, .begin-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .band-words { bottom: 12%; }
+  .band-num { font-size: clamp(3rem, 14vw, 6rem); margin-bottom: 6px; }
+  .interlude::after, .begin::after, .begin-cap { display: none; }
+  .interlude-words, .begin-words {
+    position: relative;
+    inset: auto;
+    padding-block: 26px 34px;
+    gap: 20px;
   }
 
-  .band-words,
-  .interlude-words,
-  .begin-words {
-    bottom: clamp(28px, 6svh, 52px);
+  /* Keep service photography inside each pinned slide, without the
+     desktop pan, which extends the image beyond both edges. */
+  .hrun-depts .dch {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    padding-block: calc(var(--hd-h) + 40px) 18px;
+    gap: clamp(12px, 3svh, 32px);
   }
+  .dch-copy { padding-top: 0; }
+  .dch-img {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    align-self: center;
+    background: transparent;
+  }
+  .hrun-depts .dch-img .world-img-in {
+    position: static;
+    display: block;
+    transform: none !important;
+  }
+  .hrun-depts .dch .dch-img img {
+    display: block;
+    height: auto;
+    max-height: 40svh;
+    object-fit: contain;
+    transform: none !important;
+  }
+  .curve-flat .curve-list li { width: max-content; }
+  .curve-flat .curve-list a { display: flex; flex-direction: column; align-items: center; }
+  .curve-flat .curve-list img {
+    width: auto;
+    height: min(46vw, 260px);
+    max-width: 86vw;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+}
+
+@media (orientation: landscape) and (pointer: coarse),
+       (orientation: landscape) and (max-width: 767px) {
+  .hrun-depts.is-h .hrun-pin { min-height: 360px; }
+  .hrun-depts .dch {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto auto;
+    gap: 12px 20px;
+    align-items: center;
+  }
+  .dch-copy { gap: 8px; }
+  .dch-line { font-size: .875rem; line-height: 1.3; }
+  .dch-name { font-size: clamp(1.25rem, 3vw, 2rem); }
+  .hrun-depts .dch .dch-img img { max-height: 51svh; }
 }
 
 /* ------------------------------------------------------------------ department drawer */
@@ -3731,11 +3803,22 @@ html[data-theme="hero"] body::after {
   .hero {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     height: auto;
-    min-height: max(520px, 100svh);
-    padding: calc(var(--hd-h) + 60px) var(--gut) max(28px, env(safe-area-inset-bottom));
+    min-height: 0;
+    background: var(--aubergine);
+    padding: var(--hd-h) 0 max(36px, env(safe-area-inset-bottom));
     gap: 18px;
+  }
+  .hero-media, .hero-media > .hero-still, .hero-still img {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .hero-media {
+    margin-bottom: 10px;
   }
   html .hero .hero-still,
   html .hero .hw,
@@ -3746,18 +3829,16 @@ html[data-theme="hero"] body::after {
   }
   .hero-gl, .hero-svg-sketch, .hero-hint, .hero-down, .hero-cap > .label { display: none; }
   html .hero[data-hero]::after {
-    height: 100%;
-    opacity: 1;
-    background: linear-gradient(180deg, rgba(12,11,10,.64), transparent 34%, rgba(12,11,10,.54) 62%, rgba(12,11,10,.9));
+    display: none;
   }
   html .hero .hero-words, html .hero .hero-cap {
     position: relative;
     inset: auto;
     z-index: 2;
-    padding: 0;
+    padding: 0 var(--gut);
     text-align: left;
     color: var(--ice);
-    max-width: 36rem;
+    max-width: 42rem;
   }
   html .hero .hero-words {
     font-family: var(--serif);

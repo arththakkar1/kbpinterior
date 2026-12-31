@@ -83,8 +83,7 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
   const photo = h.photo || HERO_CONFIG.photo;
   const photoLg = h.photoLg || photo;
   const photo4k = h.photo4k || photoLg;
-  // A cover image on a tall screen is scaled by height before its sides are cropped.
-  // Keep custom mobile artwork, but use the full-resolution master for the stock crop.
+  // Keep custom mobile artwork. The default photo uses responsive sources in both orientations.
   const portraitOverride = h.photoPortrait && h.photoPortrait !== HERO_CONFIG.photoPortrait;
   const pencilColour = h.pencilColour || HERO_CONFIG.pencilColour;
   const pencilLines = h.pencilLines || HERO_CONFIG.pencilLines;
@@ -704,7 +703,7 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
         <img
           src={photo}
           srcSet={`${photo} 1600w, ${photoLg} 2400w, ${photo4k} 3840w`}
-          sizes="max(100vw, 178svh, 925px)"
+          sizes="(pointer: coarse) 100vw, (max-width: 767px) 100vw, max(100vw, 178svh, 925px)"
           width={1600}
           height={900}
           alt={alt}

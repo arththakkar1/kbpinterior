@@ -20,7 +20,7 @@ export function ParallaxFrame({ speed = 0.08, children }: ParallaxFrameProps) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const media = gsap.matchMedia();
-    media.add("(min-width: 700px)", () => {
+    media.add("(min-width: 768px) and (pointer: fine)", () => {
       gsap.fromTo(
         el,
         { yPercent: -speed * 50 },

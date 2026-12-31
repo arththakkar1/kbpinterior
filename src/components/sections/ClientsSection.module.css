@@ -278,6 +278,10 @@
   }
 }
 
+@media (pointer: coarse), (max-width: 767px) {
+  .popupImg { object-fit: contain; animation: none; }
+}
+
 @media (max-width: 640px) {
   .rowLeft {
     flex-direction: column;

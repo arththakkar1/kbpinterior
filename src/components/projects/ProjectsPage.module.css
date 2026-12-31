@@ -824,6 +824,17 @@
   .craftStage {
     grid-template-columns: 1fr;
   }
+  /* Size both wipe layers from the 1856 × 2304 photos, including on rotation. */
+  .wiperBox {
+    --photo-height: min(50svh, 560px);
+    width: min(100%, calc(var(--photo-height) * 29 / 36));
+    max-height: none;
+    aspect-ratio: 29 / 36;
+    background: var(--obsidian);
+  }
+  .wiperImg {
+    object-fit: contain;
+  }
   .ledgerStrip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -845,12 +856,11 @@
     display: none;
   }
   .craftStage {
-    padding: 52px var(--gut) 28px;
+    padding: var(--hd-h) var(--gut) 16px;
     gap: 16px;
   }
   .wiperBox {
-    max-width: 100%;
-    max-height: min(42svh, 360px);
+    --photo-height: min(42svh, 360px);
   }
   .craftContent {
     gap: 12px;
@@ -888,6 +898,34 @@
     display: inline-flex;
     align-items: center;
   }
+}
+
+@media (max-width: 640px) and (max-height: 720px) and (orientation: portrait) {
+  .craftStage, .craftContent { gap: 8px; }
+  .craftCopy { line-height: 1.32; }
+  .wiperTags { inset: auto 4px 6px; gap: 2px; }
+  .wiperTag { padding: 4px; letter-spacing: .04em; }
+}
+
+@media (min-width: 560px) and (max-width: 980px) and (orientation: landscape) {
+  .craftStage {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding-block: var(--hd-h) 16px;
+    gap: 20px;
+    align-items: start;
+  }
+  .wiperBox {
+    --photo-height: calc(100svh - var(--hd-h) - 16px);
+  }
+  .craftContent { gap: 8px; }
+  .craftTitle { font-size: 1.55rem; }
+  .craftCopy { font-size: .875rem; line-height: 1.35; }
+  .wiperTabs { gap: 0 12px; padding-top: 2px; }
+  .wiperTabBtn { padding-block: 6px; min-height: 32px; }
+  .wiperTagFull { display: none; }
+  .wiperTagShort { display: inline; }
+  .wiperTags { inset: auto 5px 6px; gap: 2px; }
+  .wiperTag { padding: 4px; font-size: .5rem; letter-spacing: .05em; }
 }
 
 @media (max-width: 768px), (pointer: coarse) {
