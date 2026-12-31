@@ -187,13 +187,19 @@
 
 .locationLabelRow {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  line-height: 1.45;
   color: #f5f2ec;
+}
+
+.locationLabelRow svg {
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .locationAddr {

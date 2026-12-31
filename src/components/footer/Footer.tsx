@@ -281,9 +281,9 @@ export function Footer() {
                       className={styles.locationLink}
                     >
                       <span className={styles.locationLabelRow}>
-                        <MapPin size={13} aria-hidden="true" />
+                        <MapPin size={14} aria-hidden="true" />
                         <span>{loc.label}</span>
-                        <ArrowUpRight size={12} aria-hidden="true" />
+                        <ArrowUpRight size={13} aria-hidden="true" />
                       </span>
                       <span className={styles.locationAddr}>{loc.address}</span>
                     </a>
@@ -293,7 +293,7 @@ export function Footer() {
                       className={styles.locationLink}
                     >
                       <span className={styles.locationLabelRow}>
-                        <MapPin size={13} aria-hidden="true" />
+                        <MapPin size={14} aria-hidden="true" />
                         <span>{loc.label}</span>
                       </span>
                       <span className={styles.locationAddr}>{loc.address}</span>
