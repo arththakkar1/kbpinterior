@@ -122,7 +122,7 @@ export const KITCHEN_NAV_LINKS: KitchenNavLink[] = [
 
 export const KITCHEN_HERO = {
   eyebrow: "KBP MODULAR FURNITURE",
-  code: "EST. 1971 · AHMEDABAD",
+  code: "EST. 1974 · AHMEDABAD",
   headlineLine1: "Precision-built",
   headlineLine2: "modular furniture.",
   subcopy:

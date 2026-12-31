@@ -304,7 +304,7 @@ export function KitchenConsultationFooter({
               KBP Modular Furniture
             </p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E6E6B]">
-              Modular Furniture Division · Est. 1971 · Ahmedabad
+              Modular Furniture Division · Est. 1974 · Ahmedabad
             </p>
           </div>
 

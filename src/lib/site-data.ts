@@ -197,7 +197,7 @@ export const HERO_CONFIG = {
   line2: "to final handover.",
   touchHint: "Touch the photograph to reveal its drawing",
   intro:
-    "Turnkey interior execution from Ahmedabad since 1971 — from approved drawings to final handover.",
+    "Turnkey interior execution from Ahmedabad since 1974 — from approved drawings to final handover.",
   ctaLabel: "View projects",
   caption: "KBP Interior Projects, completed atrium",
 };

@@ -40,7 +40,7 @@ function getInitials(name: string): string {
 }
 
 const LEDGER_METRICS = [
-  { num: "1971.", label: "55+ years in custom carpentry" },
+  { num: "1974.", label: "52+ years in custom carpentry" },
   { num: "1.4M+", label: "Sq. ft. executed across India" },
   { num: "200+", label: "In-house craftsmen and engineers" },
   { num: "02", label: "Manufacturing units (1 upcoming)" },
@@ -50,17 +50,17 @@ const PRACTICE_CHAPTERS = [
   {
     src: "/images/departments/millwork-timber-living.webp",
     alt: "Custom carpentry and joinery workshop work in Ahmedabad",
-    tab: "1971",
+    tab: "1974",
     kicker: "01 · Our beginning",
     title: "Custom carpentry and joinery.",
     copy: "KBP Interior Projects started in Ahmedabad as a workshop focused on custom carpentry, joinery, and furniture contracting. Careful workmanship and honest materials earned the trust of homeowners and project teams.",
-    stat: "55+ Yrs",
-    statDesc: "Carpentry and joinery experience since 1971",
+    stat: "52+ Yrs",
+    statDesc: "Carpentry and joinery experience since 1974",
   },
   {
     src: "/images/departments/design-analysis-materials.webp",
     alt: "Material samples prepared for turnkey interior and exterior contracting",
-    tab: "2015",
+    tab: "2008",
     kicker: "02 · Full turnkey execution",
     title: "Complete interior and exterior contracting.",
     copy: "To give clients one responsible team on complex commercial and residential projects, KBP expanded into full turnkey execution — combining civil works, MEP (Mechanical, Electrical and Plumbing), custom joinery, factory-made furniture, and interior finishes.",
@@ -240,7 +240,7 @@ export function AboutPageClient() {
       key: "founder",
       sectionTag: founder.sectionTag,
       role: founder.role,
-      railLabel: "1971 · Founder",
+      railLabel: "1974 · Founder",
       name: founder.name,
       isFounder: true,
     },
@@ -354,7 +354,7 @@ export function AboutPageClient() {
             });
           }
 
-          // 2. PINNED Heritage / Legacy timeline (stops and steps through 1971 → 2015 → Today)
+          // 2. PINNED Heritage / Legacy timeline (stops and steps through 1974 → 2008 → Today)
           if (isDesktop && chapters.length > 1) {
             const legacyTl = gsap.timeline({ defaults: { ease: "none" } });
             legacyTl.fromTo(
@@ -920,7 +920,7 @@ export function AboutPageClient() {
           className={`${styles.leadershipPin} ${leadershipSans.variable} ${leadershipDisplay.variable}`}
           data-leadership-pin=""
         >
-          {/* Phase 1 — Founder: Banshi P. Pawar */}
+          {/* Phase 1 — Founder: Bansilal P. Pawar */}
           <div className={styles.leadershipAct} data-leadership-act="1">
             <div className={styles.founderGrid}>
               <figure className={styles.workshop} data-founder-item="">

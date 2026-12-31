@@ -8,7 +8,7 @@ import { AboutPageClient } from "@/components/about/AboutPageClient";
 export const metadata = pageMetadata(
   "/about",
   "About KBP Interior Projects | The Pawar Family & Our Work",
-  "Banshi P. Pawar founded KBP in Ahmedabad in 1971. His sons Rahul B. Pawar and Kishor B. Pawar now lead the family’s turnkey interior business across India.",
+  "Bansilal P. Pawar began the journey behind KBP in Ahmedabad in 1974, establishing MBP Interior Furniture in 1990 and his first workshop in 2002. Kishor B. Pawar and Rahul B. Pawar carry the legacy forward at KBP Interior Projects.",
 );
 
 export default function AboutPage() {

@@ -36,7 +36,7 @@ const HERO_METRICS = [
   { num: "1.4M+", label: "Sq. ft. executed" },
   { num: "04", label: "Project categories" },
   { num: "06", label: "Turnkey services" },
-  { num: "1971.", label: "Ahmedabad & India" },
+  { num: "1974.", label: "Ahmedabad & India" },
 ];
 
 function getUnifiedSpanClass(total: number, idx: number): string {

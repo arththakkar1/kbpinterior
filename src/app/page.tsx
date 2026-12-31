@@ -19,7 +19,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 export async function generateMetadata() {
   const { site_seo } = await getCachedCmsData();
   return pageMetadata("/", site_seo.homeTitle,
-    "KBP Interior Projects delivers turnkey interiors and custom joinery for homes, offices, hotels and retail & showroom spaces across India, from Ahmedabad since 1971.");
+    "KBP Interior Projects delivers turnkey interiors and custom joinery for homes, offices, hotels and retail & showroom spaces across India, from Ahmedabad since 1974.");
 }
 
 export default async function HomePage() {

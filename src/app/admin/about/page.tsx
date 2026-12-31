@@ -45,7 +45,7 @@ export default function AdminAboutHubPage() {
           href: "/admin/about/founder",
           num: "03",
           title: "Leadership (2 Phases) & Pillars",
-          desc: "Phase 01: Banshi P. Pawar · Phase 02: Kishor & Rahul B. Pawar side by side + operating pillars",
+          desc: "Phase 01: Bansilal P. Pawar · Phase 02: Kishor & Rahul B. Pawar side by side + operating pillars",
           icon: UserCheck,
           keys: ["about_page"],
           countLabel: `${about.founder.pillars?.length ?? 0} pillars`,

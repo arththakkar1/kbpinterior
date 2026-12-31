@@ -488,7 +488,7 @@ export const CMS_DEFAULTS: CmsData = {
     footerPracticeLinks: [
       { label: "Turnkey services (01–06)", href: "/#turnkey-scope" },
       { label: "Before & after projects", href: "/#construction" },
-      { label: "Leadership & history (1971)", href: "/about#founder" },
+      { label: "Leadership & history (1974)", href: "/about#founder" },
       { label: "Six-step project process", href: "/about#methodology" },
       { label: "Manufacturing units", href: "/about#factories" },
     ],
@@ -524,7 +524,7 @@ export const CMS_DEFAULTS: CmsData = {
   home_stats: {
     number: "1.4",
     suffix: "M+",
-    label: "sq. ft. executed and handed over since 1971",
+    label: "sq. ft. executed and handed over since 1974",
     image: "/images/sections/stats-courtyard-banner-hd.webp",
     imageAlt:
       "KBP Interior Projects — completed courtyard and interior execution.",
@@ -605,7 +605,7 @@ export const CMS_DEFAULTS: CmsData = {
     ],
   },
   footer_contact: {
-    brandKicker: "KBP Interior Projects · Est. 1971 · Ahmedabad & India",
+    brandKicker: "KBP Interior Projects · Est. 1974 · Ahmedabad & India",
     tagline: "From approved drawings to final handover.",
     ctaLabel: "Discuss your project",
     studioName: "KBP Interior Projects — Head Office",
@@ -660,12 +660,12 @@ export const CMS_DEFAULTS: CmsData = {
       email: "kbpinteriorprojects@gmail.com",
       overline: "KBP Interior Projects · Ahmedabad",
       headlineLine1: "Crafted since",
-      headlineLine2: "1971.",
+      headlineLine2: "1974.",
       summary:
         "A third-generation turnkey interior and exterior contracting company executing homes, offices, hospitality venues, and retail showrooms across India with factory-made furniture and custom joinery.",
       image: "/images/projects/house-of-verandahs-cover.webp",
       metrics: [
-        { num: "1971.", label: "55+ years in custom carpentry" },
+        { num: "1974.", label: "52+ years in custom carpentry" },
         { num: "1.4M+", label: "Sq. ft. executed across India" },
         { num: "200+", label: "In-house craftsmen and engineers" },
         { num: "02", label: "Manufacturing units (1 upcoming)" },
@@ -676,17 +676,17 @@ export const CMS_DEFAULTS: CmsData = {
       {
         src: "/images/departments/millwork-timber-living.webp",
         alt: "Custom carpentry and joinery workshop work in Ahmedabad",
-        tab: "1971",
+        tab: "1974",
         kicker: "01 · Our beginning",
         title: "Custom carpentry and joinery.",
         copy: "KBP Interior Projects started in Ahmedabad as a workshop focused on custom carpentry, joinery, and furniture contracting. Careful workmanship and honest materials earned the trust of homeowners and project teams.",
-        stat: "55+ Yrs",
-        statDesc: "Carpentry and joinery experience since 1971",
+        stat: "52+ Yrs",
+        statDesc: "Carpentry and joinery experience since 1974",
       },
       {
         src: "/images/departments/design-analysis-materials.webp",
         alt: "Material samples prepared for turnkey interior and exterior contracting",
-        tab: "2015",
+        tab: "2008",
         kicker: "02 · Full turnkey execution",
         title: "Complete interior and exterior contracting.",
         copy: "To give clients one responsible team on complex commercial and residential projects, KBP expanded into full turnkey execution — combining civil works, MEP (Mechanical, Electrical and Plumbing), custom joinery, factory-made furniture, and interior finishes.",
@@ -706,32 +706,32 @@ export const CMS_DEFAULTS: CmsData = {
     ],
     founder: {
       sectionTag: "Leadership",
-      name: "Banshi P. Pawar",
-      role: "Founder · 1971",
-      bio: "Banshi P. Pawar founded KBP in Ahmedabad in 1971. In his workshop, the work began with custom furniture and joinery. His attention to how each piece was made and fitted became a tradition his sons would carry forward.",
+      name: "Bansilal P. Pawar",
+      role: "Founder · 1974",
+      bio: "Bansilal P. Pawar arrived in Ahmedabad in 1974 and began by undertaking furniture and labour work at different project sites. He established MBP Interior Furniture in 1990 and his first independent workshop in 2002 — building the foundation of craftsmanship, perseverance and dedication carried forward by KBP Interior Projects today.",
       successors: ["Kishor B. Pawar", "Rahul B. Pawar"],
       successorRole: "Second generation",
-      successorBio: "His sons, Kishor and Rahul, took over the family business. Today they lead KBP Interior Projects, bringing the craft of their father’s workshop to interiors across India. Their teams make the joinery in Shilaj (with an upcoming 75,000 sq. ft. facility at Santej, Kalol, Gandhinagar) and oversee each project through installation and handover.",
+      successorBio: "From humble beginnings in 1974 to the establishment of MBP Interior Furniture in 1990, the first workshop in 2002 and the involvement of the next generation, the Pawar family's journey reflects decades of perseverance, craftsmanship and dedication. These milestones form the foundation of the legacy carried forward by KBP Interior Projects today.",
       leaders: [
         {
           name: "Kishor B. Pawar",
-          role: "Second generation",
-          bio: "",
+          role: "Second generation · Joined 2008",
+          bio: "Joined the family business in 2008 while pursuing his education in interior design, combining academic knowledge with hands-on business experience.",
           image: "",
           imageAlt: "Portrait of Kishor B. Pawar",
         },
         {
           name: "Rahul B. Pawar",
-          role: "Second generation",
-          bio: "",
+          role: "Associate · Joined 2020",
+          bio: "With an educational background in civil engineering, joined the business as an associate in 2020, bringing a complementary technical perspective to interior execution.",
           image: "",
           imageAlt: "Portrait of Rahul B. Pawar",
         },
       ],
       image: "",
-      imageAlt: "Portrait of Banshi P. Pawar",
-      captionLeft: "Banshi P. Pawar",
-      captionRight: "Founder · 1971",
+      imageAlt: "Portrait of Bansilal P. Pawar",
+      captionLeft: "Bansilal P. Pawar",
+      captionRight: "Founder · 1974",
       pillarsTag: "How we work",
       pillars: [
         {
@@ -916,7 +916,7 @@ export const CMS_DEFAULTS: CmsData = {
   projects_page: {
     hero: {
       metaLeft: "KBP Interior Projects · Completed Work",
-      metaRight: "Ahmedabad & India · Since 1971",
+      metaRight: "Ahmedabad & India · Since 1974",
       overline: "Completed projects",
       headlineLine1: "Completed",
       headlineLine2Italic: "interior",
@@ -928,7 +928,7 @@ export const CMS_DEFAULTS: CmsData = {
         { num: "1.4M+", label: "Sq. ft. executed" },
         { num: "04", label: "Project categories" },
         { num: "06", label: "Turnkey services" },
-        { num: "1971.", label: "Ahmedabad & India" },
+        { num: "1974.", label: "Ahmedabad & India" },
       ],
     },
     craftSection: {

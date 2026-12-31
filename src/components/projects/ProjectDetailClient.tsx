@@ -89,7 +89,7 @@ export function ProjectDetailClient({
       slug: project.slug,
       href: fromSelectedProjects ? "/" : "/projects",
       title: fromSelectedProjects ? "Selected projects" : "Completed projects",
-      code: fromSelectedProjects ? "01 — 06" : "KBP · 1971",
+      code: fromSelectedProjects ? "01 — 06" : "KBP · 1974",
       subtitle: fromSelectedProjects ? "KBP Interior Projects" : "All Projects",
       coverImage: project.coverImage,
       direction: "back",

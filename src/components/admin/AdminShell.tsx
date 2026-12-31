@@ -864,7 +864,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <div className="flex items-start justify-between">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
-                KBP Interior Projects · Est. 1971
+                KBP Interior Projects · Est. 1974
               </p>
               <h1 className="mt-1.5 text-2xl font-semibold tracking-tight">
                 CMS Admin Panel

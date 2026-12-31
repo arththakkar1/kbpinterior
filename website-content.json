@@ -13,18 +13,18 @@
   "seo_metadata": {
     "/": {
       "title": "KBP Interior Projects | Turnkey Architecture & Bespoke Interiors",
-      "description": "Established in 1971 in Ahmedabad. KBP Interior executes residences, corporate workplaces, hospitality venues, and retail flagships from approved plans to precision handover.",
+      "description": "Established in 1974 in Ahmedabad. KBP Interior executes residences, corporate workplaces, hospitality venues, and retail flagships from approved plans to precision handover.",
       "openGraph": {
         "type": "website",
         "title": "KBP Interior Projects | Turnkey Architecture & Bespoke Interiors",
-        "description": "Your approved plans. Built to endure. Over 1.4M sq. ft. of turnkey interiors delivered across India since 1971.",
+        "description": "Your approved plans. Built to endure. Over 1.4M sq. ft. of turnkey interiors delivered across India since 1974.",
         "siteName": "KBP Interior",
         "locale": "en_IN"
       }
     },
     "/about": {
       "title": "About | KBP Interior Projects — Heritage, Factories & Turnkey Craft",
-      "description": "Established in 1971 in Ahmedabad, KBP Interior Projects delivers single-source turnkey execution across India — 1.4M+ sq. ft. completed, 200+ specialists, two manufacturing units, and the KBP Modular Kitchens division."
+      "description": "Established in 1974 in Ahmedabad, KBP Interior Projects delivers single-source turnkey execution across India — 1.4M+ sq. ft. completed, 200+ specialists, two manufacturing units, and the KBP Modular Kitchens division."
     },
     "/projects": {
       "title": "Projects | KBP Interior — Built Archive & Turnkey Monograph",
@@ -41,7 +41,7 @@
     },
     "/kbp-modular-kitchen": {
       "title": "KBP Modular Kitchens | Architectural Culinary Systems",
-      "description": "Single-page editorial showcase of KBP Modular Kitchens — Island, Linear, L-Shape, and Parallel architectural kitchen systems engineered in Ahmedabad since 1971."
+      "description": "Single-page editorial showcase of KBP Modular Kitchens — Island, Linear, L-Shape, and Parallel architectural kitchen systems engineered in Ahmedabad since 1974."
     }
   },
   "live_cms": {
@@ -163,7 +163,7 @@
         },
         {
           "href": "/about#founder",
-          "label": "Leadership & Legacy (1971)"
+          "label": "Leadership & Legacy (1974)"
         },
         {
           "href": "/about#methodology",
@@ -183,7 +183,7 @@
       "line1": "Your approved plans.",
       "line2": "Built to endure.",
       "touchHint": "Touch the photograph to reveal its linework",
-      "intro": "Turnkey interior and exterior contracting from Ahmedabad since 1971 — executing architect-approved plans through in-house millwork and single-point handover.",
+      "intro": "Turnkey interior and exterior contracting from Ahmedabad since 1974 — executing architect-approved plans through in-house millwork and single-point handover.",
       "ctaLabel": "View projects",
       "ctaHref": "/projects",
       "caption": "KBP Interior, architectural atrium",
@@ -206,7 +206,7 @@
     "home_stats": {
       "number": "1.4",
       "suffix": "M+",
-      "label": "Sq. ft. of turnkey interiors delivered since 1971 · Ahmedabad & Pan-India",
+      "label": "Sq. ft. of turnkey interiors delivered since 1974 · Ahmedabad & Pan-India",
       "image": "/images/sections/stats-courtyard-banner-hd.webp",
       "imageAlt": "KBP Interior — turnkey studio and custom courtyard craftsmanship."
     },
@@ -1695,7 +1695,7 @@
       ]
     },
     "footer_contact": {
-      "brandKicker": "KBP Interior Projects · Est. 1971 · Ahmedabad & India",
+      "brandKicker": "KBP Interior Projects · Est. 1974 · Ahmedabad & India",
       "tagline": "Your approved plans. Built to endure.",
       "ctaLabel": "Request a Project Review",
       "studioName": "Oxygen, the studio",
@@ -1716,13 +1716,13 @@
         "email": "kbpinteriorprojects@gmail.com",
         "overline": "KBP Interior Projects · Ahmedabad",
         "headlineLine1": "Crafted Since",
-        "headlineLine2": "1971.",
+        "headlineLine2": "1974.",
         "summary": "A third-generation turnkey interior and exterior contracting practice executing residences, workplaces, hospitality venues, and retail flagships across India with factory precision.",
         "image": "/images/projects/house-of-verandahs-cover.webp",
         "metrics": [
           {
-            "label": "55+ Years Heritage · Fine Carpentry",
-            "num": "1971."
+            "label": "52+ Years Heritage · Fine Carpentry",
+            "num": "1974."
           },
           {
             "label": "Sq. Ft. Executed Pan-India",
@@ -1745,9 +1745,9 @@
           "copy": "KBP Interior Projects began in Ahmedabad as a workshop rooted in bespoke woodworking, architectural joinery, and precision furniture contracting. Grounded in hands-on discipline and material integrity, the practice became a trusted collaborator for discerning homeowners and architects.",
           "kicker": "01 · The Foundation",
           "src": "/images/departments/millwork-timber-living.webp",
-          "stat": "55+ Yrs",
-          "statDesc": "Architectural woodworking & joinery heritage since 1971",
-          "tab": "1971",
+          "stat": "52+ Yrs",
+          "statDesc": "Architectural woodworking & joinery heritage since 1974",
+          "tab": "1974",
           "title": "Bespoke Carpentry & Joinery."
         },
         {
@@ -1757,7 +1757,7 @@
           "src": "/images/departments/design-analysis-materials.webp",
           "stat": "1.4M+",
           "statDesc": "Square feet delivered across pan-India turnkey projects",
-          "tab": "2015",
+          "tab": "2008",
           "title": "Integrated Interior & Exterior Contracting."
         },
         {
@@ -1959,7 +1959,7 @@
     "projects_page": {
       "hero": {
         "metaLeft": "KBP Interior · Turnkey Portfolio",
-        "metaRight": "Ahmedabad & Pan-India · Since 1971",
+        "metaRight": "Ahmedabad & Pan-India · Since 1974",
         "overline": "Selected Projects",
         "headlineLine1": "Spaces Shaped",
         "headlineLine2Italic": "In Matter &",
@@ -1980,7 +1980,7 @@
             "label": "Turnkey Disciplines"
           },
           {
-            "num": "1971.",
+            "num": "1974.",
             "label": "Ahmedabad & Pan-India"
           }
         ]
@@ -2016,7 +2016,7 @@
     "modular_kitchen_page": {
       "hero": {
         "eyebrow": "KBP MODULAR KITCHENS · ARCHITECTURAL DIVISION",
-        "code": "SYS / 2026 — EST. 1971",
+        "code": "SYS / 2026 — EST. 1974",
         "headlineLine1": "Monolithic precision",
         "headlineLine2": "for culinary architecture.",
         "subcopy": "Factory-engineered modular kitchens, sintered stone volumes, and silent hardware calibrated to the millimeter for modern residences.",
@@ -2633,7 +2633,7 @@
         "Downloads"
       ],
       "navbarCta": "Book Consultation",
-      "footerTagline": "Architectural Millwork Division · Est. 1971 · Ahmedabad",
+      "footerTagline": "Architectural Millwork Division · Est. 1974 · Ahmedabad",
       "downloadContactLine": "kbpinteriorprojects@gmail.com | +91 98250 00000",
       "formContactPlaceholder": "+91 98250 00000 or email",
       "formHeading": "Book Private Studio Visit",
