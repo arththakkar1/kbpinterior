@@ -36,7 +36,14 @@ export function ProjectDetailClient({
   nextProject: initialNext,
 }: ProjectDetailClientProps) {
   const { cms } = useCms();
-  const { openEnquiry, navigateToProject, isProjectTransitioning } = useHpad();
+  const {
+    openEnquiry,
+    navigateToProject,
+    isProjectTransitioning,
+    menuOpen,
+    enquiry,
+  } = useHpad();
+  const enquiryOpen = enquiry.open;
 
   const liveIdx = cms.projects.findIndex((p) => p.slug === initialProject.slug);
   const project = liveIdx >= 0 ? cms.projects[liveIdx] : initialProject;
@@ -56,6 +63,8 @@ export function ProjectDetailClient({
   const scopeBandRef = useRef<HTMLElement | null>(null);
   const lightboxRef = useRef<HTMLDivElement | null>(null);
   const lightboxImgRef = useRef<HTMLImageElement | null>(null);
+  const floatingBackRef = useRef<HTMLButtonElement | null>(null);
+  const floatingVisibleRef = useRef(false);
   const hasPlayedIntroRef = useRef<string | null>(null);
   const wasBehindCurtainRef = useRef(false);
   const wasLightboxOpenRef = useRef(false);
@@ -73,6 +82,106 @@ export function ProjectDetailClient({
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [floatingVisible, setFloatingVisible] = useState(false);
+
+  const handleBack = () =>
+    navigateToProject({
+      slug: project.slug,
+      href: fromSelectedProjects ? "/" : "/projects",
+      title: fromSelectedProjects ? "Selected projects" : "Completed projects",
+      code: fromSelectedProjects ? "01 — 06" : "KBP · 1971",
+      subtitle: fromSelectedProjects ? "KBP Interior Projects" : "All Projects",
+      coverImage: project.coverImage,
+      direction: "back",
+      useHistoryBack: true,
+    });
+
+  // Floating "Back to projects" button: pops with GSAP below the KBP logo when scrolling up
+  useEffect(() => {
+    const blocked = menuOpen || enquiryOpen || lightboxIdx !== null || isProjectTransitioning;
+    if (blocked) {
+      if (floatingVisibleRef.current) {
+        floatingVisibleRef.current = false;
+        setFloatingVisible(false);
+      }
+      return;
+    }
+
+    let lastY = window.scrollY;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+
+      let nextVisible = floatingVisibleRef.current;
+      if (y < 180) {
+        nextVisible = false;
+      } else if (delta < -4) {
+        nextVisible = true;
+      } else if (delta > 6) {
+        nextVisible = false;
+      }
+
+      if (nextVisible !== floatingVisibleRef.current) {
+        floatingVisibleRef.current = nextVisible;
+        setFloatingVisible(nextVisible);
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [menuOpen, enquiryOpen, lightboxIdx, isProjectTransitioning]);
+
+  useGSAP(
+    () => {
+      const btn = floatingBackRef.current;
+      if (!btn) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (floatingVisible) {
+        if (reduce) {
+          gsap.set(btn, { autoAlpha: 1, y: 0, scale: 1 });
+        } else {
+          gsap.fromTo(
+            btn,
+            { autoAlpha: 0, y: -14, scale: 0.84 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.44,
+              ease: "back.out(2.1)",
+              overwrite: "auto",
+            }
+          );
+        }
+      } else {
+        if (reduce) {
+          gsap.set(btn, { autoAlpha: 0, y: 0, scale: 1 });
+        } else {
+          gsap.to(btn, {
+            autoAlpha: 0,
+            y: -10,
+            scale: 0.92,
+            duration: 0.22,
+            ease: "power2.in",
+            overwrite: "auto",
+          });
+        }
+      }
+    },
+    { dependencies: [floatingVisible], scope: rootRef }
+  );
 
   // Hero & ScrollTrigger entrance animations synced cleanly with expanding image overlay
   useGSAP(
@@ -278,6 +387,19 @@ export function ProjectDetailClient({
 
   return (
     <div ref={rootRef} className={styles.page}>
+      <button
+        ref={floatingBackRef}
+        type="button"
+        className={styles.floatingBackBtn}
+        onClick={handleBack}
+        aria-hidden={!floatingVisible}
+        tabIndex={floatingVisible ? 0 : -1}
+      >
+        {fromSelectedProjects
+          ? "← Back to selected projects"
+          : "← Back to projects"}
+      </button>
+
       {/* 1. ARCHITECTURAL FULL-SCREEN HERO (Matches DepartmentDrawer clip-path handoff) */}
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div ref={heroWrapRef} className={styles.heroVisualWrap}>
@@ -298,18 +420,7 @@ export function ProjectDetailClient({
           <button
             type="button"
             className={styles.backBtn}
-            onClick={() =>
-              navigateToProject({
-                slug: project.slug,
-                href: fromSelectedProjects ? "/" : "/projects",
-                title: fromSelectedProjects ? "Selected projects" : "Completed projects",
-                code: fromSelectedProjects ? "01 — 06" : "KBP · 1971",
-                subtitle: fromSelectedProjects ? "KBP Interior Projects" : "All Projects",
-                coverImage: project.coverImage,
-                direction: "back",
-                useHistoryBack: true,
-              })
-            }
+            onClick={handleBack}
           >
             {fromSelectedProjects
               ? "← Back to selected projects"

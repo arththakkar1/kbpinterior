@@ -65,6 +65,54 @@
   transform: translateX(-2px);
 }
 
+.floatingBackBtn {
+  position: fixed;
+  top: calc(var(--hd-h) + 10px);
+  left: var(--gut);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(18, 17, 16, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 242, 236, 0.24);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice);
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: left top;
+  will-change: transform, opacity;
+  transition:
+    background-color 0.24s ease,
+    color 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.floatingBackBtn:hover {
+  background: var(--ice);
+  color: var(--obsidian);
+  border-color: var(--obsidian);
+}
+
+@media (max-width: 699px) {
+  .floatingBackBtn {
+    top: calc(var(--hd-h) + 8px);
+    padding: 8px 13px;
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+    max-width: calc(100vw - var(--gut) * 2);
+  }
+}
+
 .heroCrumb {
   font-family: var(--mono);
   font-size: 0.68rem;
