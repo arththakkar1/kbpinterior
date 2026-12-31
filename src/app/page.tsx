@@ -7,6 +7,7 @@ import { SelectedProjects } from "@/components/sections/SelectedProjects";
 import { ConstructionTransition } from "@/components/sections/ConstructionTransition";
 import { ConstructionBeforeAfter } from "@/components/sections/ConstructionSection";
 import { TurnkeySection } from "@/components/sections/TurnkeySection";
+import { InfiniteLogoCarousel } from "@/components/sections/InfiniteLogoCarousel";
 import { ClientsSection } from "@/components/sections/ClientsSection";
 import { FinalEnquirySection } from "@/components/sections/FinalEnquirySection";
 import { Footer } from "@/components/footer/Footer";
@@ -62,6 +63,7 @@ export default async function HomePage() {
         <ConstructionBeforeAfter>
           <TurnkeySection />
         </ConstructionBeforeAfter>
+        <InfiniteLogoCarousel />
         <ClientsSection />
         <FinalEnquirySection />
       </main>

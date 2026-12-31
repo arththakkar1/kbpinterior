@@ -11,7 +11,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { AboutLeaderProfile } from "@/lib/cms-defaults";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
-import { InfiniteLogoCarousel } from "@/components/sections/InfiniteLogoCarousel";
 import styles from "./AboutPage.module.css";
 
 const leadershipSans = Inter({
@@ -1103,9 +1102,6 @@ export function AboutPageClient() {
           ))}
         </div>
       </section>
-
-      {/* 6.5 TRUSTED COMPANIES — INFINITE LOGO CAROUSEL */}
-      <InfiniteLogoCarousel />
 
       {/* 7. TWO DEDICATED IN-HOUSE FACTORIES + LOCATIONS DIRECTORY */}
       <section

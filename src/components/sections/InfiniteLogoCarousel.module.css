@@ -17,11 +17,11 @@
 
 .kicker {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: clamp(0.8rem, 0.76rem + 0.2vw, 0.94rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(27, 25, 23, 0.56);
-  margin: 0 0 12px;
+  color: rgba(27, 25, 23, 0.62);
+  margin: 0 0 14px;
 }
 
 .heading {

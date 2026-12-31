@@ -287,7 +287,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
       { label: "Trusted By" },
     ],
     keys: ["about_page"],
-    liveHref: "/about",
+    liveHref: "/#trusted-clients",
   },
   "/admin/about/manufacturing": {
     title: "In-House Manufacturing",
