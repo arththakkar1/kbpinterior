@@ -2531,6 +2531,24 @@ html[data-hero="static"] .hero-down {
 
 @media (max-width: 699px) {
   .begin-cap { display: none; }
+
+  /* Limit how far landscape photography is scaled up on narrow screens. */
+  .band,
+  .interlude,
+  .begin {
+    height: clamp(420px, 60svh, 540px);
+    min-height: 400px;
+  }
+
+  .interlude-img > div, .begin-img > div {
+    inset: 0;
+  }
+
+  .band-words,
+  .interlude-words,
+  .begin-words {
+    bottom: clamp(28px, 6svh, 52px);
+  }
 }
 
 /* ------------------------------------------------------------------ department drawer */
@@ -3790,7 +3808,6 @@ html[data-theme="hero"] body::after {
     letter-spacing: .04em;
   }
   .kitchen-page :is(input,select,textarea) { font-size: max(16px, 1rem); }
-  .kitchen-page section[id], .kitchen-page #consultation { scroll-margin-top: 82px; }
   .kitchen-page header { padding-top: env(safe-area-inset-top); }
 }
 @media (max-width: 400px) {
@@ -3801,5 +3818,15 @@ html[data-theme="hero"] body::after {
     top: var(--sheet-top, 0px);
     height: var(--sheet-height, 100dvh);
     align-items: flex-end;
+  }
+}
+
+/* Match the fixed kitchen navigation on both direct links and in-page jumps. */
+.kitchen-page :is(section[id], #consultation, #catalogue) {
+  scroll-margin-top: calc(81px + env(safe-area-inset-top));
+}
+@media (max-width: 639px) {
+  .kitchen-page :is(section[id], #consultation, #catalogue) {
+    scroll-margin-top: calc(65px + env(safe-area-inset-top));
   }
 }

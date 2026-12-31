@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     }];
   },
   images: {
+    qualities: [75, 90],
     remotePatterns: [
       new URL("/api/files/media/**", process.env.NEXT_PUBLIC_API_URL || "https://insightful-yellow-sandpiper-52.hostingersite.com"),
     ],

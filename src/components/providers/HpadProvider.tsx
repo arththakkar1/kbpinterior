@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -78,6 +79,19 @@ export function useHpad(): HpadContextValue {
   return ctx;
 }
 
+function positionPage(lenis: Lenis | null, target: HTMLElement | null, savedY?: number | null) {
+  // The spacer stays in document flow even when GSAP pins a section to the screen.
+  const box = target?.parentElement?.classList.contains("pin-spacer") ? target.parentElement : target;
+  const margin = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0;
+  const y = savedY ?? (box ? Math.max(0, window.scrollY + box.getBoundingClientRect().top - margin) : 0);
+  if (lenis) {
+    lenis.resize();
+    lenis.scrollTo(y, { immediate: true, force: true });
+  } else if (Math.abs(window.scrollY - y) > 0.5) {
+    window.scrollTo({ top: y, behavior: "instant" });
+  }
+}
+
 export function HpadProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -98,6 +112,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   const [projectTransition, setProjectTransition] =
     useState<ActiveProjectTransition | null>(null);
 
+  const previousPath = useRef<string | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transitionIdRef = useRef(0);
@@ -219,24 +234,16 @@ export function HpadProvider({ children }: { children: ReactNode }) {
   const scrollToTarget = useCallback(
     (selectorOrEl: string | HTMLElement | null) => {
       if (stateRef.current.menuOpen) setMenuOpen(false);
-      if (typeof selectorOrEl === "string" && selectorOrEl.startsWith("#")) {
-        const el = document.querySelector<HTMLElement>(selectorOrEl);
-        if (!el) {
-          router.push(selectorOrEl === "#top" ? "/" : `/${selectorOrEl}`);
-          return;
-        }
+      const hash = typeof selectorOrEl === "string" && selectorOrEl.startsWith("#") ? selectorOrEl : null;
+      const target = hash
+        ? document.getElementById(hash.slice(1))
+        : typeof selectorOrEl === "string" ? document.querySelector<HTMLElement>(selectorOrEl) : selectorOrEl;
+      if (!target) {
+        if (hash) router.push(hash === "#top" ? "/" : `/${hash}`, { scroll: false });
+        return;
       }
-      const target =
-        typeof selectorOrEl === "string"
-          ? document.querySelector<HTMLElement>(selectorOrEl)
-          : selectorOrEl;
-      if (!target) return;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, { offset: 0, duration: 1.6 });
-      } else {
-        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      }
+      if (hash && location.hash !== hash) history.pushState(null, "", hash);
+      positionPage(lenisRef.current, target);
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     },
@@ -250,12 +257,8 @@ export function HpadProvider({ children }: { children: ReactNode }) {
         router.push("/");
         return;
       }
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 1.4 });
-      } else {
-        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-      }
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      positionPage(lenisRef.current, null);
     },
     [pathname, router, setMenuOpen]
   );
@@ -411,90 +414,64 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     };
   }, [pathname, projectTransition]);
 
-  useEffect(() => {
-    if (lenisRef.current) {
-      if (
-        !stateRef.current.menuOpen &&
-        !stateRef.current.enquiryOpen &&
-        !stateRef.current.deptOpen
-      ) {
-        lenisRef.current.start();
-      }
-    }
-    let restoredScroll = false;
-    try {
-      const target = sessionStorage.getItem("kbp-project-return-target");
-      if (pathname === "/" && target === "selected-projects") {
-        const rawY = sessionStorage.getItem("kbp-selected-projects-scroll");
-        sessionStorage.removeItem("kbp-project-return-target");
-        sessionStorage.removeItem("kbp-selected-projects-scroll");
-        const savedY = rawY ? Number(rawY) : NaN;
-        if (Number.isFinite(savedY) && savedY >= 0) {
-          pendingRestoreScrollRef.current = savedY;
-        }
-      } else if (pathname === "/projects" && target === "projects-archive") {
-        const rawY = sessionStorage.getItem("kbp-projects-archive-scroll");
-        sessionStorage.removeItem("kbp-project-return-target");
-        sessionStorage.removeItem("kbp-projects-archive-scroll");
-        const savedY = rawY ? Number(rawY) : NaN;
-        if (Number.isFinite(savedY) && savedY >= 0) {
-          pendingRestoreScrollRef.current = savedY;
-        }
-      } else if (pathname === "/" || pathname === "/projects") {
-        pendingRestoreScrollRef.current = null;
-      }
-    } catch {
-      // ignore
+  useLayoutEffect(() => {
+    const fromDetail = previousPath.current?.startsWith("/projects/");
+    const returning = useHistoryBackRef.current;
+    useHistoryBackRef.current = false;
+    previousPath.current = pathname;
+    const state = stateRef.current;
+    if (!state.menuOpen && !state.enquiryOpen && !state.deptOpen) {
+      lenisRef.current?.start();
     }
 
-    const activeRestoreY = pendingRestoreScrollRef.current;
-    let restoreTimer: ReturnType<typeof setTimeout> | null = null;
-    let clearFallbackTimer: ReturnType<typeof setTimeout> | null = null;
-    if ((pathname === "/" || pathname === "/projects") && activeRestoreY !== null) {
-      restoredScroll = true;
-      const applyScroll = () => {
-        ScrollTrigger.refresh();
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(activeRestoreY, { immediate: true, force: true });
+    // An old project visit must never override a fresh URL or an explicit anchor.
+    let restoreY: number | null = null;
+    if (pathname === "/" || pathname === "/projects") {
+      try {
+        const home = pathname === "/";
+        const key = home ? "selected-projects" : "projects-archive";
+        const target = sessionStorage.getItem("kbp-project-return-target");
+        if (target === key && fromDetail && (!location.hash || returning)) {
+          const raw = sessionStorage.getItem(`kbp-${key}-scroll`);
+          if (raw !== null && Number.isFinite(Number(raw))) restoreY = Math.max(0, Number(raw));
         }
-        window.scrollTo(0, activeRestoreY);
-        ScrollTrigger.update();
-      };
-      requestAnimationFrame(applyScroll);
-      restoreTimer = setTimeout(applyScroll, 160);
-      clearFallbackTimer = setTimeout(() => {
-        pendingRestoreScrollRef.current = null;
-      }, 2200);
-    }
-    let hashTimer1: ReturnType<typeof setTimeout> | null = null;
-    let hashTimer2: ReturnType<typeof setTimeout> | null = null;
-    if (!restoredScroll) {
-      const targetHash = window.location.hash;
-      window.scrollTo(0, 0);
-      if (targetHash && targetHash !== "#top") {
-        const jumpToHash = () => {
-          ScrollTrigger.refresh();
-          const el = document.querySelector<HTMLElement>(targetHash);
-          if (!el) return;
-          if (lenisRef.current) {
-            lenisRef.current.scrollTo(el, { offset: 0, duration: 1.2 });
-          } else {
-            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-          }
-        };
-        hashTimer1 = setTimeout(jumpToHash, 180);
-        hashTimer2 = setTimeout(jumpToHash, 450);
+        sessionStorage.removeItem("kbp-project-return-target");
+        sessionStorage.removeItem("kbp-selected-projects-scroll");
+        sessionStorage.removeItem("kbp-projects-archive-scroll");
+      } catch {
+        // Storage can be unavailable in private browsing.
       }
     }
+    pendingRestoreScrollRef.current = restoreY;
+    const hash = location.hash;
+    let anchor = hash.slice(1);
+    try { anchor = decodeURIComponent(anchor); } catch { /* malformed fragment */ }
+
+    const align = () => {
+      if (location.hash !== hash) return;
+      const el = anchor && anchor !== "top" ? document.getElementById(anchor) : null;
+      positionPage(lenisRef.current, el, restoreY);
+    };
+
+    // Align before paint and on layout changes, only until the visitor takes control.
+    const controller = new AbortController();
+    const stop = () => {
+      controller.abort();
+      ScrollTrigger.removeEventListener("refresh", align);
+      pendingRestoreScrollRef.current = null;
+    };
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
+      window.addEventListener(event, stop, { passive: true, signal: controller.signal });
+    }
+    align();
+    ScrollTrigger.addEventListener("refresh", align);
     window.dispatchEvent(new Event("hrun:update"));
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const timeout = setTimeout(stop, 2200);
     return () => {
-      cancelAnimationFrame(id);
-      if (restoreTimer) clearTimeout(restoreTimer);
-      if (clearFallbackTimer) clearTimeout(clearFallbackTimer);
-      if (hashTimer1) clearTimeout(hashTimer1);
-      if (hashTimer2) clearTimeout(hashTimer2);
+      stop();
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
     };
   }, [pathname]);
 

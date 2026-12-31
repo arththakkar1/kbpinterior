@@ -148,15 +148,14 @@ export function ConstructionTransition() {
         <figure className="interlude-img">
           <ParallaxFrame speed={0.1}>
             <img
-              src={t.interludeImage || "/images/sections/interlude-lake-pavilion-1080.webp"}
-              srcSet={
-                t.interludeImageLg && t.interludeImageLg !== t.interludeImage
-                  ? `${t.interludeImage} 1080w, ${t.interludeImageLg} 1600w`
-                  : undefined
+              src={
+                t.interludeImageLg ||
+                t.interludeImage ||
+                "/images/sections/interlude-lake-pavilion-1600.webp"
               }
               sizes="100vw"
-              width={1080}
-              height={720}
+              width={1600}
+              height={900}
               alt={t.interludeAlt}
               decoding="async"
               loading="lazy"

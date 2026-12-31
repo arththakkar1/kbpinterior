@@ -121,8 +121,8 @@ export function Footer() {
     const samePath = url.pathname === pathname;
 
     if (samePath) {
-      if (url.pathname === "/projects" && url.searchParams.has("sector")) {
-        const sector = url.searchParams.get("sector");
+      if (url.pathname === "/projects" && url.hash === "#archive") {
+        const sector = url.searchParams.get("sector") || "all";
         window.history.replaceState(null, "", href);
         window.dispatchEvent(
           new CustomEvent("kbp:projects-sector", { detail: sector })

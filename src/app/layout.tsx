@@ -28,6 +28,17 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Set this before the browser paints a previous scroll offset on reload. */}
+        <script dangerouslySetInnerHTML={{
+          __html: `
+            if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+            if (location.hash) document.addEventListener("DOMContentLoaded", function () {
+              if (document.documentElement.classList.contains("js") || scrollY) return;
+              var target = document.getElementById(location.hash.slice(1));
+              if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+            }, { once: true });
+          `,
+        }} />
         <link
           rel="preload"
           href="/assets/fonts/pp-fragment/PPFragment-SansRegular.otf"

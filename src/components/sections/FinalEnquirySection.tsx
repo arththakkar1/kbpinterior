@@ -28,9 +28,9 @@ export function FinalEnquirySection() {
         <ParallaxFrame speed={0.08}>
           <img
             src={enq.image || "/images/sections/enquiry-garden-facade-1600.webp"}
-            sizes="(max-width: 699px) 360px, 100vw"
-            width={1080}
-            height={1621}
+            sizes="100vw"
+            width={1600}
+            height={893}
             alt={enq.imageAlt}
             decoding="async"
             loading="lazy"

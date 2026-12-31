@@ -338,11 +338,6 @@ export function ProjectsPageClient() {
         )
       ) {
         setSectorFilter(querySector as "all" | ProjectSectorId);
-        if (window.location.hash === "#archive") {
-          setTimeout(() => {
-            scrollToTarget("#archive");
-          }, 120);
-        }
         return;
       }
 
@@ -370,14 +365,13 @@ export function ProjectsPageClient() {
         )
       ) {
         setSectorFilter(nextSector as "all" | ProjectSectorId);
-        setTimeout(() => scrollToTarget("#archive"), 60);
       }
     };
     window.addEventListener("kbp:projects-sector", onSectorEvent);
     return () => {
       window.removeEventListener("kbp:projects-sector", onSectorEvent);
     };
-  }, [scrollToTarget]);
+  }, []);
 
   const openProjectPage = (
     project: ProjectRecord,

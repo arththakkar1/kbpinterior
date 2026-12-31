@@ -29,7 +29,7 @@ export function LearningSection() {
         >
           <img
             src="/images/departments/workshop-joinery-studio.webp"
-            sizes="(max-width: 699px) 360px, (min-width: 900px) 52vw, 100vw"
+            sizes="(min-width: 900px) 52vw, 100vw"
             width={1344}
             height={756}
             alt=""

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
+import { useHpad } from "@/components/providers/HpadProvider";
 import { useCms } from "@/components/providers/CmsProvider";
 import {
   type KitchenLayoutType,
@@ -57,36 +58,7 @@ export function KbpModularKitchenView() {
     });
   }, [cms.modular_kitchen_page.collections]);
 
-  const scrollToAnchor = useCallback((href: string) => {
-    const id = href.replace(/^#/, "");
-    const target = document.getElementById(id);
-    if (!target) return;
-
-    const lenis = (
-      window as unknown as {
-        __lenis?: {
-          scrollTo: (
-            el: HTMLElement | number,
-            opts?: { offset?: number; duration?: number }
-          ) => void;
-        };
-      }
-    ).__lenis;
-
-    const offset = document.querySelector("header")?.offsetHeight ?? 80;
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -offset, duration: 0.7 });
-    } else {
-      const reduce = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      window.scrollTo({
-        top: window.scrollY + target.getBoundingClientRect().top - offset,
-        behavior: reduce ? "auto" : "smooth",
-
-      });
-    }
-  }, []);
+  const { scrollToTarget: scrollToAnchor } = useHpad();
 
   const handleRequestLayout = useCallback(
     (layout: KitchenLayoutType) => {
