@@ -84,6 +84,7 @@ export type BentoSpan = "hero" | "tall" | "wide" | "square" | "panorama";
 
 export interface ProjectGalleryPlate {
   src: string;
+  mobileSrc?: string;
   alt: string;
   caption: string;
   tag: "Civil & Shell" | "Interiors" | "Millwork & Craft" | "Styling & MEP";
@@ -106,6 +107,7 @@ export interface ProjectRecord {
   delivery: string;
   showDelivery?: boolean;
   coverImage: string;
+  coverImageMobile?: string;
   coverAlt: string;
   aspect: "wide" | "tall";
   summary: string;
@@ -120,6 +122,7 @@ export interface FeaturedProject {
   code: string;
   href: string;
   image: string;
+  mobileImage?: string;
   alt: string;
   width: number;
   height: number;

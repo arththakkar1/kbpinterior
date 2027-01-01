@@ -120,7 +120,7 @@ export const PREVIEW_SECTIONS: PreviewSectionDef[] = [
   },
   {
     id: "about-founder",
-    label: "About · Leadership (2 Phases)",
+    label: "About · Leadership (3 Phases)",
     group: "About Page",
     liveHref: "/about#founder",
     theme: "night",

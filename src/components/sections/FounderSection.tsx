@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 import { useRevealScope } from "@/lib/reveal";
@@ -63,16 +63,58 @@ export function FounderSection() {
       data-chapter="studio"
     >
       <figure className="band-img">
-        <Image
-          src={stats.image || "/images/sections/stats-courtyard-banner-hd.webp"}
-          sizes="(pointer: coarse) 100vw, (max-width: 767px) 100vw, max(100vw, 180svh, 790px)"
-          quality={90}
-          width={2752}
-          height={1536}
-          alt={stats.imageAlt || "KBP Interior Projects — completed courtyard and interior execution."}
-          decoding="async"
-          loading="lazy"
-        />
+        {stats.mobileImage ? (
+          (() => {
+            const altText =
+              stats.imageAlt ||
+              "KBP Interior Projects — completed courtyard and interior execution.";
+            const desktopSrc =
+              stats.image || "/images/sections/stats-courtyard-banner-hd.webp";
+            const {
+              props: { srcSet: mobileSrcSet },
+            } = getImageProps({
+              src: stats.mobileImage,
+              alt: altText,
+              width: 1080,
+              height: 1920,
+              quality: 90,
+              sizes: "(max-width: 767px) 100vw, 1px",
+            });
+            const { props: desktopProps } = getImageProps({
+              src: desktopSrc,
+              alt: altText,
+              width: 2752,
+              height: 1536,
+              quality: 90,
+              sizes: "(max-width: 767px) 320vw, max(100vw, 180svh, 790px)",
+            });
+            return (
+              <picture>
+                <source
+                  media="(max-width: 767px) and (orientation: portrait)"
+                  srcSet={mobileSrcSet}
+                />
+                <img
+                  {...desktopProps}
+                  alt={altText}
+                  decoding="async"
+                  loading="lazy"
+                />
+              </picture>
+            );
+          })()
+        ) : (
+          <Image
+            src={stats.image || "/images/sections/stats-courtyard-banner-hd.webp"}
+            sizes="(max-width: 767px) 320vw, max(100vw, 180svh, 790px)"
+            quality={90}
+            width={2752}
+            height={1536}
+            alt={stats.imageAlt || "KBP Interior Projects — completed courtyard and interior execution."}
+            decoding="async"
+            loading="lazy"
+          />
+        )}
       </figure>
       <div className="band-words">
         <p className="band-num">

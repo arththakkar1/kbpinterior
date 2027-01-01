@@ -21,6 +21,7 @@ import {
   Field,
   MediaUploadInput,
   moveItem,
+  ResponsivePhotoField,
   SectionCard,
   StringListEditor,
   TextArea,
@@ -150,8 +151,9 @@ export function HomeHeroEditor({
             onChange={(v) => onChange({ ...data, photo4k: v })}
           />
           <MediaUploadInput
-            label="Mobile Portrait Image"
+            label="Mobile Portrait Image (9:16)"
             compact
+            defaultAspect="9:16"
             value={data.photoPortrait}
             onChange={(v) => onChange({ ...data, photoPortrait: v })}
           />
@@ -334,18 +336,23 @@ export function HomeTransitionEditor({
             onChange={(v) => onChange({ ...data, interludeSecondaryHref: v })}
           />
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <MediaUploadInput
-            label="Background Image (1080w)"
-            value={data.interludeImage}
-            onChange={(v) => onChange({ ...data, interludeImage: v })}
-          />
-          <MediaUploadInput
-            label="Background Image Large (1600w)"
-            value={data.interludeImageLg}
-            onChange={(v) => onChange({ ...data, interludeImageLg: v })}
-          />
-        </div>
+        <ResponsivePhotoField
+          label="Banner Image"
+          desktopLabel="Desktop Large (16:9 · 1600w)"
+          mobileLabel="Mobile Portrait (9:16)"
+          desktopValue={data.interludeImageLg}
+          mobileValue={data.interludeMobileImage || ""}
+          onDesktopChange={(v) => onChange({ ...data, interludeImageLg: v })}
+          onMobileChange={(v) =>
+            onChange({ ...data, interludeMobileImage: v })
+          }
+        />
+        <MediaUploadInput
+          label="Fallback Image (1080w)"
+          compact
+          value={data.interludeImage}
+          onChange={(v) => onChange({ ...data, interludeImage: v })}
+        />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Image Alt Text"
@@ -612,10 +619,12 @@ export function HomeEnquiryEditor({
           onChange={(v) => onChange({ ...data, caption: v })}
         />
       </div>
-      <MediaUploadInput
+      <ResponsivePhotoField
         label="Background Image"
-        value={data.image}
-        onChange={(v) => onChange({ ...data, image: v })}
+        desktopValue={data.image}
+        mobileValue={data.mobileImage || ""}
+        onDesktopChange={(v) => onChange({ ...data, image: v })}
+        onMobileChange={(v) => onChange({ ...data, mobileImage: v })}
       />
       <Field
         label="Image Alt Text"

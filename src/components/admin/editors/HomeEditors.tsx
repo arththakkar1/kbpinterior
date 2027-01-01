@@ -24,6 +24,7 @@ import {
   Field,
   MediaUploadInput,
   moveItem,
+  ResponsivePhotoField,
   SectionCard,
   SelectField,
   StringListEditor,
@@ -102,10 +103,12 @@ export function HomeStatsEditor({
         value={data.label || ""}
         onChange={(v) => onChange({ ...data, label: v })}
       />
-      <MediaUploadInput
+      <ResponsivePhotoField
         label="Background Banner Image"
-        value={data.image || ""}
-        onChange={(v) => onChange({ ...data, image: v })}
+        desktopValue={data.image || ""}
+        mobileValue={data.mobileImage || ""}
+        onDesktopChange={(v) => onChange({ ...data, image: v })}
+        onMobileChange={(v) => onChange({ ...data, mobileImage: v })}
       />
       <Field
         label="Image Alt Text"
@@ -424,6 +427,7 @@ export function FeaturedProjectsOnlyEditor({
     code: p.code,
     href: `/projects/${p.slug}`,
     image: p.coverImage,
+    mobileImage: p.coverImageMobile || "",
     alt: p.coverAlt || p.title,
     width: 1080,
     height: 720,
@@ -966,11 +970,22 @@ export function ProjectsCatalogEditor({
                 }}
               />
 
-              <MediaUploadInput
+              <ResponsivePhotoField
                 label="Cover Image"
-                value={proj.coverImage}
-                onChange={(v) => {
+                desktopValue={proj.coverImage}
+                mobileValue={proj.coverImageMobile || ""}
+                onDesktopChange={(v) => {
                   const updated: ProjectRecord = { ...proj, coverImage: v };
+                  const next = [...catalog];
+                  next[idx] = updated;
+                  onChangeCatalog(next);
+                  onRenameProject?.(proj.slug, updated);
+                }}
+                onMobileChange={(v) => {
+                  const updated: ProjectRecord = {
+                    ...proj,
+                    coverImageMobile: v,
+                  };
                   const next = [...catalog];
                   next[idx] = updated;
                   onChangeCatalog(next);
@@ -1081,6 +1096,7 @@ export function SelectedProjectsEditor({
                     name: updated.title,
                     href: `/projects/${updated.slug}`,
                     image: updated.coverImage || item.image,
+                    mobileImage: updated.coverImageMobile || "",
                     alt: updated.coverAlt || updated.title,
                   }
                 : item

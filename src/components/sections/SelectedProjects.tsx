@@ -14,17 +14,21 @@ export function SelectedProjects() {
 
   return (
     <CurvedShowcase
-      items={items.map((p) => ({
-        id: p.slug,
-        name: p.name,
-        code: "",
-        image: p.image,
-        alt: p.alt,
-        width: p.width,
-        height: p.height,
-        fx: p.fx,
-        href: `/projects/${p.slug}`,
-      }))}
+      items={items.map((p) => {
+        const matched = cms.projects.find((c) => c.slug === p.slug);
+        return {
+          id: p.slug,
+          name: p.name,
+          code: "",
+          image: p.image,
+          mobileImage: p.mobileImage || matched?.coverImageMobile,
+          alt: p.alt,
+          width: p.width,
+          height: p.height,
+          fx: p.fx,
+          href: `/projects/${p.slug}`,
+        };
+      })}
       label={`${cms.home_copy.selectedProjectsPrefix || "Selected projects · 01 —"} ${String(items.length).padStart(2, "0")}`}
       sectionId="work"
       chapter="work"

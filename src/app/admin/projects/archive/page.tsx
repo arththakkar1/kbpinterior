@@ -22,6 +22,7 @@ export default function AdminProjectsArchivePage() {
                 name: updated.title,
                 href: `/projects/${updated.slug}`,
                 image: updated.coverImage || item.image,
+                mobileImage: updated.coverImageMobile || "",
                 alt: updated.coverAlt || updated.title,
               }
             : item

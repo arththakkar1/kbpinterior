@@ -697,6 +697,46 @@
   font: 400 clamp(0.98rem, 1.05vw, 1.1rem)/1.7 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
   color: rgba(245, 242, 236, 0.82);
   max-width: 52ch;
+  margin: 0;
+}
+
+.paragraphStage {
+  display: grid;
+  align-items: start;
+  min-height: 7.5rem;
+}
+
+.paragraphItem {
+  grid-area: 1 / 1;
+  will-change: opacity, filter;
+}
+
+.paragraphSteps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.paragraphStepDot {
+  height: 2px;
+  width: 24px;
+  background: rgba(245, 242, 236, 0.22);
+  transition: background-color 0.35s ease, width 0.35s ease;
+}
+
+.paragraphStepDot[data-active="true"] {
+  width: 40px;
+  background: var(--kbp-red);
+}
+
+.paragraphStepLabel {
+  margin-left: 6px;
+  font: 500 0.72rem/1 var(--font-leadership-sans), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: #c8b69f;
 }
 
 .workshop {
@@ -1340,6 +1380,24 @@
     display: none;
   }
 
+  .paragraphStage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .paragraphItem {
+    grid-area: auto;
+    opacity: 1 !important;
+    filter: none !important;
+    will-change: auto;
+  }
+
+  .paragraphSteps {
+    display: none;
+  }
+
   .pillarsWrap {
     padding: 40px var(--gut) 56px;
   }
@@ -1436,6 +1494,12 @@
   }
 }
 
+@media (max-width: 767px) {
+  .workshopFrame {
+    aspect-ratio: 9 / 16;
+  }
+}
+
 @media (max-width: 768px), (pointer: coarse) {
   .grain {
     display: none;
@@ -1458,6 +1522,24 @@
 
   .legacyProgress,
   .leadershipRail {
+    display: none;
+  }
+
+  .paragraphStage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .paragraphItem {
+    grid-area: auto;
+    opacity: 1 !important;
+    filter: none !important;
+    will-change: auto;
+  }
+
+  .paragraphSteps {
     display: none;
   }
 
@@ -1529,6 +1611,24 @@
 }
 
 .previewOnly .leadershipRail {
+  display: none;
+}
+
+.previewOnly .paragraphStage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.previewOnly .paragraphItem {
+  grid-area: auto;
+  opacity: 1 !important;
+  filter: none !important;
+  will-change: auto;
+}
+
+.previewOnly .paragraphSteps {
   display: none;
 }
 

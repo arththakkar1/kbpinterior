@@ -295,11 +295,11 @@ const ROUTE_META: Record<string, RouteMeta> = {
     liveHref: "/about",
   },
   "/admin/about/founder": {
-    title: "Leadership (2 Phases) & Pillars",
+    title: "Leadership (3 Phases) & Pillars",
     breadcrumb: [
       { label: "Admin", href: "/admin" },
       { label: "About Page", href: "/admin/about" },
-      { label: "Leadership (2 Phases)" },
+      { label: "Leadership (3 Phases)" },
     ],
     keys: ["about_page"],
     liveHref: "/about#founder",
@@ -686,7 +686,7 @@ const NAV_GROUPS: NavGroup[] = [
       {
         href: "/admin/about/founder",
         num: "03",
-        label: "Leadership (2 Phases)",
+        label: "Leadership (3 Phases)",
         icon: UserCheck,
         keys: ["about_page"],
       },

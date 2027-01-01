@@ -10,13 +10,15 @@ import {
   ChevronRight,
   Copy,
   Crop,
+  Monitor,
   Music,
   Plus,
+  Smartphone,
   Trash2,
   Upload,
   X,
 } from "lucide-react";
-import { ImageCropModal } from "./ImageCropModal";
+import { ImageCropModal, type AspectPresetId } from "./ImageCropModal";
 import { useAdmin } from "./AdminContext";
 
 export function SectionCard({
@@ -556,6 +558,7 @@ export function MediaUploadInput({
   accept,
   type = "image",
   compact = false,
+  defaultAspect = "16:9",
 }: {
   label: string;
   value: string;
@@ -563,6 +566,7 @@ export function MediaUploadInput({
   accept?: string;
   type?: "image" | "audio";
   compact?: boolean;
+  defaultAspect?: AspectPresetId;
 }) {
   const fieldId = useId();
   const { saveDirtyKeys } = useAdmin();
@@ -747,6 +751,7 @@ export function MediaUploadInput({
         <ImageCropModal
           src={value}
           label={label}
+          defaultAspect={defaultAspect}
           onClose={() => setCropOpen(false)}
           onCropped={async (uploadedUrl) => {
             await enqueueUploadCommit(() => onChangeRef.current(uploadedUrl));
@@ -757,6 +762,76 @@ export function MediaUploadInput({
           }}
         />
       ) : null}
+    </div>
+  );
+}
+
+export function ResponsivePhotoField({
+  label,
+  desktopValue,
+  mobileValue,
+  onDesktopChange,
+  onMobileChange,
+  desktopLabel = "Desktop (16:9)",
+  mobileLabel = "Mobile Portrait (9:16)",
+  compact = false,
+  hint,
+}: {
+  label: string;
+  desktopValue: string;
+  mobileValue: string;
+  onDesktopChange: (url: string) => void;
+  onMobileChange: (url: string) => void;
+  desktopLabel?: string;
+  mobileLabel?: string;
+  compact?: boolean;
+  hint?: string;
+}) {
+  return (
+    <div className="space-y-2.5 rounded-xl border border-zinc-800/80 bg-zinc-950/35 p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-200">
+          {label}
+        </span>
+        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-zinc-300">
+            <Monitor className="h-3 w-3" />
+            16:9
+          </span>
+          <span
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 ${
+              mobileValue
+                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                : "border-zinc-800 bg-zinc-900/60 text-zinc-500"
+            }`}
+          >
+            <Smartphone className="h-3 w-3" />
+            {mobileValue ? "9:16 active" : "9:16 fallback"}
+          </span>
+        </div>
+      </div>
+
+      <p className="text-[11px] leading-relaxed text-zinc-500">
+        {hint ||
+          "Upload a landscape 16:9 photo for desktop and an optional portrait 9:16 photo for phones (≤ 767px) so mobile photos stay sharp without cropping. Leave Mobile blank to fall back to Desktop."}
+      </p>
+
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <MediaUploadInput
+          label={desktopLabel}
+          compact={compact}
+          defaultAspect="16:9"
+          value={desktopValue}
+          onChange={onDesktopChange}
+        />
+        <MediaUploadInput
+          label={mobileLabel}
+          compact={compact}
+          defaultAspect="9:16"
+          value={mobileValue}
+          onChange={onMobileChange}
+        />
+      </div>
     </div>
   );
 }

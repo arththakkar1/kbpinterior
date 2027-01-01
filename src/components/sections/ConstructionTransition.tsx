@@ -151,20 +151,28 @@ export function ConstructionTransition({
       >
         <figure className="interlude-img">
           <ParallaxFrame speed={0.1}>
-            <img
-              src={
-                t.interludeImageLg ||
-                t.interludeImage ||
-                "/images/sections/interlude-lake-pavilion-1600.webp"
-              }
-              sizes="100vw"
-              width={1600}
-              height={900}
-              alt={t.interludeAlt}
-              decoding="async"
-              loading="lazy"
-              style={{ objectPosition: t.interludeObjectPosition || "66% 50%" }}
-            />
+            <picture>
+              {t.interludeMobileImage ? (
+                <source
+                  media="(max-width: 767px) and (orientation: portrait)"
+                  srcSet={t.interludeMobileImage}
+                />
+              ) : null}
+              <img
+                src={
+                  t.interludeImageLg ||
+                  t.interludeImage ||
+                  "/images/sections/interlude-lake-pavilion-1600.webp"
+                }
+                sizes="100vw"
+                width={1600}
+                height={900}
+                alt={t.interludeAlt}
+                decoding="async"
+                loading="lazy"
+                style={{ objectPosition: t.interludeObjectPosition || "66% 50%" }}
+              />
+            </picture>
           </ParallaxFrame>
         </figure>
         <div className="interlude-words wrap">

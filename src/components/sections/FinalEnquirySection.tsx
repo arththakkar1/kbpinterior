@@ -26,15 +26,23 @@ export function FinalEnquirySection() {
     >
       <figure className="begin-img">
         <ParallaxFrame speed={0.08}>
-          <img
-            src={enq.image || "/images/sections/enquiry-garden-facade-1600.webp"}
-            sizes="100vw"
-            width={1600}
-            height={893}
-            alt={enq.imageAlt}
-            decoding="async"
-            loading="lazy"
-          />
+          <picture>
+            {enq.mobileImage ? (
+              <source
+                media="(max-width: 767px) and (orientation: portrait)"
+                srcSet={enq.mobileImage}
+              />
+            ) : null}
+            <img
+              src={enq.image || "/images/sections/enquiry-garden-facade-1600.webp"}
+              sizes="100vw"
+              width={1600}
+              height={893}
+              alt={enq.imageAlt}
+              decoding="async"
+              loading="lazy"
+            />
+          </picture>
         </ParallaxFrame>
       </figure>
 

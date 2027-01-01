@@ -17,7 +17,7 @@ import {
   AddButton,
   CollapsibleItem,
   Field,
-  MediaUploadInput,
+  ResponsivePhotoField,
   SelectField,
   moveItem,
 } from "../ui";
@@ -498,14 +498,22 @@ export function ProjectGalleryManager({
               setOpenPlateIndex(null);
             }}
           >
-            <MediaUploadInput
+            <ResponsivePhotoField
               label="Plate Image"
               compact
-              value={plate.src}
-              onChange={(v) =>
+              desktopValue={plate.src}
+              mobileValue={plate.mobileSrc || ""}
+              onDesktopChange={(v) =>
                 onUpdateGallery((current) => {
                   const next = [...current];
                   next[pi] = { ...plate, src: v };
+                  return next;
+                })
+              }
+              onMobileChange={(v) =>
+                onUpdateGallery((current) => {
+                  const next = [...current];
+                  next[pi] = { ...plate, mobileSrc: v };
                   return next;
                 })
               }

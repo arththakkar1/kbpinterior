@@ -1166,6 +1166,14 @@ html[data-hero="static"] .hero-down {
   inset: 0;
 }
 
+.band-img picture,
+.interlude-img picture,
+.begin-img picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .band-img img {
   display: block;
   width: 100%;
@@ -2608,6 +2616,44 @@ html[data-hero="static"] .hero-down {
     max-width: 86vw;
     aspect-ratio: auto;
     object-fit: contain;
+  }
+}
+
+/* Portrait phones: switch Home photography bands to 9:16 while keeping landscape phones uncropped. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .band-img,
+  .interlude-img,
+  .begin-img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+  }
+  .interlude-img > div,
+  .begin-img > div {
+    position: absolute;
+    inset: 0;
+  }
+  .band-img picture,
+  .interlude-img picture,
+  .begin-img picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .band-img img,
+  .interlude-img img,
+  .begin-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .curve-flat .curve-list img {
+    width: min(62vw, 280px);
+    height: auto;
+    max-width: 86vw;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 8px;
   }
 }
 

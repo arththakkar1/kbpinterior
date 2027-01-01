@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ export type LayoutGridCard = {
   content: React.JSX.Element | React.ReactNode | string;
   className: string;
   thumbnail: string;
+  thumbnailMobile?: string;
   href?: string;
   alt?: string;
   loading?: "eager" | "lazy";
@@ -116,11 +117,45 @@ const ImageComponent = ({
     );
   }
   if (card.href) {
+    if (card.thumbnailMobile) {
+      const loading = card.loading ?? (index < 2 ? "eager" : "lazy");
+      const {
+        props: { srcSet: mobileSrcSet },
+      } = getImageProps({
+        src: card.thumbnailMobile,
+        alt: card.alt || "",
+        fill: true,
+        quality: 90,
+        sizes: "(max-width: 767px) 100vw, 1px",
+      });
+      const { props: desktopProps } = getImageProps({
+        src: card.thumbnail,
+        alt: card.alt || "",
+        fill: true,
+        quality: 90,
+        loading,
+        sizes: "(max-width: 767px) 320vw, 50vw",
+      });
+      return (
+        <picture className="absolute inset-0 block h-full w-full">
+          <source
+            media="(max-width: 767px) and (orientation: portrait)"
+            srcSet={mobileSrcSet}
+          />
+          <img
+            {...desktopProps}
+            alt={card.alt || ""}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </picture>
+      );
+    }
     return (
       <Image
         fill
+        quality={90}
         loading={card.loading ?? (index < 2 ? "eager" : "lazy")}
-        sizes="(max-width: 767px) 100vw, 50vw"
+        sizes="(max-width: 767px) 320vw, 50vw"
         src={card.thumbnail}
         alt={card.alt || ""}
         className="object-cover object-center"

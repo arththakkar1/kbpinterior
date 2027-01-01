@@ -13,6 +13,7 @@ export interface CurvedShowcaseItem {
   name: string;
   code: string;
   image: string;
+  mobileImage?: string;
   alt: string;
   width: number;
   height: number;
@@ -614,15 +615,23 @@ export function CurvedShowcase({
                 onBlur={() => setPillText("")}
               >
                 {item.image ? (
-                  <img
-                    src={item.image}
-                    sizes="(min-width: 900px) 30vw, 72vw"
-                    width={item.width}
-                    height={item.height}
-                    alt={item.alt}
-                    decoding="async"
-                    loading="lazy"
-                  />
+                  <picture>
+                    {item.mobileImage ? (
+                      <source
+                        media="(max-width: 767px) and (orientation: portrait)"
+                        srcSet={item.mobileImage}
+                      />
+                    ) : null}
+                    <img
+                      src={item.image}
+                      sizes="(min-width: 900px) 30vw, 72vw"
+                      width={item.width}
+                      height={item.height}
+                      alt={item.alt}
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </picture>
                 ) : null}
                 <span className="curve-name">{item.name}</span>
                 {item.code ? <span className="curve-code">{item.code}</span> : null}

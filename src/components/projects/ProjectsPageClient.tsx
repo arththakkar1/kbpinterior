@@ -41,8 +41,8 @@ const HERO_METRICS = [
 
 function getUnifiedSpanClass(total: number, idx: number): string {
   const isLastOdd = total % 2 === 1 && idx === total - 1;
-  if (isLastOdd) return "md:col-span-2 aspect-[16/9]";
-  return "col-span-1 aspect-[16/9]";
+  if (isLastOdd) return "md:col-span-2 aspect-[9/16] md:aspect-[16/9]";
+  return "col-span-1 aspect-[9/16] md:aspect-[16/9]";
 }
 
 export type ProjectsSectionKey = "hero" | "archive" | "before-after";
@@ -532,6 +532,7 @@ export function ProjectsPageClient({
                 id: idx + 1,
                 className: getUnifiedSpanClass(filteredProjects.length, idx),
                 thumbnail: project.coverImage,
+                thumbnailMobile: project.coverImageMobile,
                 href: `/projects/${encodeURIComponent(project.slug)}`,
                 alt: project.coverAlt,
                 loading: sectorFilter !== "all" || idx < 2 ? "eager" : "lazy",

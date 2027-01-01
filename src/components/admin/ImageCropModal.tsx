@@ -11,7 +11,14 @@ import { createPortal } from "react-dom";
 import { Crop, RotateCcw, X } from "lucide-react";
 import { uploadMediaFile } from "@/lib/upload-media";
 
-type AspectPresetId = "free" | "16:9" | "4:3" | "3:4" | "1:1" | "original";
+export type AspectPresetId =
+  | "free"
+  | "16:9"
+  | "9:16"
+  | "4:3"
+  | "3:4"
+  | "1:1"
+  | "original";
 type ExportFormat = "image/jpeg" | "image/png";
 
 interface CropBox {
@@ -35,6 +42,7 @@ type DragMode =
 const ASPECT_PRESETS: { id: AspectPresetId; label: string; ratio: number | null }[] = [
   { id: "free", label: "Free", ratio: null },
   { id: "16:9", label: "16:9", ratio: 16 / 9 },
+  { id: "9:16", label: "9:16", ratio: 9 / 16 },
   { id: "4:3", label: "4:3", ratio: 4 / 3 },
   { id: "3:4", label: "3:4", ratio: 3 / 4 },
   { id: "1:1", label: "1:1", ratio: 1 },
@@ -85,11 +93,13 @@ function deriveFilename(src: string, format: ExportFormat): string {
 export function ImageCropModal({
   src,
   label,
+  defaultAspect = "16:9",
   onClose,
   onCropped,
 }: {
   src: string;
   label: string;
+  defaultAspect?: AspectPresetId;
   onClose: () => void;
   onCropped: (uploadedUrl: string) => Promise<void> | void;
 }) {
@@ -101,7 +111,7 @@ export function ImageCropModal({
     w: 0,
     h: 0,
   });
-  const [preset, setPreset] = useState<AspectPresetId>("16:9");
+  const [preset, setPreset] = useState<AspectPresetId>(defaultAspect);
   const [format, setFormat] = useState<ExportFormat>("image/jpeg");
   const [box, setBox] = useState<CropBox>({ x: 0.05, y: 0.05, w: 0.9, h: 0.9 });
   const [saving, setSaving] = useState(false);
@@ -142,7 +152,13 @@ export function ImageCropModal({
     const h = img.naturalHeight;
     setNaturalSize({ w, h });
     setLoadError(false);
-    setBox(buildInitialBox(w, h, 16 / 9));
+    const initialRatio =
+      defaultAspect === "original"
+        ? w && h
+          ? w / h
+          : null
+        : ASPECT_PRESETS.find((p) => p.id === defaultAspect)?.ratio ?? null;
+    setBox(buildInitialBox(w, h, initialRatio));
   };
 
   const beginMove = (e: ReactPointerEvent<HTMLDivElement>) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -498,16 +498,55 @@ export function ProjectDetailClient({
               }}
               aria-label={`View ${plate.caption}`}
             >
-              <Image
-                fill
-                sizes={plate.span === "hero" || plate.span === "panorama"
-                  ? "100vw"
-                  : "(max-width: 640px) 100vw, 50vw"}
-                src={plate.src}
-                alt={plate.alt}
-                className={styles.bentoImg}
-                loading="lazy"
-              />
+              {plate.mobileSrc ? (
+                (() => {
+                  const {
+                    props: { srcSet: mobileSrcSet },
+                  } = getImageProps({
+                    src: plate.mobileSrc,
+                    alt: plate.alt,
+                    fill: true,
+                    quality: 90,
+                    sizes: "(max-width: 767px) 100vw, 1px",
+                  });
+                  const { props: desktopProps } = getImageProps({
+                    src: plate.src,
+                    alt: plate.alt,
+                    fill: true,
+                    quality: 90,
+                    loading: "lazy",
+                    sizes:
+                      plate.span === "hero" || plate.span === "panorama"
+                        ? "(max-width: 767px) 320vw, 100vw"
+                        : "(max-width: 767px) 320vw, 50vw",
+                  });
+                  return (
+                    <picture>
+                      <source
+                        media="(max-width: 767px) and (orientation: portrait)"
+                        srcSet={mobileSrcSet}
+                      />
+                      <img
+                        {...desktopProps}
+                        alt={plate.alt}
+                        className={styles.bentoImg}
+                      />
+                    </picture>
+                  );
+                })()
+              ) : (
+                <Image
+                  fill
+                  quality={90}
+                  sizes={plate.span === "hero" || plate.span === "panorama"
+                    ? "(max-width: 767px) 320vw, 100vw"
+                    : "(max-width: 767px) 320vw, 50vw"}
+                  src={plate.src}
+                  alt={plate.alt}
+                  className={styles.bentoImg}
+                  loading="lazy"
+                />
+              )}
               <div className={styles.bentoHoverScrim} aria-hidden="true" />
               <div className={styles.bentoHoverCaption} aria-hidden="true">
                 <span className={styles.bentoCap}>{plate.caption}</span>

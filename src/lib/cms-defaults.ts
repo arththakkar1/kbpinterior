@@ -47,6 +47,7 @@ export interface HomeStatsCmsData {
   suffix: string;
   label: string;
   image: string;
+  mobileImage?: string;
   imageAlt: string;
 }
 
@@ -92,6 +93,7 @@ export interface HomeCopyCmsData {
 export interface HomeTransitionCmsData {
   interludeImage: string;
   interludeImageLg: string;
+  interludeMobileImage?: string;
   interludeAlt: string;
   interludeObjectPosition: string;
   interludeHeadline: string;
@@ -126,6 +128,7 @@ export interface HomeTurnkeyCmsData {
 
 export interface HomeEnquiryCmsData {
   image: string;
+  mobileImage?: string;
   imageAlt: string;
   headline: string;
   ctaLabel: string;
@@ -239,7 +242,9 @@ export interface AboutLeaderProfile {
   name: string;
   role: string;
   bio: string;
+  paragraphs?: string[];
   image: string;
+  mobileImage?: string;
   imageAlt: string;
 }
 
@@ -287,11 +292,13 @@ export interface AboutPageCmsData {
     name: string;
     role: string;
     bio: string;
+    paragraphs?: string[];
     successors: [string, string];
     successorRole: string;
     successorBio: string;
     leaders: AboutLeaderProfile[];
     image: string;
+    mobileImage?: string;
     imageAlt: string;
     captionLeft: string;
     captionRight: string;
@@ -698,6 +705,11 @@ export const CMS_DEFAULTS: CmsData = {
       name: "Bansilal P. Pawar",
       role: "Founder · 1974",
       bio: "Bansilal P. Pawar arrived in Ahmedabad in 1974 and began by undertaking furniture and labour work at different project sites. He established MBP Interior Furniture in 1990 and his first independent workshop in 2002 — building the foundation of craftsmanship, perseverance and dedication carried forward by KBP Interior Projects today.",
+      paragraphs: [
+        "In 1974, Bansilal P. Pawar arrived in Ahmedabad with humble beginnings and a strong determination to build a better future, starting out in furniture and labor work across various project sites where he gained hands-on experience in craftsmanship and interior execution.",
+        "After years of dedication, he established MBP Interior Furniture in 1990 and continued working directly on-site until 2002, when he opened his first workshop—a major milestone in his career.",
+        "Today, his perseverance, skill, and commitment to hard work live on as the foundation of the family legacy carried forward by KBP Interior Projects.",
+      ],
       successors: ["Kishor B. Pawar", "Rahul B. Pawar"],
       successorRole: "Second generation",
       successorBio: "From humble beginnings in 1974 to the establishment of MBP Interior Furniture in 1990, the first workshop in 2002 and the involvement of the next generation, the Pawar family's journey reflects decades of perseverance, craftsmanship and dedication. These milestones form the foundation of the legacy carried forward by KBP Interior Projects today.",
@@ -706,6 +718,11 @@ export const CMS_DEFAULTS: CmsData = {
           name: "Kishor B. Pawar",
           role: "Second generation · Joined 2008",
           bio: "Joined the family business in 2008 while pursuing his education in interior design, combining academic knowledge with hands-on business experience.",
+          paragraphs: [
+            "Kishor B. Pawar joined the family business in 2008 while studying interior design, seamlessly balancing his education with hands-on experience in furniture manufacturing and interior execution.",
+            "Building on the foundation laid by his father, Bansilal P. Pawar, he brings a fresh, next-generation perspective to KBP Interior Projects.",
+            "His work reflects a deep dedication to continuous learning and carrying forward the family's legacy of craftsmanship.",
+          ],
           image: "",
           imageAlt: "Portrait of Kishor B. Pawar",
         },
@@ -713,6 +730,11 @@ export const CMS_DEFAULTS: CmsData = {
           name: "Rahul B. Pawar",
           role: "Associate · Joined 2020",
           bio: "With an educational background in civil engineering, joined the business as an associate in 2020, bringing a complementary technical perspective to interior execution.",
+          paragraphs: [
+            "Rahul B. Pawar joined the family business as an associate in 2020, bringing a civil engineering background that complements the family's expertise in furniture manufacturing and interior execution.",
+            "Building on his father Bansilal P. Pawar's foundation, he brings a technical perspective to KBP Interior Projects.",
+            "He helps carry forward the family's legacy of craftsmanship and quality.",
+          ],
           image: "",
           imageAlt: "Portrait of Rahul B. Pawar",
         },

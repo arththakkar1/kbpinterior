@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { AboutLeaderProfile } from "@/lib/cms-defaults";
+import { resolveLeaderParagraphs } from "@/lib/leader-paragraphs";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import styles from "./AboutPage.module.css";
@@ -228,8 +229,10 @@ export function AboutPageClient({
   const legacyStRef = useRef<ScrollTrigger | null>(null);
   const legacyIdxRef = useRef(0);
   const leadershipGenRef = useRef(0);
+  const leadershipParaRef = useRef(0);
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeGen, setActiveGen] = useState(0);
+  const [activePara, setActivePara] = useState(0);
   const { openEnquiry } = useHpad();
   const { cms } = useCms();
   const about = cms.about_page;
@@ -246,30 +249,40 @@ export function AboutPageClient({
           image: "",
           imageAlt: `Portrait of ${name}`,
         }));
-  const sonsCombinedName = leaders.map((l) => l.name).filter(Boolean).join(" & ");
-  const leadershipActs = [
+  const leadershipPeople = [
     {
       key: "founder",
-      sectionTag: founder.sectionTag,
-      role: founder.role,
-      railLabel: "1974 · Founder",
       name: founder.name,
-      isFounder: true,
+      role: founder.role,
+      image: founder.image,
+      mobileImage: founder.mobileImage,
+      imageAlt: founder.imageAlt || `Portrait of ${founder.name}`,
+      captionLeft: founder.captionLeft || founder.name,
+      captionRight: founder.captionRight || founder.role,
+      paragraphs: resolveLeaderParagraphs(founder.paragraphs, founder.bio),
     },
-    ...(leaders.length > 0
-      ? [
-          {
-            key: "second-generation",
-            sectionTag: founder.sectionTag,
-            role: founder.successorRole || "Second generation",
-            railLabel: founder.successorRole || "Second generation",
-            name: sonsCombinedName,
-            isFounder: false,
-          },
-        ]
-      : []),
+    ...leaders.map((leader, idx) => ({
+      key: `leader-${idx}`,
+      name: leader.name,
+      role: leader.role || founder.successorRole || "Second generation",
+      image: leader.image,
+      mobileImage: leader.mobileImage,
+      imageAlt: leader.imageAlt || `Portrait of ${leader.name}`,
+      captionLeft: leader.name,
+      captionRight: leader.role || founder.successorRole || "Second generation",
+      paragraphs: resolveLeaderParagraphs(leader.paragraphs, leader.bio),
+    })),
   ];
-  const safeActiveGen = Math.min(activeGen, leadershipActs.length - 1);
+  const safeActiveGen = Math.min(activeGen, leadershipPeople.length - 1);
+  const activePersonParaCount = Math.max(
+    1,
+    leadershipPeople[safeActiveGen]?.paragraphs.length || 1
+  );
+  const safeActivePara = Math.min(activePara, activePersonParaCount - 1);
+  const totalBeats = leadershipPeople.reduce(
+    (sum, p) => sum + Math.max(1, p.paragraphs.length),
+    0
+  );
 
   const jumpToChapter = (idx: number) => {
     const st = legacyStRef.current;
@@ -423,7 +436,8 @@ export function AboutPageClient({
             });
           }
 
-          // 3. PINNED Leadership Showcase — 2 phases: Father (01 / 02), then Sons: Kishor & Rahul (02 / 02)
+          // 3. PINNED Leadership Showcase — 3 phases: Bansilal → Kishor → Rahul
+          // Each person's left photo stays locked in place while only the right-side paragraphs blur-swap (3 steps per person)
           if (isDesktop) {
             const actEls = gsap.utils.toArray<HTMLElement>(
               "[data-leadership-act]",
@@ -432,27 +446,53 @@ export function AboutPageClient({
             const totalActs = actEls.length;
 
             if (totalActs > 0) {
+              const windows: { start: number; end: number; paraCount: number }[] = [];
+              let cursor = 0;
+
               actEls.forEach((actEl, idx) => {
+                const paraEls = gsap.utils.toArray<HTMLElement>(
+                  "[data-leader-para]",
+                  actEl
+                );
+                const paraCount = Math.max(1, paraEls.length);
+                windows.push({ start: cursor, end: cursor + paraCount, paraCount });
+                cursor += paraCount;
+
                 gsap.set(actEl, {
                   autoAlpha: idx === 0 ? 1 : 0,
                   filter: idx === 0 ? "blur(0px)" : "blur(18px)",
                   scale: idx === 0 ? 1 : 1.02,
                   y: 0,
                 });
+
+                paraEls.forEach((pEl, k) => {
+                  gsap.set(pEl, {
+                    autoAlpha: k === 0 ? 1 : 0,
+                    filter: k === 0 ? "blur(0px)" : "blur(14px)",
+                    y: 0,
+                  });
+                });
               });
+
+              const timelineTotal = Math.max(1, cursor);
               gsap.set("[data-leadership-progress]", { scaleX: 0 });
 
               const leadTl = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-              // Progress rail tracks the entire multi-leader pinned sequence
               leadTl.to(
                 "[data-leadership-progress]",
-                { scaleX: 1, duration: totalActs, ease: "none" },
+                { scaleX: 1, duration: timelineTotal, ease: "none" },
                 0
               );
 
               actEls.forEach((actEl, idx) => {
-                const mediaEls = actEl.querySelectorAll<HTMLElement>("[data-act-media]");
+                const win = windows[idx];
+                const paraEls = gsap.utils.toArray<HTMLElement>(
+                  "[data-leader-para]",
+                  actEl
+                );
+
+                // Focus the whole phase (photo + name) in cleanly when entering a new person
                 if (idx > 0) {
                   leadTl.to(
                     actEl,
@@ -463,21 +503,40 @@ export function AboutPageClient({
                       duration: 0.32,
                       ease: "power2.out",
                     },
-                    idx - 0.16
+                    win.start - 0.16
                   );
                 }
 
-                // Gentle lens settle while this phase holds in focus
-                if (mediaEls.length > 0) {
-                  leadTl.fromTo(
-                    mediaEls,
-                    { scale: 1.05 },
-                    { scale: 1, duration: 0.72, ease: "power1.out" },
-                    idx
-                  );
-                }
+                // Keep the photo completely steady while ONLY the right-side paragraphs blur-swap
+                paraEls.forEach((pEl, k) => {
+                  const beatStart = win.start + k;
+                  if (k > 0) {
+                    leadTl.to(
+                      pEl,
+                      {
+                        autoAlpha: 1,
+                        filter: "blur(0px)",
+                        duration: 0.24,
+                        ease: "power2.out",
+                      },
+                      beatStart - 0.1
+                    );
+                  }
+                  if (k < paraEls.length - 1) {
+                    leadTl.to(
+                      pEl,
+                      {
+                        autoAlpha: 0,
+                        filter: "blur(14px)",
+                        duration: 0.2,
+                        ease: "power2.inOut",
+                      },
+                      beatStart + 0.72
+                    );
+                  }
+                });
 
-                // Blur out cleanly in place (no vertical slide) before the next leader focuses in
+                // Blur out cleanly in place only after the person's final paragraph finishes
                 if (idx < totalActs - 1) {
                   leadTl.to(
                     actEl,
@@ -485,10 +544,10 @@ export function AboutPageClient({
                       autoAlpha: 0,
                       filter: "blur(18px)",
                       scale: 0.985,
-                      duration: 0.24,
+                      duration: 0.26,
                       ease: "power2.inOut",
                     },
-                    idx + 0.72
+                    win.end - 0.22
                   );
                 }
               });
@@ -496,20 +555,35 @@ export function AboutPageClient({
               ScrollTrigger.create({
                 trigger: "[data-leadership-pin]",
                 start: "top top",
-                end: () => `+=${Math.round(window.innerHeight * totalActs * 1.15)}`,
+                end: () => `+=${Math.round(window.innerHeight * timelineTotal * 0.72)}`,
                 pin: true,
-                scrub: 0.65,
+                scrub: 0.6,
                 animation: leadTl,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => {
-                  const nextGen = Math.min(
-                    totalActs - 1,
-                    Math.floor(self.progress * totalActs)
+                  const beat = Math.min(
+                    timelineTotal - 0.0001,
+                    Math.max(0, self.progress * timelineTotal)
                   );
+                  let nextGen = 0;
+                  let nextPara = 0;
+                  for (let i = 0; i < windows.length; i++) {
+                    if (beat >= windows[i].start) {
+                      nextGen = i;
+                      nextPara = Math.min(
+                        windows[i].paraCount - 1,
+                        Math.floor(beat - windows[i].start)
+                      );
+                    }
+                  }
                   if (nextGen !== leadershipGenRef.current) {
                     leadershipGenRef.current = nextGen;
                     setActiveGen(nextGen);
+                  }
+                  if (nextPara !== leadershipParaRef.current) {
+                    leadershipParaRef.current = nextPara;
+                    setActivePara(nextPara);
                   }
                 },
               });
@@ -734,13 +808,14 @@ export function AboutPageClient({
             legacyStRef.current = null;
             legacyIdxRef.current = 0;
             leadershipGenRef.current = 0;
+            leadershipParaRef.current = 0;
           };
         }
       );
 
       return () => mm.revert();
     },
-    { scope: rootRef, dependencies: [onlySection], revertOnUpdate: true }
+    { scope: rootRef, dependencies: [onlySection, leadershipPeople.length, totalBeats], revertOnUpdate: true }
   );
 
   // Recalculate trigger positions once fonts settle or dynamic CMS chapters/leaders load
@@ -942,148 +1017,140 @@ export function AboutPageClient({
           className={`${styles.leadershipPin} ${leadershipSans.variable} ${leadershipDisplay.variable}`}
           data-leadership-pin=""
         >
-          {/* Phase 1 — Founder: Bansilal P. Pawar */}
-          <div className={styles.leadershipAct} data-leadership-act="1">
-            <div className={styles.founderGrid}>
-              <figure className={styles.workshop} data-founder-item="">
-                <div className={styles.workshopFrame}>
-                  {founder.image ? (
-                    <Image
-                      fill
-                      sizes="(max-width: 960px) 100vw, 44vw"
-                      src={founder.image}
-                      alt={founder.imageAlt || `Portrait of ${founder.name}`}
-                      className={styles.leaderPhoto}
-                      data-act-media=""
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div
-                      className={styles.leaderPlaceholder}
-                      role="img"
-                      aria-label={founder.imageAlt || `Portrait of ${founder.name}`}
-                      data-act-media=""
-                    >
-                      <span className={styles.leaderMonogram} aria-hidden="true">
-                        {getInitials(founder.name)}
-                      </span>
-                      <span className={styles.leaderPlaceholderLabel}>
-                        Portrait forthcoming
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <figcaption className={styles.founderCaption}>
-                  <span>{founder.captionLeft || founder.name}</span>
-                  {founder.captionRight || founder.role ? (
-                    <span>{founder.captionRight || founder.role}</span>
-                  ) : null}
-                </figcaption>
-              </figure>
-
-              <div className={styles.founderContent} data-founder-item="">
-                <h2 className={styles.leadershipHeading} id="leadership-heading">
-                  {founder.sectionTag}
-                </h2>
-                <div className={styles.generation}>
-                  <p className={styles.founderRole}>{founder.role}</p>
-                  <h3 className={styles.founderName}>{founder.name}</h3>
-                  {founder.bio ? (
-                    <p className={styles.founderBio}>{founder.bio}</p>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Phase 2 — Second generation: Kishor B. Pawar & Rahul B. Pawar */}
-          {leaders.length > 0 ? (
-            <div className={styles.leadershipAct} data-leadership-act="2">
-              <div className={styles.sonsPhase}>
-                <div className={styles.sonsHead} data-founder-item="">
-                  <div>
-                    <h2 className={styles.leadershipHeading}>
-                      {founder.sectionTag}
-                    </h2>
-                    <p className={styles.founderRole}>
-                      {founder.successorRole || "Second generation"}
-                    </p>
-                    <h3 className={styles.sonsTitle}>
-                      {leaders.map((leader, idx) => (
-                        <span key={`${leader.name}-${idx}`}>
-                          {idx > 0 ? (
-                            <span className={styles.ampersand}> &amp; </span>
-                          ) : null}
-                          {leader.name}
+          {leadershipPeople.map((person, pIdx) => (
+            <div
+              key={person.key}
+              className={styles.leadershipAct}
+              data-leadership-act={String(pIdx + 1)}
+            >
+              <div className={styles.founderGrid}>
+                <figure className={styles.workshop} data-founder-item="">
+                  <div className={styles.workshopFrame}>
+                    {person.image ? (
+                      person.mobileImage ? (
+                        (() => {
+                          const {
+                            props: { srcSet: mobileSrcSet },
+                          } = getImageProps({
+                            src: person.mobileImage,
+                            alt: person.imageAlt,
+                            fill: true,
+                            quality: 90,
+                            sizes: "(max-width: 767px) 100vw, 1px",
+                          });
+                          const { props: desktopProps } = getImageProps({
+                            src: person.image,
+                            alt: person.imageAlt,
+                            fill: true,
+                            quality: 90,
+                            loading: "lazy",
+                            sizes:
+                              "(max-width: 767px) 320vw, (max-width: 960px) 100vw, 44vw",
+                          });
+                          return (
+                            <picture>
+                              <source
+                                media="(max-width: 767px) and (orientation: portrait)"
+                                srcSet={mobileSrcSet}
+                              />
+                              <img
+                                {...desktopProps}
+                                alt={person.imageAlt}
+                                className={styles.leaderPhoto}
+                                data-act-media=""
+                              />
+                            </picture>
+                          );
+                        })()
+                      ) : (
+                        <Image
+                          fill
+                          quality={90}
+                          sizes="(max-width: 767px) 320vw, (max-width: 960px) 100vw, 44vw"
+                          src={person.image}
+                          alt={person.imageAlt}
+                          className={styles.leaderPhoto}
+                          data-act-media=""
+                          loading="lazy"
+                        />
+                      )
+                    ) : (
+                      <div
+                        className={styles.leaderPlaceholder}
+                        role="img"
+                        aria-label={person.imageAlt}
+                        data-act-media=""
+                      >
+                        <span className={styles.leaderMonogram} aria-hidden="true">
+                          {getInitials(person.name)}
                         </span>
-                      ))}
-                    </h3>
+                        <span className={styles.leaderPlaceholderLabel}>
+                          Portrait forthcoming
+                        </span>
+                      </div>
+                    )}
                   </div>
-                  {founder.successorBio ? (
-                    <p className={styles.sonsBio}>{founder.successorBio}</p>
-                  ) : null}
-                </div>
+                  <figcaption className={styles.founderCaption}>
+                    <span>{person.captionLeft}</span>
+                    {person.captionRight ? <span>{person.captionRight}</span> : null}
+                  </figcaption>
+                </figure>
 
-                <div className={styles.sonsGrid}>
-                  {leaders.map((leader, idx) => (
-                    <figure
-                      key={`${leader.name}-${idx}`}
-                      className={styles.sonCard}
-                      data-founder-item=""
-                    >
-                      <div className={styles.sonFrame}>
-                        {leader.image ? (
-                          <Image
-                            fill
-                            sizes="(max-width: 960px) 100vw, 44vw"
-                            src={leader.image}
-                            alt={leader.imageAlt || `Portrait of ${leader.name}`}
-                            className={styles.leaderPhoto}
-                            data-act-media=""
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div
-                            className={styles.leaderPlaceholder}
-                            role="img"
-                            aria-label={leader.imageAlt || `Portrait of ${leader.name}`}
-                            data-act-media=""
-                          >
-                            <span
-                              className={styles.leaderMonogram}
-                              aria-hidden="true"
+                <div className={styles.founderContent} data-founder-item="">
+                  <h2
+                    className={styles.leadershipHeading}
+                    id={pIdx === 0 ? "leadership-heading" : undefined}
+                  >
+                    {founder.sectionTag}
+                  </h2>
+                  <div className={styles.generation}>
+                    <p className={styles.founderRole}>{person.role}</p>
+                    <h3 className={styles.founderName}>{person.name}</h3>
+                    {person.paragraphs.length > 0 ? (
+                      <>
+                        <div className={styles.paragraphStage}>
+                          {person.paragraphs.map((text, k) => (
+                            <p
+                              key={`${person.key}-p-${k}`}
+                              className={`${styles.founderBio} ${styles.paragraphItem}`}
+                              data-leader-para=""
                             >
-                              {getInitials(leader.name)}
-                            </span>
-                            <span className={styles.leaderPlaceholderLabel}>
-                              Portrait forthcoming
+                              {text}
+                            </p>
+                          ))}
+                        </div>
+                        {person.paragraphs.length > 1 ? (
+                          <div className={styles.paragraphSteps} aria-hidden="true">
+                            {person.paragraphs.map((_, k) => (
+                              <span
+                                key={`${person.key}-dot-${k}`}
+                                className={styles.paragraphStepDot}
+                                data-active={
+                                  safeActiveGen === pIdx && safeActivePara === k
+                                }
+                              />
+                            ))}
+                            <span className={styles.paragraphStepLabel}>
+                              {String(
+                                (safeActiveGen === pIdx ? safeActivePara : 0) + 1
+                              ).padStart(2, "0")}{" "}
+                              / {String(person.paragraphs.length).padStart(2, "0")}
                             </span>
                           </div>
-                        )}
-                      </div>
-                      <figcaption className={styles.sonCaption}>
-                        <span className={styles.sonCaptionName}>
-                          {leader.name}
-                        </span>
-                        <span className={styles.sonCaptionRole}>
-                          {leader.role || founder.successorRole || "Second generation"}
-                        </span>
-                      </figcaption>
-                      {leader.bio ? (
-                        <p className={styles.sonBio}>{leader.bio}</p>
-                      ) : null}
-                    </figure>
-                  ))}
+                        ) : null}
+                      </>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </div>
-          ) : null}
+          ))}
 
           <div className={styles.leadershipRail} aria-hidden="true">
             <span className={styles.leadershipRailLabel}>
-              {leadershipActs[safeActiveGen]?.railLabel}
+              {leadershipPeople[safeActiveGen]?.role}
               {" · "}
-              {leadershipActs[safeActiveGen]?.name}
+              {leadershipPeople[safeActiveGen]?.name}
             </span>
             <div className={styles.leadershipRailTrack}>
               <div
@@ -1093,7 +1160,7 @@ export function AboutPageClient({
             </div>
             <span className={styles.leadershipRailCount}>
               {String(safeActiveGen + 1).padStart(2, "0")} /{" "}
-              {String(leadershipActs.length).padStart(2, "0")}
+              {String(leadershipPeople.length).padStart(2, "0")}
             </span>
           </div>
         </div>

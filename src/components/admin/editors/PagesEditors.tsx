@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import type {
+  AboutLeaderProfile,
   AboutPageCmsData,
   ContactPageCmsData,
   ProjectsPageCmsData,
 } from "@/lib/cms-defaults";
+import { toEditableThreeParagraphs } from "@/lib/leader-paragraphs";
 import {
   AddButton,
   CollapsibleItem,
@@ -14,6 +16,7 @@ import {
   LocationsListEditor,
   MediaUploadInput,
   moveItem,
+  ResponsivePhotoField,
   SectionCard,
   SelectField,
   StringListEditor,
@@ -379,26 +382,27 @@ export function AboutFounderEditor({
     <div className="space-y-6">
       <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/50 px-4 py-3 text-xs text-zinc-300">
         <span className="font-medium uppercase tracking-wider text-zinc-400">
-          On-site order (2 phases):
+          On-site order (3 phases · 3 paragraphs each):
         </span>{" "}
         <span className="text-zinc-100">
-          01 / 02 {data.founder.name || "Founder"}
+          01 / 03 {data.founder.name || "Founder"}
         </span>
-        <span className="mx-2 text-zinc-600">→</span>
-        <span className="text-zinc-100">
-          02 / 02{" "}
-          {(data.founder.leaders && data.founder.leaders.length > 0
-            ? data.founder.leaders.map((l) => l.name)
-            : data.founder.successors || []
-          )
-            .filter(Boolean)
-            .join(" & ")}
-        </span>
+        {(data.founder.leaders && data.founder.leaders.length > 0
+          ? data.founder.leaders
+          : (data.founder.successors || []).map((name) => ({ name }))
+        ).map((leader, idx) => (
+          <span key={idx}>
+            <span className="mx-2 text-zinc-600">→</span>
+            <span className="text-zinc-100">
+              {String(idx + 2).padStart(2, "0")} / 03 {leader.name}
+            </span>
+          </span>
+        ))}
       </div>
 
       <SectionCard
         title="Phase 01 · Founder Profile"
-        description="Shown first (01 / 02) on /about — portrait on the left, text on the right. Add, update, crop, or delete the photo below."
+        description="Shown first (01 / 03) on /about — portrait stays fixed on the left while the 3 paragraphs crossfade on scroll."
       >
         <Field
           label="Section Tag"
@@ -408,7 +412,7 @@ export function AboutFounderEditor({
           }
         />
         <CollapsibleItem
-          badge="01 / 02"
+          badge="01 / 03"
           title={data.founder.name || "Founder"}
           subtitle={data.founder.role}
           previewImage={data.founder.image}
@@ -430,18 +434,49 @@ export function AboutFounderEditor({
               }
             />
           </div>
-          <TextArea
-            label="Biography"
-            value={data.founder.bio}
-            onChange={(v) =>
-              onChange({ ...data, founder: { ...data.founder, bio: v } })
-            }
-          />
-          <MediaUploadInput
+          <div className="space-y-3 rounded-xl border border-zinc-800/80 bg-zinc-950/35 p-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">
+              Scroll Paragraphs (3 steps while photo stays fixed)
+            </p>
+            {toEditableThreeParagraphs(
+              data.founder.paragraphs,
+              data.founder.bio
+            ).map((para, pIdx) => (
+              <TextArea
+                key={`founder-p-${pIdx}`}
+                label={`Paragraph ${pIdx + 1}`}
+                rows={3}
+                value={para}
+                onChange={(v) => {
+                  const nextParas = toEditableThreeParagraphs(
+                    data.founder.paragraphs,
+                    data.founder.bio
+                  );
+                  nextParas[pIdx] = v;
+                  onChange({
+                    ...data,
+                    founder: {
+                      ...data.founder,
+                      paragraphs: nextParas,
+                      bio: nextParas.filter((s) => s.trim()).join("\n\n"),
+                    },
+                  });
+                }}
+              />
+            ))}
+          </div>
+          <ResponsivePhotoField
             label={`${data.founder.name || "Founder"} Photo`}
-            value={data.founder.image}
-            onChange={(v) =>
+            desktopValue={data.founder.image}
+            mobileValue={data.founder.mobileImage || ""}
+            onDesktopChange={(v) =>
               onChange({ ...data, founder: { ...data.founder, image: v } })
+            }
+            onMobileChange={(v) =>
+              onChange({
+                ...data,
+                founder: { ...data.founder, mobileImage: v },
+              })
             }
           />
           <Field
@@ -476,33 +511,23 @@ export function AboutFounderEditor({
         </CollapsibleItem>
       </SectionCard>
       <SectionCard
-        title="Phase 02 · Second Generation (Side by Side)"
-        description="Shown together in Phase 02 (02 / 02) on /about — 1st card on the left (Kishor B. Pawar), 2nd card on the right (Rahul B. Pawar). Use the arrows to reorder."
+        title="Phase 02 & Phase 03 · Next Generation Leaders"
+        description="Shown sequentially on /about — Phase 02 / 03 (Kishor B. Pawar), then Phase 03 / 03 (Rahul B. Pawar). Each person's photo stays fixed while their 3 paragraphs crossfade on scroll."
       >
-        <Field
-          label="Generation heading"
-          value={data.founder.successorRole}
-          onChange={(successorRole) =>
-            onChange({ ...data, founder: { ...data.founder, successorRole } })
-          }
-        />
-        <TextArea
-          label="Succession and current leadership"
-          value={data.founder.successorBio}
-          onChange={(successorBio) =>
-            onChange({ ...data, founder: { ...data.founder, successorBio } })
-          }
-        />
-        <div className="grid grid-cols-1 gap-3 border-t border-zinc-800/80 pt-4 xl:grid-cols-2">
+        <div className="space-y-3">
           {(data.founder.leaders && data.founder.leaders.length > 0
             ? data.founder.leaders
-            : (data.founder.successors || []).map((name) => ({
-                name,
-                role: data.founder.successorRole || "Second generation",
-                bio: "",
-                image: "",
-                imageAlt: `Portrait of ${name}`,
-              }))
+            : (data.founder.successors || []).map(
+                (name): AboutLeaderProfile => ({
+                  name,
+                  role: data.founder.successorRole || "Second generation",
+                  bio: "",
+                  paragraphs: [],
+                  image: "",
+                  mobileImage: "",
+                  imageAlt: `Portrait of ${name}`,
+                })
+              )
           ).map((leader, idx, allLeaders) => {
             const commitLeaders = (next: typeof allLeaders) => {
               const successors: [string, string] = [
@@ -521,18 +546,17 @@ export function AboutFounderEditor({
                 )
               );
             };
-            const positionLabel =
-              idx === 0
-                ? "Left · 1st"
-                : idx === 1
-                  ? "Right · 2nd"
-                  : `#${idx + 1}`;
+            const phaseLabel = `${String(idx + 2).padStart(2, "0")} / 03`;
+            const leaderParas = toEditableThreeParagraphs(
+              leader.paragraphs,
+              leader.bio
+            );
             return (
               <CollapsibleItem
                 key={idx}
-                badge={positionLabel}
+                badge={phaseLabel}
                 title={leader.name || `Leader ${idx + 1}`}
-                subtitle={`${leader.role || "Second generation"} · Phase 02 / 02`}
+                subtitle={`${leader.role || "Second generation"} · Phase ${phaseLabel}`}
                 previewImage={leader.image}
                 defaultOpen
                 onMoveUp={
@@ -558,15 +582,33 @@ export function AboutFounderEditor({
                     onChange={(v) => updateLeader({ role: v })}
                   />
                 </div>
-                <TextArea
-                  label="Individual Bio (optional)"
-                  value={leader.bio}
-                  onChange={(v) => updateLeader({ bio: v })}
-                />
-                <MediaUploadInput
+                <div className="space-y-3 rounded-xl border border-zinc-800/80 bg-zinc-950/35 p-3.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">
+                    Scroll Paragraphs (3 steps while photo stays fixed)
+                  </p>
+                  {leaderParas.map((para, pIdx) => (
+                    <TextArea
+                      key={`leader-${idx}-p-${pIdx}`}
+                      label={`Paragraph ${pIdx + 1}`}
+                      rows={3}
+                      value={para}
+                      onChange={(v) => {
+                        const nextParas = [...leaderParas];
+                        nextParas[pIdx] = v;
+                        updateLeader({
+                          paragraphs: nextParas,
+                          bio: nextParas.filter((s) => s.trim()).join("\n\n"),
+                        });
+                      }}
+                    />
+                  ))}
+                </div>
+                <ResponsivePhotoField
                   label={`${leader.name || `Leader ${idx + 1}`} Photo`}
-                  value={leader.image}
-                  onChange={(v) => updateLeader({ image: v })}
+                  desktopValue={leader.image}
+                  mobileValue={leader.mobileImage || ""}
+                  onDesktopChange={(v) => updateLeader({ image: v })}
+                  onMobileChange={(v) => updateLeader({ mobileImage: v })}
                 />
                 <Field
                   label="Image Alt Text"
