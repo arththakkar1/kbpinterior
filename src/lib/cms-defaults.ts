@@ -310,6 +310,13 @@ export interface AboutPageCmsData {
     imageAlt: string;
     captionLeft: string;
     captionRight: string;
+    familyPhoto?: {
+      image: string;
+      mobileImage?: string;
+      mobileAspect?: MobileAspectRatio;
+      alt: string;
+      caption?: string;
+    };
     pillarsTag: string;
     pillars: AboutPillarItem[];
   };

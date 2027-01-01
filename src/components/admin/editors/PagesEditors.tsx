@@ -642,6 +642,105 @@ export function AboutFounderEditor({
       </SectionCard>
 
       <SectionCard
+        title="Family Photo (Between Leadership & How we work)"
+        description="Full-width family photo banner shown right after Leadership and above How we work on /about."
+      >
+        <ResponsivePhotoField
+          label="Family Hero Photo"
+          desktopValue={data.founder.familyPhoto?.image || ""}
+          mobileValue={data.founder.familyPhoto?.mobileImage || ""}
+          mobileAspect={data.founder.familyPhoto?.mobileAspect}
+          onDesktopChange={(v) =>
+            onChange({
+              ...data,
+              founder: {
+                ...data.founder,
+                familyPhoto: {
+                  image: v,
+                  mobileImage: data.founder.familyPhoto?.mobileImage || "",
+                  mobileAspect: data.founder.familyPhoto?.mobileAspect,
+                  alt: data.founder.familyPhoto?.alt || "The Pawar family",
+                  caption: data.founder.familyPhoto?.caption || "",
+                },
+              },
+            })
+          }
+          onMobileChange={(v) =>
+            onChange({
+              ...data,
+              founder: {
+                ...data.founder,
+                familyPhoto: {
+                  image: data.founder.familyPhoto?.image || "",
+                  mobileImage: v,
+                  mobileAspect: data.founder.familyPhoto?.mobileAspect,
+                  alt: data.founder.familyPhoto?.alt || "The Pawar family",
+                  caption: data.founder.familyPhoto?.caption || "",
+                },
+              },
+            })
+          }
+          onMobileAspectChange={(v) =>
+            onChange({
+              ...data,
+              founder: {
+                ...data.founder,
+                familyPhoto: {
+                  image: data.founder.familyPhoto?.image || "",
+                  mobileImage: data.founder.familyPhoto?.mobileImage || "",
+                  mobileAspect: v,
+                  alt: data.founder.familyPhoto?.alt || "The Pawar family",
+                  caption: data.founder.familyPhoto?.caption || "",
+                },
+              },
+            })
+          }
+        />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Field
+            label="Image Alt Text"
+            value={data.founder.familyPhoto?.alt || ""}
+            placeholder="The Pawar family at KBP Interior Projects"
+            onChange={(v) =>
+              onChange({
+                ...data,
+                founder: {
+                  ...data.founder,
+                  familyPhoto: {
+                    image: data.founder.familyPhoto?.image || "",
+                    mobileImage: data.founder.familyPhoto?.mobileImage || "",
+                    mobileAspect: data.founder.familyPhoto?.mobileAspect,
+                    alt: v,
+                    caption: data.founder.familyPhoto?.caption || "",
+                  },
+                },
+              })
+            }
+          />
+          <Field
+            label="Caption (optional)"
+            value={data.founder.familyPhoto?.caption || ""}
+            placeholder="e.g. The Pawar family — Ahmedabad"
+            onChange={(v) =>
+              onChange({
+                ...data,
+                founder: {
+                  ...data.founder,
+                  familyPhoto: {
+                    image: data.founder.familyPhoto?.image || "",
+                    mobileImage: data.founder.familyPhoto?.mobileImage || "",
+                    mobileAspect: data.founder.familyPhoto?.mobileAspect,
+                    alt: data.founder.familyPhoto?.alt || "The Pawar family",
+                    caption: v,
+                  },
+                },
+              })
+            }
+          />
+        </div>
+      </SectionCard>
+
+      <SectionCard
         title="Core Operating Pillars"
         description="Numbered ethos pillars directly below the founder profile."
         action={<AddButton label="Add Pillar" onClick={addPillar} />}

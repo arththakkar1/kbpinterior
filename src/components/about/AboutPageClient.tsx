@@ -1176,6 +1176,85 @@ export function AboutPageClient({
           </div>
         </div>
 
+        {/* Full-width Family Photo Hero between Leadership and How we work */}
+        <div
+          className={`${styles.familyHeroWrap} ${leadershipSans.variable} ${leadershipDisplay.variable}`}
+        >
+          <figure className={styles.familyHeroFigure}>
+            <div
+              className={styles.familyHeroFrame}
+              {...mobileAspectAttrs(founder.familyPhoto?.mobileAspect)}
+            >
+              {founder.familyPhoto?.image ? (
+                founder.familyPhoto.mobileImage ? (
+                  (() => {
+                    const altText =
+                      founder.familyPhoto.alt || "The Pawar family";
+                    const {
+                      props: { srcSet: mobileSrcSet },
+                    } = getImageProps({
+                      src: founder.familyPhoto.mobileImage,
+                      alt: altText,
+                      fill: true,
+                      quality: 90,
+                      sizes: "(max-width: 767px) 100vw, 1px",
+                    });
+                    const { props: desktopProps } = getImageProps({
+                      src: founder.familyPhoto.image,
+                      alt: altText,
+                      fill: true,
+                      quality: 90,
+                      loading: "lazy",
+                      sizes: "(max-width: 767px) 320vw, 100vw",
+                    });
+                    return (
+                      <picture>
+                        <source
+                          media="(max-width: 767px) and (orientation: portrait)"
+                          srcSet={mobileSrcSet}
+                        />
+                        <img
+                          {...desktopProps}
+                          alt={altText}
+                          className={styles.familyHeroImg}
+                        />
+                      </picture>
+                    );
+                  })()
+                ) : (
+                  <Image
+                    fill
+                    quality={90}
+                    sizes="(max-width: 767px) 320vw, 100vw"
+                    src={founder.familyPhoto.image}
+                    alt={founder.familyPhoto.alt || "The Pawar family"}
+                    className={styles.familyHeroImg}
+                    loading="lazy"
+                  />
+                )
+              ) : (
+                <div
+                  className={styles.leaderPlaceholder}
+                  role="img"
+                  aria-label={founder.familyPhoto?.alt || "The Pawar family"}
+                >
+                  <span className={styles.leaderMonogram} aria-hidden="true">
+                    KBP
+                  </span>
+                  <span className={styles.leaderPlaceholderLabel}>
+                    Family photo forthcoming
+                  </span>
+                </div>
+              )}
+            </div>
+            {founder.familyPhoto?.caption ? (
+              <figcaption className={styles.familyHeroCaption}>
+                {founder.familyPhoto.caption}
+              </figcaption>
+            ) : null}
+          </figure>
+        </div>
+
         <div className={styles.pillarsWrap}>
           <div className={styles.pillarsBlock} data-pillars-block="">
             <h2 className={styles.leadershipHeading}>{founder.pillarsTag}</h2>
