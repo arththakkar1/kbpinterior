@@ -24,6 +24,10 @@ function findDepartmentIndex(
   return list.findIndex((d) => d.id === rawId || d.id === decoded);
 }
 
+// Dynamic paths may need the shared pathname provider after cache invalidation.
+// Keep generated pages, but allow navigation to wait during regeneration.
+export const instant = false;
+
 export async function generateStaticParams() {
   try {
     const cms = await getCachedCmsData();

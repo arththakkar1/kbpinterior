@@ -13,7 +13,7 @@ export function NavigationMenu() {
   const { cms } = useCms();
   const nav = cms.site_navigation;
   const menuLinks = nav.menuLinks || [];
-  const menuEmail = nav.menuEmail || cms.footer_contact.email;
+  const menuEmail = cms.footer_contact.email;
   const pathname = usePathname();
   const router = useRouter();
   const {

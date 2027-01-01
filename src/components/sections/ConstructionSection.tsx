@@ -11,8 +11,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function ConstructionBeforeAfter({
   children,
+  previewStatic = false,
 }: {
   children?: React.ReactNode;
+  previewStatic?: boolean;
 }) {
   const { cms } = useCms();
   const pairsData = cms.home_before_after;
@@ -43,7 +45,7 @@ export function ConstructionBeforeAfter({
       };
     }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (reduce || previewStatic) {
       wrap.classList.add("no-pin");
       return () => {
         cleanHeadReveal();
@@ -156,7 +158,7 @@ export function ConstructionBeforeAfter({
       cleanWrapReveal();
       mm.revert();
     };
-  }, [pairsData]);
+  }, [pairsData, previewStatic]);
 
   const isRail = pairsData.length > 3;
   const countClass =

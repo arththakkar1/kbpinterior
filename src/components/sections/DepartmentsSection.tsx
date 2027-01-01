@@ -21,7 +21,11 @@ function hexToRgb(hex: string): [number, number, number] | null {
   ];
 }
 
-export function DepartmentsSection() {
+export function DepartmentsSection({
+  previewStatic = false,
+}: {
+  previewStatic?: boolean;
+}) {
   const { cms } = useCms();
   const departments = cms.home_departments;
   const runRef = useRef<HTMLElement | null>(null);
@@ -44,7 +48,7 @@ export function DepartmentsSection() {
     if (!run || !pin || !track) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (reduce || previewStatic) {
       run.classList.add("is-v");
       return;
     }
@@ -223,7 +227,7 @@ export function DepartmentsSection() {
       track.style.transform = "";
       run.classList.remove("is-h", "is-v", "is-live");
     };
-  }, [departments]);
+  }, [departments, previewStatic]);
 
   return (
     <section

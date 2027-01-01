@@ -79,28 +79,15 @@ export function AboutHeroEditor({
         }
       />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Link href="/admin/global/footer" className="text-sm underline">Edit shared contact details in Global → Footer</Link>
         <Field
-          label="Phone 1"
-          value={data.hero.phone1}
-          onChange={(v) =>
-            onChange({ ...data, hero: { ...data.hero, phone1: v } })
-          }
-        />
-        <Field
-          label="Phone 2"
+          label="Additional phone (optional)"
           value={data.hero.phone2}
           onChange={(v) =>
             onChange({ ...data, hero: { ...data.hero, phone2: v } })
           }
         />
-        <Field
-          label="Email"
-          type="email"
-          value={data.hero.email}
-          onChange={(v) =>
-            onChange({ ...data, hero: { ...data.hero, email: v } })
-          }
-        />
+
       </div>
       <MediaUploadInput
         label="Hero Background Image"
@@ -1348,6 +1335,7 @@ export function AboutManufacturingEditor({
                   });
                 }}
               />
+              {loc.sharedContact ? <Link href="/admin/global/footer" className="text-sm underline">Edit shared contact details in Global → Footer</Link> : (
               <TextArea
                 label="Address / Details"
                 rows={2}
@@ -1361,6 +1349,7 @@ export function AboutManufacturingEditor({
                   });
                 }}
               />
+              )}
             </CollapsibleItem>
           ))}
         </div>
@@ -1382,13 +1371,7 @@ export function AboutManufacturingEditor({
               onChange({ ...data, closing: { ...data.closing, ctaLabel: v } })
             }
           />
-          <Field
-            label="Phone Number"
-            value={data.closing.phone}
-            onChange={(v) =>
-              onChange({ ...data, closing: { ...data.closing, phone: v } })
-            }
-          />
+          <Link href="/admin/global/footer" className="text-sm underline">Edit shared contact details in Global → Footer</Link>
         </div>
       </SectionCard>
     </div>
@@ -1736,29 +1719,13 @@ export function ContactPageEditor({
           onChange={(v) => onChange({ ...data, emailLabel: v })}
         />
         <Field
-          label="Email Address"
-          type="email"
-          value={data.email}
-          onChange={(v) => onChange({ ...data, email: v })}
-        />
-      </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field
           label="Phone Label"
           value={data.phoneLabel}
           onChange={(v) => onChange({ ...data, phoneLabel: v })}
         />
-        <Field
-          label="Phone Number"
-          value={data.phone}
-          onChange={(v) => onChange({ ...data, phone: v })}
-        />
+
       </div>
-      <Field
-        label="Working Hours"
-        value={data.hours}
-        onChange={(v) => onChange({ ...data, hours: v })}
-      />
+      <Link href="/admin/global/footer" className="text-sm underline">Edit shared contact details in Global → Footer</Link>
     </SectionCard>
   );
 }

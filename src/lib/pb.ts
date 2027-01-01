@@ -100,24 +100,6 @@ export async function verifySuperuserToken(token: string): Promise<boolean> {
   }
 }
 
-export async function fetchAllSiteContent(): Promise<Record<string, unknown>> {
-  try {
-    const res = await fetch(
-      `${PB_API_URL}/collections/site_content/records?perPage=200`,
-      { cache: "no-store" }
-    );
-    if (!res.ok) return {};
-    const json = (await res.json()) as { items?: SiteContentRecord[] };
-    const map: Record<string, unknown> = {};
-    for (const item of json.items || []) {
-      map[item.key] = item.data;
-    }
-    return map;
-  } catch {
-    return {};
-  }
-}
-
 export async function fetchAllSiteContentForCache(): Promise<
   Record<string, unknown>
 > {
@@ -159,40 +141,21 @@ export async function fetchSiteSection<T>(
 export async function upsertSiteSection(
   key: string,
   data: unknown,
-  token: string
+  token: string,
+  existingId?: string
 ): Promise<SiteContentRecord> {
-  const filter = encodeURIComponent(`key="${key}"`);
-  const existingRes = await fetch(
-    `${PB_API_URL}/collections/site_content/records?filter=${filter}&perPage=1`,
-    {
-      headers: { Authorization: token },
-      cache: "no-store",
-    }
-  );
-
-  if (existingRes.ok) {
-    const existingJson = (await existingRes.json()) as {
-      items?: SiteContentRecord[];
-    };
-    if (existingJson.items && existingJson.items.length > 0) {
-      const id = existingJson.items[0].id;
-      const updateRes = await fetch(
-        `${PB_API_URL}/collections/site_content/records/${id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: token,
-          },
-          body: JSON.stringify({ key, data }),
-          cache: "no-store",
-        }
-      );
-      if (!updateRes.ok) {
-        throw new Error(await updateRes.text());
+  if (existingId) {
+    const updateRes = await fetch(
+      `${PB_API_URL}/collections/site_content/records/${existingId}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: token },
+        body: JSON.stringify({ key, data }),
+        cache: "no-store",
       }
-      return (await updateRes.json()) as SiteContentRecord;
-    }
+    );
+    if (!updateRes.ok) throw new Error("Could not update CMS section");
+    return (await updateRes.json()) as SiteContentRecord;
   }
 
   const createRes = await fetch(
@@ -247,25 +210,29 @@ export async function uploadMediaToPB(
   };
 }
 
-export async function listMediaFromPB(
-  kind: "image" | "audio",
-  token: string
-) {
-  const filter = encodeURIComponent(`kind="${kind}"`);
-  const res = await fetch(
-    `${PB_API_URL}/collections/media/records?filter=${filter}&perPage=200`,
-    {
-      headers: { Authorization: token },
-      cache: "no-store",
-    }
-  );
-  if (!res.ok) {
-    throw new Error(await res.text());
+export async function readLibraryRecords<T>(collection: "media" | "site_content" | "kbp_cms_rollback", token: string, filter = "") {
+  const records: T[] = [];
+  let pages = 1;
+  for (let page = 1; page <= pages; page++) {
+    const params = new URLSearchParams({ page: String(page), perPage: "200", sort: "id" });
+    if (filter) params.set("filter", filter);
+    const res = await fetch(`${PB_API_URL}/collections/${collection}/records?${params}`, {
+      headers: { Authorization: token }, cache: "no-store",
+    });
+    if (!res.ok) throw new Error("Could not verify library records");
+    const data = await res.json() as { items: T[]; totalPages: number; totalItems: number };
+    if (!Array.isArray(data.items) || !Number.isInteger(data.totalPages) ||
+        data.totalPages < 0 || !Number.isInteger(data.totalItems)) throw new Error("Incomplete library data");
+    records.push(...data.items);
+    pages = data.totalPages;
+    if (page >= pages && records.length !== data.totalItems) throw new Error("Library changed during lookup");
   }
-  const json = (await res.json()) as { items?: MediaRecord[] };
-  return (json.items || [])
-    .slice()
-    .reverse()
+  return records;
+}
+
+export async function listMediaFromPB(kind: "image" | "audio", token: string) {
+  const records = await readLibraryRecords<MediaRecord>("media", token, `kind="${kind}"`);
+  return records.sort((a, b) => (b.created || "").localeCompare(a.created || ""))
     .map((rec) => ({
       id: rec.id,
       filename: rec.originalName || rec.file,

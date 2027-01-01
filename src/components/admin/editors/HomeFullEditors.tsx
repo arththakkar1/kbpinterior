@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import type {
   FooterLinkItem,
   HomeCopyCmsData,
@@ -851,12 +853,7 @@ export function SiteNavigationEditor({
         description="Email shown at the bottom of the full-screen menu and copy inside the Enquire pop-up drawer."
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field
-            label="Menu Footer Email"
-            type="email"
-            value={data.menuEmail}
-            onChange={(v) => onChange({ ...data, menuEmail: v })}
-          />
+          <Link href="/admin/global/footer" className="text-sm underline">Edit shared contact details in Global → Footer</Link>
           <Field
             label="Enquiry Modal Title"
             value={data.modalTitle}
@@ -869,6 +866,7 @@ export function SiteNavigationEditor({
           />
           <Field
             label="Modal Footer Line"
+            hint="Use {email} for the shared email address."
             value={data.modalFootText}
             onChange={(v) => onChange({ ...data, modalFootText: v })}
           />

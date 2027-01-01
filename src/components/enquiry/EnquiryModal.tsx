@@ -117,7 +117,7 @@ export function EnquiryModal() {
         />
 
         <p className="sheet-foot label">
-          {nav.modalFootText || `${cms.footer_contact.email} / Shilaj Circle, Ahmedabad`}
+          {nav.modalFootText?.replaceAll("{email}", cms.footer_contact.email) || `${cms.footer_contact.email} / Shilaj Circle, Ahmedabad`}
         </p>
       </div>
     </div>

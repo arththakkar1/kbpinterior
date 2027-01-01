@@ -452,6 +452,12 @@ export function ProjectDetailClient({
                 <span className={styles.specKey}>Location</span>
                 <span className={styles.specVal}>{project.location}</span>
               </div>
+              {Number(project.floorAreaSqFt) > 0 && (
+                <div className={styles.specCell}>
+                  <span className={styles.specKey}>Floor area</span>
+                  <span className={styles.specVal}>{project.floorAreaSqFt} sq ft</span>
+                </div>
+              )}
               {project.showScope === true && project.area?.trim() ? (
                 <div className={styles.specCell}>
                   <span className={styles.specKey}>Project scope</span>

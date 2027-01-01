@@ -45,7 +45,13 @@ function getUnifiedSpanClass(total: number, idx: number): string {
   return "col-span-1 aspect-[16/9]";
 }
 
-export function ProjectsPageClient() {
+export type ProjectsSectionKey = "hero" | "archive" | "before-after";
+
+export function ProjectsPageClient({
+  onlySection,
+}: {
+  onlySection?: ProjectsSectionKey;
+} = {}) {
   const router = useRouter();
   const { cms } = useCms();
   const { openEnquiry, scrollToTarget, navigateToProject } = useHpad();
@@ -60,6 +66,7 @@ export function ProjectsPageClient() {
 
   const [sectorFilter, setSectorFilter] = useState<"all" | ProjectSectorId>("all");
   const [wiperIdx, setWiperIdx] = useState(0);
+  const [previewWipePct, setPreviewWipePct] = useState(50);
 
   const beforeAfterPairs = useMemo(() => {
     const byTab = projectsPage.beforeAfterByTab;
@@ -116,6 +123,7 @@ export function ProjectsPageClient() {
 
   // GSAP Hero & ScrollTrigger reveals
   useEffect(() => {
+    if (onlySection) return;
     const root = rootRef.current;
     if (!root) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -152,10 +160,11 @@ export function ProjectsPageClient() {
     }, root);
 
     return () => ctx.revert();
-  }, []);
+  }, [onlySection]);
 
   // GSAP ScrollTrigger Before & After sequence (desktop & mobile)
   useEffect(() => {
+    if (onlySection) return;
     const stage = craftStageRef.current;
     if (!stage) return;
 
@@ -301,7 +310,7 @@ export function ProjectsPageClient() {
       craftScrollTriggerRef.current = null;
       ctx.revert();
     };
-  }, [beforeAfterPairs, sectorFilter]);
+  }, [beforeAfterPairs, sectorFilter, onlySection]);
 
   // Reduced-motion tab switching fallback
   useEffect(() => {
@@ -402,6 +411,7 @@ export function ProjectsPageClient() {
       <div className={styles.grain} aria-hidden="true" />
 
       {/* 1. ATMOSPHERIC ARCHITECTURAL HERO */}
+      {!onlySection || onlySection === "hero" ? (
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
@@ -475,8 +485,10 @@ export function ProjectsPageClient() {
           ))}
         </div>
       </section>
+      ) : null}
 
       {/* 2. FILTERABLE PLATES & INDEX MONOGRAPH ARCHIVE */}
+      {!onlySection || onlySection === "archive" ? (
       <section
         id="archive"
         className={styles.archive}
@@ -559,9 +571,51 @@ export function ProjectsPageClient() {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* 3. SCROLL-DRIVEN ON-SITE TO HANDOVER CURTAIN */}
-      <div hidden={beforeAfterPairs.length === 0}>
+      {!onlySection || onlySection === "before-after" ? (
+      <div hidden={!onlySection && beforeAfterPairs.length === 0}>
+      {onlySection === "before-after" ? (
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "8px",
+            padding: "16px var(--gut, 28px)",
+            background: "#121214",
+            borderBottom: "1px solid rgba(245, 242, 236, 0.14)",
+          }}
+          role="group"
+          aria-label="Preview before and after by tab"
+        >
+          {SECTOR_TABS.map((tab) => {
+            const active = sectorFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSectorFilter(tab.id)}
+                aria-pressed={active}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: "999px",
+                  border: active
+                    ? "1px solid #f5f2ec"
+                    : "1px solid rgba(245, 242, 236, 0.24)",
+                  background: active ? "#f5f2ec" : "transparent",
+                  color: active ? "#141416" : "rgba(245, 242, 236, 0.78)",
+                  fontSize: "0.7rem",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
       <section
         ref={craftStageRef}
         className={styles.craftStage}
@@ -570,14 +624,37 @@ export function ProjectsPageClient() {
         aria-label="Site transformation comparison"
       >
         <div className={styles.wiperBox}>
+          {beforeAfterPairs.length === 0 && onlySection === "before-after" ? (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: "100%",
+                minHeight: "300px",
+                color: "rgba(245, 242, 236, 0.6)",
+                fontSize: "0.875rem",
+                padding: "24px",
+                textAlign: "center",
+              }}
+            >
+              No before &amp; after pairs added for this tab yet.
+            </div>
+          ) : null}
           {beforeAfterPairs.map((pair, idx) => {
             const isActive = wiperIdx === idx;
+            const splitPos = onlySection === "before-after" ? 100 - previewWipePct : 100;
             return (
               <div
                 key={`${sectorFilter}-${pair.id}-${idx}`}
                 data-ba-study=""
                 className={styles.wiperStudy}
                 aria-hidden={!isActive}
+                style={
+                  onlySection === "before-after"
+                    ? { opacity: isActive ? 1 : 0, zIndex: isActive ? 2 : 1 }
+                    : undefined
+                }
               >
                 {pair.beforeSrc ? (
                   <img
@@ -593,7 +670,7 @@ export function ProjectsPageClient() {
                 <div
                   data-ba-after=""
                   className={styles.wiperAfterLayer}
-                  style={{ clipPath: "inset(0 0 0 100%)" }}
+                  style={{ clipPath: `inset(0 0 0 ${splitPos}%)` }}
                 >
                   {pair.afterSrc ? (
                     <img
@@ -610,12 +687,32 @@ export function ProjectsPageClient() {
                 <div
                   data-ba-divider=""
                   className={styles.wiperDivider}
-                  style={{ left: "100%" }}
+                  style={{ left: `${splitPos}%` }}
                   aria-hidden="true"
                 />
               </div>
             );
           })}
+
+          {onlySection === "before-after" && beforeAfterPairs.length > 0 ? (
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={previewWipePct}
+              aria-label="Drag to compare before and after"
+              onChange={(e) => setPreviewWipePct(Number(e.target.value))}
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                opacity: 0,
+                cursor: "ew-resize",
+                zIndex: 8,
+              }}
+            />
+          ) : null}
 
           <div className={styles.wiperTags}>
             <span className={styles.wiperTag}>
@@ -623,7 +720,7 @@ export function ProjectsPageClient() {
               <span className={styles.wiperTagShort}>On site</span>
             </span>
             <span ref={pctLabelRef} className={styles.wiperTag}>
-              0%
+              {onlySection === "before-after" ? `${previewWipePct}%` : "0%"}
             </span>
             <span className={styles.wiperTag}>
               <span className={styles.wiperTagFull}>Handed over · Finished</span>
@@ -661,8 +758,10 @@ export function ProjectsPageClient() {
         </div>
       </section>
       </div>
+      ) : null}
 
       {/* 4. CLOSING BAND */}
+      {!onlySection ? (
       <section className={styles.closingBand} data-theme="paper" data-studio="design">
         <h2 className={styles.closingTitle}>{projectsPage.closingBand.title}</h2>
         <div className={styles.closingLinks}>
@@ -681,6 +780,7 @@ export function ProjectsPageClient() {
           </Link>
         </div>
       </section>
+      ) : null}
     </div>
   );
 }

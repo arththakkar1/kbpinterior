@@ -13,7 +13,11 @@ import { ParallaxFrame } from "@/components/animations/ParallaxFrame";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function ConstructionTransition() {
+export function ConstructionTransition({
+  previewStatic = false,
+}: {
+  previewStatic?: boolean;
+}) {
   const { cms } = useCms();
   const t = cms.home_transition;
   const { openEnquiry } = useHpad();
@@ -37,7 +41,7 @@ export function ConstructionTransition() {
     if (!run || !pin || !track || !marks || !mFrom || !mTo) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (reduce || previewStatic) {
       run.classList.add("is-v");
       return;
     }
@@ -133,7 +137,7 @@ export function ConstructionTransition() {
       markFade.scrollTrigger?.kill();
       markFade.kill();
     };
-  }, []);
+  }, [previewStatic]);
 
   return (
     <>

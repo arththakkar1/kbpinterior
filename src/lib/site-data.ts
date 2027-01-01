@@ -98,7 +98,9 @@ export interface ProjectRecord {
   sectorCode: ProjectHighlightCode;
   sectorLabel: string;
   location: string;
-  area: string;
+  area: string; // Legacy project scope text
+  floorAreaSqFt?: string;
+  previousSlugs?: string[];
   showScope?: boolean;
   year: string;
   delivery: string;
@@ -764,16 +766,12 @@ export const VISIT_PLACES: {
   label: string;
   chipClass: string;
   name: string;
-  email: string;
-  whatsapp?: string;
 }[] = [
   {
     value: "studio",
     label: "KBP Interior Projects — Head Office",
     chipClass: "c-oxy",
     name: "KBP Interior Projects — Head Office",
-    email: "kbpinteriorprojects@gmail.com",
-    whatsapp: "919898087682",
   },
 ];
 

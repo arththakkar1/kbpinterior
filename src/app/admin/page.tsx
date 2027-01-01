@@ -161,7 +161,7 @@ export default function AdminOverviewPage() {
           href: "/admin/contact",
           routeHint: "/admin/contact",
           title: "Contact Page",
-          desc: `${sections.contact_page.phone} · ${sections.contact_page.email}`,
+          desc: `${sections.footer_contact.phone} · ${sections.footer_contact.email}`,
           icon: Phone,
           keys: ["contact_page"],
         },

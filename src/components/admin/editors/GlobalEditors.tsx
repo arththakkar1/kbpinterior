@@ -1,13 +1,13 @@
 "use client";
 
 import { APP_API } from "@/lib/app-api";
-import { useEffect, useState, type DragEvent } from "react";
+import { mediaUsage } from "@/lib/media-usage";
+import { useEffect, useMemo, useState, type DragEvent } from "react";
 import { Check, Copy, RefreshCw, Upload } from "lucide-react";
 import type { FooterContactCmsData, SongCmsData } from "@/lib/cms-defaults";
 import { uploadMediaFile } from "@/lib/upload-media";
 import { useAdmin } from "../AdminContext";
 import {
-  ConfirmDeleteButton,
   Field,
   LocationsListEditor,
   MediaUploadInput,
@@ -123,7 +123,7 @@ export function FooterContactEditor({
 
       <SectionCard
         title="Office, Workshops & Direct Contact"
-        description="Shown in the footer Office & Workshops column and base bar."
+        description="Phone, email and hours are shared across the website. Edit them here once."
       >
         <Field
           label="Studio Name"
@@ -221,13 +221,19 @@ export function FooterContactEditor({
             value={data.pinterestUrl || ""}
             onChange={(v) => onChange({ ...data, pinterestUrl: v })}
           />
-          <Field
-            label="WhatsApp URL"
-            type="url"
-            placeholder="https://wa.me/919898087682"
-            value={data.whatsappUrl || ""}
-            onChange={(v) => onChange({ ...data, whatsappUrl: v })}
-          />
+          <div className="space-y-2">
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={data.usePhoneForWhatsApp !== false}
+                onChange={(e) => onChange({ ...data, usePhoneForWhatsApp: e.target.checked })} />
+              Use company phone for WhatsApp
+            </label>
+            {data.usePhoneForWhatsApp === false && (
+              <Field label="Separate WhatsApp URL" type="url"
+                hint="Leave blank to hide WhatsApp."
+                value={data.whatsappUrl || ""}
+                onChange={(v) => onChange({ ...data, whatsappUrl: v })} />
+            )}
+          </div>
           <Field
             label="Copyright Text"
             value={data.copyright || ""}
@@ -240,7 +246,8 @@ export function FooterContactEditor({
 }
 
 interface MediaFile {
-  id?: string;
+  id: string;
+  usedBy: string[] | null;
   filename: string;
   url: string;
   size: number;
@@ -252,7 +259,7 @@ export function MediaLibraryEditor({
 }: {
   onNotify: (msg: string, isError?: boolean) => void;
 }) {
-  const { authenticated } = useAdmin();
+  const { authenticated, sections } = useAdmin();
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -260,6 +267,28 @@ export function MediaLibraryEditor({
   const [uploadLabel, setUploadLabel] = useState("");
   const [dragging, setDragging] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [deleting, setDeleting] = useState("");
+  const draftUsage = useMemo(() => mediaUsage(sections), [sections]);
+  const library = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const file of files) {
+      const name = file.filename.toLowerCase();
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+    return files.map(file => {
+      const locations = new Set([...(file.usedBy ?? []), ...(draftUsage.get(file.id) ?? [])]);
+      const repeated = (counts.get(file.filename.toLowerCase()) ?? 0) > 1;
+      const status = locations.size ? "used" : file.id && file.usedBy ? "unused" : "unknown";
+      return { file, locations: [...locations], repeated, status };
+    });
+  }, [files, draftUsage]);
+  const results = library.filter(({ file, locations, repeated, status }) =>
+    (filter === "all" || filter === status || (filter === "repeated" && repeated)) &&
+    [file.filename, file.id, ...locations.map(key => key.replaceAll("_", " "))].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   const loadFiles = async () => {
     setLoading(true);
@@ -344,18 +373,23 @@ export function MediaLibraryEditor({
   };
 
   const handleDelete = async (file: MediaFile) => {
-    const target = file.id || file.filename;
+    if (deleting || !file.id || !file.usedBy || file.usedBy.length || draftUsage.has(file.id)) return;
+    if (!window.confirm(`Permanently delete "${file.filename}" (ID ${file.id})? This cannot be undone.`)) return;
+    setDeleting(file.id);
     try {
-      const res = await fetch(`${APP_API}/images/${encodeURIComponent(target)}`, {
-        method: "DELETE",
-      });
-      if (!res.ok) throw new Error("Delete failed");
-      setFiles((prev) =>
-        prev.filter((f) => (f.id || f.filename) !== target)
-      );
+      const res = await fetch(`${APP_API}/images/${encodeURIComponent(file.id)}`, { method: "DELETE" });
+      if (!res.ok) {
+        const body = await res.json();
+        onNotify(body.error || "Deletion failed", true);
+        await loadFiles();
+        return;
+      }
+      setFiles(prev => prev.filter(item => item.id !== file.id));
       onNotify("Deleted image");
     } catch {
-      onNotify("Failed to delete image", true);
+      onNotify("Could not confirm deletion. Refresh the library.", true);
+    } finally {
+      setDeleting("");
     }
   };
 
@@ -421,6 +455,20 @@ export function MediaLibraryEditor({
           Supports JPG, PNG, WEBP, GIF, and SVG — uploads directly to PocketBase
         </p>
       </div>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <input type="search" aria-label="Search media" placeholder="Search filename, ID or section"
+          className="min-w-0 flex-1 rounded-lg border border-zinc-700 bg-zinc-950 p-2"
+          value={query} onChange={event => setQuery(event.target.value)} />
+        <select aria-label="Filter media" value={filter} onChange={event => setFilter(event.target.value)}
+          className="rounded-lg border border-zinc-700 bg-zinc-950 p-2">
+          <option value="all">All images</option>
+          <option value="used">In use</option>
+          <option value="unused">Unused</option>
+          <option value="repeated">Repeated filenames</option>
+          <option value="unknown">Usage unknown</option>
+        </select>
+        <span role="status">{results.length} of {files.length}</span>
+      </div>
       {loading ? (
         <p className="py-10 text-center text-xs text-zinc-400">
           Loading uploaded media...
@@ -430,21 +478,32 @@ export function MediaLibraryEditor({
           No images uploaded yet. Upload your first image above or from any
           section editor.
         </p>
+      ) : !results.length ? (
+        <p>No images match the current search and filter.</p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {files.map((file) => (
+          {results.map(({ file, locations, status, repeated }) => (
             <div
-              key={file.id || file.filename}
+              key={file.id || file.url}
               className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950"
             >
               <img
                 src={file.url}
+                loading="lazy"
                 alt={file.filename}
                 className="h-36 w-full object-cover"
               />
               <div className="space-y-2 p-3">
-                <p className="truncate font-mono text-[11px] text-zinc-300">
+                <p className="break-all font-mono text-[11px] text-zinc-300">
                   {file.filename}
+                </p>
+                <p className="break-words text-xs text-zinc-300">
+                  {repeated && <span className="text-amber-400">Repeated name · </span>}
+                  ID {file.id}
+                </p>
+                <p className="text-xs text-zinc-300">
+                  {status === "used" ? "In use · " + locations.join(", ").replaceAll("_", " ")
+                    : status === "unused" ? "Unused" : "Usage unknown · deletion locked"}
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] text-zinc-500">
@@ -470,9 +529,12 @@ export function MediaLibraryEditor({
                         </>
                       )}
                     </button>
-                    <ConfirmDeleteButton
-                      onConfirm={() => void handleDelete(file)}
-                    />
+                    <button type="button" disabled={status !== "unused" || !!deleting}
+                      aria-label={`Delete ${file.filename} ${file.id}`}
+                      className="p-1 text-xs text-red-400 disabled:cursor-not-allowed disabled:text-zinc-500"
+                      onClick={() => void handleDelete(file)}>
+                      {status !== "unused" ? "Locked" : deleting === file.id ? "Deleting…" : "Delete"}
+                    </button>
                   </div>
                 </div>
               </div>

@@ -40,7 +40,7 @@ export function KitchenDownloadsSection() {
               return (
                 <a
                   key={`${doc.id}-${idx}`}
-                  href={`mailto:${kitchen.consultation.email}?subject=${subject}&body=${body}`}
+                  href={`mailto:${cms.footer_contact.email}?subject=${subject}&body=${body}`}
                   className="group flex w-full flex-col justify-between gap-4 py-6 text-left transition-colors hover:bg-white/70 sm:flex-row sm:items-center sm:px-4"
                 >
                   <div className="max-w-xl">

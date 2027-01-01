@@ -30,12 +30,14 @@
 
   /* High-contrast status tokens on light surfaces */
   --color-amber-200: #92400e;
-  --color-amber-300: #b45309;
+  --color-amber-300: #92400e;
+  --color-amber-400: #92400e;
   --color-red-200: #991b1b;
   --color-red-300: #b91c1c;
   --color-red-400: #dc2626;
   --color-red-950: #fef2f2;
   --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
   --color-emerald-400: #059669;
   --color-emerald-950: #ecfdf5;
 }
@@ -132,7 +134,8 @@ body:has(.admin-root[data-admin-theme="light"]) .cur[data-mode="view"] .cur-labe
 
 .admin-root[data-admin-theme="light"] input::placeholder,
 .admin-root[data-admin-theme="light"] textarea::placeholder {
-  color: #a1a1aa;
+  color: #52525b;
+  opacity: 1;
 }
 
 /* Restore crisp native arrow, move, and resize cursors over Crop & Search Modals */
@@ -182,4 +185,20 @@ html.has-cur .admin-crop-modal .cursor-nesw-resize {
 .admin-root[data-admin-theme="light"] .admin-search-mark {
   background-color: rgba(251, 191, 36, 0.42);
   color: #451a03;
+}
+
+/* Maintain readable secondary text on dark panels, including field hints. */
+.admin-root[data-admin-theme="dark"] :is(.text-zinc-500, .text-zinc-600, .text-zinc-700):not(.admin-nav-muted) {
+  color: #aaaab5;
+}
+.admin-root[data-admin-theme="dark"] :is(input, textarea)::placeholder {
+  color: #9999a5;
+  opacity: 1;
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .admin-root :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select),
+  .admin-search-modal input, .admin-crop-modal input {
+    font-size: 16px;
+    min-width: 0;
+  }
 }

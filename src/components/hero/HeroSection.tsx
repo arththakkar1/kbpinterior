@@ -9,7 +9,7 @@ import { HeroControls } from "./HeroControls";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function HeroSection() {
+export function HeroSection({ skipIntro = false }: { skipIntro?: boolean }) {
   const { cms } = useCms();
   const heroCopy = cms.home_hero;
   const heroRef = useRef<HTMLElement | null>(null);
@@ -51,7 +51,7 @@ export function HeroSection() {
       data-theme="hero"
       data-studio="design"
     >
-      <DrawingReveal heroRef={heroRef} mediaRef={mediaRef} />
+      <DrawingReveal heroRef={heroRef} mediaRef={mediaRef} skipIntro={skipIntro} />
 
       <h1 className="hero-words">
         <span className="sr">{heroCopy.srHeading} </span>

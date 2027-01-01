@@ -1,5 +1,7 @@
 "use client";
 
+import { useNativeControls } from "@/components/providers/useNativeControls";
+
 import {
   createContext,
   useCallback,
@@ -124,6 +126,7 @@ function writeScrollStore(store: Record<string, number>) {
 
 export function HpadProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const nativeControls = useNativeControls();
   const router = useRouter();
   const [menuOpen, setMenuOpenState] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
@@ -574,7 +577,7 @@ export function HpadProvider({ children }: { children: ReactNode }) {
     // Smooth scroll: strictly on desktop fine-pointer, never on mobile or reduced-motion
     ScrollTrigger.config({ ignoreMobileResize: true });
     let tickerCb: ((t: number) => void) | null = null;
-    if (fine && !reduce) {
+    if (fine && !reduce && !nativeControls) {
       const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
       lenisRef.current = lenis;
       (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
@@ -751,9 +754,10 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       document.removeEventListener("keydown", onKeyDown);
       if (tickerCb) gsap.ticker.remove(tickerCb);
       lenisRef.current?.destroy();
+      delete (window as Window & { __lenis?: Lenis }).__lenis;
       lenisRef.current = null;
     };
-  }, [closeDeptDrawer, closeEnquiry, openEnquiry, setMenuOpen, syncLenisLock]);
+  }, [closeDeptDrawer, closeEnquiry, openEnquiry, setMenuOpen, syncLenisLock, nativeControls]);
 
   return (
     <HpadContext.Provider

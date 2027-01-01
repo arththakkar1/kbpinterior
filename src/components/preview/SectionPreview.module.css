@@ -1,0 +1,146 @@
+.shell {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.darkStage {
+  min-height: 100vh;
+  background: #141416;
+  color: #f5f2ec;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.footerStage {
+  min-height: 100vh;
+  background: #0a0a0b;
+  color: #f5f2ec;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lightStage {
+  min-height: 100vh;
+  background: #f5f2ec;
+  color: #1b1917;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.navBackdrop {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1b1b1d 0%, #2b2b2f 42%, #f5f2ec 42%, #f5f2ec 100%);
+  padding: 132px var(--gut, 28px) 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.navNote {
+  max-width: 48ch;
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 242, 236, 0.22);
+  background: rgba(20, 20, 22, 0.72);
+  color: rgba(245, 242, 236, 0.9);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.navNote strong {
+  color: #ffffff;
+}
+
+.songCard {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 242, 236, 0.16);
+  background: #1d1d20;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.songKicker {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.56);
+}
+
+.songTitle {
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #f5f2ec;
+  margin: 0;
+}
+
+.songMeta {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.75rem;
+  color: rgba(245, 242, 236, 0.62);
+  word-break: break-all;
+}
+
+.songPlayer {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.turnkeyWrap {
+  min-height: 100vh;
+  padding-top: clamp(40px, 6vh, 72px);
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+
+.kitchenShell {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: #faf9f6;
+  color: #141414;
+}
+
+/* Force scroll-triggered reveal classes visible immediately in isolated section preview */
+:global(body:has(.kbp-preview-shell)) :global(.cur),
+:global(body:has(.kbp-preview-shell)) :global(.tap-ring),
+:global(body:has(.kbp-preview-shell))::after {
+  display: none !important;
+}
+
+.shell :global(.rv),
+.shell :global(.tk-row.rv),
+.shell :global([data-founder-item]),
+.shell :global([data-pillar-item]),
+.shell :global([data-sectors-head]),
+.shell :global([data-sector-card]),
+.shell :global([data-methodology-head]),
+.shell :global([data-stage-cell]),
+.shell :global([data-factories-copy]),
+.shell :global([data-spec-row]),
+.shell :global([data-location-col]),
+.shell :global([data-closing-band]),
+.shell :global([data-hero-meta]),
+.shell :global([data-mask-line]),
+.shell :global([data-hero-copy]),
+.shell :global([data-ledger-item]) {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+.shell :global(.ml-in) {
+  transform: none !important;
+  opacity: 1 !important;
+}

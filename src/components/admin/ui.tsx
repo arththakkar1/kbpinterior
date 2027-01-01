@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
+import { useId, useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
 import { uploadMediaFile } from "@/lib/upload-media";
 import type { LocationLinkItem } from "@/lib/cms-defaults";
 import {
@@ -284,12 +284,14 @@ export function Field({
   type?: "text" | "email" | "url" | "number" | "color";
   hint?: string;
 }) {
+  const fieldId = useId();
   return (
     <div className="space-y-1.5">
-      <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+      <label htmlFor={fieldId} className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
         {label}
       </label>
       <input
+        id={fieldId}
         type={type}
         value={value}
         placeholder={placeholder}
@@ -314,12 +316,14 @@ export function SelectField({
   options: { value: string; label: string }[];
   onChange: (v: string) => void;
 }) {
+  const fieldId = useId();
   return (
     <div className="space-y-1.5">
-      <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+      <label htmlFor={fieldId} className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
         {label}
       </label>
       <select
+        id={fieldId}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 transition focus:border-zinc-500 focus:outline-none"
@@ -347,12 +351,14 @@ export function TextArea({
   rows?: number;
   placeholder?: string;
 }) {
+  const fieldId = useId();
   return (
     <div className="space-y-1.5">
-      <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+      <label htmlFor={fieldId} className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
         {label}
       </label>
       <textarea
+        id={fieldId}
         rows={rows}
         value={value}
         placeholder={placeholder}
@@ -393,6 +399,7 @@ export function StringListEditor({
           <div key={idx} className="flex items-center gap-1.5">
             <input
               type="text"
+              aria-label={`${label} ${idx + 1}`}
               value={item}
               placeholder={placeholder}
               onChange={(e) => {
@@ -557,6 +564,7 @@ export function MediaUploadInput({
   type?: "image" | "audio";
   compact?: boolean;
 }) {
+  const fieldId = useId();
   const { saveDirtyKeys } = useAdmin();
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -642,7 +650,7 @@ export function MediaUploadInput({
       onDrop={(e) => void handleDrop(e)}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+        <label htmlFor={fieldId} className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
           {label}
         </label>
         <span className="font-mono text-[10px] text-zinc-500">
@@ -653,6 +661,7 @@ export function MediaUploadInput({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <input
+          id={fieldId}
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}

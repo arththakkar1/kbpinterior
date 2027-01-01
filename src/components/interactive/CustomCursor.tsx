@@ -1,5 +1,7 @@
 "use client";
 
+import { useNativeControls } from "@/components/providers/useNativeControls";
+
 import { useEffect, useRef } from "react";
 
 const DARK_THEMES = new Set([
@@ -23,12 +25,14 @@ function isDarkAt(target: EventTarget | null): boolean {
 }
 
 export function CustomCursor() {
+  const nativeControls = useNativeControls();
   const curRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const dotRef = useRef<HTMLDivElement | null>(null);
   const labelRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
+    if (nativeControls) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
@@ -236,6 +240,7 @@ export function CustomCursor() {
 
     return () => {
       H.classList.remove("has-cur");
+      cur.classList.remove("is-on");
       if (moving) cancelAnimationFrame(moving);
       if (rereadT) clearTimeout(rereadT);
       document.removeEventListener("pointerdown", onPointerDown);
@@ -246,7 +251,7 @@ export function CustomCursor() {
       document.removeEventListener("scroll", onScroll, { capture: true });
       cleanups.forEach((fn) => fn());
     };
-  }, []);
+  }, [nativeControls]);
 
   return (
     <div ref={curRef} className="cur" aria-hidden="true">

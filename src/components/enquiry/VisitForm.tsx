@@ -1,6 +1,9 @@
 "use client";
 
+import { whatsappLink } from "@/lib/cms-defaults";
+
 import { useEffect, useState, type FormEvent } from "react";
+import { useCms } from "@/components/providers/CmsProvider";
 import { VISIT_PLACES, type VisitPlaceId } from "@/lib/site-data";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { RollText } from "@/components/ui/RollText";
@@ -24,6 +27,7 @@ export function VisitForm({
   about,
   onSubmitted,
 }: VisitFormProps) {
+  const { cms } = useCms();
   const [place, setPlace] = useState<VisitPlaceId>(initialPlace || "studio");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -56,7 +60,7 @@ export function VisitForm({
       (submitter?.getAttribute("data-via") as "whatsapp" | "email" | null) ||
       "email";
     const waNumber =
-      submitter?.getAttribute("data-to") || selectedPlace.whatsapp || "";
+      whatsappLink(cms.footer_contact).match(/wa\.me\/(\d+)/)?.[1] || "";
 
     const nextErr: FieldErrors = {};
     const trimmedName = name.trim();
@@ -247,7 +251,6 @@ export function VisitForm({
             type="submit"
             disabled={submitting}
             data-via="whatsapp"
-            data-to="919898087682"
             aria-label="WhatsApp KBP Interior Projects"
           >
             <RollText text={submitting ? "Saving..." : "WhatsApp KBP"} />

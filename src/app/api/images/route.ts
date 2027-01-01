@@ -1,4 +1,6 @@
+import { readMediaReferences } from "@/lib/cms-history.server";
 import { NextResponse } from "next/server";
+import { mediaUsage } from "@/lib/media-usage";
 import { cookies } from "next/headers";
 import {
   ADMIN_COOKIE_NAME,
@@ -43,7 +45,10 @@ export async function GET() {
 
   try {
     const files = await listMediaFromPB("image", token);
-    return NextResponse.json({ files });
+    const usage = await readMediaReferences(token).then(mediaUsage).catch(() => null);
+    return NextResponse.json({ files: files.map(file => ({
+      ...file, usedBy: usage ? Array.from(usage.get(file.id) ?? []) : null,
+    })) });
   } catch (error) {
     console.error("Image list error:", error);
     return NextResponse.json(

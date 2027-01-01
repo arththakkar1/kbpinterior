@@ -211,7 +211,19 @@ const FACTORY_SPECS = [
   },
 ];
 
-export function AboutPageClient() {
+export type AboutSectionKey =
+  | "hero"
+  | "heritage"
+  | "founder"
+  | "sectors"
+  | "methodology"
+  | "manufacturing";
+
+export function AboutPageClient({
+  onlySection,
+}: {
+  onlySection?: AboutSectionKey;
+} = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const legacyStRef = useRef<ScrollTrigger | null>(null);
   const legacyIdxRef = useRef(0);
@@ -279,6 +291,7 @@ export function AboutPageClient() {
 
   useGSAP(
     () => {
+      if (onlySection) return;
       const mm = gsap.matchMedia();
 
       mm.add(
@@ -727,11 +740,12 @@ export function AboutPageClient() {
 
       return () => mm.revert();
     },
-    { scope: rootRef }
+    { scope: rootRef, dependencies: [onlySection], revertOnUpdate: true }
   );
 
   // Recalculate trigger positions once fonts settle or dynamic CMS chapters/leaders load
   useEffect(() => {
+    if (onlySection) return;
     let active = true;
     const refresh = () => {
       if (!active) return;
@@ -744,13 +758,17 @@ export function AboutPageClient() {
       active = false;
       cancelAnimationFrame(id);
     };
-  }, [chapters.length, leaders.length]);
+  }, [chapters.length, leaders.length, onlySection]);
 
   return (
-    <div ref={rootRef} className={styles.page}>
+    <div
+      ref={rootRef}
+      className={`${styles.page} ${onlySection ? styles.previewOnly : ""}`}
+    >
       <div className={styles.grain} aria-hidden="true" />
 
       {/* 1. FULL-BLEED ARCHITECTURAL HERO */}
+      {!onlySection || onlySection === "hero" ? (
       <section
         className={styles.hero}
         data-theme="night"
@@ -771,9 +789,9 @@ export function AboutPageClient() {
         <div className={styles.heroMetaBar} data-hero-meta="">
           <span>{about.hero.metaLeft}</span>
           <div className={styles.heroMetaLinks}>
-            <a href={`tel:${about.hero.phone1.replace(/[^+\d]/g, "")}`}>{about.hero.phone1}</a>
-            <a href={`tel:${about.hero.phone2.replace(/[^+\d]/g, "")}`}>{about.hero.phone2}</a>
-            <a href={`mailto:${about.hero.email}`}>{about.hero.email}</a>
+            <a href={`tel:${cms.footer_contact.phone.replace(/[^+\d]/g, "")}`}>{cms.footer_contact.phone}</a>
+            {about.hero.phone2?.match(/\d/) && <a href={`tel:${about.hero.phone2.replace(/[^+\d]/g, "")}`}>{about.hero.phone2}</a>}
+            <a href={`mailto:${cms.footer_contact.email}`}>{cms.footer_contact.email}</a>
           </div>
         </div>
 
@@ -826,8 +844,10 @@ export function AboutPageClient() {
           ))}
         </div>
       </section>
+      ) : null}
 
       {/* 2. 100SVH FULL-HEIGHT 3-ACT PINNED LEGACY STAGE */}
+      {!onlySection || onlySection === "heritage" ? (
       <section
         className={styles.legacy}
         data-theme="paper"
@@ -906,8 +926,10 @@ export function AboutPageClient() {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* 3. FOUNDER & LEADERSHIP PROFILE */}
+      {!onlySection || onlySection === "founder" ? (
       <section
         className={styles.founderSection}
         id="founder"
@@ -1093,8 +1115,10 @@ export function AboutPageClient() {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* 5. 7 CORE SECTORS SERVED — SCANNABLE EDITORIAL GRID (NO SCROLL HIJACK) */}
+      {!onlySection || onlySection === "sectors" ? (
       <section
         className={styles.sectorsSection}
         id="sectors"
@@ -1143,8 +1167,10 @@ export function AboutPageClient() {
           ))}
         </div>
       </section>
+      ) : null}
 
       {/* 6. SIX-STAGE TURNKEY DELIVERY METHODOLOGY */}
+      {!onlySection || onlySection === "methodology" ? (
       <section
         className={styles.methodology}
         id="methodology"
@@ -1174,8 +1200,10 @@ export function AboutPageClient() {
           ))}
         </div>
       </section>
+      ) : null}
 
       {/* 7. TWO DEDICATED IN-HOUSE FACTORIES + LOCATIONS DIRECTORY */}
+      {!onlySection || onlySection === "manufacturing" ? (
       <section
         className={styles.factories}
         id="factories"
@@ -1226,7 +1254,7 @@ export function AboutPageClient() {
           {about.manufacturing.locations.map((loc, idx) => (
             <div key={`${loc.title}-${idx}`} className={styles.locationCol} data-location-col="">
               <h3 className={styles.locationTitle}>{loc.title}</h3>
-              <p className={styles.locationCopy}>{loc.copy}</p>
+              <p className={styles.locationCopy}>{loc.sharedContact ? [cms.footer_contact.email, cms.footer_contact.phone, cms.footer_contact.hours].filter(Boolean).join(" · ") : loc.copy}</p>
             </div>
           ))}
         </div>
@@ -1242,10 +1270,10 @@ export function AboutPageClient() {
               {about.closing.ctaLabel}
             </button>
             <a
-              href={`tel:${about.closing.phone.replace(/[^+\d]/g, "")}`}
+              href={`tel:${cms.footer_contact.phone.replace(/[^+\d]/g, "")}`}
               className={styles.linkUnderline}
             >
-              Call {about.closing.phone}
+              Call {cms.footer_contact.phone}
             </a>
             <Link href="/projects" className={styles.linkUnderline}>
               Explore our projects
@@ -1253,6 +1281,7 @@ export function AboutPageClient() {
           </div>
         </div>
       </section>
+      ) : null}
     </div>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { whatsappLink } from "@/lib/cms-defaults";
+
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUp, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { useCms } from "@/components/providers/CmsProvider";
@@ -122,7 +124,7 @@ export function KitchenConsultationFooter({
                       Opening hours
                     </p>
                     <p className="mt-1 text-xs text-[#141414]">
-                      {info.hours}
+                      {cms.footer_contact.hours}
                     </p>
                   </div>
                   <div>
@@ -130,20 +132,20 @@ export function KitchenConsultationFooter({
                       Direct contact
                     </p>
                     <a
-                      href={`mailto:${info.email}`}
+                      href={`mailto:${cms.footer_contact.email}`}
                       className="mt-1 block text-xs text-[#141414] underline decoration-neutral-300 underline-offset-4 hover:decoration-[#141414]"
                     >
-                      {info.email}
+                      {cms.footer_contact.email}
                     </a>
                     <a
-                      href={`tel:${info.phone.replace(/[^+\d]/g, "")}`}
+                      href={`tel:${cms.footer_contact.phone.replace(/[^+\d]/g, "")}`}
                       className="mt-1 block text-xs text-[#141414]"
                     >
-                      {info.phone}
+                      {cms.footer_contact.phone}
                     </a>
-                    {cms.footer_contact.whatsappUrl && (
+                    {whatsappLink(cms.footer_contact) && (
                       <a className="inline-flex min-h-12 items-center text-sm underline underline-offset-4"
-                        href={cms.footer_contact.whatsappUrl}>WhatsApp KBP ↗</a>
+                        href={whatsappLink(cms.footer_contact)}>WhatsApp KBP ↗</a>
                     )}
                   </div>
                 </div>
@@ -218,7 +220,7 @@ export function KitchenConsultationFooter({
                         id="kitchen-contact"
                         type="text"
                         required
-                        placeholder="+91 98980 87682 or email"
+                        placeholder="Phone number or email"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         className="mt-2 w-full border border-neutral-200 bg-white px-4 py-3 text-base text-[#141414] placeholder:text-[#6E6E6B] focus:border-[#141414] focus:outline-none"

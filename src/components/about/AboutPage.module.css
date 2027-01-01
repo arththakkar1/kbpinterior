@@ -1501,3 +1501,50 @@
     transition: none;
   }
 }
+
+/* Isolated CMS section preview mode: keep pinned sections stacked and readable */
+.previewOnly .leadershipPin {
+  height: auto;
+  overflow: visible;
+  padding: 56px var(--gut) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.previewOnly .leadershipAct {
+  position: relative;
+  inset: auto;
+  padding: 0;
+  overflow: visible;
+  filter: none;
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+.previewOnly .leadershipAct + .leadershipAct {
+  border-top: 1px solid var(--hair-dark);
+  padding-top: 48px;
+}
+
+.previewOnly .leadershipRail {
+  display: none;
+}
+
+.previewOnly .legacy {
+  min-height: 0;
+}
+
+.previewOnly .legacyAct[data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.previewOnly .hero {
+  min-height: 100svh;
+}
+
+.previewOnly .closingBand {
+  display: none;
+}

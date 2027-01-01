@@ -1,5 +1,7 @@
 "use client";
 
+import type { Conflict } from "./DraftConflict";
+import { rollbackPlan, type PreviousVersion, type RollbackHistory } from "@/lib/cms-rollback";
 import { APP_API } from "@/lib/app-api";
 import {
   createContext,
@@ -58,7 +60,10 @@ interface AdminContextValue {
   ) => void;
   saveKeys: (keys: CmsSectionKey[], opts?: { successMsg?: string; throwOnError?: boolean }) => Promise<void>;
   saveDirtyKeys: (opts?: { successMsg?: string; throwOnError?: boolean }) => Promise<void>;
-  resetKeys: (keys: CmsSectionKey[]) => void;
+  history: RollbackHistory;
+  conflicts: Conflict[];
+  resolveConflict: (key: CmsSectionKey, data: CmsData[CmsSectionKey]) => void;
+  rollbackKeys: (keys: CmsSectionKey[]) => void;
   clearCache: () => Promise<void>;
   notify: (msg: string, error?: boolean) => void;
 }
@@ -79,6 +84,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const sectionsRef = useRef<CmsData>(CMS_DEFAULTS);
   const [dirtyKeys, setDirtyKeys] = useState<Set<CmsSectionKey>>(new Set());
   const dirtyKeysRef = useRef<Set<CmsSectionKey>>(new Set());
+  const savedRef = useRef<CmsData | null>(null);
+  const [history, setHistory] = useState<RollbackHistory>({});
+  const revisions = useRef<Partial<Record<CmsSectionKey, string>>>({});
+  const storageKey = useRef("");
+  const [conflicts, setConflicts] = useState<Conflict[]>([]);
+  const savingRef = useRef(false);
   const [saving, setSaving] = useState(false);
   const [clearingCache, setClearingCache] = useState(false);
   const [toast, setToast] = useState<{ msg: string; error?: boolean } | null>(
@@ -117,6 +128,46 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     }, 3200);
   }, []);
 
+  // Tab-scoped drafts survive refresh without crossing admin sessions.
+  const persist = useCallback(() => {
+    if (!storageKey.current || !savedRef.current) return;
+    try {
+      if (!dirtyKeysRef.current.size) {
+        sessionStorage.removeItem(storageKey.current);
+        return;
+      }
+      const drafts = Array.from(dirtyKeysRef.current, key => ({
+        key, revision: revisions.current[key], data: sectionsRef.current[key],
+        base: conflicts.find(item => item.key === key)?.base ?? savedRef.current?.[key],
+        unresolved: conflicts.some(item => item.key === key),
+      }));
+      sessionStorage.setItem(storageKey.current, JSON.stringify(drafts));
+    } catch {
+      notify("Draft storage unavailable. Save before leaving this tab.", true);
+    }
+  }, [conflicts, notify]);
+
+  useEffect(() => {
+    if (!authenticated) return;
+    const timer = window.setTimeout(persist, dirtyKeys.size ? 250 : 0);
+    const warn = (e: BeforeUnloadEvent) => {
+      if (!dirtyKeysRef.current.size) return;
+      persist();
+      e.preventDefault();
+      e.returnValue = true;
+    };
+    const onHidden = () => { if (document.hidden) persist(); };
+    window.addEventListener("beforeunload", warn);
+    window.addEventListener("pagehide", persist);
+    document.addEventListener("visibilitychange", onHidden);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("beforeunload", warn);
+      window.removeEventListener("pagehide", persist);
+      document.removeEventListener("visibilitychange", onHidden);
+    };
+  }, [authenticated, sections, dirtyKeys, persist]);
+
   const loadContent = useCallback(async () => {
     try {
       const res = await fetch(`${APP_API}/admin/content`, { cache: "no-store" });
@@ -127,13 +178,41 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       const json = (await res.json()) as {
         authenticated: boolean;
         sections: CmsData;
+        history?: RollbackHistory;
+        draftScope: string;
+        revisions: Record<CmsSectionKey, string>;
       };
+      if (!res.ok || !json.authenticated || !json.sections) throw new Error("Unable to load saved content");
+      const loaded = json.sections;
+      savedRef.current = loaded;
+      setHistory(json.history ?? {});
+      revisions.current = json.revisions;
+      storageKey.current = "kbp-admin-drafts:" + json.draftScope;
+      const restored = { ...loaded };
+      const dirty = new Set<CmsSectionKey>();
+      const pending: Conflict[] = [];
+      try {
+        const drafts = JSON.parse(sessionStorage.getItem(storageKey.current) || "[]");
+        for (const draft of drafts) {
+          const key = draft.key as CmsSectionKey;
+          if (!Object.hasOwn(loaded, key) || draft.data == null || draft.base == null ||
+              JSON.stringify(draft.data) === JSON.stringify(loaded[key])) continue;
+          if (draft.unresolved || draft.revision !== json.revisions[key]) {
+            pending.push({ key, saved: loaded[key], base: draft.base });
+          }
+          Object.assign(restored, { [key]: draft.data });
+          dirty.add(key);
+        }
+      } catch {
+        notify("Could not restore this tab’s drafts.", true);
+      }
+      setConflicts(pending);
+      sectionsRef.current = restored;
+      setSections(restored);
+      dirtyKeysRef.current = dirty;
+      setDirtyKeys(dirty);
       setAuthenticated(true);
-      const loaded = json.sections || CMS_DEFAULTS;
-      sectionsRef.current = loaded;
-      setSections(loaded);
-      dirtyKeysRef.current = new Set();
-      setDirtyKeys(new Set());
+      if (dirty.size) notify("Recovered this tab’s unsaved edits. Review them before saving.");
       fetch(`${APP_API}/admin/inquiries?status=new`, { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
         .then((data: { items?: unknown[] } | null) => {
@@ -143,7 +222,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     } catch {
       setAuthenticated(false);
     }
-  }, []);
+  }, [notify]);
 
   useEffect(() => {
     void loadContent();
@@ -164,8 +243,14 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(async () => {
+    if (dirtyKeysRef.current.size && !window.confirm("Sign out and discard all unsaved drafts in this tab?")) return;
     await fetch(`${APP_API}/admin/logout`, { method: "POST" });
     setAuthenticated(false);
+    try { sessionStorage.removeItem(storageKey.current); } catch { /* Storage disabled */ }
+    storageKey.current = "";
+    setConflicts([]);
+    savedRef.current = null;
+    setHistory({});
     dirtyKeysRef.current = new Set();
     setDirtyKeys(new Set());
     setNewInquiriesCount(0);
@@ -206,7 +291,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       opts?: { successMsg?: string; throwOnError?: boolean }
     ) => {
       if (keys.length === 0) return;
-      const effectiveKeys = [...new Set(keys)];
+      if (savingRef.current || !savedRef.current) {
+        if (opts?.throwOnError) throw new Error("Cannot save while another save is in progress");
+        return;
+      }
+      const effectiveKeys = [...new Set(keys)].filter(key => dirtyKeysRef.current.has(key));
+      if (!effectiveKeys.length) return;
       if (
         effectiveKeys.includes("projects") &&
         dirtyKeysRef.current.has("home_selected_projects") &&
@@ -214,34 +304,67 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       ) {
         effectiveKeys.push("home_selected_projects");
       }
+      if (conflicts.some(item => effectiveKeys.includes(item.key))) {
+        const message = "Review the conflicting edits before saving.";
+        notify(message, true);
+        if (opts?.throwOnError) throw new Error(message);
+        return;
+      }
+      const batch = crypto.randomUUID();
+      const submitted = sectionsRef.current;
+      savingRef.current = true;
       setSaving(true);
+      let changed = false;
       try {
         for (const k of effectiveKeys) {
           const res = await fetch(`${APP_API}/admin/content`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ key: k, data: sectionsRef.current[k] }),
+            body: JSON.stringify({ key: k, data: submitted[k], batch, revision: revisions.current[k] }),
           });
           if (!res.ok) {
-            const j = (await res.json()) as { error?: string };
+            const j = await res.json();
+            if (res.status === 409 && j.conflict && savedRef.current) {
+              const base = savedRef.current[k];
+              savedRef.current = { ...savedRef.current, [k]: j.current };
+              revisions.current[k] = j.revision;
+              setHistory(prev => ({ ...prev, [k]: j.previous ?? undefined }));
+              setConflicts(prev => [...prev, { key: k, saved: j.current, base }]);
+              window.scrollTo({ top: 0 });
+            }
             throw new Error(j.error || `Failed to save ${k}`);
           }
+          const result = await res.json() as { previous: PreviousVersion | null; revision: string };
+          revisions.current[k] = result.revision;
+          const previous = result.previous;
+          setHistory(current => {
+            const next = { ...current };
+            if (previous) next[k] = previous;
+            else delete next[k];
+            return next;
+          });
+          savedRef.current = { ...savedRef.current, [k]: submitted[k] };
+          changed = true;
+          // An edit made while the request was pending still needs to be saved.
+          if (sectionsRef.current[k] === submitted[k]) {
+            const nextDirty = new Set(dirtyKeysRef.current);
+            nextDirty.delete(k);
+            dirtyKeysRef.current = nextDirty;
+            setDirtyKeys(nextDirty);
+          }
         }
-        const nextDirty = new Set(dirtyKeysRef.current);
-        effectiveKeys.forEach((k) => nextDirty.delete(k));
-        dirtyKeysRef.current = nextDirty;
-        setDirtyKeys(nextDirty);
-        broadcastCmsUpdate();
         notify(opts?.successMsg || "Changes saved & cache refreshed everywhere");
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Save failed";
         notify(msg, true);
         if (opts?.throwOnError) throw err;
       } finally {
+        if (changed) broadcastCmsUpdate();
+        savingRef.current = false;
         setSaving(false);
       }
     },
-    [notify]
+    [notify, conflicts]
   );
 
   const saveDirtyKeys = useCallback(
@@ -253,30 +376,47 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     [saveKeys]
   );
 
-  const resetKeys = useCallback(
+  const rollbackKeys = useCallback(
     (keys: CmsSectionKey[]) => {
-      if (keys.length === 0) return;
-      if (
-        !window.confirm(
-          "Reset this section to built-in defaults? Click Save Changes to publish."
-        )
-      ) {
-        return;
+      const saved = savedRef.current;
+      if (savingRef.current || !saved) return;
+      const plan = rollbackPlan(keys, dirtyKeysRef.current, history);
+      if (!plan) return;
+      const names = plan.keys.map(key => key.replaceAll("_", " ")).join(", ");
+      const prompt = plan.discard
+        ? `Discard unsaved edits to ${names} and restore the last saved data?`
+        : `Restore ${names} to the version before the save on ${new Date(plan.replacedAt).toLocaleString()}? Review the draft and click Save Changes to publish.`;
+      if (!window.confirm(prompt)) return;
+      const next = { ...sectionsRef.current };
+      const dirty = new Set(dirtyKeysRef.current);
+      for (const key of plan.keys) {
+        const data = plan.discard ? saved[key] : history[key]?.data;
+        if (data == null) return;
+        Object.assign(next, { [key]: data });
+        if (plan.discard) dirty.delete(key);
+        else dirty.add(key);
       }
-      const next = { ...sectionsRef.current } as Record<string, unknown>;
-      for (const k of keys) {
-        next[k] = CMS_DEFAULTS[k];
-      }
-      sectionsRef.current = next as unknown as CmsData;
-      setSections(sectionsRef.current);
-      const nextDirty = new Set(dirtyKeysRef.current);
-      keys.forEach((k) => nextDirty.add(k));
-      dirtyKeysRef.current = nextDirty;
-      setDirtyKeys(nextDirty);
-      notify("Defaults loaded — click Save Changes to publish & refresh cache");
+      sectionsRef.current = next;
+      setSections(next);
+      dirtyKeysRef.current = dirty;
+      setDirtyKeys(dirty);
+      setConflicts(prev => prev.filter(item => !plan.keys.includes(item.key)));
+      notify(plan.discard ? "Last saved data restored" : "Previous version loaded. Save Changes to publish.");
     },
-    [notify]
+    [history, notify]
   );
+
+  const resolveConflict = (key: CmsSectionKey, data: CmsData[CmsSectionKey]) => {
+    const next = { ...sectionsRef.current, [key]: data };
+    const dirty = new Set(dirtyKeysRef.current);
+    if (JSON.stringify(data) === JSON.stringify(savedRef.current?.[key])) dirty.delete(key);
+    else dirty.add(key);
+    sectionsRef.current = next;
+    dirtyKeysRef.current = dirty;
+    setSections(next);
+    setDirtyKeys(dirty);
+    setConflicts(prev => prev.filter(item => item.key !== key));
+  };
 
   const clearCache = useCallback(async () => {
     setClearingCache(true);
@@ -314,7 +454,10 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         updateMany,
         saveKeys,
         saveDirtyKeys,
-        resetKeys,
+        history,
+        conflicts,
+        resolveConflict,
+        rollbackKeys,
         clearCache,
         notify,
       }}

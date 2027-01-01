@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import type { ModularKitchenCmsData } from "@/lib/cms-defaults";
 import type { KitchenLayoutType, PhilosophyTab } from "@/data/kitchenData";
 import {
@@ -1271,39 +1273,7 @@ export function KitchenConsultationEditor({
           })
         }
       />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Field
-          label="Hours"
-          value={data.consultation.hours}
-          onChange={(v) =>
-            onChange({
-              ...data,
-              consultation: { ...data.consultation, hours: v },
-            })
-          }
-        />
-        <Field
-          label="Phone"
-          value={data.consultation.phone}
-          onChange={(v) =>
-            onChange({
-              ...data,
-              consultation: { ...data.consultation, phone: v },
-            })
-          }
-        />
-        <Field
-          label="Email"
-          type="email"
-          value={data.consultation.email}
-          onChange={(v) =>
-            onChange({
-              ...data,
-              consultation: { ...data.consultation, email: v },
-            })
-          }
-        />
-      </div>
+      <Link href="/admin/global/footer" className="text-sm underline">Edit shared contact details in Global → Footer</Link>
       <div className="grid grid-cols-1 gap-6 border-t border-zinc-800/80 pt-4 sm:grid-cols-2">
         <StringListEditor
           label="Project Type Options"

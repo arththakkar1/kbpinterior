@@ -12,6 +12,10 @@ import { getCachedCmsData } from "@/lib/cms-cache";
 import { PROJECTS_CATALOG } from "@/lib/site-data";
 import { findProjectIndexBySlug, slugifyProjectTitle } from "@/lib/slug";
 
+// Dynamic paths may need the shared pathname provider after cache invalidation.
+// Keep generated pages, but allow navigation to wait during regeneration.
+export const instant = false;
+
 export async function generateStaticParams() {
   try {
     const cms = await getCachedCmsData();

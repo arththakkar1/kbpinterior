@@ -16,7 +16,7 @@ import type {
   HomeClientsCmsData,
   HomeStatsCmsData,
 } from "@/lib/cms-defaults";
-import { slugifyProjectTitle } from "@/lib/slug";
+import { projectUrlError, slugifyProjectTitle } from "@/lib/slug";
 import {
   AddButton,
   CollapsibleItem,
@@ -580,22 +580,41 @@ export function FeaturedProjectsOnlyEditor({
   );
 }
 
-function makeUniqueSlug(
-  value: string,
-  catalog: ProjectRecord[],
-  currentIndex: number
-): string {
-  const base = slugifyProjectTitle(value);
-  if (!base) return "";
-  const taken = new Set(
-    catalog
-      .filter((_, i) => i !== currentIndex)
-      .map((item) => item.slug.trim().toLowerCase())
+function ProjectUrlEditor({ project, catalog, apply }: {
+  project: ProjectRecord;
+  catalog: ProjectRecord[];
+  apply: (next: ProjectRecord) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const next = {
+    ...project,
+    slug: draft ?? project.slug,
+    previousSlugs: [...(project.previousSlugs ?? []), project.slug],
+  };
+  const error = draft === null || draft === project.slug ? "" :
+    projectUrlError(catalog.map(p => p === project ? next : p));
+  return (
+    <div className="min-w-0 space-y-2 text-xs">
+      <p className="break-all font-mono">/projects/{project.slug}</p>
+      {draft === null ? (
+        <button type="button" className="underline" onClick={() => setDraft(project.slug)}>Edit project URL</button>
+      ) : (
+        <>
+          <Field label="Project URL slug" value={draft} onChange={setDraft}
+            hint="Existing links will redirect after saving. The previous address stays reserved." />
+          <button type="button" className="underline" onClick={() => setDraft(slugifyProjectTitle(project.title))}>
+            Suggest from title
+          </button>
+          {error && <p role="alert" className="text-red-400">{error}</p>}
+          <div className="flex gap-4">
+            <button type="button" className="disabled:opacity-40" disabled={!!error || draft === project.slug}
+              onClick={() => apply(next)}>Apply URL change</button>
+            <button type="button" onClick={() => setDraft(null)}>Cancel</button>
+          </div>
+        </>
+      )}
+    </div>
   );
-  if (!taken.has(base)) return base;
-  let suffix = 2;
-  while (taken.has(`${base}-${suffix}`)) suffix += 1;
-  return `${base}-${suffix}`;
 }
 
 export function ProjectsCatalogEditor({
@@ -656,7 +675,7 @@ export function ProjectsCatalogEditor({
         sectorCode: "RES",
         sectorLabel: "Residential",
         location: "Ahmedabad",
-        area: "Full Turnkey",
+        area: "",
         showScope: false,
         year: "2026",
         delivery: "Full Turnkey",
@@ -696,6 +715,7 @@ export function ProjectsCatalogEditor({
         proj.sectorLabel,
         proj.sectorCode,
         proj.area,
+        proj.floorAreaSqFt || "",
         proj.year,
         proj.delivery,
         proj.summary,
@@ -780,6 +800,7 @@ export function ProjectsCatalogEditor({
                 const next = [...catalog];
                 next.splice(idx + 1, 0, {
                   ...proj,
+                  previousSlugs: [],
                   slug: `${proj.slug}-copy-${Date.now()}`,
                   title: `${proj.title} (Copy)`,
                   disciplines: [...(proj.disciplines || [])],
@@ -796,51 +817,16 @@ export function ProjectsCatalogEditor({
                   label="Project Title"
                   value={proj.title}
                   onChange={(v) => {
-                    const oldSlug = proj.slug;
-                    const nextSlug =
-                      makeUniqueSlug(v, catalog, idx) || proj.slug;
-                    const updated: ProjectRecord = {
-                      ...proj,
-                      title: v,
-                      slug: nextSlug,
-                    };
-                    const next = [...catalog];
-                    next[idx] = updated;
-                    onChangeCatalog(next);
-                    if (
-                      oldSlug !== nextSlug ||
-                      proj.title !== v
-                    ) {
-                      onRenameProject?.(oldSlug, updated);
-                    }
+                    const updated = { ...proj, title: v };
+                    commitCatalog(catalog.map((item, i) => i === idx ? updated : item));
+                    onRenameProject?.(proj.slug, updated);
                   }}
                 />
-                <div className="space-y-1">
-                  <Field
-                    label="Project URL Slug (auto-updates from title)"
-                    value={proj.slug}
-                    onChange={(v) => {
-                      const oldSlug = proj.slug;
-                      const sanitized = v
-                        .toLowerCase()
-                        .replace(/[^a-z0-9-]+/g, "-")
-                        .replace(/^-+/, "");
-                      const updated: ProjectRecord = {
-                        ...proj,
-                        slug: sanitized,
-                      };
-                      const next = [...catalog];
-                      next[idx] = updated;
-                      onChangeCatalog(next);
-                      if (sanitized && oldSlug !== sanitized) {
-                        onRenameProject?.(oldSlug, updated);
-                      }
-                    }}
-                  />
-                  <p className="font-mono text-[11px] text-zinc-400">
-                    Link: <span className="text-zinc-200">/projects/{proj.slug || "project"}</span>
-                  </p>
-                </div>
+                <ProjectUrlEditor project={proj} catalog={catalog} apply={(updated) => {
+                  commitCatalog(catalog.map((item, i) => i === idx ? updated : item));
+                  onRenameProject?.(proj.slug, updated);
+                  setOpenSlug(updated.slug);
+                }} />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -872,13 +858,14 @@ export function ProjectsCatalogEditor({
                     onChangeCatalog(next);
                   }}
                 />
-                <SelectField
-                  label="Area"
-                  value={proj.area || "Full Turnkey"}
-                  options={buildProjectServiceOptions(proj.area || "")}
+                <Field
+                  label="Floor area (sq ft)"
+                  type="number"
+                  value={proj.floorAreaSqFt ?? ""}
+                  placeholder="Optional"
                   onChange={(v) => {
                     const next = [...catalog];
-                    next[idx] = { ...proj, area: v };
+                    next[idx] = { ...proj, floorAreaSqFt: v };
                     onChangeCatalog(next);
                   }}
                 />
@@ -906,6 +893,8 @@ export function ProjectsCatalogEditor({
                 />
               </div>
 
+              <Field label="Project scope" value={proj.area || ""}
+                onChange={(area) => onChangeCatalog(catalog.map((item, i) => i === idx ? { ...proj, area } : item))} />
               <SelectField
                 label="Delivery Scope"
                 value={proj.delivery || "Full Turnkey"}

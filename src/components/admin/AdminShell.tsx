@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { DraftConflict } from "./DraftConflict";
+import { rollbackPlan } from "@/lib/cms-rollback";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState, type ComponentType, type FormEvent, type ReactNode } from "react";
 import {
@@ -16,6 +18,7 @@ import {
   Compass,
   Download,
   ExternalLink,
+  Eye,
   Factory,
   FileText,
   FolderKanban,
@@ -50,6 +53,7 @@ import {
 } from "lucide-react";
 import type { CmsSectionKey } from "@/lib/cms-defaults";
 import { useAdmin } from "./AdminContext";
+import { AdminLivePreview } from "./AdminLivePreview";
 import { AdminSearchModal, AdminSearchTrigger } from "./AdminSearch";
 
 interface BreadcrumbItem {
@@ -63,6 +67,47 @@ interface RouteMeta {
   keys: CmsSectionKey[];
   liveHref?: string;
 }
+
+const ROUTE_PREVIEW_MAP: Record<string, string> = {
+  "/admin": "/preview/home-hero",
+  "/admin/global": "/preview/global-navigation",
+  "/admin/global/song": "/preview/global-song",
+  "/admin/global/footer": "/preview/global-footer",
+  "/admin/global/navigation": "/preview/global-navigation",
+  "/admin/home": "/preview/home-hero",
+  "/admin/home/hero": "/preview/home-hero",
+  "/admin/home/stats": "/preview/home-stats",
+  "/admin/home/departments": "/preview/home-departments",
+  "/admin/home/selected-projects": "/preview/home-selected-projects",
+  "/admin/home/transition": "/preview/home-transition",
+  "/admin/home/before-after": "/preview/home-before-after",
+  "/admin/home/turnkey": "/preview/home-turnkey",
+  "/admin/home/clients": "/preview/home-clients",
+  "/admin/home/enquiry": "/preview/home-enquiry",
+  "/admin/about": "/preview/about-hero",
+  "/admin/about/hero": "/preview/about-hero",
+  "/admin/about/heritage": "/preview/about-heritage",
+  "/admin/about/founder": "/preview/about-founder",
+  "/admin/about/sectors": "/preview/about-sectors",
+  "/admin/about/methodology": "/preview/about-methodology",
+  "/admin/about/trusted": "/preview/about-trusted",
+  "/admin/about/manufacturing": "/preview/about-manufacturing",
+  "/admin/projects": "/preview/projects-hero",
+  "/admin/projects/hero": "/preview/projects-hero",
+  "/admin/projects/archive": "/preview/projects-archive",
+  "/admin/projects/before-after": "/preview/projects-before-after",
+  "/admin/contact": "/preview/contact",
+  "/admin/modular-kitchen": "/preview/kitchen-hero",
+  "/admin/modular-kitchen/hero": "/preview/kitchen-hero",
+  "/admin/modular-kitchen/philosophy": "/preview/kitchen-philosophy",
+  "/admin/modular-kitchen/collections": "/preview/kitchen-collections",
+  "/admin/modular-kitchen/materials": "/preview/kitchen-materials",
+  "/admin/modular-kitchen/services": "/preview/kitchen-services",
+  "/admin/modular-kitchen/downloads": "/preview/kitchen-downloads",
+  "/admin/modular-kitchen/consultation": "/preview/kitchen-consultation",
+  "/admin/inquiries": "/preview/contact",
+  "/admin/media": "/preview/home-hero",
+};
 
 interface NavChild {
   href: string;
@@ -769,6 +814,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const {
     authenticated,
+    sections,
     dirtyKeys,
     saving,
     clearingCache,
@@ -779,7 +825,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
     login,
     logout,
     saveKeys,
-    resetKeys,
+    history: rollbackHistory,
+    conflicts,
+    resolveConflict,
+    rollbackKeys,
     clearCache,
   } = useAdmin();
 
@@ -789,7 +838,49 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const [loggingIn, setLoggingIn] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewExpanded, setPreviewExpanded] = useState(false);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("kbp_admin_preview_open") === "1") {
+        setPreviewOpen(true);
+      }
+      if (window.localStorage.getItem("kbp_admin_preview_expanded") === "1") {
+        setPreviewExpanded(true);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const togglePreview = () => {
+    setPreviewOpen((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("kbp_admin_preview_open", next ? "1" : "0");
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const togglePreviewExpanded = () => {
+    setPreviewExpanded((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(
+          "kbp_admin_preview_expanded",
+          next ? "1" : "0"
+        );
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const searchPages = useMemo(
     () =>
@@ -945,6 +1036,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
     keys: [],
   };
   const allDirtyKeys = Array.from(dirtyKeys);
+  const plan = rollbackPlan(meta.keys, dirtyKeys, rollbackHistory);
+  const rollbackHint = plan?.discard
+    ? "Discard unsaved changes and restore saved content"
+    : plan ? `Preview the version before ${new Date(plan.replacedAt).toLocaleString()}`
+      : "No previous version available for this section";
   const routeDirty = meta.keys.some((k) => dirtyKeys.has(k));
   const showSaveAll =
     allDirtyKeys.length > 0 &&
@@ -1186,6 +1282,22 @@ export function AdminShell({ children }: { children: ReactNode }) {
             />
             {clearingCache ? "Refreshing Cache..." : "Refresh Live Cache"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSidebarOpen(false);
+              togglePreview();
+            }}
+            aria-pressed={previewOpen}
+            className={`flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition ${
+              previewOpen
+                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                : "border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800"
+            }`}
+          >
+            <Eye className="h-3.5 w-3.5" />
+            {previewOpen ? "Hide Live Preview" : "Live Preview"}
+          </button>
           <a
             href={meta.liveHref || "/"}
             target="_blank"
@@ -1242,6 +1354,27 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
           <div className="flex flex-wrap items-center gap-2">
             <AdminSearchTrigger onClick={() => setSearchOpen(true)} />
+            <button
+              type="button"
+              onClick={togglePreview}
+              aria-pressed={previewOpen}
+              title={
+                previewOpen
+                  ? "Hide live preview panel"
+                  : "Open live preview to see unsaved changes in real time"
+              }
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition ${
+                previewOpen
+                  ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300"
+                  : "border-zinc-800 bg-zinc-900/70 text-zinc-200 hover:border-zinc-600 hover:bg-zinc-800"
+              }`}
+            >
+              <Eye className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Preview</span>
+              {previewOpen ? (
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+              ) : null}
+            </button>
             <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
 
             {routeDirty ? (
@@ -1266,16 +1399,19 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <>
                 <button
                   type="button"
-                  onClick={() => resetKeys(meta.keys)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-900"
+                  onClick={() => rollbackKeys(meta.keys)}
+                  disabled={saving || !plan}
+                  title={rollbackHint}
+                  aria-label="Rollback"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Reset</span>
+                  <span className="hidden sm:inline">Rollback</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => void saveKeys(meta.keys)}
-                  disabled={saving}
+                  disabled={saving || !routeDirty}
                   className="admin-primary-btn inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
                 >
                   <Save className="h-3.5 w-3.5" />
@@ -1286,7 +1422,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">
+        <main
+          className={`mx-auto w-full flex-1 p-4 sm:p-6 ${
+            previewOpen && !previewExpanded ? "max-w-none" : "max-w-5xl sm:p-8"
+          }`}
+        >
+          {conflicts.map(conflict => (
+            <DraftConflict key={conflict.key} conflict={conflict} draft={sections[conflict.key]}
+              resolve={value => resolveConflict(conflict.key, value)} />
+          ))}
           {/* Quick-Jump Section Tabs inside any grouped page */}
           {activeGroup ? (
             <nav
@@ -1454,6 +1598,24 @@ export function AdminShell({ children }: { children: ReactNode }) {
           ) : null}
         </main>
       </div>
+
+      <AdminLivePreview
+        open={previewOpen}
+        onClose={() => {
+          setPreviewOpen(false);
+          try {
+            window.localStorage.setItem("kbp_admin_preview_open", "0");
+          } catch {
+            // Ignore storage errors
+          }
+        }}
+        defaultHref={ROUTE_PREVIEW_MAP[pathname] || "/preview/home-hero"}
+        liveHref={meta.liveHref || "/"}
+        sections={sections}
+        dirtyCount={allDirtyKeys.length}
+        expanded={previewExpanded}
+        onToggleExpand={togglePreviewExpanded}
+      />
 
       <AdminSearchModal
         open={searchOpen}

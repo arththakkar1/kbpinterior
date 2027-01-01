@@ -75,9 +75,14 @@ const FRAG_SHADER = [
 interface DrawingRevealProps {
   heroRef: React.RefObject<HTMLElement | null>;
   mediaRef: React.RefObject<HTMLDivElement | null>;
+  skipIntro?: boolean;
 }
 
-export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
+export function DrawingReveal({
+  heroRef,
+  mediaRef,
+  skipIntro = false,
+}: DrawingRevealProps) {
   const { cms } = useCms();
   const h = cms.home_hero;
   const photo = h.photo || HERO_CONFIG.photo;
@@ -120,6 +125,10 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
     };
 
     let gl: WebGLRenderingContext | null = null;
+    if (skipIntro) {
+      setHeroState("static");
+      return;
+    }
     if (!reduce && fine && window.innerWidth >= 768) {
       try {
         gl =
@@ -692,7 +701,7 @@ export function DrawingReveal({ heroRef, mediaRef }: DrawingRevealProps) {
       window.removeEventListener("keydown", hurry);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [heroRef, photo, photoLg, pencilColour, pencilLines, pencilColourSm, pencilLinesSm]);
+  }, [heroRef, photo, photoLg, pencilColour, pencilLines, pencilColourSm, pencilLinesSm, skipIntro]);
 
   return (
     <div ref={mediaRef} className="hero-media">

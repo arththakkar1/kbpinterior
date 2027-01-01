@@ -1,10 +1,13 @@
+import { readMediaReferences } from "@/lib/cms-history.server";
 import { NextResponse } from "next/server";
+import { mediaUsage } from "@/lib/media-usage";
 import { cookies } from "next/headers";
-import { readFile, unlink } from "fs/promises";
+import { readFile } from "fs/promises";
 import path from "path";
 import {
   ADMIN_COOKIE_NAME,
   deleteMediaFromPB,
+  listMediaFromPB,
   verifySuperuserToken,
 } from "@/lib/pb";
 
@@ -61,22 +64,23 @@ export async function DELETE(
 
   try {
     const { filename } = await params;
-    const safeName = path.basename(filename);
-    if (!safeName || safeName !== filename) {
-      return NextResponse.json({ error: "Invalid identifier" }, { status: 400 });
+    // Filenames are display labels and can repeat. Only delete verified image IDs.
+    if (!/^[a-zA-Z0-9]{15}$/.test(filename)) {
+      return NextResponse.json({ error: "An image record ID is required" }, { status: 400 });
     }
-
-    // PocketBase record IDs have no extension
-    if (!safeName.includes(".")) {
-      const deleted = await deleteMediaFromPB(safeName, token);
-      if (deleted) return NextResponse.json({ ok: true });
+    const files = await listMediaFromPB("image", token);
+    if (!files.some(file => file.id === filename)) {
       return NextResponse.json({ error: "Image not found" }, { status: 404 });
     }
-
-    const filePath = path.join(/*turbopackIgnore: true*/ getUploadDir(), safeName);
-    await unlink(/*turbopackIgnore: true*/ filePath);
+    const usage = mediaUsage(await readMediaReferences(token));
+    if (usage.has(filename)) {
+      return NextResponse.json({ error: "This image is still used by saved content. Replace it first." }, { status: 409 });
+    }
+    if (!await deleteMediaFromPB(filename, token)) {
+      return NextResponse.json({ error: "Image deletion failed" }, { status: 502 });
+    }
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json({ error: "Image not found" }, { status: 404 });
+    return NextResponse.json({ error: "Could not verify image usage or complete deletion. Refresh the library." }, { status: 503 });
   }
 }

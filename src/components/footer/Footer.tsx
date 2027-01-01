@@ -1,5 +1,7 @@
 "use client";
 
+import { whatsappLink } from "@/lib/cms-defaults";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MapPin, ArrowUpRight } from "lucide-react";
@@ -71,7 +73,7 @@ export function Footer() {
     {
       key: "whatsapp",
       label: "WhatsApp",
-      url: fc.whatsappUrl?.trim(),
+      url: whatsappLink(fc),
       icon: <FaWhatsapp size={20} aria-hidden="true" />,
     },
   ].filter((item) => Boolean(item.url));

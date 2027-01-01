@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -32,6 +33,7 @@ export function useCms(): CmsContextValue {
 
 export function CmsProvider({ children, initialCms }: { children: ReactNode; initialCms: CmsData }) {
   const [cms, setCms] = useState<CmsData>(initialCms);
+  const previewModeRef = useRef(false);
 
   const refreshCms = useCallback(async () => {
     try {
@@ -44,9 +46,43 @@ export function CmsProvider({ children, initialCms }: { children: ReactNode; ini
     }
   }, []);
 
-  // Immediately refresh open tabs whenever admin saves or clears the CMS cache
+  // Immediately refresh open tabs whenever admin saves or clears the CMS cache,
+  // and accept instant live unsaved drafts when embedded inside /admin Live Preview.
   useEffect(() => {
+    const isEmbedded =
+      typeof window !== "undefined" && window.parent && window.parent !== window;
+
+    const announceReady = () => {
+      window.parent.postMessage({ type: "kbp-preview-ready" }, window.location.origin);
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (!isEmbedded) return;
+      if (e.origin !== window.location.origin) return;
+      if (e.source !== window.parent) return;
+      if (e.data?.type === "kbp-preview-ping") {
+        announceReady();
+        return;
+      }
+      if (
+        e.data &&
+        typeof e.data === "object" &&
+        e.data.type === "kbp-cms-preview" &&
+        e.data.cms &&
+        typeof e.data.cms === "object"
+      ) {
+        previewModeRef.current = true;
+        const draft = e.data.cms as CmsData;
+        setCms(current => e.data.patch ? { ...current, ...draft } : draft);
+      }
+    };
+
+    if (isEmbedded) {
+      window.addEventListener("message", onMessage);
+      announceReady();
+    }
+
     const onStorage = (e: StorageEvent) => {
+      if (previewModeRef.current) return;
       if (e.key === CMS_UPDATE_STORAGE_KEY) {
         void refreshCms();
       }
@@ -57,11 +93,15 @@ export function CmsProvider({ children, initialCms }: { children: ReactNode; ini
     if (typeof BroadcastChannel !== "undefined") {
       channel = new BroadcastChannel(CMS_UPDATE_CHANNEL);
       channel.onmessage = () => {
+        if (previewModeRef.current) return;
         void refreshCms();
       };
     }
 
     return () => {
+      if (isEmbedded) {
+        window.removeEventListener("message", onMessage);
+      }
       window.removeEventListener("storage", onStorage);
       channel?.close();
     };

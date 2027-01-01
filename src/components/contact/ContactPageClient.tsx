@@ -74,25 +74,25 @@ export function ContactPageClient() {
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>{c.emailLabel}</span>
               <a
-                href={`mailto:${c.email}`}
+                href={`mailto:${cms.footer_contact.email}`}
                 className={`${styles.metaValue} ${styles.metaLink}`}
               >
-                {c.email}
+                {cms.footer_contact.email}
               </a>
             </div>
             <div className={styles.metaBlock}>
               <span className={styles.metaLabel}>{c.phoneLabel}</span>
               <a
-                href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}
+                href={`tel:${cms.footer_contact.phone.replace(/[^+\d]/g, "")}`}
                 className={`${styles.metaValue} ${styles.metaLink}`}
               >
-                {c.phone}
+                {cms.footer_contact.phone}
               </a>
             </div>
-            {c.hours ? (
+            {cms.footer_contact.hours ? (
               <div className={styles.metaBlock}>
                 <span className={styles.metaLabel}>Opening hours</span>
-                <span className={styles.metaValue}>{c.hours}</span>
+                <span className={styles.metaValue}>{cms.footer_contact.hours}</span>
               </div>
             ) : null}
           </div>

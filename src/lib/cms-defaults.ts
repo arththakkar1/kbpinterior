@@ -151,7 +151,6 @@ export interface SiteNavigationCmsData {
   headerCtaLabel: string;
   siteSwitcher: SiteSwitcherItem[];
   menuLinks: NavItem[];
-  menuEmail: string;
   modalTitle: string;
   modalCloseLabel: string;
   modalFootText: string;
@@ -210,6 +209,7 @@ export interface FooterContactCmsData {
   xUrl?: string;
   pinterestUrl?: string;
   whatsappUrl?: string;
+  usePhoneForWhatsApp?: boolean;
   copyright: string;
 }
 
@@ -264,6 +264,7 @@ export interface AboutFactorySpecItem {
 }
 
 export interface AboutLocationItem {
+  sharedContact?: boolean;
   title: string;
   copy: string;
 }
@@ -271,9 +272,7 @@ export interface AboutLocationItem {
 export interface AboutPageCmsData {
   hero: {
     metaLeft: string;
-    phone1: string;
     phone2: string;
-    email: string;
     overline: string;
     headlineLine1: string;
     headlineLine2: string;
@@ -330,7 +329,6 @@ export interface AboutPageCmsData {
   closing: {
     title: string;
     ctaLabel: string;
-    phone: string;
   };
 }
 
@@ -377,10 +375,7 @@ export interface ContactPageCmsData {
   addressMapUrl?: string;
   locations?: LocationLinkItem[];
   emailLabel: string;
-  email: string;
   phoneLabel: string;
-  phone: string;
-  hours: string;
 }
 
 export interface ModularKitchenCmsData {
@@ -410,9 +405,6 @@ export interface ModularKitchenCmsData {
     subcopy: string;
     showroomName: string;
     address: string;
-    hours: string;
-    phone: string;
-    email: string;
     projectTypes: string[];
     layoutPreferences: KitchenLayoutType[];
   };
@@ -465,10 +457,9 @@ export const CMS_DEFAULTS: CmsData = {
       { shortBrand: "KBP", label: "Modular Furniture", href: "/kbp-modular-kitchen" },
     ],
     menuLinks: MENU_LINKS,
-    menuEmail: "kbpinteriorprojects@gmail.com",
     modalTitle: "Tell us about your project.",
     modalCloseLabel: "Close",
-    modalFootText: "kbpinteriorprojects@gmail.com / Shilaj Circle, Ahmedabad",
+    modalFootText: "{email} / Shilaj Circle, Ahmedabad",
     footerNavHeading: "01 · Navigation",
     footerSectorsHeading: "02 · Sectors",
     footerCapabilitiesHeading: "03 · Services",
@@ -649,15 +640,13 @@ export const CMS_DEFAULTS: CmsData = {
     youtubeUrl: "",
     xUrl: "",
     pinterestUrl: "",
-    whatsappUrl: "https://wa.me/919898087682",
+    whatsappUrl: "",
     copyright: "© 2026 KBP Interior Projects",
   },
   about_page: {
     hero: {
       metaLeft: "KBP Interior Projects · Turnkey Interior Execution",
-      phone1: "+91 98980 87682",
       phone2: "+91 78020 00567",
-      email: "kbpinteriorprojects@gmail.com",
       overline: "KBP Interior Projects · Ahmedabad",
       headlineLine1: "Crafted since",
       headlineLine2: "1974.",
@@ -903,14 +892,14 @@ export const CMS_DEFAULTS: CmsData = {
         },
         {
           title: "Direct enquiries",
-          copy: "kbpinteriorprojects@gmail.com · +91 98980 87682 · Monday to Saturday, 10:00 AM — 7:00 PM",
+          sharedContact: true,
+          copy: "",
         },
       ],
     },
     closing: {
       title: "Ready to discuss your next interior project?",
       ctaLabel: "Discuss your project ↗",
-      phone: "+91 98980 87682",
     },
   },
   projects_page: {
@@ -999,10 +988,7 @@ export const CMS_DEFAULTS: CmsData = {
       },
     ],
     emailLabel: "Email",
-    email: "kbpinteriorprojects@gmail.com",
     phoneLabel: "Phone",
-    phone: "+91 98980 87682",
-    hours: "Monday — Saturday · 10:00 AM to 9:00 PM IST",
   },
   modular_kitchen_page: {
     hero: KITCHEN_HERO,
@@ -1068,5 +1054,52 @@ export function mergeCmsWithDefaults(
     if (val === undefined || val === null) continue;
     result[key] = deepMerge(CMS_DEFAULTS[key], val);
   }
-  return result as unknown as CmsData;
+  // Ignore stale copies in older PocketBase records without rewriting the database.
+  const cms = result as unknown as CmsData;
+  const office = cms.footer_contact;
+  const saved = remote.footer_contact as Partial<FooterContactCmsData> | undefined;
+  const sameNumber = saved?.whatsappUrl?.replace(/^https?:\/\/wa\.me\//, "") === office.phone.replace(/\D/g, "");
+  cms.footer_contact = {
+    ...office,
+    usePhoneForWhatsApp: saved?.usePhoneForWhatsApp ?? (saved?.whatsappUrl == null || sameNumber),
+    whatsappUrl: saved?.usePhoneForWhatsApp == null && sameNumber ? "" : office.whatsappUrl,
+  };
+  const nav = cms.site_navigation;
+  cms.site_navigation = {
+    ...omitLegacy(nav, "menuEmail"),
+    modalFootText: (nav.modalFootText || "").replace(/^[^\s@]+@[^\s@]+/, "{email}"),
+  };
+  const about = cms.about_page;
+  cms.about_page = {
+    ...about,
+    hero: omitLegacy(about.hero, "phone1", "email"),
+    closing: omitLegacy(about.closing, "phone"),
+    manufacturing: {
+      ...about.manufacturing,
+      locations: about.manufacturing.locations.map(loc =>
+        /^direct enquiries$/i.test(loc.title.trim()) && loc.copy.includes("@")
+          ? { ...loc, sharedContact: true, copy: "" }
+          : loc),
+    },
+  };
+  cms.contact_page = omitLegacy(cms.contact_page, "phone", "email", "hours");
+  cms.modular_kitchen_page = {
+    ...cms.modular_kitchen_page,
+    consultation: omitLegacy(cms.modular_kitchen_page.consultation, "phone", "email", "hours"),
+  };
+  return cms;
+}
+
+function omitLegacy<T extends object>(record: T, ...keys: string[]): T {
+  const copy = { ...record };
+  for (const key of keys) Reflect.deleteProperty(copy, key);
+  return copy;
+}
+
+export function whatsappLink(office: FooterContactCmsData) {
+  if (office.usePhoneForWhatsApp === false || (office.usePhoneForWhatsApp == null && office.whatsappUrl)) {
+    return office.whatsappUrl?.trim() || "";
+  }
+  const number = office.phone.replace(/\D/g, "");
+  return number ? `https://wa.me/${number}` : "";
 }
