@@ -25,6 +25,7 @@ export function Header() {
 
   const logoRef = useRef<HTMLDivElement | null>(null);
   const shutTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastPointerTypeRef = useRef<string>("mouse");
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -35,6 +36,24 @@ export function Header() {
     if (shutTimerRef.current) clearTimeout(shutTimerRef.current);
     setDropOpen(next);
   };
+
+  useEffect(() => {
+    if (!dropOpen) return;
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrop(false);
+    };
+    const onOutside = (e: PointerEvent) => {
+      if (!logoRef.current?.contains(e.target as Node | null)) {
+        setDrop(false);
+      }
+    };
+    document.addEventListener("keydown", onEscape);
+    document.addEventListener("pointerdown", onOutside);
+    return () => {
+      document.removeEventListener("keydown", onEscape);
+      document.removeEventListener("pointerdown", onOutside);
+    };
+  }, [dropOpen]);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,13 +81,23 @@ export function Header() {
       <div
         ref={logoRef}
         className={`hd-logo ${dropOpen ? "is-open" : ""}`}
+        onPointerDown={(e) => {
+          lastPointerTypeRef.current = e.pointerType;
+        }}
         onPointerEnter={(e) => {
           if (e.pointerType === "mouse") setDrop(true);
         }}
-        onPointerLeave={() => {
-          shutTimerRef.current = setTimeout(() => setDrop(false), 180);
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") {
+            shutTimerRef.current = setTimeout(() => setDrop(false), 180);
+          }
         }}
-        onFocus={() => setDrop(true)}
+        onFocus={(e) => {
+          if (lastPointerTypeRef.current === "mouse" || e.target !== e.currentTarget) {
+            // Keyboard focus opens cleanly; touch taps are handled in onClick.
+            if (lastPointerTypeRef.current !== "touch") setDrop(true);
+          }
+        }}
         onBlur={(e) => {
           if (!logoRef.current?.contains(e.relatedTarget as Node | null)) {
             setDrop(false);
@@ -78,9 +107,22 @@ export function Header() {
         <a
           className="hd-brand"
           href="#top"
-          aria-label="KBP Interior Projects, back to the top"
+          aria-expanded={dropOpen}
+          aria-haspopup="menu"
+          aria-label="KBP Interior Projects, switch site or back to the top"
           onClick={(e) => {
             e.preventDefault();
+            const isTouchOrMobile =
+              lastPointerTypeRef.current === "touch" ||
+              window.matchMedia(
+                "(hover: none), (pointer: coarse), (max-width: 1023px)"
+              ).matches;
+            if (isTouchOrMobile) {
+              setMenuOpen(false);
+              setDrop(!dropOpen);
+              return;
+            }
+            setDrop(false);
             scrollToTop();
           }}
         >

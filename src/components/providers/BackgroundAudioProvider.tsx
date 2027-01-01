@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { usePathname } from "next/navigation";
 import { useCms } from "@/components/providers/CmsProvider";
 
 const DEFAULT_TRACK_SRC = "/assets/audio/arulo-serene-view.mp3";
@@ -54,11 +55,15 @@ export function BackgroundAudioProvider({
 }: {
   children: ReactNode;
 }) {
+  const pathname = usePathname();
+  const isAudioBlockedRoute = Boolean(
+    pathname?.startsWith("/admin") || pathname?.startsWith("/preview")
+  );
   const { cms } = useCms();
   const trackSrc = cms.song?.src || DEFAULT_TRACK_SRC;
   const bgVolume =
     typeof cms.song?.volume === "number" ? cms.song.volume : DEFAULT_BG_VOLUME;
-  const songEnabled = cms.song?.enabled !== false;
+  const songEnabled = cms.song?.enabled !== false && !isAudioBlockedRoute;
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userMutedRef = useRef(false);
@@ -114,7 +119,7 @@ export function BackgroundAudioProvider({
 
   const toggleSound = useCallback(() => {
     const el = audioRef.current;
-    if (!el) return;
+    if (!el || isAudioBlockedRoute) return;
 
     if (!userMutedRef.current && !el.paused && !el.ended) {
       userMutedRef.current = true;
@@ -127,7 +132,21 @@ export function BackgroundAudioProvider({
     userMutedRef.current = false;
     setUserMuted(false);
     void play();
-  }, [play, syncState]);
+  }, [play, syncState, isAudioBlockedRoute]);
+
+  // Immediately stop and mute background music on /admin and /preview routes.
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el) return;
+    if (isAudioBlockedRoute) {
+      if (!el.paused) el.pause();
+      el.muted = true;
+      syncState();
+      return;
+    }
+    el.muted = false;
+    syncState();
+  }, [isAudioBlockedRoute, syncState]);
 
   // Sync UI state with real <audio> events and handle visibility/loop recovery.
   useEffect(() => {
@@ -135,7 +154,7 @@ export function BackgroundAudioProvider({
     if (!el) return;
 
     el.loop = true;
-    el.muted = false;
+    el.muted = isAudioBlockedRoute;
     el.volume = bgVolume;
 
     const onPlay = () => {

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Volume2, VolumeX } from "lucide-react";
+import { useBackgroundAudio } from "@/components/providers/BackgroundAudioProvider";
 import { KITCHEN_NAV_LINKS } from "@/data/kitchenData";
 import { cn } from "@/lib/utils";
 
@@ -10,9 +12,11 @@ interface KitchenNavbarProps {
 }
 
 export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
+  const { soundOn, soundLabel, toggleSound } = useBackgroundAudio();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -47,6 +51,24 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
   };
 
   useEffect(() => {
+    if (!dropOpen) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDrop(false);
+    };
+    const dismiss = (event: PointerEvent) => {
+      if (!logoRef.current?.contains(event.target as Node | null)) {
+        setDrop(false);
+      }
+    };
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", dismiss);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", dismiss);
+    };
+  }, [dropOpen]);
+
+  useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 48);
     };
@@ -72,13 +94,20 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
         <div
           ref={logoRef}
           className="relative"
+          onPointerDown={(e) => {
+            lastPointerTypeRef.current = e.pointerType;
+          }}
           onPointerEnter={(e) => {
             if (e.pointerType === "mouse") setDrop(true);
           }}
-          onPointerLeave={() => {
-            shutTimerRef.current = setTimeout(() => setDrop(false), 180);
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") {
+              shutTimerRef.current = setTimeout(() => setDrop(false), 180);
+            }
           }}
-          onFocus={() => setDrop(true)}
+          onFocus={() => {
+            if (lastPointerTypeRef.current !== "touch") setDrop(true);
+          }}
           onBlur={(e) => {
             if (!logoRef.current?.contains(e.relatedTarget as Node | null)) {
               setDrop(false);
@@ -87,8 +116,21 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
         >
           <a
             href="#hero"
+            aria-expanded={dropOpen}
+            aria-haspopup="menu"
+            aria-label="KBP Modular Furniture, switch site or back to top"
             onClick={(e) => {
               e.preventDefault();
+              const isTouchOrMobile =
+                lastPointerTypeRef.current === "touch" ||
+                window.matchMedia(
+                  "(hover: none), (pointer: coarse), (max-width: 1023px)"
+                ).matches;
+              if (isTouchOrMobile) {
+                setMenuOpen(false);
+                setDrop(!dropOpen);
+                return;
+              }
               setDrop(false);
               setMenuOpen(false);
               onAnchorClick("#hero");
@@ -109,12 +151,12 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
           <nav
             aria-label="KBP Interior Projects sites"
             className={cn(
-              "absolute hidden lg:grid -left-3 top-[calc(100%+6px)] min-w-[248px] gap-0.5 rounded-2xl border p-2 shadow-[0_14px_40px_rgba(18,18,20,0.16)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "absolute left-0 top-[calc(100%+6px)] z-50 grid min-w-[min(248px,calc(100vw-32px))] gap-0.5 rounded-2xl border p-2 shadow-[0_14px_40px_rgba(18,18,20,0.22)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:-left-3",
               scrolled
-                ? "border-neutral-200 bg-[#FAF9F6]/95 text-[#141414]"
-                : "border-white/15 bg-[#141414]/82 text-[#FAF9F6]",
+                ? "border-neutral-200 bg-[#FAF9F6]/98 text-[#141414]"
+                : "border-white/15 bg-[#141414]/92 text-[#FAF9F6]",
               dropOpen
-                ? "visible translate-y-0 opacity-100"
+                ? "visible translate-y-0 opacity-100 pointer-events-auto"
                 : "invisible -translate-y-2.5 opacity-0 pointer-events-none"
             )}
           >
@@ -122,7 +164,7 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
               href="/"
               onClick={() => setDrop(false)}
               className={cn(
-                "group flex items-center justify-between gap-4 rounded-[10px] px-3 py-2.5 transition-colors duration-200",
+                "group flex min-h-11 items-center justify-between gap-4 rounded-[10px] px-3 py-2.5 transition-colors duration-200",
                 scrolled ? "hover:bg-[#141414]/8" : "hover:bg-white/12"
               )}
             >
@@ -139,10 +181,10 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
                 e.preventDefault();
                 setDrop(false);
                 setMenuOpen(false);
-              onAnchorClick("#hero");
+                onAnchorClick("#hero");
               }}
               className={cn(
-                "group flex items-center justify-between gap-4 rounded-[10px] px-3 py-2.5 transition-colors duration-200",
+                "group flex min-h-11 items-center justify-between gap-4 rounded-[10px] px-3 py-2.5 transition-colors duration-200",
                 scrolled ? "hover:bg-[#141414]/8" : "hover:bg-white/12"
               )}
             >
@@ -179,33 +221,56 @@ export function KitchenNavbar({ onAnchorClick }: KitchenNavbarProps) {
           ))}
         </nav>
 
-        {/* Right CTA Pill */}
-        <a
-          href="#consultation"
-          onClick={(e) => {
-            e.preventDefault();
-            setMenuOpen(false);
-            onAnchorClick("#consultation");
-          }}
-          className={cn(
-            "inline-flex min-h-11 items-center rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-300 sm:px-5 sm:py-2.5",
-            scrolled
-              ? "border border-[#141414] bg-[#141414] text-[#FAF9F6] hover:bg-[#2C353D] hover:border-[#2C353D]"
-              : "border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-[#141414]"
-          )}
-        >
-          Book a visit
-        </a>
-        <button
-          ref={menuButton}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="kitchen-links"
-          className="min-h-12 min-w-12 text-sm font-medium lg:hidden"
-          onClick={() => { setDrop(false); setMenuOpen(!menuOpen); }}
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
+        {/* Right Controls: Sound Toggle + CTA Pill + Mobile Menu */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={soundOn}
+            aria-label={soundLabel}
+            title={soundLabel}
+            className={cn(
+              "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 sm:h-11 sm:w-11",
+              scrolled
+                ? "border-[#141414]/20 bg-transparent text-[#141414] hover:border-[#141414] hover:bg-[#141414]/8"
+                : "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white hover:text-[#141414]"
+            )}
+          >
+            {soundOn ? (
+              <Volume2 className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <a
+            href="#consultation"
+            onClick={(e) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              onAnchorClick("#consultation");
+            }}
+            className={cn(
+              "inline-flex min-h-10 items-center rounded-full px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition-all duration-300 sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em]",
+              scrolled
+                ? "border border-[#141414] bg-[#141414] text-[#FAF9F6] hover:bg-[#2C353D] hover:border-[#2C353D]"
+                : "border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-[#141414]"
+            )}
+          >
+            Book a visit
+          </a>
+
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="kitchen-links"
+            className="min-h-11 min-w-11 px-1 text-sm font-medium lg:hidden"
+            onClick={() => { setDrop(false); setMenuOpen(!menuOpen); }}
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
       <nav id="kitchen-links" aria-label="Kitchen sections" hidden={!menuOpen}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-90px)] overflow-y-auto bg-[#FAF9F6] px-6 py-3 text-[#141414] shadow-lg lg:hidden">
