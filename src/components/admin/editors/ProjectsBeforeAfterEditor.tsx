@@ -14,6 +14,7 @@ import {
   EmptyState,
   Field,
   MediaUploadInput,
+  MobileAspectSelect,
   SectionCard,
   moveItem,
 } from "../ui";
@@ -254,6 +255,15 @@ export function ProjectsBeforeAfterEditor({
                     }}
                   />
                 </div>
+                <MobileAspectSelect
+                  value={pair.mobileAspect}
+                  defaultHint="Default (3:4)"
+                  onChange={(v) => {
+                    const next = [...items];
+                    next[idx] = { ...pair, mobileAspect: v };
+                    updateTabItems(activeTab, next);
+                  }}
+                />
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                   <div className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4">
                     <MediaUploadInput

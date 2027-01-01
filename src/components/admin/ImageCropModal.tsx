@@ -15,6 +15,7 @@ export type AspectPresetId =
   | "free"
   | "16:9"
   | "9:16"
+  | "4:5"
   | "4:3"
   | "3:4"
   | "1:1"
@@ -43,6 +44,7 @@ const ASPECT_PRESETS: { id: AspectPresetId; label: string; ratio: number | null 
   { id: "free", label: "Free", ratio: null },
   { id: "16:9", label: "16:9", ratio: 16 / 9 },
   { id: "9:16", label: "9:16", ratio: 9 / 16 },
+  { id: "4:5", label: "4:5", ratio: 4 / 5 },
   { id: "4:3", label: "4:3", ratio: 4 / 3 },
   { id: "3:4", label: "3:4", ratio: 3 / 4 },
   { id: "1:1", label: "1:1", ratio: 1 },

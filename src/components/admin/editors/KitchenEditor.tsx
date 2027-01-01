@@ -10,6 +10,7 @@ import {
   EmptyState,
   Field,
   MediaUploadInput,
+  MobileAspectSelect,
   moveItem,
   SectionCard,
   SelectField,
@@ -312,6 +313,15 @@ export function KitchenPhilosophyEditor({
                     onChange({ ...data, philosophyTabs: next });
                   }}
                 />
+                <MobileAspectSelect
+                  value={tab.mobileAspect}
+                  defaultHint="Default (4:4.2)"
+                  onChange={(v) => {
+                    const next = [...data.philosophyTabs];
+                    next[idx] = { ...tab, mobileAspect: v };
+                    onChange({ ...data, philosophyTabs: next });
+                  }}
+                />
               </CollapsibleItem>
             ))}
           </div>
@@ -519,6 +529,15 @@ export function KitchenCollectionsEditor({
                 onChange={(v) => {
                   const next = [...data.collections];
                   next[idx] = { ...sys, image: v };
+                  onChange({ ...data, collections: next });
+                }}
+              />
+              <MobileAspectSelect
+                value={sys.mobileAspect}
+                defaultHint="Default (4:4.3)"
+                onChange={(v) => {
+                  const next = [...data.collections];
+                  next[idx] = { ...sys, mobileAspect: v };
                   onChange({ ...data, collections: next });
                 }}
               />
@@ -897,6 +916,15 @@ export function KitchenMaterialsEditor({
               onChange={(v) => {
                 const next = [...data.materials];
                 next[idx] = { ...mat, image: v };
+                onChange({ ...data, materials: next });
+              }}
+            />
+            <MobileAspectSelect
+              value={mat.mobileAspect}
+              defaultHint="Default (4:4.2)"
+              onChange={(v) => {
+                const next = [...data.materials];
+                next[idx] = { ...mat, mobileAspect: v };
                 onChange({ ...data, materials: next });
               }}
             />

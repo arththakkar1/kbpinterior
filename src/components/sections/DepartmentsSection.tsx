@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DISCIPLINE_ICONS } from "@/lib/discipline-icons";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { useCms } from "@/components/providers/CmsProvider";
 import { RollText } from "@/components/ui/RollText";
 import { HopText } from "@/components/ui/HopText";
@@ -287,6 +288,7 @@ export function DepartmentsSection({
                   href={serviceHref}
                   aria-label={`View ${dept.name}`}
                   onClick={rememberServicesScroll}
+                  {...mobileAspectAttrs(dept.mobileAspect)}
                 >
                   <span className="world-img-in">
                     {dept.image ? (

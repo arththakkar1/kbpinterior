@@ -23,6 +23,7 @@ import {
   EmptyState,
   Field,
   MediaUploadInput,
+  MobileAspectSelect,
   moveItem,
   ResponsivePhotoField,
   SectionCard,
@@ -107,8 +108,10 @@ export function HomeStatsEditor({
         label="Background Banner Image"
         desktopValue={data.image || ""}
         mobileValue={data.mobileImage || ""}
+        mobileAspect={data.mobileAspect}
         onDesktopChange={(v) => onChange({ ...data, image: v })}
         onMobileChange={(v) => onChange({ ...data, mobileImage: v })}
+        onMobileAspectChange={(v) => onChange({ ...data, mobileAspect: v })}
       />
       <Field
         label="Image Alt Text"
@@ -282,6 +285,15 @@ export function DepartmentsEditor({
                 onChange(next);
               }}
             />
+            <MobileAspectSelect
+              value={dept.mobileAspect}
+              defaultHint="Default (Original / uncropped)"
+              onChange={(v) => {
+                const next = [...items];
+                next[idx] = { ...dept, mobileAspect: v };
+                onChange(next);
+              }}
+            />
 
             <Field
               label="Image Alt Text"
@@ -428,6 +440,7 @@ export function FeaturedProjectsOnlyEditor({
     href: `/projects/${p.slug}`,
     image: p.coverImage,
     mobileImage: p.coverImageMobile || "",
+    mobileAspect: p.coverImageMobileAspect,
     alt: p.coverAlt || p.title,
     width: 1080,
     height: 720,
@@ -974,6 +987,7 @@ export function ProjectsCatalogEditor({
                 label="Cover Image"
                 desktopValue={proj.coverImage}
                 mobileValue={proj.coverImageMobile || ""}
+                mobileAspect={proj.coverImageMobileAspect}
                 onDesktopChange={(v) => {
                   const updated: ProjectRecord = { ...proj, coverImage: v };
                   const next = [...catalog];
@@ -985,6 +999,16 @@ export function ProjectsCatalogEditor({
                   const updated: ProjectRecord = {
                     ...proj,
                     coverImageMobile: v,
+                  };
+                  const next = [...catalog];
+                  next[idx] = updated;
+                  onChangeCatalog(next);
+                  onRenameProject?.(proj.slug, updated);
+                }}
+                onMobileAspectChange={(v) => {
+                  const updated: ProjectRecord = {
+                    ...proj,
+                    coverImageMobileAspect: v,
                   };
                   const next = [...catalog];
                   next[idx] = updated;
@@ -1097,6 +1121,7 @@ export function SelectedProjectsEditor({
                     href: `/projects/${updated.slug}`,
                     image: updated.coverImage || item.image,
                     mobileImage: updated.coverImageMobile || "",
+                    mobileAspect: updated.coverImageMobileAspect,
                     alt: updated.coverAlt || updated.title,
                   }
                 : item
@@ -1178,6 +1203,15 @@ export function BeforeAfterEditor({
               onChange={(v) => {
                 const next = [...items];
                 next[idx] = { ...pair, id: v };
+                onChange(next);
+              }}
+            />
+            <MobileAspectSelect
+              value={pair.mobileAspect}
+              defaultHint="Default (3:4)"
+              onChange={(v) => {
+                const next = [...items];
+                next[idx] = { ...pair, mobileAspect: v };
                 onChange(next);
               }}
             />

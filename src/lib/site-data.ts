@@ -1,3 +1,5 @@
+import type { MobileAspectRatio } from "@/lib/mobile-aspect";
+
 export type StudioId = "design" | "realty" | "construction";
 export type ThemeId =
   | "hero"
@@ -47,6 +49,7 @@ export interface DepartmentData {
   paperColor: string;
   bed: string;
   image: string;
+  mobileAspect?: MobileAspectRatio;
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
@@ -85,6 +88,7 @@ export type BentoSpan = "hero" | "tall" | "wide" | "square" | "panorama";
 export interface ProjectGalleryPlate {
   src: string;
   mobileSrc?: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
   caption: string;
   tag: "Civil & Shell" | "Interiors" | "Millwork & Craft" | "Styling & MEP";
@@ -108,6 +112,7 @@ export interface ProjectRecord {
   showDelivery?: boolean;
   coverImage: string;
   coverImageMobile?: string;
+  coverImageMobileAspect?: MobileAspectRatio;
   coverAlt: string;
   aspect: "wide" | "tall";
   summary: string;
@@ -123,6 +128,7 @@ export interface FeaturedProject {
   href: string;
   image: string;
   mobileImage?: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
   width: number;
   height: number;
@@ -138,6 +144,7 @@ export interface RealtyWorld {
   ctaLabel: string;
   exploreHref: string;
   image: string;
+  mobileAspect?: MobileAspectRatio;
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
@@ -150,6 +157,7 @@ export interface BeforeAfterPair {
   beforeAlt: string;
   afterSrc: string;
   afterAlt: string;
+  mobileAspect?: MobileAspectRatio;
 }
 
 export interface TurnkeyDiscipline {

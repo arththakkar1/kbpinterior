@@ -10,6 +10,7 @@ import {
   type ProjectSectorId,
 } from "@/lib/site-data";
 import { useCms } from "@/components/providers/CmsProvider";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { LayoutGrid } from "@/components/ui/layout-grid";
 import styles from "./ProjectsPage.module.css";
@@ -533,6 +534,7 @@ export function ProjectsPageClient({
                 className: getUnifiedSpanClass(filteredProjects.length, idx),
                 thumbnail: project.coverImage,
                 thumbnailMobile: project.coverImageMobile,
+                mobileAspect: project.coverImageMobileAspect,
                 href: `/projects/${encodeURIComponent(project.slug)}`,
                 alt: project.coverAlt,
                 loading: sectorFilter !== "all" || idx < 2 ? "eager" : "lazy",
@@ -624,7 +626,10 @@ export function ProjectsPageClient({
         data-studio="construction"
         aria-label="Site transformation comparison"
       >
-        <div className={styles.wiperBox}>
+        <div
+          className={styles.wiperBox}
+          {...mobileAspectAttrs(beforeAfterPairs[wiperIdx]?.mobileAspect)}
+        >
           {beforeAfterPairs.length === 0 && onlySection === "before-after" ? (
             <div
               style={{

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCms } from "@/components/providers/CmsProvider";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { type MaterialSwatch } from "@/data/kitchenData";
 import {
   EditorialReveal,
@@ -112,7 +113,10 @@ export function KitchenMaterialsSection() {
                 transition={{ duration: 0.36, ease: ARCH_EASE }}
                 className="border border-neutral-200 bg-white"
               >
-                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-neutral-100">
+                <div
+                  className="relative aspect-[4/4.2] w-full overflow-hidden bg-neutral-100"
+                  {...mobileAspectAttrs(activeSwatch.mobileAspect)}
+                >
                   {activeSwatch.image ? (
                     <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                       src={activeSwatch.image}

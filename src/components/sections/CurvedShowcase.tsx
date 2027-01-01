@@ -5,6 +5,10 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RollText } from "@/components/ui/RollText";
+import {
+  mobileAspectAttrs,
+  type MobileAspectRatio,
+} from "@/lib/mobile-aspect";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +18,7 @@ export interface CurvedShowcaseItem {
   code: string;
   image: string;
   mobileImage?: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
   width: number;
   height: number;
@@ -630,6 +635,7 @@ export function CurvedShowcase({
                       alt={item.alt}
                       decoding="async"
                       loading="lazy"
+                      {...mobileAspectAttrs(item.mobileAspect)}
                     />
                   </picture>
                 ) : null}

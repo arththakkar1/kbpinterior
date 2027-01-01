@@ -2655,6 +2655,23 @@ html[data-hero="static"] .hero-down {
     object-fit: cover;
     border-radius: 8px;
   }
+  /* Per-image mobile aspect ratio override configured in Admin */
+  [data-mob-aspect] {
+    aspect-ratio: var(--kbp-mob-aspect) !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  [data-mob-aspect]:not([data-mob-aspect="auto"]) img {
+    object-fit: cover;
+  }
+  [data-mob-aspect="auto"] :is(img, picture) {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
 }
 
 @media (orientation: landscape) and (pointer: coarse),

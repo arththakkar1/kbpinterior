@@ -15,6 +15,7 @@ import {
   Field,
   LocationsListEditor,
   MediaUploadInput,
+  MobileAspectSelect,
   moveItem,
   ResponsivePhotoField,
   SectionCard,
@@ -337,6 +338,14 @@ export function AboutHeritageEditor({
                   onChange({ ...data, chapters: next });
                 }}
               />
+              <MobileAspectSelect
+                value={chap.mobileAspect}
+                onChange={(v) => {
+                  const next = [...data.chapters];
+                  next[idx] = { ...chap, mobileAspect: v };
+                  onChange({ ...data, chapters: next });
+                }}
+              />
               <Field
                 label="Image Alt Text"
                 value={chap.alt}
@@ -469,6 +478,7 @@ export function AboutFounderEditor({
             label={`${data.founder.name || "Founder"} Photo`}
             desktopValue={data.founder.image}
             mobileValue={data.founder.mobileImage || ""}
+            mobileAspect={data.founder.mobileAspect}
             onDesktopChange={(v) =>
               onChange({ ...data, founder: { ...data.founder, image: v } })
             }
@@ -476,6 +486,12 @@ export function AboutFounderEditor({
               onChange({
                 ...data,
                 founder: { ...data.founder, mobileImage: v },
+              })
+            }
+            onMobileAspectChange={(v) =>
+              onChange({
+                ...data,
+                founder: { ...data.founder, mobileAspect: v },
               })
             }
           />
@@ -607,8 +623,12 @@ export function AboutFounderEditor({
                   label={`${leader.name || `Leader ${idx + 1}`} Photo`}
                   desktopValue={leader.image}
                   mobileValue={leader.mobileImage || ""}
+                  mobileAspect={leader.mobileAspect}
                   onDesktopChange={(v) => updateLeader({ image: v })}
                   onMobileChange={(v) => updateLeader({ mobileImage: v })}
+                  onMobileAspectChange={(v) =>
+                    updateLeader({ mobileAspect: v })
+                  }
                 />
                 <Field
                   label="Image Alt Text"
@@ -908,6 +928,18 @@ export function AboutSectorsEditor({
                   });
                 }}
               />
+              <MobileAspectSelect
+                value={card.mobileAspect}
+                defaultHint="Default (4:3)"
+                onChange={(v) => {
+                  const next = [...data.sectorsSection.cards];
+                  next[idx] = { ...card, mobileAspect: v };
+                  onChange({
+                    ...data,
+                    sectorsSection: { ...data.sectorsSection, cards: next },
+                  });
+                }}
+              />
               <Field
                 label="Image Alt Text"
                 value={card.alt}
@@ -1183,26 +1215,58 @@ export function AboutManufacturingEditor({
           }
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <MediaUploadInput
-            label="Primary Collage Image"
-            value={data.manufacturing.imageMain}
-            onChange={(v) =>
-              onChange({
-                ...data,
-                manufacturing: { ...data.manufacturing, imageMain: v },
-              })
-            }
-          />
-          <MediaUploadInput
-            label="Inset Collage Image"
-            value={data.manufacturing.imageInset}
-            onChange={(v) =>
-              onChange({
-                ...data,
-                manufacturing: { ...data.manufacturing, imageInset: v },
-              })
-            }
-          />
+          <div className="space-y-2">
+            <MediaUploadInput
+              label="Primary Collage Image"
+              value={data.manufacturing.imageMain}
+              onChange={(v) =>
+                onChange({
+                  ...data,
+                  manufacturing: { ...data.manufacturing, imageMain: v },
+                })
+              }
+            />
+            <MobileAspectSelect
+              label="Primary Mobile Ratio"
+              value={data.manufacturing.imageMainMobileAspect}
+              defaultHint="Default (4:3)"
+              onChange={(v) =>
+                onChange({
+                  ...data,
+                  manufacturing: {
+                    ...data.manufacturing,
+                    imageMainMobileAspect: v,
+                  },
+                })
+              }
+            />
+          </div>
+          <div className="space-y-2">
+            <MediaUploadInput
+              label="Inset Collage Image"
+              value={data.manufacturing.imageInset}
+              onChange={(v) =>
+                onChange({
+                  ...data,
+                  manufacturing: { ...data.manufacturing, imageInset: v },
+                })
+              }
+            />
+            <MobileAspectSelect
+              label="Inset Mobile Ratio"
+              value={data.manufacturing.imageInsetMobileAspect}
+              defaultHint="Default (3:4)"
+              onChange={(v) =>
+                onChange({
+                  ...data,
+                  manufacturing: {
+                    ...data.manufacturing,
+                    imageInsetMobileAspect: v,
+                  },
+                })
+              }
+            />
+          </div>
         </div>
       </SectionCard>
 

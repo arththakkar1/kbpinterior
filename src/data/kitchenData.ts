@@ -1,3 +1,5 @@
+import type { MobileAspectRatio } from "@/lib/mobile-aspect";
+
 export interface KitchenNavLink {
   label: string;
   href: `#${string}`;
@@ -14,6 +16,7 @@ export interface PhilosophyTab {
   worktopProfile: string;
   revealGap: string;
   image: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
 }
 
@@ -41,6 +44,7 @@ export interface KitchenSystem {
   }[];
   recommendedFinishes: string[];
   image: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
   gallery: string[];
 }
@@ -62,6 +66,7 @@ export interface MaterialSwatch {
   };
   careNote: string;
   image: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
 }
 

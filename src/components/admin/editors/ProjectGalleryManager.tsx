@@ -503,6 +503,7 @@ export function ProjectGalleryManager({
               compact
               desktopValue={plate.src}
               mobileValue={plate.mobileSrc || ""}
+              mobileAspect={plate.mobileAspect}
               onDesktopChange={(v) =>
                 onUpdateGallery((current) => {
                   const next = [...current];
@@ -514,6 +515,13 @@ export function ProjectGalleryManager({
                 onUpdateGallery((current) => {
                   const next = [...current];
                   next[pi] = { ...plate, mobileSrc: v };
+                  return next;
+                })
+              }
+              onMobileAspectChange={(v) =>
+                onUpdateGallery((current) => {
+                  const next = [...current];
+                  next[pi] = { ...plate, mobileAspect: v };
                   return next;
                 })
               }

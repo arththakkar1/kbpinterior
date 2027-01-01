@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCms } from "@/components/providers/CmsProvider";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import {
   EditorialReveal,
   HairlineDivider,
@@ -129,7 +130,10 @@ export function KitchenPhilosophySection() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.42, ease: ARCH_EASE }}
                 >
-                  <div className="aspect-[4/4.2] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
+                  <div
+                    className="aspect-[4/4.2] w-full overflow-hidden border border-neutral-200 bg-neutral-100"
+                    {...mobileAspectAttrs(activeTab.mobileAspect)}
+                  >
                     {activeTab.image ? (
                       <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
                         src={activeTab.image}

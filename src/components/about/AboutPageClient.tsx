@@ -8,8 +8,9 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { AboutLeaderProfile } from "@/lib/cms-defaults";
+import type { AboutChapterItem, AboutLeaderProfile } from "@/lib/cms-defaults";
 import { resolveLeaderParagraphs } from "@/lib/leader-paragraphs";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import styles from "./AboutPage.module.css";
@@ -237,7 +238,8 @@ export function AboutPageClient({
   const { cms } = useCms();
   const about = cms.about_page;
   const { founder } = about;
-  const chapters = about.chapters.length > 0 ? about.chapters : PRACTICE_CHAPTERS;
+  const chapters: AboutChapterItem[] =
+    about.chapters.length > 0 ? about.chapters : PRACTICE_CHAPTERS;
   const safeChapter = Math.min(activeChapter, chapters.length - 1);
   const leaders: AboutLeaderProfile[] =
     founder.leaders && founder.leaders.length > 0
@@ -256,6 +258,7 @@ export function AboutPageClient({
       role: founder.role,
       image: founder.image,
       mobileImage: founder.mobileImage,
+      mobileAspect: founder.mobileAspect,
       imageAlt: founder.imageAlt || `Portrait of ${founder.name}`,
       captionLeft: founder.captionLeft || founder.name,
       captionRight: founder.captionRight || founder.role,
@@ -267,6 +270,7 @@ export function AboutPageClient({
       role: leader.role || founder.successorRole || "Second generation",
       image: leader.image,
       mobileImage: leader.mobileImage,
+      mobileAspect: leader.mobileAspect,
       imageAlt: leader.imageAlt || `Portrait of ${leader.name}`,
       captionLeft: leader.name,
       captionRight: leader.role || founder.successorRole || "Second generation",
@@ -929,7 +933,11 @@ export function AboutPageClient({
         data-studio="design"
         data-legacy-section=""
       >
-        <div className={styles.legacyMediaCol} data-legacy-media="">
+        <div
+          className={styles.legacyMediaCol}
+          data-legacy-media=""
+          {...mobileAspectAttrs(chapters[safeChapter]?.mobileAspect)}
+        >
           <div className={styles.legacyMediaScale} data-legacy-media-inner="">
             {chapters.map((chap, idx) =>
               chap.src ? (
@@ -1025,7 +1033,10 @@ export function AboutPageClient({
             >
               <div className={styles.founderGrid}>
                 <figure className={styles.workshop} data-founder-item="">
-                  <div className={styles.workshopFrame}>
+                  <div
+                    className={styles.workshopFrame}
+                    {...mobileAspectAttrs(person.mobileAspect)}
+                  >
                     {person.image ? (
                       person.mobileImage ? (
                         (() => {
@@ -1214,6 +1225,7 @@ export function AboutPageClient({
               href={`/projects?sector=${card.sector}#archive`}
               className={styles.sectorCard}
               data-sector-card=""
+              {...mobileAspectAttrs(card.mobileAspect)}
             >
               {card.image ? (
                 <Image width={1600} height={1067} sizes="(max-width: 767px) 100vw, 50vw"
@@ -1280,7 +1292,11 @@ export function AboutPageClient({
       >
         <div className={styles.factoriesGrid}>
           <div className={styles.collageWrap} data-collage-wrap="">
-            <figure className={styles.collageMain} data-collage-main="">
+            <figure
+              className={styles.collageMain}
+              data-collage-main=""
+              {...mobileAspectAttrs(about.manufacturing.imageMainMobileAspect)}
+            >
               <Image sizes="(max-width: 767px) 100vw, 50vw"
                 src={about.manufacturing.imageMain}
                 alt={about.manufacturing.imageMainAlt}
@@ -1289,7 +1305,11 @@ export function AboutPageClient({
                 loading="lazy"
               />
             </figure>
-            <figure className={styles.collageInset} data-collage-inset="">
+            <figure
+              className={styles.collageInset}
+              data-collage-inset=""
+              {...mobileAspectAttrs(about.manufacturing.imageInsetMobileAspect)}
+            >
               <Image sizes="(max-width: 767px) 100vw, 50vw"
                 src={about.manufacturing.imageInset}
                 alt={about.manufacturing.imageInsetAlt}

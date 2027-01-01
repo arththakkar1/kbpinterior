@@ -22,6 +22,7 @@ export function SelectedProjects() {
           code: "",
           image: p.image,
           mobileImage: p.mobileImage || matched?.coverImageMobile,
+          mobileAspect: p.mobileAspect || matched?.coverImageMobileAspect,
           alt: p.alt,
           width: p.width,
           height: p.height,

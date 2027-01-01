@@ -23,6 +23,7 @@ export default function AdminProjectsArchivePage() {
                 href: `/projects/${updated.slug}`,
                 image: updated.coverImage || item.image,
                 mobileImage: updated.coverImageMobile || "",
+                mobileAspect: updated.coverImageMobileAspect,
                 alt: updated.coverAlt || updated.title,
               }
             : item

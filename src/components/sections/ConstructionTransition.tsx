@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRevealScope } from "@/lib/reveal";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
@@ -149,7 +150,7 @@ export function ConstructionTransition({
         data-bed="hpar"
         aria-label={t.interludeHeadline}
       >
-        <figure className="interlude-img">
+        <figure className="interlude-img" {...mobileAspectAttrs(t.interludeMobileAspect)}>
           <ParallaxFrame speed={0.1}>
             <picture>
               {t.interludeMobileImage ? (

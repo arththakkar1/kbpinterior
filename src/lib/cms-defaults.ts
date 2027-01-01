@@ -33,6 +33,7 @@ import {
   type PhilosophyTab,
   type TradeDownloadItem,
 } from "@/data/kitchenData";
+import type { MobileAspectRatio } from "@/lib/mobile-aspect";
 
 export interface SongCmsData {
   enabled: boolean;
@@ -48,6 +49,7 @@ export interface HomeStatsCmsData {
   label: string;
   image: string;
   mobileImage?: string;
+  mobileAspect?: MobileAspectRatio;
   imageAlt: string;
 }
 
@@ -94,6 +96,7 @@ export interface HomeTransitionCmsData {
   interludeImage: string;
   interludeImageLg: string;
   interludeMobileImage?: string;
+  interludeMobileAspect?: MobileAspectRatio;
   interludeAlt: string;
   interludeObjectPosition: string;
   interludeHeadline: string;
@@ -129,6 +132,7 @@ export interface HomeTurnkeyCmsData {
 export interface HomeEnquiryCmsData {
   image: string;
   mobileImage?: string;
+  mobileAspect?: MobileAspectRatio;
   imageAlt: string;
   headline: string;
   ctaLabel: string;
@@ -223,6 +227,7 @@ export interface AboutMetricItem {
 
 export interface AboutChapterItem {
   src: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
   tab: string;
   kicker: string;
@@ -245,6 +250,7 @@ export interface AboutLeaderProfile {
   paragraphs?: string[];
   image: string;
   mobileImage?: string;
+  mobileAspect?: MobileAspectRatio;
   imageAlt: string;
 }
 
@@ -253,6 +259,7 @@ export interface AboutSectorCardItem {
   code: string;
   name: string;
   image: string;
+  mobileAspect?: MobileAspectRatio;
   alt: string;
   sector: string;
 }
@@ -299,6 +306,7 @@ export interface AboutPageCmsData {
     leaders: AboutLeaderProfile[];
     image: string;
     mobileImage?: string;
+    mobileAspect?: MobileAspectRatio;
     imageAlt: string;
     captionLeft: string;
     captionRight: string;
@@ -327,8 +335,10 @@ export interface AboutPageCmsData {
     paragraph1: string;
     paragraph2: string;
     imageMain: string;
+    imageMainMobileAspect?: MobileAspectRatio;
     imageMainAlt: string;
     imageInset: string;
+    imageInsetMobileAspect?: MobileAspectRatio;
     imageInsetAlt: string;
     specs: AboutFactorySpecItem[];
     locations: AboutLocationItem[];

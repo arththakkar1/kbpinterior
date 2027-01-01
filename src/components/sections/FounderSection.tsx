@@ -4,6 +4,7 @@ import Image, { getImageProps } from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 import { useRevealScope } from "@/lib/reveal";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { useCms } from "@/components/providers/CmsProvider";
 
 export function FounderSection() {
@@ -62,7 +63,7 @@ export function FounderSection() {
       data-studio="design"
       data-chapter="studio"
     >
-      <figure className="band-img">
+      <figure className="band-img" {...mobileAspectAttrs(stats.mobileAspect)}>
         {stats.mobileImage ? (
           (() => {
             const altText =

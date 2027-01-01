@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCms } from "@/components/providers/CmsProvider";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { observeReveals } from "@/lib/reveal";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 
@@ -207,7 +208,7 @@ export function ConstructionBeforeAfter({
                     key={`${pair.id}-${idx}`}
                     className={`ba-pair ${idx === 0 ? "is-on" : ""}`}
                   >
-                    <div className="ba-frame">
+                    <div className="ba-frame" {...mobileAspectAttrs(pair.mobileAspect)}>
                       <div className="ba-before">
                         {pair.beforeSrc ? (
                           <img

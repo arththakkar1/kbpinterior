@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useCms } from "@/components/providers/CmsProvider";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import {
   type KitchenLayoutType,
   type KitchenSystem,
@@ -149,7 +150,10 @@ export function KitchenCollectionsSection({
                     : "w-full"
                 )}
               >
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-neutral-100">
+                <div
+                  className="relative aspect-[4/4.3] w-full overflow-hidden bg-neutral-100"
+                  {...mobileAspectAttrs(system.mobileAspect)}
+                >
                   {system.image ? (
                     <Image width={1600} height={1067} sizes="(max-width: 640px) 86vw, 460px"
                       src={system.image}

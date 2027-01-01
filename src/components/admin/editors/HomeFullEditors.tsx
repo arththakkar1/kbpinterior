@@ -342,9 +342,13 @@ export function HomeTransitionEditor({
           mobileLabel="Mobile Portrait (9:16)"
           desktopValue={data.interludeImageLg}
           mobileValue={data.interludeMobileImage || ""}
+          mobileAspect={data.interludeMobileAspect}
           onDesktopChange={(v) => onChange({ ...data, interludeImageLg: v })}
           onMobileChange={(v) =>
             onChange({ ...data, interludeMobileImage: v })
+          }
+          onMobileAspectChange={(v) =>
+            onChange({ ...data, interludeMobileAspect: v })
           }
         />
         <MediaUploadInput
@@ -623,8 +627,10 @@ export function HomeEnquiryEditor({
         label="Background Image"
         desktopValue={data.image}
         mobileValue={data.mobileImage || ""}
+        mobileAspect={data.mobileAspect}
         onDesktopChange={(v) => onChange({ ...data, image: v })}
         onMobileChange={(v) => onChange({ ...data, mobileImage: v })}
+        onMobileAspectChange={(v) => onChange({ ...data, mobileAspect: v })}
       />
       <Field
         label="Image Alt Text"

@@ -3,6 +3,10 @@ import Image, { getImageProps } from "next/image";
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import {
+  mobileAspectAttrs,
+  type MobileAspectRatio,
+} from "@/lib/mobile-aspect";
 
 export type LayoutGridCard = {
   id: number;
@@ -10,6 +14,7 @@ export type LayoutGridCard = {
   className: string;
   thumbnail: string;
   thumbnailMobile?: string;
+  mobileAspect?: MobileAspectRatio;
   href?: string;
   alt?: string;
   loading?: "eager" | "lazy";
@@ -50,7 +55,7 @@ export const LayoutGrid = ({
       )}
     >
       {cards.map((card, i) => (
-        <div key={i} className={cn(card.className, "")}>
+        <div key={i} className={cn(card.className, "")} {...mobileAspectAttrs(card.mobileAspect)}>
           <motion.div
             onClick={card.href ? undefined : (e) => handleClick(card, e.currentTarget)}
             className={cn(
@@ -64,6 +69,7 @@ export const LayoutGrid = ({
                 : "bg-white rounded-xl h-full w-full"
             )}
             layoutId={`card-${card.id}`}
+            {...mobileAspectAttrs(card.mobileAspect)}
           >
             {selected?.id === card.id && <SelectedCard selected={selected} />}
             {card.href ? (

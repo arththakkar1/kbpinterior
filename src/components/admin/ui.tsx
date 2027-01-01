@@ -4,6 +4,10 @@ import { useId, useEffect, useRef, useState, type ChangeEvent, type DragEvent, t
 import { uploadMediaFile } from "@/lib/upload-media";
 import type { LocationLinkItem } from "@/lib/cms-defaults";
 import {
+  MOBILE_ASPECT_OPTIONS,
+  type MobileAspectRatio,
+} from "@/lib/mobile-aspect";
+import {
   ArrowDown,
   ArrowUp,
   ChevronDown,
@@ -766,12 +770,55 @@ export function MediaUploadInput({
   );
 }
 
+export function MobileAspectSelect({
+  label = "Mobile Aspect Ratio",
+  value,
+  onChange,
+  defaultHint = "Default",
+}: {
+  label?: string;
+  value?: MobileAspectRatio;
+  onChange: (next: MobileAspectRatio | undefined) => void;
+  defaultHint?: string;
+}) {
+  const selectId = useId();
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-800/80 bg-zinc-950/50 px-3 py-2">
+      <label
+        htmlFor={selectId}
+        className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400"
+      >
+        <Smartphone className="h-3.5 w-3.5" />
+        {label}
+      </label>
+      <select
+        id={selectId}
+        value={value || ""}
+        onChange={(e) => {
+          const v = e.target.value as MobileAspectRatio | "";
+          onChange(v === "" ? undefined : v);
+        }}
+        className="rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs text-zinc-100 focus:border-zinc-500 focus:outline-none"
+      >
+        <option value="">{defaultHint}</option>
+        {MOBILE_ASPECT_OPTIONS.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export function ResponsivePhotoField({
   label,
   desktopValue,
   mobileValue,
   onDesktopChange,
   onMobileChange,
+  mobileAspect,
+  onMobileAspectChange,
   desktopLabel = "Desktop (16:9)",
   mobileLabel = "Mobile Portrait (9:16)",
   compact = false,
@@ -782,6 +829,8 @@ export function ResponsivePhotoField({
   mobileValue: string;
   onDesktopChange: (url: string) => void;
   onMobileChange: (url: string) => void;
+  mobileAspect?: MobileAspectRatio;
+  onMobileAspectChange?: (next: MobileAspectRatio | undefined) => void;
   desktopLabel?: string;
   mobileLabel?: string;
   compact?: boolean;
@@ -806,15 +855,25 @@ export function ResponsivePhotoField({
             }`}
           >
             <Smartphone className="h-3 w-3" />
-            {mobileValue ? "9:16 active" : "9:16 fallback"}
+            {mobileValue
+              ? `${mobileAspect || "9/16"} active`
+              : `${mobileAspect || "9/16"} fallback`}
           </span>
         </div>
       </div>
 
       <p className="text-[11px] leading-relaxed text-zinc-500">
         {hint ||
-          "Upload a landscape 16:9 photo for desktop and an optional portrait 9:16 photo for phones (≤ 767px) so mobile photos stay sharp without cropping. Leave Mobile blank to fall back to Desktop."}
+          "Upload a landscape 16:9 photo for desktop and an optional portrait photo for phones (≤ 767px) so mobile photos stay sharp without cropping. Leave Mobile blank to fall back to Desktop."}
       </p>
+
+      {onMobileAspectChange ? (
+        <MobileAspectSelect
+          value={mobileAspect}
+          onChange={onMobileAspectChange}
+          defaultHint="Default (9:16)"
+        />
+      ) : null}
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <MediaUploadInput
@@ -827,7 +886,11 @@ export function ResponsivePhotoField({
         <MediaUploadInput
           label={mobileLabel}
           compact={compact}
-          defaultAspect="9:16"
+          defaultAspect={
+            mobileAspect && mobileAspect !== "auto"
+              ? (mobileAspect.replace("/", ":") as AspectPresetId)
+              : "9:16"
+          }
           value={mobileValue}
           onChange={onMobileChange}
         />

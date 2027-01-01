@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useRevealScope } from "@/lib/reveal";
+import { mobileAspectAttrs } from "@/lib/mobile-aspect";
 import { useCms } from "@/components/providers/CmsProvider";
 import { useHpad } from "@/components/providers/HpadProvider";
 import { RollText } from "@/components/ui/RollText";
@@ -24,7 +25,7 @@ export function FinalEnquirySection() {
       data-studio="design"
       data-chapter="enquire"
     >
-      <figure className="begin-img">
+      <figure className="begin-img" {...mobileAspectAttrs(enq.mobileAspect)}>
         <ParallaxFrame speed={0.08}>
           <picture>
             {enq.mobileImage ? (
