@@ -404,16 +404,56 @@ export function ProjectDetailClient({
       {/* 1. ARCHITECTURAL FULL-SCREEN HERO (Matches DepartmentDrawer clip-path handoff) */}
       <section className={styles.hero} data-theme="night" data-studio="design">
         <div ref={heroWrapRef} className={styles.heroVisualWrap}>
-          <Image
-            fill
-            sizes="100vw"
-            loading="eager"
-            fetchPriority="high"
-            ref={heroImgRef}
-            src={project.coverImage}
-            alt={project.coverAlt}
-            className={styles.heroVisualImg}
-          />
+          {project.coverImageMobile ? (
+            (() => {
+              const {
+                props: { srcSet: mobileSrcSet },
+              } = getImageProps({
+                src: project.coverImageMobile,
+                alt: project.coverAlt,
+                fill: true,
+                quality: 90,
+                loading: "eager",
+                fetchPriority: "high",
+                sizes: "(max-width: 767px) 100vw, 1px",
+              });
+              const { props: desktopProps } = getImageProps({
+                src: project.coverImage,
+                alt: project.coverAlt,
+                fill: true,
+                quality: 90,
+                loading: "eager",
+                fetchPriority: "high",
+                sizes: "100vw",
+              });
+              return (
+                <picture>
+                  <source
+                    media="(max-width: 767px) and (orientation: portrait)"
+                    srcSet={mobileSrcSet}
+                  />
+                  <img
+                    {...desktopProps}
+                    ref={heroImgRef}
+                    alt={project.coverAlt}
+                    className={styles.heroVisualImg}
+                  />
+                </picture>
+              );
+            })()
+          ) : (
+            <Image
+              fill
+              quality={90}
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              ref={heroImgRef}
+              src={project.coverImage}
+              alt={project.coverAlt}
+              className={styles.heroVisualImg}
+            />
+          )}
           <div className={styles.heroVisualScrim} aria-hidden="true" />
         </div>
 
@@ -488,24 +528,33 @@ export function ProjectDetailClient({
         aria-label={`${project.title} photographs`}
       >
         <div ref={bentoGridRef} className={styles.bentoGrid}>
-          {project.gallery.map((plate, idx) => (
+          {project.gallery.map((plate, idx) => {
+            const matchesCover =
+              Boolean(project.coverImage) && plate.src === project.coverImage;
+            const resolvedMobileSrc =
+              plate.mobileSrc ||
+              (matchesCover ? project.coverImageMobile : undefined);
+            const resolvedMobileAspect =
+              plate.mobileAspect ||
+              (matchesCover ? project.coverImageMobileAspect : undefined);
+            return (
             <button
               key={`${project.slug}-${idx}`}
               type="button"
               data-bento-card=""
               className={`${styles.bentoCard} ${SPAN_CLASS_MAP[plate.span]}`}
-              {...mobileAspectAttrs(plate.mobileAspect)}
+              {...mobileAspectAttrs(resolvedMobileAspect)}
               onClick={() => {
                 setLightboxIdx(idx);
               }}
               aria-label={`View ${plate.caption}`}
             >
-              {plate.mobileSrc ? (
+              {resolvedMobileSrc ? (
                 (() => {
                   const {
                     props: { srcSet: mobileSrcSet },
                   } = getImageProps({
-                    src: plate.mobileSrc,
+                    src: resolvedMobileSrc,
                     alt: plate.alt,
                     fill: true,
                     quality: 90,
@@ -555,7 +604,8 @@ export function ProjectDetailClient({
                 <span className={styles.bentoExpandIcon}>↗</span>
               </div>
             </button>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -632,14 +682,52 @@ export function ProjectDetailClient({
               )
             }
           >
-            <div className={styles.adjacentThumbWrap}>
-              <Image
-                fill
-                sizes="(max-width: 640px) 88px, 120px"
-                src={prevProject.coverImage}
-                alt=""
-                className={styles.adjacentThumb}
-              />
+            <div
+              className={styles.adjacentThumbWrap}
+              {...mobileAspectAttrs(prevProject.coverImageMobileAspect)}
+            >
+              {prevProject.coverImageMobile ? (
+                (() => {
+                  const {
+                    props: { srcSet: mobileSrcSet },
+                  } = getImageProps({
+                    src: prevProject.coverImageMobile,
+                    alt: "",
+                    fill: true,
+                    quality: 90,
+                    sizes: "(max-width: 767px) 120px, 1px",
+                  });
+                  const { props: desktopProps } = getImageProps({
+                    src: prevProject.coverImage,
+                    alt: "",
+                    fill: true,
+                    quality: 90,
+                    sizes: "(max-width: 640px) 88px, 120px",
+                  });
+                  return (
+                    <picture>
+                      <source
+                        media="(max-width: 767px) and (orientation: portrait)"
+                        srcSet={mobileSrcSet}
+                      />
+                      <img
+                        {...desktopProps}
+                        alt=""
+                        className={styles.adjacentThumb}
+                      />
+                    </picture>
+                  );
+                })()
+              ) : (
+                <Image
+                  fill
+                  quality={90}
+                  sizes="(max-width: 640px) 88px, 120px"
+                  src={prevProject.coverImage}
+                  alt=""
+                  className={styles.adjacentThumb}
+                />
+              )}
             </div>
             <div className={styles.adjacentMeta}>
               <span className={styles.adjacentDir}>← Previous project</span>
@@ -664,14 +752,52 @@ export function ProjectDetailClient({
               )
             }
           >
-            <div className={styles.adjacentThumbWrap}>
-              <Image
-                fill
-                sizes="(max-width: 640px) 88px, 120px"
-                src={nextProject.coverImage}
-                alt=""
-                className={styles.adjacentThumb}
-              />
+            <div
+              className={styles.adjacentThumbWrap}
+              {...mobileAspectAttrs(nextProject.coverImageMobileAspect)}
+            >
+              {nextProject.coverImageMobile ? (
+                (() => {
+                  const {
+                    props: { srcSet: mobileSrcSet },
+                  } = getImageProps({
+                    src: nextProject.coverImageMobile,
+                    alt: "",
+                    fill: true,
+                    quality: 90,
+                    sizes: "(max-width: 767px) 120px, 1px",
+                  });
+                  const { props: desktopProps } = getImageProps({
+                    src: nextProject.coverImage,
+                    alt: "",
+                    fill: true,
+                    quality: 90,
+                    sizes: "(max-width: 640px) 88px, 120px",
+                  });
+                  return (
+                    <picture>
+                      <source
+                        media="(max-width: 767px) and (orientation: portrait)"
+                        srcSet={mobileSrcSet}
+                      />
+                      <img
+                        {...desktopProps}
+                        alt=""
+                        className={styles.adjacentThumb}
+                      />
+                    </picture>
+                  );
+                })()
+              ) : (
+                <Image
+                  fill
+                  quality={90}
+                  sizes="(max-width: 640px) 88px, 120px"
+                  src={nextProject.coverImage}
+                  alt=""
+                  className={styles.adjacentThumb}
+                />
+              )}
             </div>
             <div className={styles.adjacentMeta}>
               <span className={styles.adjacentDir}>Next project →</span>
@@ -774,13 +900,30 @@ export function ProjectDetailClient({
                 }
               }}
             >
-              <img
-                ref={lightboxImgRef}
-                key={activePlate.src}
-                src={activePlate.src}
-                alt={activePlate.alt}
-                className={styles.lightboxImg}
-              />
+              {(() => {
+                const activeMobileSrc =
+                  activePlate.mobileSrc ||
+                  (project.coverImage && activePlate.src === project.coverImage
+                    ? project.coverImageMobile
+                    : undefined);
+                return (
+                  <picture style={{ display: "contents" }}>
+                    {activeMobileSrc ? (
+                      <source
+                        media="(max-width: 767px) and (orientation: portrait)"
+                        srcSet={activeMobileSrc}
+                      />
+                    ) : null}
+                    <img
+                      ref={lightboxImgRef}
+                      key={activeMobileSrc ? `${activePlate.src}-${activeMobileSrc}` : activePlate.src}
+                      src={activePlate.src}
+                      alt={activePlate.alt}
+                      className={styles.lightboxImg}
+                    />
+                  </picture>
+                );
+              })()}
             </div>
 
             <div

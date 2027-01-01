@@ -89,11 +89,14 @@ function ProjectTransitionOverlayInner({
         {
           hasMotion: "(prefers-reduced-motion: no-preference)",
           reduceMotion: "(prefers-reduced-motion: reduce)",
+          isMobile: "(max-width: 767px), (pointer: coarse)",
         },
         (context) => {
-          const reduceMotion = Boolean(context.conditions?.reduceMotion);
+          const skip =
+            Boolean(context.conditions?.reduceMotion) ||
+            Boolean(context.conditions?.isMobile);
 
-          if (reduceMotion) {
+          if (skip) {
             if (transition.phase === "entering") {
               onStartNavigateRef.current(transition.href, transition.id);
               onExpandReadyRef.current(transition.id);

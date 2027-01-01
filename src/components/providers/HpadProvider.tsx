@@ -316,7 +316,8 @@ export function HpadProvider({ children }: { children: ReactNode }) {
       router.prefetch(targetHref);
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) {
+      const isMobile = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+      if (reduce || isMobile) {
         if (meta.useHistoryBack && window.history.length > 1) {
           router.back();
         } else {
